@@ -1,0 +1,444 @@
+"use client"
+
+// =============================================
+// Journal de bord modal
+// Carnet consultable : lieux visités + objets collectés
+// =============================================
+
+import { useEffect, useRef, useState } from "react"
+import { useGame } from "@/lib/game-context"
+import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type NarrativeFlag } from "@/lib/game-data"
+import { audioService } from "@/lib/audio-service"
+import Image from "next/image"
+
+type Tab = "lieux" | "objets" | "personnages" | "indices" | "evenements" | "fins" | "objectifs"
+
+export function JournalModal() {
+  const { state, dispatch, getItem } = useGame()
+  const [tab, setTab] = useState<Tab>("lieux")
+  const [selectedClueId, setSelectedClueId] = useState<string | null>(null)
+  const [visible, setVisible] = useState(false)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (state.showJournal) {
+      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      const t = setTimeout(() => setVisible(true), 20)
+      return () => clearTimeout(t)
+    }
+    setVisible(false)
+    openerRef.current?.focus()
+    openerRef.current = null
+  }, [state.showJournal])
+
+  const handleClose = () => {
+    audioService.playClick()
+    setVisible(false)
+    setTimeout(() => dispatch({ type: "CLOSE_JOURNAL" }), 300)
+  }
+
+  // Keyboard close and focus trap keep keyboard users inside the modal.
+  useEffect(() => {
+    if (!state.showJournal) return
+
+    const focusableSelector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    const focusFirst = () => panelRef.current?.querySelector<HTMLElement>(focusableSelector)?.focus()
+    const focusTimer = window.setTimeout(focusFirst, 0)
+
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleClose()
+        return
+      }
+      if (e.key !== "Tab" || !panelRef.current) return
+
+      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(focusableSelector))
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener("keydown", handler)
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener("keydown", handler)
+    }
+  }, [state.showJournal])
+
+  useEffect(() => {
+    if (tab !== "indices" || !selectedClueId) return
+    const clueElement = document.getElementById(`journal-clue-${selectedClueId}`)
+    if (!clueElement) return
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    clueElement.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion ? "auto" : "smooth" })
+  }, [tab, selectedClueId])
+
+  if (!state.showJournal) return null
+
+  const handleSelectClue = (clueId: string) => {
+    audioService.playClick()
+    setSelectedClueId(clueId)
+    setTab("indices")
+  }
+  const zoneEntries = state.journalEntries.filter((e) => e.category === "lieu" || (!e.category && e.zoneId))
+  const itemEntries = state.journalEntries.filter((e) => e.category === "objet" || (!e.category && e.itemId))
+  const eventEntries = state.journalEntries.filter((e) => e.category === "evenement")
+  const endingEntries = state.journalEntries.filter((e) => e.category === "fin")
+  const discoveredClues = narrativeFlags.filter((flag) => state.flags.includes(flag.id))
+  const revealedCharacters = journalCharacters.filter((character) => character.clueIds.some((id) => state.flags.includes(id)))
+
+  return (
+    <div
+      ref={overlayRef}
+      className={`fixed inset-0 z-50 flex items-end justify-center sm:items-center transition-all duration-300 ${
+        visible ? "bg-accent/70 backdrop-blur-sm" : "bg-transparent"
+      }`}
+      onClick={(e) => { if (e.target === overlayRef.current) handleClose() }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="journal-title"
+    >
+      <div
+        ref={panelRef}
+        className={`relative w-full max-w-lg max-h-[85vh] min-h-0 flex flex-col rounded-t-2xl sm:rounded-2xl border border-primary/25 bg-accent shadow-2xl transition-all duration-300 ${
+          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
+      >
+        {/* Header */}
+        <div className="flex shrink-0 items-center justify-between border-b border-primary/20 px-5 py-4">
+          <div className="flex items-center gap-3">
+            {/* Quill icon */}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary" aria-hidden="true">
+              <path d="M20 4C20 4 14 6 12 12C10 18 12 20 12 20" />
+              <path d="M4 20L12 12" />
+              <path d="M20 4C20 4 18 10 14 14" />
+            </svg>
+            <h2 id="journal-title" className="font-serif text-base font-semibold tracking-wide text-primary">
+              Journal de bord
+            </h2>
+          </div>
+          <button
+            onClick={handleClose}
+            className="flex h-7 w-7 items-center justify-center rounded-full text-accent-foreground/40 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label="Fermer le journal"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex shrink-0 overflow-x-auto border-b border-primary/15 px-5" role="tablist" aria-label="Sections du journal">
+          {(["lieux", "objets", "personnages", "indices", "evenements", "fins", "objectifs"] as Tab[]).map((t) => (
+            <button
+              key={t}
+              onClick={() => { audioService.playClick(); setTab(t) }}
+              id={`journal-tab-${t}`}
+              role="tab"
+              aria-selected={tab === t}
+              aria-controls="journal-tabpanel"
+              className={`shrink-0 pb-3 pt-3 pr-5 text-xs tracking-widest uppercase transition-all duration-200 focus-visible:outline-none ${
+                tab === t
+                  ? "border-b-2 border-primary text-primary font-medium"
+                  : "text-accent-foreground/40 hover:text-accent-foreground/70"
+              }`}
+            >
+              {t === "lieux"
+                ? `Lieux (${zoneEntries.length})`
+                : t === "objets"
+                  ? `Objets (${itemEntries.length})`
+                    : t === "personnages"
+                      ? `Personnages (${revealedCharacters.length})`
+                      : t === "indices"
+                      ? `Indices (${discoveredClues.length})`
+                    : t === "evenements"
+                      ? `Événements (${eventEntries.length})`
+                      : t === "fins"
+                        ? `Fins (${endingEntries.length})`
+                        : "Objectifs"}
+            </button>
+          ))}
+        </div>
+
+        {/* Content */}
+        <div
+          id="journal-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`journal-tab-${tab}`}
+          tabIndex={0}
+          className="min-h-0 flex-1 overflow-y-auto game-scroll px-5 py-4"
+        >
+          {tab === "lieux" && (
+            <>
+              {zoneEntries.length === 0 ? (
+                <EmptyState message="Aucun lieu visité pour l'instant. Explorez l'île pour remplir ce carnet." />
+              ) : (
+                <div className="flex flex-col gap-5">
+                  {zoneEntries.map((entry) => {
+                    const zone = gameMap.zones.find((z) => z.id === entry.zoneId)
+                    return (
+                      <JournalZoneEntry
+                        key={entry.id}
+                        zoneName={zone?.name ?? entry.zoneId ?? "Zone inconnue"}
+                        text={entry.text}
+                        timestamp={entry.timestamp}
+                        relatedClues={getRelatedClues(zone?.relatedClueIds, state.flags)}
+                        onSelectClue={handleSelectClue}
+                      />
+                    )
+                  })}
+                </div>
+              )}
+            </>
+          )}
+
+          {tab === "objets" && (
+            <>
+              {itemEntries.length === 0 ? (
+                <EmptyState message="Aucun objet collecté pour l'instant. Fouillez chaque recoin de l'île." />
+              ) : (
+                <div className="flex flex-col gap-5">
+                  {itemEntries.map((entry) => {
+                    const item = getItem(entry.itemId ?? "")
+                    return (
+                      <JournalItemEntry
+                        key={entry.id}
+                        itemName={item?.name ?? entry.itemId ?? "Objet inconnu"}
+                        itemIcon={item?.icon}
+                        itemLore={item?.lore}
+                        text={entry.text}
+                        timestamp={entry.timestamp}
+                        relatedClues={getRelatedClues(item?.relatedClueIds, state.flags)}
+                        onSelectClue={handleSelectClue}
+                      />
+                    )
+                  })}
+                </div>
+              )}
+            </>
+          )}
+
+          {tab === "personnages" && (
+            revealedCharacters.length === 0 ? (
+              <EmptyState message="Les noms apparaîtront ici lorsque vos découvertes fourniront une première trace." />
+            ) : (
+              <div className="flex flex-col gap-4">
+                {revealedCharacters.map((character) => (
+                  <article key={character.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
+                    <h3 className="font-serif text-sm font-semibold text-primary">{character.name}</h3>
+                    <dl className="mt-3 grid gap-3 text-xs leading-relaxed">
+                      <div>
+                        <dt className="font-semibold text-primary/65">Ce que les traces permettent de dire</dt>
+                        <dd className="mt-1 text-accent-foreground/65">{character.known}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-primary/65">Ce qui reste incertain</dt>
+                        <dd className="mt-1 text-accent-foreground/65">{character.unknowns}</dd>
+                      </div>
+                    </dl>
+                    <div className="mt-3">
+                      <RelatedClueLinks clues={getRelatedClues(character.clueIds, state.flags)} onSelectClue={handleSelectClue} />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )
+          )}
+
+          {tab === "indices" && (
+            discoveredClues.length === 0 ? (
+              <EmptyState message="Les indices apparaîtront ici lorsque l'île vous livrera ses premiers secrets." />
+            ) : (
+              <div className="flex flex-col gap-4">
+                {discoveredClues.map((clue) => (
+                  <article
+                    key={clue.id}
+                    id={`journal-clue-${clue.id}`}
+                    aria-current={selectedClueId === clue.id ? "true" : undefined}
+                    className={`rounded-lg border p-4 ${selectedClueId === clue.id ? "border-primary/45 bg-primary/10" : "border-primary/15 bg-primary/5"}`}
+                  >
+                    <h3 className="font-serif text-sm font-semibold text-primary">{clue.label}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-accent-foreground/65">{clue.description}</p>
+                    <dl className="mt-3 grid gap-2 text-xs leading-relaxed">
+                      <div><dt className="font-semibold text-primary/65">Observation</dt><dd className="text-accent-foreground/65">{clue.observation}</dd></div>
+                      <div><dt className="font-semibold text-primary/65">Interprétation</dt><dd className="text-accent-foreground/65">{clue.interpretation}</dd></div>
+                      <div><dt className="font-semibold text-primary/65">Conclusion provisoire</dt><dd className="text-accent-foreground/65">{clue.conclusion}</dd></div>
+                      <div><dt className="font-semibold text-primary/65">Piste suivante</dt><dd className="text-accent-foreground/65">{clue.nextStep}</dd></div>
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            )
+          )}
+
+          {(tab === "evenements" || tab === "fins") && (
+            (tab === "evenements" ? eventEntries : endingEntries).length === 0 ? (
+              <EmptyState message={tab === "evenements" ? "Aucun événement important n'est encore consigné." : "Aucune fin découverte pour l'instant."} />
+            ) : (
+              <div className="flex flex-col gap-4" aria-live="polite">
+                {(tab === "evenements" ? eventEntries : endingEntries).map((entry) => (
+                  <article key={entry.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">{entry.status === "resolu" ? "Résolu" : "Révélé"}</p>
+                      <time className="text-xs text-accent-foreground/30" dateTime={new Date(entry.timestamp).toISOString()}>{new Date(entry.timestamp).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-accent-foreground/70">{entry.text}</p>
+                    {entry.source && <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/40">Source : {entry.source}</p>}
+                  </article>
+                ))}
+              </div>
+            )
+          )}
+
+          {tab === "objectifs" && (() => {
+            const objective = chapterObjectives[state.chapterId]
+            const done = objective.steps.map((step) => {
+              if (step.includes("bouteille")) return state.flags.includes("message_bouteille_lu")
+              if (step.includes("fragment")) return state.cluesFound.includes("trace_crane")
+              if (step.includes("forêt")) return state.discoveredZones.includes("foret")
+              if (step.includes("arbre")) return state.flags.includes("initiales_dechiffrees")
+              if (step.includes("ermite")) return state.flags.includes("confiance_ermite")
+              if (step.includes("fresque")) return state.flags.includes("fresque_observee")
+              if (step.includes("montagne")) return state.discoveredZones.includes("montagne")
+              if (step.includes("village")) return state.discoveredZones.includes("village")
+              if (step.includes("choix")) return state.gameCompleted
+              return false
+            })
+            return (
+              <section aria-live="polite" className="flex flex-col gap-4">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Chapitre actuel</p>
+                  <h3 className="mt-1 font-serif text-lg font-semibold text-primary">{objective.title}</h3>
+                </div>
+                <ol className="flex flex-col gap-3">
+                  {objective.steps.map((step, index) => (
+                    <li key={step} className={`flex items-center gap-3 rounded-lg border p-3 ${done[index] ? "border-primary/25 bg-primary/10" : "border-primary/10 bg-primary/[0.03]"}`}>
+                      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${done[index] ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary/50"}`} aria-hidden="true">{done[index] ? "✓" : index + 1}</span>
+                      <span className={`text-sm ${done[index] ? "text-primary" : "text-accent-foreground/65"}`}>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          })()}
+        </div>
+
+        {/* Footer stats */}
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 px-5 py-3 text-[10px] text-accent-foreground/35 sm:text-xs">
+          <span>{state.discoveredZones.length} / {gameMap.zones.filter(z => z.coords.width && z.coords.width > 0).length} zones</span>
+          <span>{state.inventory.length} / {gameMap.items.length} objets</span>
+          <span>{state.totalMoves} déplacements</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function JournalZoneEntry({ zoneName, text, timestamp, relatedClues, onSelectClue }: {
+  zoneName: string
+  text: string
+  timestamp: number
+  relatedClues: NarrativeFlag[]
+  onSelectClue: (clueId: string) => void
+}) {
+  const date = new Date(timestamp)
+  const label = `${date.getHours().toString().padStart(2, "0")}h${date.getMinutes().toString().padStart(2, "0")}`
+  return (
+    <article className="flex flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <h3 className="font-serif text-sm font-semibold text-primary">{zoneName}</h3>
+        <time className="text-xs text-accent-foreground/30" dateTime={date.toISOString()}>{label}</time>
+      </div>
+      <p className="text-sm leading-relaxed text-accent-foreground/70 text-pretty">{text}</p>
+      <RelatedClueLinks clues={relatedClues} onSelectClue={onSelectClue} />
+      <div className="mt-1 h-px bg-primary/10" />
+    </article>
+  )
+}
+
+function JournalItemEntry({ itemName, itemIcon, itemLore, text, timestamp, relatedClues, onSelectClue }: {
+  itemName: string
+  itemIcon?: string
+  itemLore?: string
+  text: string
+  timestamp: number
+  relatedClues: NarrativeFlag[]
+  onSelectClue: (clueId: string) => void
+}) {
+  const date = new Date(timestamp)
+  const label = `${date.getHours().toString().padStart(2, "0")}h${date.getMinutes().toString().padStart(2, "0")}`
+  return (
+    <article className="flex gap-3">
+      {itemIcon && (
+        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-md border border-primary/20">
+          <Image src={itemIcon} alt={itemName} fill className="object-cover" />
+        </div>
+      )}
+      <div className="flex flex-col gap-1 flex-1">
+        <div className="flex items-center justify-between">
+          <h3 className="font-serif text-sm font-semibold text-primary">{itemName}</h3>
+          <time className="text-xs text-accent-foreground/30" dateTime={date.toISOString()}>{label}</time>
+        </div>
+        <p className="text-sm leading-relaxed text-accent-foreground/70 text-pretty italic">{text}</p>
+        {itemLore && itemLore.trim() !== text.trim() && (
+          <details className="mt-1 rounded-md border border-primary/15 bg-primary/[0.03] px-3 py-2 text-xs">
+            <summary className="cursor-pointer text-primary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Contexte et interprétation</summary>
+            <p className="mt-2 leading-relaxed text-accent-foreground/65">{itemLore}</p>
+          </details>
+        )}
+        <RelatedClueLinks clues={relatedClues} onSelectClue={onSelectClue} />
+        <div className="mt-1 h-px bg-primary/10" />
+      </div>
+    </article>
+  )
+}
+
+function RelatedClueLinks({ clues, onSelectClue }: { clues: NarrativeFlag[]; onSelectClue: (clueId: string) => void }) {
+  if (clues.length === 0) return null
+  return (
+    <nav className="flex flex-wrap items-center gap-2" aria-label="Indices découverts associés">
+      <span className="text-[10px] uppercase tracking-wider text-primary/45">Indices liés</span>
+      {clues.map((clue) => (
+        <button
+          key={clue.id}
+          type="button"
+          onClick={() => onSelectClue(clue.id)}
+          className="rounded-full border border-primary/20 px-2 py-1 text-[10px] text-primary/70 transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Voir : {clue.label}
+        </button>
+      ))}
+    </nav>
+  )
+}
+
+function getRelatedClues(ids: string[] | undefined, discoveredIds: string[]): NarrativeFlag[] {
+  return (ids ?? []).flatMap((id) => {
+    const clue = narrativeFlags.find((entry) => entry.id === id)
+    return clue && discoveredIds.includes(id) ? [clue] : []
+  })
+}
+
+function EmptyState({ message }: { message: string }) {
+  return (
+    <div className="flex flex-col items-center justify-center py-12 text-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary/20" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+      </svg>
+      <p className="text-sm text-accent-foreground/40 max-w-xs text-pretty">{message}</p>
+    </div>
+  )
+}

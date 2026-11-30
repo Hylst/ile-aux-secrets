@@ -1,0 +1,2131 @@
+// =============================================
+// Données de jeu — "L'Île aux Secrets"
+// Assemblage rétrocompatible des modules de contenu.
+// =============================================
+
+import { chapterObjectives } from "./acts"
+import { narrativeFlags } from "./flags"
+import type { ChapterId } from "./game-identifiers"
+
+export type { ChapterId } from "./game-identifiers"
+
+export { chapterObjectives } from "./acts"
+export { narrativeFlags } from "./flags"
+
+export interface Coords {
+  x: number
+  y: number
+  width?: number
+  height?: number
+}
+
+export interface NarrativeFlag {
+  id: string
+  label: string
+  description: string
+  observation: string
+  interpretation: string
+  conclusion: string
+  nextStep: string
+}
+
+export interface JournalCharacter {
+  id: string
+  name: string
+  known: string
+  unknowns: string
+  clueIds: string[]
+}
+
+export const journalCharacters: JournalCharacter[] = [
+  {
+    id: "etienne",
+    name: "Étienne Moreau",
+    known: "La carte, le carnet et plusieurs témoignages relient son nom aux traces de l'île; chaque source doit être évaluée selon son auteur et sa date.",
+    unknowns: "Les documents ne fixent ni la date de tous ces écrits ni sa situation actuelle.",
+    clueIds: ["initiales_dechiffrees", "ermite_rencontre", "lettre_marie", "pacte_etienne"],
+  },
+  {
+    id: "marie",
+    name: "Marie",
+    known: "Son nom apparaît sur une lettre signée et au dos d'une photographie; une autre note lui attribue un rôle auprès du gardien.",
+    unknowns: "Le lien exact avec Émile et sa situation après les traces retrouvées restent inconnus.",
+    clueIds: ["lettre_marie", "trace_marie", "confession_marie"],
+  },
+  {
+    id: "anselmo",
+    name: "Anselmo",
+    known: "Il dit avoir connu Étienne et se souvenir de ses cartes. La relation évolue selon la manière dont vous l'abordez.",
+    unknowns: "Ses souvenirs ne sont pas confirmés par une source indépendante.",
+    clueIds: ["ermite_rencontre", "confiance_ermite"],
+  },
+  {
+    id: "emile",
+    name: "Émile",
+    known: "Son prénom est inscrit au dos d'une photographie où figure aussi celui de Marie.",
+    unknowns: "La photo ne précise ni leur lien, ni sa date, ni le rôle d'Émile dans l'histoire de l'île.",
+    clueIds: ["trace_marie"],
+  },
+]
+
+export interface HotspotAction {
+  type: "scene" | "give_item" | "unlock_zone" | "dialog" | "ending"
+  target?: string
+  item?: string
+  text?: string
+  sets_flags?: string[]
+  clears_flags?: string[]
+  clueId?: string
+  journalText?: string
+  confirm?: boolean
+  }
+
+export interface Hotspot {
+  id: string
+  name: string
+  coords: Coords
+  required_item?: string
+  on_click?: HotspotAction
+  on_first_click?: HotspotAction
+  on_repeat_click?: HotspotAction
+  on_use?: HotspotAction
+  sets_flags?: string[]
+  journalText?: string
+  consequenceText?: string
+}
+
+export interface Choice {
+  id?: string
+  text: string
+  action: "goto_scene" | "goto_zone" | "goto_map" | "ending"
+  target?: string
+  requires_item?: string
+  hint?: string
+  requires_flags?: string[]
+  sets_flags?: string[]
+  clears_flags?: string[]
+  removes_items?: string[]
+  consequenceText?: string
+  journalText?: string
+  clueId?: string
+  once?: boolean
+}
+
+export type SceneTone = "mystere" | "tension" | "decouverte" | "revelation" | "repos"
+export type SceneRevealLevel = "setup" | "clue" | "revelation" | "climax"
+export type ScenePointOfView = "deuxieme_personne" | "premiere_personne" | "lettre" | "discours_rapporte" | "sensoriel"
+export type SceneTense = "present" | "passe_compose" | "imparfait"
+export type SceneTension = "calme" | "moderee" | "croissante" | "forte" | "climax"
+
+/** Métadonnées historiques tolérées pendant la migration éditoriale vers la version 2. */
+export interface LegacySceneMetadata {
+  schemaVersion: 1
+  objective?: string
+  tone?: SceneTone
+  exitHint?: string
+  character?: string
+  revealLevel?: SceneRevealLevel
+}
+
+/** Contrat éditorial normalisé. Ces champs décrivent la scène, jamais l'état sauvegardé. */
+export interface NormalizedSceneMetadata {
+  schemaVersion: 2
+  intention: string
+  pointOfView: ScenePointOfView
+  tense: SceneTense
+  tone: SceneTone
+  tension: SceneTension
+  objective: string
+  revealLevel: SceneRevealLevel
+  entryContext: string
+  expectedEvolution: string
+  exitHint: string
+  character: string
+}
+
+export type SceneMetadata = LegacySceneMetadata | NormalizedSceneMetadata
+
+export interface SceneRevisitDescription {
+  text: string
+  requires_flags?: string[]
+  requires_items?: string[]
+}
+
+export interface Scene {
+  background: string
+  text: string
+  /** Enrichissement descriptif facultatif, consulté à la demande dans la scène. */
+  detailText?: string
+  /** Texte alternatif déterministe réservé aux revisites après un indice ou un choix. */
+  revisitDescriptions?: SceneRevisitDescription[]
+  music?: string
+  sfx?: string
+  hotspots?: Hotspot[]
+  choices: Choice[]
+  items_found?: string[]
+  /** Contrat éditorial vérifiable indépendamment du rendu UI. */
+  metadata?: SceneMetadata
+}
+
+export interface Zone {
+  id: string
+  name: string
+  coords: Coords
+  unlocked: boolean
+  visited: boolean
+  scene: Scene
+  requires_item?: string
+  description?: string
+  hints?: string[]
+  journal_entry?: string
+  relatedClueIds?: string[]
+}
+
+export interface GameItem {
+  id: string
+  name: string
+  icon: string
+  description: string
+  lore?: string
+  usable_in?: string[]
+  relatedClueIds?: string[]
+}
+
+export interface Ending {
+  id: string
+  condition: {
+    has_items: string[]
+    visited_zones?: string[]
+    not_has_items?: string[]
+  }
+  scene: {
+    background: string
+    text: string
+    title: string
+    subtitle?: string
+  }
+}
+
+export interface AudioTrack {
+  id: string
+  url: string
+  loop: boolean
+  volume_modifier: number
+  zone_id?: string
+}
+
+export interface IntroSlide {
+  text: string
+  emphasis?: string
+  image: string
+}
+
+export interface GameMap {
+  id: string
+  name: string
+  background: string
+  initial_zone: string
+  zones: Zone[]
+  items: GameItem[]
+  endings: Ending[]
+  audio_tracks: AudioTrack[]
+}
+
+export interface GameConfig {
+  game_title: string
+  subtitle: string
+  version: string
+  default_volume: number
+  initial_view: "title" | "map" | "intro"
+  synopsis: string
+  accroche: string
+  intro_slides: IntroSlide[]
+}
+
+/** Version du contrat éditorial, indépendante de la version du jeu et des sauvegardes. */
+export const GAME_CONTENT_SCHEMA_VERSION = 2 as const
+
+export interface GameContentPackage {
+  contentSchemaVersion: typeof GAME_CONTENT_SCHEMA_VERSION
+  config: GameConfig
+  map: GameMap
+}
+
+// =============================================
+// Configuration du jeu
+// =============================================
+export function calculateChapter(state: {
+  discoveredZones: string[]
+  inventory: string[]
+  flags: string[]
+  gameCompleted?: boolean
+}): ChapterId {
+  if (state.gameCompleted) return "consequences"
+  if (state.discoveredZones.includes("montagne") || state.inventory.includes("journal_pirate")) return "verite"
+  if (state.discoveredZones.includes("grotte") || state.flags.includes("fresque_observee")) return "coeur"
+  if (state.discoveredZones.includes("foret") || state.discoveredZones.includes("clairiere")) return "traces"
+  return "arrivee"
+}
+
+export const gameConfig: GameConfig = {
+  game_title: "L'Île aux Secrets",
+  subtitle: "La Carte du Vieux Pirate",
+  version: "2.0.0",
+  default_volume: 0.7,
+  initial_view: "intro",
+  accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
+  synopsis:
+    "Vous héritez d'une carte annotée par votre grand-père, l'explorateur Étienne Moreau. À partir du 12 novembre 1986, son nom ne figure plus dans les registres du port. La carte montre une île que les cartes officielles ne répertorient pas; elle ne dit ni ce qu'il y cherchait, ni ce qu'il est devenu depuis.",
+  intro_slides: [
+    {
+      text: "À partir du 12 novembre 1986, les registres du port ne portent plus le nom d'Étienne Moreau. Ils ne précisent ni sa destination ni ce qui lui est arrivé.",
+      emphasis: "Le registre s'arrête là.",
+      image: "./assets/images/onboarding/intro_departure.webp",
+    },
+    {
+      text: "Dans une boîte de papiers familiaux, vous trouvez une carte ancienne. Son tracé est précis; les corrections dans la marge ressemblent à l'écriture d'Étienne.",
+      image: "./assets/images/onboarding/intro_letter.webp",
+    },
+    {
+      text: "Au dos, une phrase à l'encre de Chine : « Si tu suis cette carte, note ce que tu vois avant de décider ce que cela signifie. »",
+      emphasis: "— Étienne Moreau",
+      image: "./assets/images/onboarding/intro_island.webp",
+    },
+    {
+      text: "La côte apparaît sous la brume. Vous avez une carte, une date et plusieurs questions; rien ne garantit que l'île y répondra.",
+      image: "./assets/images/onboarding/intro_arrival.webp",
+    },
+  ],
+}
+
+// =============================================
+// Données de la carte complète
+// =============================================
+export const gameMap: GameMap = {
+  id: "ile_aux_secrets",
+  name: "L'Île aux Secrets",
+  background: "./assets/images/map/carte_principale.webp",
+  initial_zone: "plage",
+
+  // Catalogue local des pistes MP3; AudioService gère les préférences et les transitions.
+  audio_tracks: [
+    { id: "ambiance_plage", url: "./audio/music/shoreline.mp3", loop: true, volume_modifier: 0.8, zone_id: "plage" },
+    { id: "ambiance_foret", url: "./audio/music/woodland.mp3", loop: true, volume_modifier: 0.7, zone_id: "foret" },
+    { id: "ambiance_clairiere", url: "./audio/music/glade.mp3", loop: true, volume_modifier: 0.6, zone_id: "clairiere" },
+    { id: "ambiance_grotte", url: "./audio/music/cavern.mp3", loop: true, volume_modifier: 0.7, zone_id: "grotte" },
+    { id: "ambiance_village", url: "./audio/music/ruins.mp3", loop: true, volume_modifier: 0.6, zone_id: "village" },
+    { id: "ambiance_montagne", url: "./audio/music/highlands.mp3", loop: true, volume_modifier: 0.9, zone_id: "montagne" },
+    { id: "ambiance_crique", url: "./audio/music/cove.mp3", loop: true, volume_modifier: 0.7, zone_id: "ancres" },
+    { id: "ambiance_archives", url: "./audio/music/archives.mp3", loop: true, volume_modifier: 0.7, zone_id: "archives_maritimes" },
+    { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire" },
+    { id: "ambiance_chapelle", url: "./audio/music/chapel.mp3", loop: true, volume_modifier: 0.7, zone_id: "chapelle_memoires" },
+    { id: "theme_titre", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
+    { id: "stinger_tresor", url: "./audio/sfx/victory-chime.mp3", loop: false, volume_modifier: 1.0 },
+  ],
+
+  zones: [
+    // ------------------------------------------
+    // PLAGE DU NAUFRAGE
+    // ------------------------------------------
+    {
+      id: "plage",
+      name: "Plage du Naufrage",
+      description: "Une plage déserte jonchée d'épaves rouillées",
+      coords: { x: 18, y: 72, width: 8, height: 8 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "La marée a laissé une ligne d'algues sombres au pied des rochers. Une coque brisée dépasse du sable; la brume masque encore l'intérieur de l'île.",
+      relatedClueIds: ["message_bouteille_lu"],
+      hints: [
+        "L'épave sur la côte recèle peut-être quelque chose d'utile — approchez-vous.",
+        "Pour déterrer le coffre enfoui dans le sable, il vous faudra un outil adapté.",
+        "Utilisez la pelle sur le coffre à demi enterré près de la coque rouillée.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/plage_scene.webp",
+        music: "ambiance_plage",
+        text: "Le ressac roule des éclats de bois sur le sable. Dans la brume, la coque échouée grince; une odeur de sel et de varech colle aux lèvres. Le continent a disparu derrière vous.",
+        detailText: "La laisse de mer forme une bande sombre entre les rochers et le sable. Une bouteille au bouchon scellé repose près d'une caisse à moitié ensevelie; plus loin, la coque porte une brèche assez large pour y entrer. Aucun de ces objets ne révèle encore qui les a laissés là.",
+        revisitDescriptions: [
+          { requires_flags: ["message_bouteille_lu"], text: "Le sceau rouge est brisé; l'initiale A ne dit pas qui a écrit la note. Le sentier vers l'arbre creux reste à vérifier." },
+        ],
+        hotspots: [
+          {
+            id: "epave",
+            name: "Épave du navire",
+            coords: { x: 55, y: 35, width: 20, height: 25 },
+            on_click: {
+              type: "scene",
+              target: "interieur_epave",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "La coque ne bouge pas. Vous avez déjà fouillé l'épave : il reste à comprendre le message de la bouteille et le coffre sous le sable.",
+              sets_flags: ["piste_veilleur"],
+              journalText: "L'épave ne livrera rien de plus pour l'instant. La bouteille et le coffre indiquent deux directions complémentaires : la forêt et le crâne.",
+            },
+          },
+          {
+            id: "coffre_sable",
+            name: "Coffre enfoui dans le sable",
+            coords: { x: 75, y: 70, width: 12, height: 12 },
+            required_item: "pelle",
+            on_use: {
+              type: "give_item",
+              item: "carte_montagne",
+  text: "Vos bras brûlent après dix minutes de creusage, mais le métal résonne sous la pelle. Vous dégagez un coffre de bois cerclé de fer, à demi pourri. À l'intérieur, protégé par une toile cirée, repose un fragment de carte — le tracé d'un sentier grimpant vers un sommet en forme de crâne. En bas, d'une écriture que vous reconnaissez aussitôt : « Mon enfant, suis le crâne. »",
+    sets_flags: ["carte_montagne_lue"],
+    clueId: "trace_crane",
+    journalText: "Le fragment de carte confirme une piste vers le sommet en forme de crâne.",
+  },
+          },
+          {
+            id: "bouteille",
+            name: "Bouteille échouée",
+            coords: { x: 20, y: 58, width: 10, height: 10 },
+            on_click: {
+              type: "dialog",
+              text: "Une bouteille de verre épais, bouchée à la cire rouge. Vous brisez le sceau contre une pierre. À l'intérieur, enroulé sur lui-même, un court message à l'encre de Chine : « Méfie-toi du silence de la forêt. Ce qu'elle cache ne veut pas être trouvé — sauf par toi. L'arbre creux sait. » En bas, une seule initiale : A. Le « toi » peut s'adresser à n'importe quel lecteur; rien ne prouve que l'auteur savait qui découvrirait la bouteille.",
+              sets_flags: ["message_bouteille_lu"],
+              clueId: "initiale_a",
+              journalText: "La note porte une mise en garde à la deuxième personne et l'initiale A. Elle ne précise ni sa date ni l'identité de l'auteur.",
+            },
+          },
+          {
+            id: "coquillage_poli",
+            name: "Coquillage poli",
+            coords: { x: 35, y: 82, width: 9, height: 9 },
+            on_click: {
+              type: "dialog",
+              text: "Un coquillage poli tourne dans une flaque entre deux pierres. À l'intérieur, un grain de sable dessine un cercle presque régulier; la vague suivante l'efface.",
+              journalText: "Une flaque près du rivage dessine un cercle dans le sable; la marée l'efface.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "La flaque s'est vidée. Le coquillage a roulé quelques centimètres plus bas.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Donner un point de départ concret sans expliquer les traces à la place du joueur.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Comprendre le signal et trouver un outil",
+          revealLevel: "setup",
+          entryContext: "Vous venez d'atteindre la côte avec une carte annotée d'Étienne.",
+          expectedEvolution: "L'arrivée devient une première enquête; aucune piste ne confirme encore le sort d'Étienne.",
+          exitHint: "Explorez l'épave, lisez la bouteille ou consultez la carte.",
+          character: "Étienne",
+        },
+        choices: [
+          {
+            text: "Explorer l'épave de plus près",
+            action: "goto_scene",
+            target: "interieur_epave",
+          },
+          {
+            text: "Longer la côte vers la forêt",
+            action: "goto_zone",
+            target: "foret",
+          },
+          {
+            text: "Consulter la carte de l'île",
+            action: "goto_map",
+          },
+        ],
+        items_found: ["pelle"],
+      },
+    },
+
+    // ------------------------------------------
+    // INTÉRIEUR DE L'ÉPAVE
+    // ------------------------------------------
+    {
+      id: "interieur_epave",
+      name: "Ventre de l'Épave",
+      description: "Les entrailles obscures d'un vieux galion",
+      coords: { x: 18, y: 72, width: 0, height: 0 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "À l'intérieur de la coque, le bois travaille à chaque vague. Une caisse tient encore près d'un registre gonflé d'eau; la lumière du jour s'arrête à la brèche.",
+      hints: [
+        "La caisse de bois dans le coin semble intacte — elle pourrait contenir quelque chose.",
+        "Le journal de bord sur l'étagère recèle des informations précieuses.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/epave_interieur.webp",
+        music: "ambiance_plage",
+        text: "L'eau frappe la coque au rythme des vagues. Le sel a blanchi les cloisons; vos yeux s'habituent peu à peu. Une caisse et un registre sont restés à l'abri de la brèche.",
+        detailText: "Les membrures gémissent au-dessus de vous. L'odeur de varech se mêle au fer mouillé et au papier détrempé. La lumière atteint la caisse, pas le fond de la cale; chaque mouvement du navire fait trembler les pages du registre.",
+        revisitDescriptions: [
+          { requires_items: ["cle_rouillee"], text: "La caisse est vide et la clé a quitté son écrin. Le registre reste trop abîmé pour compléter ce qu'il affirme sur le trésor." },
+        ],
+        hotspots: [
+          {
+            id: "caisse",
+            name: "Caisse en bois",
+            coords: { x: 30, y: 55, width: 18, height: 15 },
+            on_click: {
+              type: "give_item",
+              item: "cle_rouillee",
+              text: "La caisse résiste, puis cède dans un craquement sourd. Sous le velours détrempé repose une clé de fer, lourde et piquée de rouille. Un motif végétal court sur la tige; sur l'anneau, trois mots restent lisibles : « Clavis veritatis ».",
+              journalText: "La clé pourrait ouvrir la cache du vieil arbre dans la forêt.",
+            },
+          },
+          {
+            id: "journal_bord",
+            name: "Journal de bord",
+            coords: { x: 65, y: 30, width: 15, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "La plupart des pages se défont sous vos doigts. Une entrée datée du 15 mars 1782 qualifie l'île de « maudite » et mentionne un trésor gardé par… La suite a disparu dans l'eau. En marge, quelqu'un a ajouté : « Ne faites confiance qu'au sang. » C'est une mise en garde, pas une preuve.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire émerger une piste utile à partir d'objets matériels et d'un témoignage incomplet.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "croissante",
+          objective: "Récupérer la clé et comprendre la première mise en garde",
+          revealLevel: "clue",
+          entryContext: "Vous entrez dans l'épave après avoir exploré la plage.",
+          expectedEvolution: "La clé permet de fouiller l'arbre creux; le registre reste une source historique partielle.",
+          exitHint: "Revenez sur la plage pour poursuivre l'exploration de la côte.",
+          character: "Le journal de bord",
+        },
+        choices: [
+          {
+            text: "Retourner sur la plage",
+            action: "goto_zone",
+            target: "plage",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // FORÊT MAUDITE
+    // ------------------------------------------
+    {
+      id: "foret",
+      name: "Forêt Maudite",
+      description: "Une jungle dense traversée de bruits inexpliqués",
+      coords: { x: 40, y: 45, width: 8, height: 8 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "Le sentier se divise sous les fougères. La brume reste basse entre les troncs; une lanterne de cuivre repose près d'une racine, et le sous-bois craque derrière moi.",
+      relatedClueIds: ["initiales_dechiffrees"],
+      hints: [
+        "Les deux sentiers méritent d'être explorés — chacun cache quelque chose d'unique.",
+        "Un arbre creux se distingue des autres par la forme de ses racines.",
+        "La clé rouillée trouvée dans l'épave s'adapte à la serrure cachée dans l'arbre creux.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/foret_scene.webp",
+        music: "ambiance_foret",
+        text: "La brume s'accroche aux fougères. Deux sentiers se séparent : l'un monte vers une trouée claire, l'autre s'enfonce sous les arbres. Une lanterne de cuivre repose dans la boue; un craquement répond au vôtre.",
+        detailText: "Des gouttes perlent au bout des feuilles et tombent quand vous frôlez les fougères. Une branche ploie au-dessus du sentier, sans vent. Sur la lanterne, une trace sombre marque le réservoir; l'huile sent encore le métal et la fumée froide, mais rien n'indique quand elle a été remplie.",
+        revisitDescriptions: [
+          { requires_flags: ["initiales_dechiffrees"], text: "Les initiales É.M. et M.L. restent gravées; la date de 1961 relie l'arbre au médaillon sans révéler le lien entre ces noms." },
+        ],
+        hotspots: [
+          {
+            id: "arbre_creux",
+            name: "Arbre creux",
+            coords: { x: 40, y: 40, width: 15, height: 20 },
+            required_item: "cle_rouillee",
+            on_use: {
+              type: "give_item",
+              item: "medaillon",
+              text: "La clé tourne dans une fente sous l'écorce. Un petit compartiment s'ouvre dans le tronc; sur la mousse sèche repose un médaillon d'or. Le portrait montre une femme inconnue. Au revers, vous lisez : « Pour Marie, avec tout mon amour. 1961. »",
+              journalText: "Le médaillon caché dans l'arbre porte le nom de Marie et la date de 1961. Le portrait ne vous permet pas encore de savoir qui elle était.",
+            },
+          },
+          {
+            id: "arbre_grave",
+            name: "Arbre aux initiales gravées",
+            coords: { x: 68, y: 55, width: 12, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "Sur l'écorce d'un vieux fromager, deux paires d'initiales sont gravées dans le bois vif, entourées d'un cœur maladroit : « É.M. + M.L. — 1961 ». La date est ancienne, mais les entailles restent nettes. Qui est M.L. ? Vous pensez au médaillon et au prénom Marie; la netteté peut indiquer une reprise récente, sans en révéler l'auteur.",
+              sets_flags: ["initiales_dechiffrees"],
+              journalText: "L'inscription associe Étienne et Marie à 1961. Les entailles sont plus nettes que le bois voisin, ce qui peut indiquer une reprise; son auteur reste inconnu.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Installer une inquiétude concrète sans attribuer chaque bruit à une présence surnaturelle.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "croissante",
+          objective: "Suivre les traces laissées par Étienne",
+          revealLevel: "clue",
+          entryContext: "Vous avez quitté la plage et trouvé la lanterne au bord d'un sentier.",
+          expectedEvolution: "La clé et les initiales relient l'épave, la forêt et Marie sans établir son rôle.",
+          exitHint: "Observez l'arbre gravé ou choisissez un sentier.",
+          character: "Étienne et Marie — traces matérielles",
+        },
+        choices: [
+          {
+            text: "Retourner dans la forêt",
+            action: "goto_zone",
+            target: "foret",
+          },
+          {
+            text: "Prendre le sentier de droite — vers les profondeurs",
+            action: "goto_zone",
+            target: "grotte",
+          },
+          {
+            text: "Retourner sur la plage",
+            action: "goto_zone",
+            target: "plage",
+          },
+          {
+            text: "Consulter la carte de l'île",
+            action: "goto_map",
+          },
+        ],
+        items_found: ["lanterne"],
+      },
+    },
+
+    // ------------------------------------------
+    // CLAIRIÈRE ANCIENNE
+    // ------------------------------------------
+    {
+      id: "clairiere",
+      name: "Clairière Ancienne",
+      description: "Un cercle de menhirs et un ermite aux yeux clairs",
+      coords: { x: 32, y: 35, width: 7, height: 7 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "Des menhirs forment un cercle autour d'un puits couvert de lianes. Un homme nommé Anselmo est assis sur un rocher; il prononce le nom d'Étienne comme s'il l'avait connu.",
+      relatedClueIds: ["ermite_rencontre", "confiance_ermite"],
+      hints: [
+        "Le vieil ermite connaît cette île mieux que quiconque. Parlez-lui.",
+        "Le puits central recèle peut-être quelque chose si vous avez de quoi y descendre.",
+        "La corde trouvée près des pierres permet d'atteindre le fond du puits.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/clairiere_scene.webp",
+        music: "ambiance_clairiere",
+        text: "Une trouée claire coupe la canopée. Des menhirs encerclent un puits couvert de lianes; un homme âgé quitte son siège de pierre et vous regarde sans vous appeler.",
+        detailText: "La lumière tient au centre du cercle, tandis que les fougères restent dans l'ombre. Les lianes du puits ont été écartées par endroits; sur un menhir, une corde râpée porte des traces de terre fraîche. Anselmo attend sans interrompre votre examen.",
+        revisitDescriptions: [
+          { requires_flags: ["anselmo_confronte"], text: "Après la confrontation, Anselmo ne vous retient pas. Il vous a orienté vers le village; son souvenir reste à comparer au carnet." },
+          { requires_flags: ["anselmo_prudent"], text: "Vous repassez sans presser Anselmo. Il vous laisse examiner les menhirs et le puits à votre rythme." },
+        ],
+        hotspots: [
+          {
+            id: "puits",
+            name: "Puits ancien",
+            coords: { x: 45, y: 50, width: 15, height: 18 },
+            required_item: "corde",
+            on_use: {
+              type: "give_item",
+              item: "boussole",
+              text: "Vous attachez la corde à l'un des menhirs et descendez dans le puits sombre. L'air y est froid et immobile. Vos doigts rencontrent une niche creusée dans la paroi — et à l'intérieur, enveloppée dans une peau de chamois, une boussole de laiton parfaitement conservée. L'aiguille oscille, puis se fixe... pas vers le nord. Elle pointe résolument vers le sommet de la montagne.",
+            },
+          },
+          {
+            id: "vieil_homme",
+            name: "Vieil ermite Anselmo",
+            coords: { x: 20, y: 45, width: 12, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Tu portes le nom de Moreau ? Étienne venait parfois s'asseoir près de ces pierres. Il parlait peu de ses projets; je me rappelle surtout ses cartes, couvertes de corrections. Je ne sais pas ce qu'il est devenu. Si tu veux comprendre sa piste, distingue ce que tu as vu de ce que les gens racontent.",
+              sets_flags: ["ermite_rencontre"],
+              journalText: "Anselmo dit avoir connu Étienne et se souvenir de ses cartes. Il ne sait pas ce qu'il est devenu; son récit reste un témoignage, à confronter aux traces matérielles.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Présenter Anselmo comme un témoin partiel dont les souvenirs doivent être recoupés.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Parler à l'ermite et comprendre le pacte",
+          revealLevel: "clue",
+          entryContext: "Vous atteignez la clairière en suivant le sentier forestier.",
+          expectedEvolution: "La rencontre ouvre deux attitudes viables; aucune ne force la progression immédiate.",
+          exitHint: "Écoutez Anselmo puis repartez vers la forêt ou le village.",
+          character: "Anselmo",
+        },
+        choices: [
+          {
+            text: "Le confronter sur le pacte de grand-père",
+            action: "goto_zone",
+            target: "village",
+            requires_flags: ["ermite_rencontre", "initiales_dechiffrees"],
+            sets_flags: ["anselmo_confronte", "confiance_ermite"],
+            journalText: "Vous avez confronté Anselmo au sujet du pacte d'Étienne. Il vous oriente vers le village, où d'autres traces peuvent être comparées à son témoignage.",
+            consequenceText: "Anselmo serre les lèvres. « Tu as lu les initiales. Va écouter au village, mais ne décide pas à ma place ce qu'elles prouvent. »",
+            once: true,
+          },
+          {
+            text: "Prendre note et rester prudent",
+            action: "goto_zone",
+            target: "foret",
+            requires_flags: ["ermite_rencontre"],
+            sets_flags: ["anselmo_prudent", "confiance_ermite"],
+            journalText: "Vous avez choisi de ne pas presser Anselmo. Son souvenir reste un témoignage à confronter aux traces du village.",
+            consequenceText: "Vous retenez vos questions. Anselmo vous indique le sentier, sans commenter davantage.",
+            once: true,
+          },
+          {
+            text: "Retourner dans la forêt",
+            action: "goto_zone",
+            target: "foret",
+          },
+          {
+            text: "Se diriger vers le village abandonné",
+            action: "goto_zone",
+            target: "village",
+          },
+          {
+            text: "Consulter la carte de l'île",
+            action: "goto_map",
+          },
+        ],
+        items_found: ["corde"],
+      },
+    },
+
+    // ------------------------------------------
+    // GROTTE DES MURMURES
+    // ------------------------------------------
+    {
+      id: "grotte",
+      name: "Grotte des Murmures",
+      description: "Une caverne souterraine aux parois de cristaux",
+      coords: { x: 55, y: 30, width: 7, height: 7 },
+      unlocked: true,
+      visited: false,
+      requires_item: "lanterne",
+      journal_entry:
+        "Un courant d'air fait vaciller la lanterne dans la grotte. Des cristaux pâles strient la roche; près de l'entrée, des traits au charbon recouvrent des rainures plus anciennes.",
+      relatedClueIds: ["fresque_observee"],
+      hints: [
+        "Cette grotte est trop sombre sans éclairage. Trouvez une lanterne d'abord.",
+        "Les inscriptions sur les parois semblent importantes — lisez-les attentivement.",
+        "Effleurer les cristaux au fond de la grotte révèle quelque chose d'inattendu.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/grotte_scene.webp",
+        music: "ambiance_grotte",
+        text: "Les cristaux projettent une lueur froide sur la roche. Un courant d'air fait trembler la lanterne; des marques anciennes côtoient une écriture que vous reconnaissez. Quelqu'un est venu après vous.",
+        detailText: "L'humidité perle sur les parois et transforme les cristaux en éclats mouvants. À chaque respiration, la flamme s'incline vers un couloir pourtant invisible depuis l'entrée. Les traits au charbon sont récents; sous eux, la pierre porte des rainures si usées qu'elles semblent avoir été polies par des générations de mains.",
+        revisitDescriptions: [
+          { requires_flags: ["fresque_observee"], text: "La fresque donne le trajet jusqu'au village; ses marques ne répondent toujours pas à la question de l'identité du gardien." },
+        ],
+        hotspots: [
+          {
+            id: "inscriptions",
+            name: "Inscriptions murales",
+            coords: { x: 25, y: 35, width: 20, height: 15 },
+            on_click: {
+              type: "dialog",
+              text: "Vous approchez la lanterne des mots gravés dans la roche. Les plus anciennes sont en latin : « Veritas non quaeritur, sed merita — La vérité ne se cherche pas, elle se mérite. » Plus bas, tracées au charbon avec hâte, dans l'écriture de votre enfance : « Celui qui possède le médaillon et la carte verra s'ouvrir le chemin du sommet. Je t'attendrai là-haut. — Grand-père »",
+            },
+          },
+          {
+            id: "cristaux",
+            name: "Cristaux lumineux",
+            coords: { x: 60, y: 25, width: 15, height: 15 },
+            on_click: {
+              type: "dialog",
+              text: "En effleurant les cristaux, vous sentez une vibration remonter dans votre bras. Leur éclat augmente un instant, puis retombe. La marée fait vibrer la roche, peut-être; vous ne trouvez pas de cause certaine.",
+            },
+          },
+          {
+            id: "fresque",
+            name: "Fresque rupestre",
+            coords: { x: 15, y: 55, width: 18, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Une silhouette porte un médaillon au sommet. Les repères rouges suivent la plage, la forêt, la clairière, la grotte, le village, puis le crâne. Le trait indique un trajet; il ne dit pas ce qui attend au bout.",
+              sets_flags: ["fresque_observee"],
+              clueId: "fresque_observee",
+              journalText: "La fresque donne le trajet : plage, forêt, clairière, grotte, village, puis le crâne. Les repères indiquent un ordre, pas le contenu du sommet; le village est l'étape suivante.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire distinguer les traces observables de la lecture qu'en propose la fresque.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "forte",
+          objective: "Suivre la piste du veilleur sous la forêt",
+          revealLevel: "clue",
+          entryContext: "Vous avez trouvé une lanterne et descendez dans la grotte avec de la lumière.",
+          expectedEvolution: "Les marques orientent vers le village; l'identité du veilleur reste à établir.",
+          exitHint: "Relisez la fresque avant de suivre le chemin indiqué vers le village.",
+          character: "Étienne — inscription attribuée, non confirmée",
+        },
+        choices: [
+          {
+            text: "Suivre les ombres vers le village",
+            action: "goto_zone",
+            target: "village",
+            sets_flags: ["fausse_piste_grotte"],
+            journalText: "Vous avez suivi les ombres de la fresque. Le chemin vous ramène au village, mais quelque chose ne concorde pas.",
+            consequenceText: "La piste s'interrompt dans les ruines. Relisez les cinq points de la fresque avant de monter davantage.",
+          },
+          {
+            text: "Suivre le chemin des cinq points vers le village",
+            action: "goto_zone",
+            target: "village",
+            requires_flags: ["fresque_observee"],
+            journalText: "J'ai reconnu l'ordre de la fresque et laissé derrière moi la piste des ombres.",
+            consequenceText: "Le village est la prochaine étape; le crâne attendra que ses traces soient comprises.",
+          },
+          {
+            text: "Retourner dans la forêt",
+            action: "goto_zone",
+            target: "foret",
+          },
+          {
+            text: "Consulter la carte de l'île",
+            action: "goto_map",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // VILLAGE ABANDONNÉ
+    // ------------------------------------------
+    {
+      id: "village",
+      name: "Village Abandonné",
+      description: "Des bâtiments de bois et de pierre repris par la végétation",
+      coords: { x: 68, y: 55, width: 8, height: 8 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "La place est couverte de boue et de feuilles. Quelques empreintes traversent le sol devant une porte; près de la taverne, les cendres d'un foyer ont gardé leur forme.",
+      relatedClueIds: ["trace_marie"],
+      hints: [
+        "Ce village a été habité récemment. Cherchez des indices sous les décombres.",
+        "La taverne est le bâtiment le mieux préservé — explorez-la en détail.",
+        "Le journal de bord caché sous les décombres contient un message de votre grand-père.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/village_scene.webp",
+        music: "ambiance_village",
+        text: "L'enseigne de la taverne grince au-dessus de la place. La pluie a creusé la boue, où des empreintes traversent les feuilles; près d'un foyer, les cendres sont tassées en cercle.",
+        detailText: "Une marmite cabossée repose près du foyer, avec deux bols dépareillés sur une étagère. La porte de la taverne a été dégagée des ronces; ailleurs, les herbes montent jusqu'aux fenêtres. Ces traces montrent des gestes récents, sans révéler qui les a faits.",
+        revisitDescriptions: [
+          { requires_flags: ["trace_marie"], text: "Le fil bleu et la photographie restent près des ronces; leurs annotations ne datent pas le passage et ne précisent pas le lien entre Marie et Émile." },
+        ],
+        hotspots: [
+          {
+            id: "taverne",
+            name: "Taverne « Au Perroquet Noir »",
+            coords: { x: 35, y: 30, width: 20, height: 25 },
+            on_click: {
+              type: "dialog",
+              text: "Sous le comptoir fendu, une phrase n'a pas de signature : « Le vieux Moreau est monté là-haut et n'est jamais redescendu. » Une date de l'année passée est gravée dessous. Le texte pourrait parler d'Étienne; rien ne prouve que son auteur l'ait vu ni quand il l'aurait écrit.",
+            },
+          },
+          {
+            id: "fil_bleu",
+            name: "Fil bleu dans les ronces",
+            coords: { x: 18, y: 68, width: 18, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "Un fil bleu est pris dans une écharde. À côté, une photographie porte les noms « Émile » et « Marie » au dos, sans autre indication. Le tissu ressemble au foulard de la personne photographiée; ni la date ni le lien entre ces noms ne sont précisés.",
+              sets_flags: ["trace_marie"],
+              clueId: "trace_marie",
+              journalText: "Le fil bleu ressemble au tissu de la photographie annotée « Émile » et « Marie ». La photo ne précise ni leur lien ni quand elle a été prise.",
+            },
+          },
+          {
+            id: "journal_comptoir",
+            name: "Journal sous les décombres",
+            coords: { x: 60, y: 55, width: 15, height: 14 },
+            on_click: {
+              type: "give_item",
+              item: "journal_pirate",
+              text: "Une toile cirée protège un carnet au cuir brun. Sur la garde, « Étienne Moreau » est tracé d'une main qui ressemble à celle de la carte. Une page adressée à « mon enfant » parle du médaillon et du sommet; elle conseille de ne pas confondre les ombres de la grotte avec des preuves. Rien n'indique quand ces lignes ont été écrites.",
+            },
+          },
+          {
+            id: "banc_deplace",
+            name: "Banc sous l'auvent",
+            coords: { x: 16, y: 39, width: 12, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "Un banc a été tiré sous l'auvent pour le protéger de la pluie. Sous un pied, une tache de peinture verte a marqué la pierre; elle ne permet pas d'identifier qui l'a déplacé.",
+              journalText: "Un banc est déplacé sous l'auvent; la marque de peinture ne permet pas d'identifier qui s'y est assis.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "Le banc n'a pas bougé. La pluie a commencé à délaver la tache verte sous son pied.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Confronter un témoignage anonyme aux traces matérielles sans décider qui les a laissées.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "moderee",
+          objective: "Confronter l'inscription de la taverne, les traces récentes et le carnet",
+          revealLevel: "clue",
+          entryContext: "Vous arrivez dans un village dont les bâtiments sont vides mais portent des signes d'usage.",
+          expectedEvolution: "Les sources ouvrent des pistes sur Étienne et Marie; aucune ne confirme à elle seule leur sort actuel.",
+          exitHint: "Comparez les traces puis choisissez une piste vers la cabane, la clairière ou la montagne.",
+          character: "Étienne et Marie — traces; auteur de la taverne inconnu",
+        },
+        choices: [
+          {
+            text: "Se diriger vers la montagne du crâne",
+            action: "goto_zone",
+            target: "montagne",
+            requires_item: "medaillon",
+            hint: "Il vous faudra le médaillon familial.",
+          },
+          {
+            text: "Suivre les cartes vers la cabane du cartographe",
+            action: "goto_zone",
+            target: "cabane_cartographe",
+            requires_item: "journal_pirate",
+            requires_flags: ["piste_veilleur"],
+            hint: "Le journal et la piste du phare doivent être confrontés ensemble.",
+            sets_flags: ["piste_cartographe"],
+            journalText: "Le journal de Grand-Père et les traces du phare désignent une cabane oubliée, absente de toutes les cartes.",
+          },
+          {
+            text: "Retourner à la clairière",
+            action: "goto_zone",
+            target: "clairiere",
+          },
+          {
+            text: "Consulter la carte de l'île",
+            action: "goto_map",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // PHARE DES VEILLEURS
+    // ------------------------------------------
+    {
+      id: "phare",
+      name: "Phare des Veilleurs",
+      description: "Une tour oubliée où une lumière s'allume encore la nuit",
+      coords: { x: 82, y: 27, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "lanterne",
+      journal_entry: "Une mèche récente et une tasse encore tiède se trouvent près de l'escalier. Le symbole gravé dans la lentille ressemble à celui du médaillon; je ne sais pas qui a entretenu le phare.",
+      relatedClueIds: ["lettre_marie"],
+      hints: [
+        "Une lumière clignote au nord-est quand la nuit tombe.",
+        "La lanterne trouvée dans la forêt vous permettra d'entrer sans vous perdre.",
+        "Cherchez une trace de cire près de la lentille du phare.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/phare_scene.webp",
+        music: "ambiance_montagne",
+        text: "Le phare domine le vide; une lumière tourne encore derrière les vitres brisées. Des pas frais montent les marches jusqu'à la lentille. Quelqu'un entretient cette tour — ou vient de le faire.",
+        detailText: "Le sel a blanchi la rampe, mais une bande nette traverse la poussière jusqu'à l'escalier. La lentille accroche la lumière par éclats; près du mur, une goutte de cire souple contraste avec les joints secs. Rien ne date ces traces.",
+        revisitDescriptions: [
+          { requires_flags: ["lettre_marie"], text: "La lettre signée Marie reste sans date. Les pas près de la lentille et son témoignage se répondent, sans établir qui a rallumé le phare." },
+        ],
+        hotspots: [
+          {
+            id: "lentille_phare",
+            name: "Lentille du phare",
+            coords: { x: 61, y: 25, width: 18, height: 25 },
+            on_click: {
+              type: "dialog",
+              text: "Sous la lentille, une enveloppe cirée porte une note signée « Marie » : « Étienne n'a pas disparu. Il a choisi de rester quand la mer a demandé son prix. Ne confondez pas son silence avec un abandon. » La cire est souple; la lettre ne précise pas sa date ni où se trouve Étienne.",
+              sets_flags: ["lettre_marie", "lanterne_allumee"],
+              clueId: "lettre_marie",
+            },
+          },
+          {
+            id: "traces_phare",
+            name: "Traces de pas fraîches",
+            coords: { x: 28, y: 68, width: 22, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Les traces s'arrêtent devant un mur aveugle. Quelqu'un a attendu ici, puis est reparti vers le village. Sur la poussière : le même motif en spirale que sur le médaillon.",
+              clueId: "veilleur_phare",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire d'une lettre une piste à confronter, pas une preuve de ce qu'est devenu Étienne.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "croissante",
+          objective: "Relier le signal du phare aux traces de la disparition administrative",
+          revealLevel: "clue",
+          entryContext: "Vous atteignez la tour après avoir repéré une lumière ou des traces sur la côte.",
+          expectedEvolution: "La lettre signée Marie ouvre une hypothèse; la date et le sort d'Étienne restent incertains.",
+          exitHint: "Comparez la lettre aux autres traces puis retournez au village.",
+          character: "Marie — lettre signée, date inconnue",
+        },
+        choices: [
+          { text: "Suivre les traces vers le village", action: "goto_zone", target: "village", sets_flags: ["piste_veilleur"], journalText: "Les traces du phare repartent vers le village." },
+          { text: "Retourner à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CIMETIÈRE DES ANCRES
+    // ------------------------------------------
+    {
+      id: "ancres",
+      name: "Cimetière des Ancres",
+      description: "Une crique secrète où les navires viennent finir leur voyage",
+      coords: { x: 78, y: 72, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "corde",
+      journal_entry: "La corde descend jusqu'à une crique étroite. Des ancres rouillées percent le sable; près des chaînes, une lanterne reste chaude sous le verre.",
+      relatedClueIds: ["pacte_etienne"],
+      hints: [
+        "La côte sud cache un passage au-delà des racines.",
+        "Une corde solide vous aidera à descendre jusqu'à la crique.",
+        "L'ancre sans date porte une inscription sous la rouille.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/ancres_scene.webp",
+        music: "ambiance_village",
+        text: "La corde vous dépose dans une crique absente de la carte. Des ancres percent le sable; près des chaînes, une lanterne fume encore. La marée monte contre la roche et recouvre peu à peu les traces.",
+        detailText: "Les chaînes disparaissent sous une pellicule d'eau à chaque vague. Le sable autour des anneaux est tassé, puis rayé par un passage récent; la lanterne protège une flamme minuscule derrière son verre. L'inscription sous la rouille demande de s'approcher avant que la marée remonte.",
+        revisitDescriptions: [
+          { requires_flags: ["pacte_etienne"], text: "Les mots gravés ne nomment pas celui qui a effacé la seconde ligne. La marée a déjà repris une partie des traces autour des ancres." },
+        ],
+        hotspots: [
+          {
+            id: "ancre_etienne",
+            name: "Ancre gravée É. Moreau",
+            coords: { x: 43, y: 48, width: 20, height: 30 },
+            on_click: {
+              type: "dialog",
+              text: "Sous la rouille, vous déchiffrez : « Celui qui reste garde la porte. Celui qui revient doit choisir. » Une seconde ligne a été grattée; les marques ne disent ni qui l'a effacée ni pourquoi.",
+              sets_flags: ["pacte_etienne"],
+              clueId: "pacte_etienne",
+            },
+          },
+          {
+            id: "lanterne_crique",
+            name: "Lanterne encore chaude",
+            coords: { x: 71, y: 63, width: 12, height: 15 },
+            on_click: {
+              type: "dialog",
+              text: "La lanterne est chaude. À l'intérieur, une mèche neuve et un morceau de tissu bleu — la couleur du foulard visible sur les dernières photos de Marie.",
+              sets_flags: ["veilleur_vivant"],
+              clueId: "veilleur_vivant",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire du pacte une inscription à interpréter et d'une lanterne un indice de passage récent.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "forte",
+          objective: "Découvrir ce que les veilleurs ont protégé",
+          revealLevel: "revelation",
+          entryContext: "Vous descendez sous les falaises avec une corde et découvrez les ancres à marée montante.",
+          expectedEvolution: "L'inscription propose une règle de choix; les traces ne révèlent pas l'identité du gardien.",
+          exitHint: "Choisissez de préserver la crique ou d'emporter ses indices au village.",
+          character: "Les veilleurs — inscription sans signature",
+        },
+        choices: [
+          { text: "Conserver le secret de la crique", action: "goto_zone", target: "clairiere", sets_flags: ["secret_preserve"], consequenceText: "Vous refermez la crique derrière vous." },
+          { text: "Retourner au village avec l'inscription", action: "goto_zone", target: "village", sets_flags: ["preuve_crique"], consequenceText: "L'inscription ajoute un lieu à comparer aux autres traces; son auteur reste inconnu." }
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // OBSERVATOIRE DES MARÉES
+    // ------------------------------------------
+    {
+      id: "observatoire",
+      name: "Observatoire des Marées",
+      description: "Un observatoire oublié au-dessus des nuages",
+      coords: { x: 35, y: 18, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "boussole",
+      journal_entry: "Au-dessus de la canopée, le dôme laisse passer la pluie. Un disque de laiton est marqué de sel et la boussole dévie près de ses anneaux.",
+      relatedClueIds: ["constellation_lue"],
+      hints: [
+        "La boussole réagit à un ancien mécanisme au nord.",
+        "Suivez l'aiguille quand elle cesse de pointer vers la montagne.",
+        "La constellation du Serpent indique une entrée secondaire.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/observatoire_scene.webp",
+        music: "ambiance_clairiere",
+        text: "L'observatoire domine la canopée. Sous le dôme brisé, un disque de laiton bouge avec la marée; votre boussole dévie vers un serpent gravé dans la pierre, la queue entre les dents.",
+        detailText: "La pluie a creusé une ligne sombre dans le sol du dôme. Les anneaux du disque sont piqués de sel; ils bougent à peine, mais l'aiguille de la boussole tressaute chaque fois qu'ils se croisent. Une trappe affleure sous la poussière.",
+        revisitDescriptions: [
+          { requires_flags: ["constellation_lue"], text: "Le texte découvert sous le disque reste attribué par ressemblance, non signé. La boussole revient vers le nord quand les anneaux s'immobilisent." },
+        ],
+        hotspots: [
+          {
+            id: "disque_marees",
+            name: "Disque astronomique",
+            coords: { x: 38, y: 43, width: 27, height: 25 },
+            on_click: {
+              type: "dialog",
+              text: "Les trois anneaux s'alignent et libèrent une trappe. Une phrase, dans une écriture proche de celle du journal, y est gravée : « Le trésor n'est pas ce qui dort sous la montagne. C'est la personne qui saura y renoncer. » L'attribution reste à vérifier.",
+              sets_flags: ["constellation_lue"],
+              clueId: "constellation_lue",
+              journalText: "Le disque astronomique désigne la constellation du Serpent. La montagne n'est pas une destination : c'est une épreuve.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Transformer les mouvements de marée et de boussole en indices observables.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "moderee",
+          objective: "Lire les signes qui orientent la montagne",
+          revealLevel: "clue",
+          entryContext: "La boussole vous a conduit vers le disque de laiton au-dessus de la canopée.",
+          expectedEvolution: "L'alignement révèle un texte attribué à Étienne et un passage secondaire, sans certifier l'auteur.",
+          exitHint: "Alignez les trois anneaux puis choisissez votre prochaine destination.",
+          character: "Étienne — attribution par comparaison d'écriture",
+        },
+        choices: [
+          { text: "Inscrire la constellation dans le journal", action: "goto_map", requires_flags: ["constellation_lue"], journalText: "La constellation du Serpent révèle un passage secondaire.", once: true },
+          { text: "Descendre vers la montagne", action: "goto_zone", target: "montagne", requires_flags: ["constellation_lue"], hint: "Le disque doit être aligné avant de suivre ce chemin." },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // SANCTUAIRE DES MARÉES
+    // ------------------------------------------
+    {
+      id: "sanctuaire",
+      name: "Sanctuaire des Marées",
+      description: "Un autel volcanique que la mer découvre à marée basse",
+      coords: { x: 24, y: 48, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "boussole",
+      journal_entry:
+        "Les arches de basalte émergent avec la marée basse. Sur l'autel, des traces interrompent la croûte de sel; l'eau remonte déjà entre les pierres.",
+      relatedClueIds: ["confession_marie", "trace_marie"],
+      hints: [
+        "La boussole ne pointe pas toujours vers la montagne. Suivez-la quand la marée descend.",
+        "Le passage sous les arches volcaniques est au sud-ouest de la carte.",
+        "Observez l'autel : le flacon scellé contient la preuve qui relie Marie au gardien.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/sanctuaire_scene.webp",
+        music: "ambiance_grotte",
+        text: "À marée basse, les arches de basalte émergent. Sur l'autel, une fiole et un foulard bleu reposent près d'un motif gravé. La mer remonte déjà; vous avez peu de temps pour examiner les objets avant que l'eau ne les recouvre.",
+        detailText: "Le sel craque sous vos semelles. Une ligne de varech marque le niveau atteint à la marée précédente; autour de l'autel, une zone sèche protège la fiole et le tissu. Les arches résonnent par intermittence, mais aucun son ne permet d'en trouver la source.",
+        revisitDescriptions: [
+          { requires_flags: ["confession_marie"], text: "La note attribuée à Marie reste à recouper; la date du flacon ne précise pas s'il marque un départ ou un retour. L'eau efface peu à peu le contour de l'autel." },
+        ],
+        hotspots: [
+          {
+            id: "autel_maree",
+            name: "Autel couvert de sel",
+            coords: { x: 38, y: 42, width: 25, height: 28 },
+            on_click: {
+              type: "dialog",
+              text: "Le verre contient une mèche de cheveux et une note signée « Marie » : « Je n'ai pas abandonné Étienne. Je garde la porte avec lui. Si notre petit-enfant arrive, qu'il sache que le silence était notre protection, pas notre honte. » Une date figure sur le flacon, sans préciser s'il s'agit d'un départ ou d'un retour.",
+              sets_flags: ["confession_marie", "sanctuaire_visite"],
+              clueId: "confession_marie",
+              journalText: "Une note signée Marie affirme qu'elle et Étienne gardaient ensemble une porte. Sa date et les circonstances restent à recouper."
+            },
+          },
+          {
+            id: "foulard_bleu",
+            name: "Foulard bleu de Marie",
+            coords: { x: 67, y: 56, width: 16, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "Le tissu est humide, mais il n'a pas été oublié. Une épingle retient un minuscule morceau de carte où l'on distingue trois étoiles et le mot « observatoire ».",
+              sets_flags: ["trace_marie"],
+              clueId: "trace_marie",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Présenter la note de Marie comme un témoignage daté de façon incomplète, à recouper.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "repos",
+          tension: "moderee",
+          objective: "Comprendre la trace laissée par Marie",
+          revealLevel: "revelation",
+          entryContext: "Vous atteignez les arches à marée basse avec une boussole et une corde.",
+          expectedEvolution: "La note attribuée à Marie éclaire le pacte; la fiole ne précise pas quand elle a été déposée.",
+          exitHint: "Comparez le message et le foulard, puis choisissez où porter vos indices.",
+          character: "Marie — note signée, témoignage à recouper",
+        },
+        choices: [
+          {
+            text: "Porter la confession à l'observatoire",
+            action: "goto_zone",
+            target: "observatoire",
+            requires_flags: ["confession_marie"],
+            hint: "L'autel doit être observé avant de comprendre le morceau de carte.",
+            sets_flags: ["piste_marie"],
+            journalText: "La confession de Marie relie le sanctuaire à l'observatoire.",
+          },
+          {
+            text: "Retourner au village avec le foulard",
+            action: "goto_zone",
+            target: "village",
+            requires_flags: ["trace_marie"],
+            hint: "Cherchez d'abord la trace laissée par Marie près de l'autel.",
+            sets_flags: ["preuve_marie"],
+            consequenceText: "Le foulard devient une preuve, pas seulement un souvenir.",
+          },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CABANE DU CARTOGRAPHE
+    // ------------------------------------------
+    {
+      id: "cabane_cartographe",
+      name: "Cabane du Cartographe",
+      description: "Un atelier oublié où quelqu'un corrige encore les cartes",
+      coords: { x: 61, y: 38, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "journal_pirate",
+      journal_entry: "La cabane est basse et sèche sous les lianes. Des cartes couvrent les murs; une longue-vue fendue pointe vers le phare et la poussière garde des traces de doigts.",
+      relatedClueIds: ["lettre_marie", "pacte_etienne"],
+      hints: [
+        "Le village conserve peut-être un journal capable de lire les cartes invisibles.",
+        "La piste du phare doit être suivie avec le journal de Grand-Père.",
+        "Approchez la grande table : une carte récente révèle un passage sous la lagune.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/cabane_cartographe_scene.webp",
+        music: "ambiance_foret",
+        text: "Sous les lianes, une cabane garde ses cartes à l'abri de la pluie. Le journal d'Étienne est ouvert sur la table; une longue-vue fendue, tournée vers le phare, porte des empreintes dans la poussière.",
+        detailText: "L'air y sent le papier sec et le bois gonflé. Des lignes de crayon se superposent sur les cartes murales; certaines s'arrêtent au bord de zones arrachées. Une chaise est tournée vers la longue-vue, dont le verre fendu capte encore un point de lumière du phare.",
+        revisitDescriptions: [
+          { requires_flags: ["carte_cachee"], text: "Le tracé vers la lagune demeure lisible, mais l'annotation qui l'accompagne n'est pas signée. Les empreintes sur la longue-vue ne permettent pas d'identifier le cartographe." },
+        ],
+        hotspots: [
+          {
+            id: "table_cartographe",
+            name: "Table des cartes",
+            coords: { x: 34, y: 46, width: 32, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "En posant le journal sur la carte, vous distinguez une phrase à l'encre pâle, dans une écriture proche de celle d'Étienne : « Marie garde le phare. Étienne garde la porte. Si notre petit-enfant revient, qu'il ne cherche pas à nous sauver : qu'il choisisse ce que l'île mérite de conserver. » Un tracé mène à une lagune cachée; la page n'est pas signée.",
+              sets_flags: ["carte_cachee", "pacte_compris"],
+              clueId: "carte_cachee",
+              journalText: "La carte cachée contient une phrase non signée qui attribue la garde de la porte à Étienne et Marie. L'écriture ressemble à celle d'Étienne, sans prouver qui l'a tracée."
+            },
+          },
+          {
+            id: "telescope_cabane",
+            name: "Longue-vue fendue",
+            coords: { x: 72, y: 27, width: 14, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "Dans la longue-vue, le phare apparaît éteint. Une silhouette s'en éloigne vers les arches volcaniques. Elle porte un foulard bleu.",
+              sets_flags: ["marie_en_route"],
+              clueId: "marie_en_route",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire converger le journal et la carte sans rendre certaine l'identité de chaque annotation.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Suivre la carte cachée jusqu’à la lagune",
+          revealLevel: "clue",
+          entryContext: "Le journal d'Étienne et une piste du phare vous ont mené à cette cabane.",
+          expectedEvolution: "Le tracé mène à la lagune; les notes sur Marie et Étienne restent des sources attribuées.",
+          exitHint: "Examinez la table des cartes puis suivez le tracé si vous le souhaitez.",
+          character: "Le cartographe — auteur non identifié",
+        },
+        choices: [
+          {
+            text: "Suivre le tracé jusqu'à la lagune",
+            action: "goto_zone",
+            target: "lagune_echo",
+            requires_flags: ["carte_cachee"],
+            hint: "La table doit être inspectée avant de comprendre le tracé.",
+            sets_flags: ["piste_lagune"],
+          },
+          { text: "Retourner au village", action: "goto_zone", target: "village" },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LAGUNE DES ÉCHOS
+    // ------------------------------------------
+    {
+      id: "lagune_echo",
+      name: "Lagune des Échos",
+      description: "Une porte noyée où la voix des absents revient avec la marée",
+      coords: { x: 87, y: 48, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "corde",
+      journal_entry: "La porte de pierre affleure sous l'eau calme. Une corde permet d'approcher du seuil; le courant tire vers les arches et emporte les mots prononcés trop bas.",
+      hints: [
+        "La carte cachée mène aux arches à l'est, mais il faudra descendre prudemment.",
+        "La corde permet d'atteindre la porte noyée sans se laisser emporter par la marée.",
+        "Écoutez l'écho : il répond seulement après que le pacte a été compris.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/lagune_echo_scene.webp",
+        music: "ambiance_grotte",
+        text: "Une porte de pierre affleure sous l'eau. À chaque vague, des mots remontent des arches avec un timbre qui vous semble familier; ils demandent d'abord de comprendre. La corde vous maintient au bord, hors du courant.",
+        detailText: "Les algues s'écartent puis se rabattent sur les lettres gravées au seuil. La corde tendue vibre sous votre paume à chaque retour du courant; plus loin, une lanterne dérive sans franchir les arches. L'eau déforme les sons avant qu'ils atteignent la rive.",
+        revisitDescriptions: [
+          { requires_flags: ["porte_refusee"], text: "L'inscription dit que le gardien peut refuser d'ouvrir. Le timbre de l'écho vous paraît familier, mais la réverbération ne confirme aucun nom." },
+        ],
+        hotspots: [
+          {
+            id: "porte_noyee",
+            name: "Porte noyée",
+            coords: { x: 42, y: 48, width: 28, height: 25 },
+            required_item: "corde",
+            on_use: {
+              type: "dialog",
+              text: "La corde vous maintient au bord de l'eau. Sous la pierre, vous trouvez une dernière inscription : « Le gardien n'est pas prisonnier. Il est celui qui dit non. » La porte reste fermée, mais la peur, elle, s'est ouverte.",
+              sets_flags: ["porte_refusee", "voix_etienne"],
+              clueId: "voix_etienne",
+              journalText: "L'inscription affirme que le gardien peut refuser d'ouvrir la porte. Le timbre évoque Étienne, mais l'écho ne permet pas d'identifier la voix.",
+            },
+          },
+          {
+            id: "lanterne_lagune",
+            name: "Lanterne à la dérive",
+            coords: { x: 72, y: 28, width: 15, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "La lanterne porte le sceau du phare. À l'intérieur, une clé a été remplacée par un petit morceau de miroir. Marie vous a laissé un choix, pas une solution.",
+              sets_flags: ["choix_marie"],
+              clueId: "choix_marie",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire éprouver l'incertitude d'une voix réverbérée et laisser la porte fermée.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "forte",
+          objective: "Écouter la mémoire de l’île sans la forcer",
+          revealLevel: "clue",
+          entryContext: "Vous suivez un tracé jusqu'à une porte de pierre au bord d'une lagune.",
+          expectedEvolution: "L'inscription invite à respecter le refus; le timbre ne suffit pas à identifier la voix.",
+          exitHint: "Lisez l'inscription puis repartez vers la montagne ou le sanctuaire.",
+          character: "Le gardien — voix non identifiée",
+        },
+        choices: [
+          {
+            text: "Respecter la porte et préparer le sommet",
+            action: "goto_zone",
+            target: "montagne",
+            requires_flags: ["porte_refusee"],
+            hint: "La porte ne s'ouvre pas avec une clé. Écoutez d'abord la voix.",
+            sets_flags: ["respect_gardien"],
+            consequenceText: "Vous choisissez de comprendre avant de prendre.",
+          },
+          { text: "Retourner au sanctuaire", action: "goto_zone", target: "sanctuaire" },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // JARDIN DES LUCIOLES
+    // ------------------------------------------
+    {
+      id: "jardin_lucioles",
+      name: "Jardin des Lucioles",
+      description: "Un jardin souterrain où les souvenirs brillent dans la mousse",
+      coords: { x: 16, y: 29, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "boussole",
+      journal_entry:
+        "Sous les racines, un bassin de pierre recueille l'eau qui filtre du plafond. Les lucioles bleues se regroupent dans la mousse, puis se dispersent au moindre mouvement.",
+      hints: [
+        "La boussole quitte le nord près des racines au nord-ouest.",
+        "Cherchez une clairière sous les lianes, là où les lucioles ne s'éteignent jamais.",
+        "Les trois bassins portent les mêmes symboles que le médaillon.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/jardin_lucioles_scene.webp",
+        music: "ambiance_clairiere",
+        text: "Derrière les racines, un jardin souterrain s'ouvre autour d'un bassin de pierre. Les lucioles bleues dessinent un visage, puis se figent quand la boussole cesse de trembler. Une voix d'enfant semble venir de la mousse.",
+        detailText: "L'eau du bassin est si calme qu'elle reflète les racines comme un plafond inversé. Trois cercles pâles marquent la margelle; la mousse les recouvre par endroits, et les lucioles s'y regroupent quand vous approchez le médaillon. Leur mouvement ne révèle pas qui les attire.",
+        revisitDescriptions: [
+          { requires_flags: ["jardin_lu"], text: "Les trois cercles ont donné une piste, pas une explication de la voix. La date trouvée sous la pierre reste à comparer aux registres du port." },
+        ],
+        hotspots: [
+          {
+            id: "bassin_lucioles",
+            name: "Bassin aux lucioles",
+            coords: { x: 35, y: 44, width: 28, height: 24 },
+            on_click: {
+              type: "dialog",
+              text: "Lorsque vous approchez le médaillon, les lucioles s'alignent en trois cercles. Le premier représente la mer, le deuxième la montagne, le troisième une porte fermée. Un message apparaît dans la mousse : « Ne rassemble pas les preuves pour posséder. Rassemble-les pour choisir. »",
+              sets_flags: ["jardin_lu", "preuve_trois_cercles"],
+              clueId: "preuve_trois_cercles",
+              journalText: "Le jardin révèle le principe du pacte : les indices ne servent pas à forcer la porte, mais à décider s'il faut l'ouvrir.",
+            },
+          },
+          {
+            id: "pierre_souvenir",
+            name: "Pierre de souvenir",
+            coords: { x: 69, y: 28, width: 16, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Sous la pierre, une date : 12 novembre 1986, jour où le nom d'Étienne cesse d'apparaître dans les registres du port. Au dos, une initiale : M. Elle pourrait désigner Marie, sans le prouver.",
+              sets_flags: ["date_disparition"],
+              clueId: "date_disparition",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire relier les motifs et la date tout en gardant l'attribution ouverte.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Déchiffrer le signal des trois cercles",
+          revealLevel: "clue",
+          entryContext: "La boussole dévie près des racines et vous conduit sous terre.",
+          expectedEvolution: "Les cercles et la date donnent une piste vers la radio, sans identifier la main qui a laissé les marques.",
+          exitHint: "Observez le bassin puis suivez les lucioles si vous le souhaitez.",
+          character: "Marie — initiale et date, attribution incertaine",
+        },
+        choices: [
+          {
+            text: "Suivre les lucioles vers la station radio",
+            action: "goto_zone",
+            target: "station_radio",
+            requires_flags: ["jardin_lu"],
+            hint: "Le bassin doit être observé avant de suivre la nouvelle piste.",
+            sets_flags: ["piste_radio"],
+            consequenceText: "Les lucioles s'élèvent vers le nord-est et vous montrent un ancien relais.",
+          },
+          { text: "Retourner à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // STATION RADIO DES VEILLEURS
+    // ------------------------------------------
+    {
+      id: "station_radio",
+      name: "Station Radio des Veilleurs",
+      description: "Un relais oublié qui capte encore les voix de l'île",
+      coords: { x: 73, y: 22, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "journal_pirate",
+      journal_entry:
+        "La station relayait les messages du large. Une date apparaît sur la console, mais aucun registre n'indique quand le signal a été reçu ni qui l'a réglée.",
+      hints: [
+        "Le journal permet de comprendre les fréquences gravées sur la console.",
+        "La piste des lucioles mène à une tour basse près du phare.",
+        "Réglez la radio sur la date gravée dans le jardin.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/station_radio_scene.webp",
+        music: "ambiance_montagne",
+        text: "La station sent la poussière, l'huile et l'orage. Une lampe reste allumée; le foulard bleu de Marie est épinglé à la carte. Le haut-parleur grésille, mais la voix s'interrompt avant de donner un nom.",
+        detailText: "Un cadran oscille entre deux fréquences malgré l'interrupteur abaissé. La poussière a été essuyée autour des commandes; des gouttes d'huile marquent le bord de la table. Le foulard est maintenu par une épingle rouillée, au-dessus d'une carte pliée en trois.",
+        revisitDescriptions: [
+          { requires_flags: ["message_radio"], text: "Le message attribué à Étienne ne porte pas d'année. La fréquence reste silencieuse; votre réponse et la transmission au phare demeurent des choix distincts." },
+        ],
+        hotspots: [
+          {
+            id: "console_radio",
+            name: "Console radio",
+            coords: { x: 32, y: 48, width: 34, height: 23 },
+            on_click: {
+              type: "dialog",
+              text: "En réglant le bouton sur le 12 novembre, une voix que vous attribuez à Étienne grésille : « Le gardien ne doit pas être sauvé contre son gré. La montagne ouvrira le passage, mais seule la vérité décidera de la sortie. » Le signal coupe après : « Choisis avec soin. » L'année de l'enregistrement reste inconnue.",
+              sets_flags: ["message_radio", "voix_confirmee"],
+              clueId: "message_radio",
+              journalText: "La voix attribuée à Étienne demande qu'on ne le délivre pas contre son gré. L'enregistrement ne permet pas d'établir quand le message a été transmis.",
+            },
+          },
+          {
+            id: "carte_station",
+            name: "Carte annotée",
+            coords: { x: 68, y: 29, width: 18, height: 19 },
+            on_click: {
+              type: "dialog",
+              text: "La carte relie le phare, le sanctuaire et la montagne. Trois traits forment un triangle autour d'une porte. Une note de Marie précise : « La compassion est aussi une clé. »",
+              sets_flags: ["triangle_veilleurs", "choix_compassion"],
+              clueId: "triangle_veilleurs",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Donner un témoignage sonore fort sans en faire une preuve d'identité ou de date.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "forte",
+          objective: "Écouter le message radio et évaluer l'attribution de la voix",
+          revealLevel: "revelation",
+          entryContext: "Vous entrez dans un ancien relais où le signal grésille encore.",
+          expectedEvolution: "La voix attribuée à Étienne exprime une demande; sa date d'enregistrement reste inconnue.",
+          exitHint: "Écoutez le message puis choisissez de répondre, le transmettre ou poursuivre les étoiles.",
+          character: "Voix attribuée à Étienne — enregistrement non daté",
+        },
+        choices: [
+          {
+            text: "Observer les étoiles avant de monter",
+            action: "goto_zone",
+            target: "observatoire_nuit",
+            requires_flags: ["message_radio"],
+            sets_flags: ["piste_etoiles"],
+            consequenceText: "La fréquence change. Une coupole oubliée s'allume sur la crête ouest.",
+          },
+          {
+            text: "Répondre : je respecterai votre choix",
+            action: "goto_zone",
+            target: "montagne",
+            requires_flags: ["message_radio"],
+            hint: "Écoutez le message jusqu'au bout avant de répondre.",
+            sets_flags: ["promesse_respect"],
+            consequenceText: "La radio se tait. Au loin, la montagne s'illumine d'un mince trait doré.",
+          },
+          {
+            text: "Transmettre le signal au phare",
+            action: "goto_zone",
+            target: "phare",
+            requires_flags: ["message_radio"],
+            sets_flags: ["signal_phare"],
+            journalText: "J'ai transmis au phare la voix attribuée à Étienne. Le signal a changé; je ne sais pas qui l'entendra."
+          },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CRIQUE DES LANTERNES — nouvelle intrigue
+    // ------------------------------------------
+    {
+      id: "crique_lanternes",
+      name: "Crique des Lanternes",
+      description: "Une crique cachée où les veilleurs communiquaient avec le large",
+      coords: { x: 82, y: 67, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "boussole",
+      journal_entry: "Une arche de racines abrite une rangée de lanternes au-dessus de la jetée. La marée a effacé une partie des marques dans le bois; l'une des lampes garde encore de la chaleur.",
+      hints: [
+        "La boussole dévie près de la côte est, là où les racines plongent dans la mer.",
+        "Allumez les lanternes dans l'ordre des marées gravé sur la jetée.",
+        "La lanterne bleue ne parle pas du trésor : elle parle de Marie.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/cove_lanternes_scene.webp",
+        music: "ambiance_crique",
+        text: "La boussole vous conduit sous une arche de racines. Des lanternes bordent une crique noire; l'une d'elles est encore chaude. Des marques couvrent la jetée, comme si quelqu'un avait codé l'ordre des lumières.",
+        detailText: "Le bois de la jetée est gonflé par l'eau et strié de lignes à demi effacées. Des mèches de longueurs différentes pendent sous les lanternes; la bleue est froide, les autres portent des traces de suie. La marée fait claquer une chaîne contre les pilotis.",
+        revisitDescriptions: [
+          { requires_flags: ["marie_veille"], text: "La note qui évoque un autre nom n'est pas signée; la silhouette a disparu dans la brume. Les empreintes s'arrêtent toujours au bord de l'eau." },
+        ],
+        hotspots: [
+          {
+            id: "lanternes_maree",
+            name: "Rangée de lanternes",
+            coords: { x: 34, y: 34, width: 32, height: 28 },
+            on_click: {
+              type: "dialog",
+              text: "Vous suivez les marques de la jetée — marée basse, montante, haute — puis allumez les lanternes. La lumière bleue révèle sous le bois une note sans signature : « Marie n'a pas disparu. Elle a choisi un autre nom pour pouvoir veiller. » Une silhouette bouge de l'autre côté de l'eau, puis s'efface dans la brume.",
+              sets_flags: ["ordre_lanternes", "marie_veille"],
+              clueId: "marie_veille",
+              journalText: "Une note anonyme affirme que Marie aurait pris un autre nom. La silhouette ne permet pas de l'identifier; l'inscription reste à confronter à d'autres traces.",
+            },
+          },
+          {
+            id: "empreintes_crique",
+            name: "Empreintes dans le sable",
+            coords: { x: 68, y: 63, width: 18, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Les empreintes sont fraîches. Elles s'arrêtent devant l'eau, là où une petite barque aurait pu repartir. Dans le sable, un bouton de cuivre porte le symbole des veilleurs.",
+              sets_flags: ["veilleur_recent"],
+              clueId: "veilleur_recent",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire résoudre l'ordre des lanternes et distinguer la note anonyme de la silhouette observée.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "croissante",
+          objective: "Retrouver l’ordre des lanternes",
+          revealLevel: "clue",
+          entryContext: "La boussole vous mène sous une arche de racines jusqu'à la jetée.",
+          expectedEvolution: "La séquence révèle un message non signé et ouvre la piste des archives.",
+          exitHint: "Suivez les marques de marée puis comparez la note aux autres traces.",
+          character: "Les veilleurs — note anonyme, auteur inconnu",
+        },
+        choices: [
+          {
+            text: "Suivre le symbole vers les archives maritimes",
+            action: "goto_zone",
+            target: "archives_maritimes",
+            requires_flags: ["ordre_lanternes"],
+            hint: "Les lanternes doivent être allumées dans l'ordre des marées.",
+            sets_flags: ["piste_archives"],
+            consequenceText: "Une lanterne s'éteint. Au loin, une porte de pierre s'ouvre dans la falaise.",
+          },
+          { text: "Retourner au village", action: "goto_zone", target: "village" },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // ARCHIVES MARITIMES — nouvelle intrigue
+    // ------------------------------------------
+    {
+      id: "archives_maritimes",
+      name: "Archives Maritimes",
+      description: "Une chambre d'archives où le pacte des veilleurs est conservé",
+      coords: { x: 63, y: 42, width: 8, height: 8 },
+      unlocked: false,
+      visited: false,
+      requires_item: "journal_pirate",
+      journal_entry: "Les archives rassemblent des noms, des cartes et des annotations autour du pacte. Plusieurs écritures se côtoient; le registre ne précise pas qui a ajouté chaque note ni à quelle date.",
+      hints: [
+        "Le journal de Grand-Père permet de lire les annotations marginales.",
+        "Cherchez le registre dont la couverture porte le même symbole que le médaillon.",
+        "La dernière page indique que la sortie dépendra de votre choix, pas de votre inventaire.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/archive_maritime_scene.webp",
+        music: "ambiance_archives",
+        text: "La porte donne sur une salle sèche au cœur de la falaise. Des cartes se rejoignent par des fils de cuivre; un registre repose sous une lampe, sa couverture marquée du médaillon. L'écriture d'Étienne apparaît dans la marge.",
+        detailText: "L'air est frais et sent la cire, loin de l'humidité des arches. Des fils de cuivre relient des cartes dont plusieurs routes sont barrées; sous la lampe, une poussière fine reste intacte autour du registre. Les écritures changent d'une page à l'autre.",
+        revisitDescriptions: [
+          { requires_flags: ["registre_veilleurs"], text: "Votre nom figure dans le registre, mais la page ne donne ni date ni signature. Les routes barrées convergent vers le crâne sans expliquer qui a préparé le volume." },
+        ],
+        hotspots: [
+          {
+            id: "registre_veilleurs",
+            name: "Registre des veilleurs",
+            coords: { x: 37, y: 42, width: 28, height: 25 },
+            on_click: {
+              type: "dialog",
+              text: "Le registre porte plusieurs noms — Étienne, Marie, Anselmo — puis le vôtre, à l'encre plus fraîche. Une annotation demande de choisir entre rendre l'île publique et protéger les informations du registre. Rien n'indique qui a écrit cette consigne.",
+              sets_flags: ["registre_veilleurs", "choix_final_connu"],
+              clueId: "registre_veilleurs",
+              journalText: "Mon nom apparaît à l'encre fraîche dans le registre, sans date ni signature. Une annotation pose un choix de transmission; je ne sais pas qui l'a écrite ni si elle m'était destinée.",
+            },
+          },
+          {
+            id: "carte_routes",
+            name: "Carte des routes effacées",
+            coords: { x: 69, y: 24, width: 20, height: 23 },
+            on_click: {
+              type: "dialog",
+              text: "Les routes sont barrées une à une, comme si chaque passage avait été fermé pour protéger quelqu'un. Une seule ligne reste intacte : elle monte vers le crâne.",
+              sets_flags: ["route_crane"],
+              clueId: "route_crane",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Présenter la preuve documentaire finale avec ses limites d'auteur et de datation.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "forte",
+          objective: "Rassembler la preuve finale dans les archives",
+          revealLevel: "revelation",
+          entryContext: "La porte de la crique mène à une salle sèche couverte de registres et de cartes.",
+          expectedEvolution: "Le registre rassemble des noms et pose un choix; son auteur et l'origine de votre nom restent inconnus.",
+          exitHint: "Lisez le registre puis décidez si vous montez au crâne ou retournez à la carte.",
+          character: "Les veilleurs — écritures multiples",
+        },
+        choices: [
+          {
+            text: "Monter vers le crâne avec la vérité complète",
+            action: "goto_zone",
+            target: "montagne",
+            requires_flags: ["registre_veilleurs"],
+            hint: "Lisez le registre des veilleurs avant de partir.",
+            sets_flags: ["verite_complete"],
+            consequenceText: "Vous refermez le registre. La montagne vous répond par trois coups sourds.",
+          },
+          { text: "Retourner à la crique", action: "goto_zone", target: "crique_lanternes" },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // OBSERVATOIRE DE NUIT — intrigue des étoiles
+    // ------------------------------------------
+    {
+      id: "observatoire_nuit",
+      name: "Observatoire de Nuit",
+      description: "Une coupole oubliée où les étoiles révèlent les noms des veilleurs",
+      coords: { x: 38, y: 22, width: 8, height: 8 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "La coupole fermée laisse passer un filet d'air salé. Trois étoiles bleues restent visibles dans la fente du dôme; le vieux télescope porte une bague de réglage couverte de poussière.",
+      hints: [
+        "Le message de la station radio donne la date à régler sur le télescope.",
+        "Alignez les trois étoiles bleues avec la fente de la coupole.",
+        "La constellation révèle une chapelle sous les falaises de l'ouest.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/observatoire_nuit_scene.webp",
+        music: "ambiance_observatoire",
+        text: "La coupole s'ouvre avec un soupir de métal. Trois étoiles bleues, absentes des atlas, brillent au-dessus du vieux télescope. Dans la poussière, deux initiales : M. et É. Un souvenir de la radio vous revient, sans en révéler davantage.",
+        detailText: "Le mécanisme de la coupole laisse une traînée de rouille sur la pierre. La bague du télescope est froide, mais la poussière autour d'elle a été déplacée; à travers le verre, les trois points bleus restent visibles même lorsque les nuages couvrent le ciel.",
+        revisitDescriptions: [
+          { requires_flags: ["constellation_veilleurs"], text: "La projection indique la chapelle, tandis que le carnet non daté parle d'un choix partagé. Les deux sources ne se confirment pas mutuellement." },
+        ],
+        hotspots: [
+          {
+            id: "telescope_etoiles",
+            name: "Télescope des veilleurs",
+            coords: { x: 38, y: 32, width: 26, height: 29 },
+            on_click: {
+              type: "dialog",
+              text: "Vous tournez la bague sur la date gravée dans le métal. Les trois étoiles s'alignent et projettent un cercle de lumière sur le sol. Une carte apparaît : la chapelle des mémoires, sous les falaises de l'ouest. Au centre, une phrase : « Ne forcez jamais la porte. Elle s'ouvre à celui qui se souvient. »",
+              sets_flags: ["constellation_veilleurs", "chapelle_revelee"],
+              clueId: "constellation_veilleurs",
+              journalText: "La constellation des veilleurs révèle la chapelle des mémoires et rappelle que la dernière porte s'ouvre par la compréhension, non par la force.",
+            },
+          },
+          {
+            id: "carnet_observatoire",
+            name: "Carnet sous la coupole",
+            coords: { x: 68, y: 64, width: 19, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "Le carnet contient une seule page lisible, dans une écriture proche de celle du journal : « Marie, si notre petit-enfant revient un jour, montre-lui la chapelle. Qu'il sache que nous n'avons pas fui. Nous avons choisi de rester là où le monde ne pouvait pas nous utiliser. » La page n'est ni datée ni signée.",
+              sets_flags: ["lettre_observatoire"],
+              clueId: "lettre_observatoire",
+              journalText: "Un passage non daté, dans une écriture proche de celle du journal, présente la disparition comme un choix de protection partagé par Marie et Étienne. L'attribution reste à vérifier."
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire d'un alignement d'étoiles un repère concret et d'un carnet une source à vérifier.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "moderee",
+          objective: "Relier les étoiles à la chapelle",
+          revealLevel: "revelation",
+          entryContext: "Le signal de la radio vous conduit à une coupole oubliée sur la crête.",
+          expectedEvolution: "Le télescope révèle la chapelle; le carnet attribué à Étienne évoque un choix de protection.",
+          exitHint: "Alignez les étoiles puis suivez le tracé vers la chapelle.",
+          character: "Étienne — écriture attribuée par ressemblance",
+        },
+        choices: [
+          {
+            text: "Suivre la carte vers la chapelle des mémoires",
+            action: "goto_zone",
+            target: "chapelle_memoires",
+            requires_flags: ["chapelle_revelee"],
+            hint: "Observez le télescope avant de suivre la projection d'étoiles.",
+            sets_flags: ["piste_chapelle"],
+            consequenceText: "Le cercle de lumière s'étire vers l'ouest. Une cloche sonne sous la falaise.",
+          },
+          { text: "Retourner à la station radio", action: "goto_zone", target: "station_radio" },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CHAPELLE DES MÉMOIRES — choix de transmission
+    // ------------------------------------------
+    {
+      id: "chapelle_memoires",
+      name: "Chapelle des Mémoires",
+      description: "Une chapelle noyée où les veilleurs déposaient leurs serments",
+      coords: { x: 29, y: 62, width: 8, height: 8 },
+      unlocked: true,
+      visited: false,
+      journal_entry:
+        "L'eau vous arrive aux chevilles. Des bougies brûlent sous leurs coupelles et la dernière flamme vacille près d'une porte de pierre; la cire porte vos initiales.",
+      hints: [
+        "La constellation mène à une porte cachée sous les falaises.",
+        "Approchez-vous de la cloche immergée et écoutez son écho.",
+        "La dernière bougie présente un choix : transmettre la vérité ou garder le pacte.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/chapelle_memoires_scene.webp",
+        music: "ambiance_chapelle",
+        text: "L'eau vous arrive aux chevilles. Des bougies brûlent sous leurs coupelles, chacune portant le nom d'un veilleur. Au fond, une porte de pierre reprend le motif du médaillon; la dernière flamme vacille comme un visage familier.",
+        detailText: "L'eau froide déforme les reflets des plaques gravées. Les coupelles de cire sont sèches malgré l'humidité, et la dernière bougie porte une mèche neuve; le courant frôle vos chevilles sans déplacer les flammes. La porte ne présente ni poignée ni serrure.",
+        revisitDescriptions: [
+          { requires_flags: ["serment_chapelle"], text: "Le serment donne deux issues possibles et ne choisit pas à votre place. Les initiales sur la cire ne prouvent pas qui a préparé cette salle." },
+        ],
+        hotspots: [
+          {
+            id: "cloche_immergee",
+            name: "Cloche immergée",
+            coords: { x: 20, y: 57, width: 24, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Vous touchez la cloche. Son tintement traverse l'eau; une seconde sonnerie répond de très loin sous la montagne. Une voix de femme murmure : « Nous t'avons entendu. Maintenant, choisis ce que le monde mérite de savoir. » Vous ne pouvez pas l'identifier.",
+              sets_flags: ["appel_chapelle", "voix_marie"],
+              clueId: "appel_chapelle",
+              journalText: "Une seconde cloche a répondu depuis la montagne, puis une voix de femme a parlé. Je ne peux pas confirmer qu'il s'agissait de Marie.",
+            },
+          },
+          {
+            id: "bougie_dernier_veilleur",
+            name: "Dernière bougie",
+            coords: { x: 70, y: 35, width: 16, height: 26 },
+            on_click: {
+              type: "dialog",
+              text: "La cire porte vos initiales. Sous la bougie, une plaque indique : « Un secret partagé devient une responsabilité. Un secret gardé devient une promesse. » La porte vibre doucement sous votre main.",
+              sets_flags: ["serment_chapelle", "choix_transmission"],
+              clueId: "serment_chapelle",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Ralentir le parcours avant le choix et rendre visibles ses deux coûts moraux.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "repos",
+          tension: "climax",
+          objective: "Choisir ce qui doit être transmis",
+          revealLevel: "climax",
+          entryContext: "Les étoiles vous ont guidé sous les falaises jusqu'à une porte et des bougies gravées.",
+          expectedEvolution: "Les preuves préparent le choix de protéger le pacte ou de transmettre l'histoire; aucune voie n'est imposée.",
+          exitHint: "Écoutez la cloche et lisez le serment avant de choisir.",
+          character: "Marie — voix non identifiée et traces gravées",
+        },
+        choices: [
+          {
+            text: "Protéger le pacte des veilleurs",
+            action: "goto_zone",
+            target: "montagne",
+            requires_flags: ["serment_chapelle"],
+            hint: "Lisez le serment gravé sous la dernière bougie.",
+            sets_flags: ["choix_protection"],
+            consequenceText: "La porte s'ouvre sans bruit. Au-delà, un passage rejoint le sentier du crâne.",
+            journalText: "J'ai choisi de protéger le pacte avant de rejoindre la montagne.",
+          },
+          {
+            text: "Préparer la vérité pour le monde",
+            action: "goto_zone",
+            target: "village",
+            requires_flags: ["choix_transmission"],
+            hint: "La dernière bougie contient la décision que vous devrez assumer.",
+            sets_flags: ["choix_revelation"],
+            consequenceText: "Vous remontez avec les noms et les preuves. Le village devra entendre toute l'histoire.",
+            journalText: "J'ai choisi de préparer une transmission publique de l'histoire des veilleurs.",
+          },
+          { text: "Retourner à l'observatoire", action: "goto_zone", target: "observatoire_nuit" },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // MONTAGNE DU CRÂNE
+    // ------------------------------------------
+    {
+      id: "montagne",
+      name: "Montagne du Crâne",
+      description: "Le sommet en forme de crâne qui surplombe toute l'île",
+      coords: { x: 50, y: 15, width: 9, height: 9 },
+      unlocked: false,
+      visited: false,
+      requires_item: "carte_montagne",
+      journal_entry:
+        "Le sentier atteint une paroi en forme de crâne. Une fissure porte le motif du médaillon; des pas vont jusqu'au seuil puis repartent vers le bas. Je ne sais pas qui les a laissés ni ce qui se trouve derrière la roche.",
+      hints: [
+        "Il vous manque la carte indiquant le chemin vers ce sommet.",
+        "Un coffre enfoui sur la plage contient le fragment de carte.",
+        "Avec le fragment de carte et le médaillon, l'entrée secrète s'ouvrira.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/montagne_scene.webp",
+        music: "ambiance_montagne",
+        text: "Le sentier s'achève devant une paroi en forme de crâne. Entre les orbites de pierre, une fissure cache une entrée taillée dans la roche. Le vent qui s'en échappe semble porter une voix.",
+        detailText: "Derrière vous, la côte se découpe en criques minuscules et le village n'est plus qu'une poignée de toits sous la brume. Ici, le vent siffle dans les cavités du roc avec une régularité presque humaine. La poussière devant la fissure porte des pas dans les deux sens : quelqu'un est venu jusqu'au seuil, puis a choisi de repartir.",
+        revisitDescriptions: [
+          { requires_flags: ["revelation_montagne"], text: "Le motif des cristaux rejoint celui de la fresque, mais la fissure ne révèle pas ce qu'il y a derrière la paroi. Vous pouvez encore repartir sans l'ouvrir." },
+        ],
+        hotspots: [
+          {
+            id: "approche_crane",
+            name: "Sentier du crâne",
+            coords: { x: 18, y: 68, width: 22, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Vous vous arrêtez avant le dernier virage. Les traces dans la poussière sont récentes, mais elles repartent vers le village. L'approche ne révèle pas encore qui vous attend derrière la porte.",
+              sets_flags: ["approche_montagne"],
+              clueId: "approche_montagne",
+              journalText: "L'approche du crâne révèle des traces récentes : quelqu'un peut encore repartir de la porte.",
+            },
+          },
+          {
+            id: "cristaux_bleus",
+            name: "Cristaux dans la fissure",
+            coords: { x: 64, y: 30, width: 20, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "Les cristaux bleus reprennent le motif de la fresque de la grotte. Leur ligne rejoint les fissures autour de l'entrée; vous pouvez y voir un plan, mais rien ne prouve ce qui est conservé derrière la paroi.",
+              sets_flags: ["revelation_montagne"],
+              clueId: "revelation_montagne",
+              journalText: "La révélation du sommet relie la fresque, le pacte et la porte : le trésor est une responsabilité.",
+            },
+          },
+          {
+            id: "inscription_veilleur",
+            name: "Inscription sous la mousse",
+            coords: { x: 22, y: 19, width: 18, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "Sous la mousse, une inscription presque effacée remercie ceux qui passent sans prendre. Elle ne change pas le mécanisme, mais elle change le poids de votre décision.",
+              sets_flags: ["secret_montagne"],
+              clueId: "secret_montagne",
+              journalText: "Une inscription optionnelle rappelle que le passage récompense la retenue, pas la possession.",
+            },
+          },
+          {
+            id: "entree_secrete",
+            name: "Entrée secrète dans la roche",
+            coords: { x: 45, y: 40, width: 15, height: 20 },
+            required_item: "medaillon",
+            on_use: {
+              type: "ending",
+              target: "tresor_trouve",
+              confirm: true,
+              text: "Vous posez le médaillon contre la roche. Un son grave et profond résonne dans toute la montagne — une vibration qui remonte dans vos os. Les pierres glissent, s'écartent en silence. Un couloir s'ouvre, éclairé par les mêmes cristaux bleus que dans la grotte. Vous entrez.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire converger les motifs et les témoignages avant une décision qui reste au joueur.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "climax",
+          objective: "Atteindre le crâne et choisir quoi faire de la vérité",
+          revealLevel: "climax",
+          entryContext: "Vous atteignez le sommet avec le fragment de carte et les indices recueillis sur l'île.",
+          expectedEvolution: "Les traces éclairent le pacte sans établir le sort actuel d'Étienne; l'entrée reste facultative.",
+          exitHint: "Examinez la fissure et choisissez d'entrer, de repartir ou de poursuivre l'enquête.",
+          character: "Étienne — traces, inscriptions et voix attribuées",
+        },
+        choices: [
+          {
+            text: "Laisser le médaillon en offrande et repartir",
+            action: "ending",
+            target: "depart_sans_tresor",
+            sets_flags: ["choix_compassion"],
+            removes_items: ["medaillon"],
+            journalText: "Vous laissez le médaillon auprès de la porte. La vérité n'est pas un trophée : elle restera avec ceux qui veillent encore sur l'île.",
+            consequenceText: "Le mécanisme reste fermé, mais le silence de la montagne ressemble moins à un refus qu'à une réponse.",
+          },
+          {
+            text: "Repartir sans percer le mystère",
+            action: "ending",
+            target: "depart_sans_tresor",
+          },
+          {
+            text: "Redescendre au village",
+            action: "goto_zone",
+            target: "village",
+          },
+        ],
+      },
+    },
+  ],
+
+  // ------------------------------------------
+  // OBJETS
+  // ------------------------------------------
+  items: [
+    {
+      id: "pelle",
+      name: "Pelle rouillée",
+      icon: "./assets/images/items/pelle.webp",
+      description: "Une pelle robuste malgré la rouille. Son manche en frêne a traversé les décennies.",
+      lore: "Une note attribuée à Étienne conseille d'emporter une pelle et une lampe. Celle-ci était sur la plage; rien n'indique qui l'a déposée là ni depuis quand elle y repose.",
+      usable_in: ["plage"],
+    },
+    {
+      id: "cle_rouillee",
+      name: "Clé ornementée",
+      icon: "./assets/images/items/cle_rouillee.webp",
+      description: "Une clé ancienne en fer forgé, couverte de rouille mais structurellement intacte.",
+      lore: "L'anneau porte les mots latins « Clavis veritatis » — la clé de la vérité. Le motif végétal ressemble à celui des menhirs de la clairière; ce rapprochement suggère un lien, sans expliquer qui l'a voulu.",
+      relatedClueIds: ["initiales_dechiffrees"],
+      usable_in: ["foret"],
+    },
+    {
+      id: "carte_montagne",
+      name: "Carte de la montagne",
+      icon: "./assets/images/items/carte_montagne.webp",
+      description: "Un fragment de carte au trait précis, montrant le chemin jusqu'au sommet du crâne.",
+      lore: "Le fragment indique un sentier qui rejoint le sommet en forme de crâne. Les corrections ressemblent à celles de la carte trouvée dans les papiers d'Étienne; rien ne date ce tracé ni ne confirme qu'il a parcouru toute la route.",
+      relatedClueIds: ["fresque_observee", "pacte_etienne"],
+      usable_in: ["montagne"],
+    },
+    {
+      id: "medaillon",
+      name: "Médaillon familial",
+      icon: "./assets/images/items/medaillon.webp",
+      description: "Un médaillon en or gravé aux initiales É.M., avec un portrait miniature à l'intérieur.",
+      lore: "Le portrait miniature montre une femme que vous ne reconnaissez pas. Au revers, une gravure indique : « Pour Marie, avec tout mon amour. 1961. » Le médaillon relie un nom à une date; il ne précise pas le lien de Marie avec Étienne.",
+      relatedClueIds: ["initiales_dechiffrees", "trace_marie"],
+      usable_in: ["montagne"],
+    },
+    {
+      id: "lanterne",
+      name: "Lanterne de l'explorateur",
+      icon: "./assets/images/items/lanterne.webp",
+      description: "Une lanterne en laiton patiné, gravée des initiales É.M., encore fonctionnelle.",
+      lore: "Les initiales É.M. sont gravées sur le laiton. Il reste de l'huile dans le réservoir, mais aucune date ne permet de savoir quand la lanterne a été remplie ni par qui.",
+      relatedClueIds: ["fresque_observee"],
+      usable_in: ["grotte"],
+    },
+    {
+      id: "boussole",
+      name: "Boussole de navigation",
+      icon: "./assets/images/items/boussole.webp",
+      description: "Une boussole en laiton de précision, parfaitement conservée malgré l'humidité tropicale.",
+      lore: "La rose des vents est finement gravée. Près de la clairière, l'aiguille dévie vers la montagne; ailleurs, elle revient vers le nord. Vous ne savez pas encore si le mécanisme est magnétique ou s'il répond à un repère caché.",
+      relatedClueIds: ["constellation_lue"],
+    },
+    {
+      id: "corde",
+      name: "Corde de chanvre",
+      icon: "./assets/images/items/corde.webp",
+      description: "Une solide corde de chanvre tressée, résistante malgré les années d'humidité.",
+      lore: "La corde mesure une trentaine de mètres; ses extrémités portent des nœuds de chaise. Les fibres sont usées près d'un ancien point d'attache, mais rien ne permet d'identifier son précédent propriétaire.",
+      relatedClueIds: ["pacte_etienne"],
+      usable_in: ["clairiere"],
+    },
+    {
+      id: "journal_pirate",
+      name: "Journal de Grand-Père",
+      icon: "./assets/images/items/journal_pirate.webp",
+      description: "Le journal en cuir d'Étienne Moreau, retrouvé dans le village — avec un message pour vous.",
+      lore: "Une page s'adresse à « mon enfant » et évoque le médaillon, la montagne et les ombres de la grotte. L'écriture ressemble à celle de la carte; la page n'est pas datée et ne donne pas le sort actuel d'Étienne.",
+      relatedClueIds: ["ermite_rencontre", "lettre_marie", "pacte_etienne"],
+    },
+  ],
+
+  // ------------------------------------------
+  // FINS
+  // ------------------------------------------
+  endings: [
+    {
+      id: "tresor_trouve",
+      condition: {
+        has_items: ["medaillon", "carte_montagne"],
+        visited_zones: ["plage", "foret", "clairiere", "grotte", "village", "montagne"],
+      },
+      scene: {
+        background: "./assets/images/scenes/tresor_detail.webp",
+        title: "Le Trésor de l'Île",
+        subtitle: "L'Héritage",
+        text: "Au-delà de la porte, la roche s'ouvre sur une salle sèche, traversée de veines de cristal bleu. Il n'y a ni montagnes d'or ni coffres débordants. Des cartes roulées, des registres de navigation et des boîtes de métal occupent les étagères; sur chacune, une date, un nom, parfois une route barrée à l'encre. Le trésor ressemble moins à une fortune qu'à une mémoire qu'on a pris soin de mettre à l'abri.\n\nAu centre, une enveloppe de cuir ciré porte votre prénom — celui que votre grand-père employait dans ses lettres. Le papier a jauni, mais l'écriture reste ferme.\n\n« Mon enfant, si tu es arrivé jusqu'ici, tu as suivi des traces. Elles ne disent pas tout. Ce lieu n'est pas un héritage à posséder. Il garde les noms de celles et ceux qui ont protégé l'île, et les raisons pour lesquelles ils ont choisi le silence.\n\nJe ne peux pas te demander de me croire sur parole. Lis les registres. Compare les dates. Puis décide ce que tu feras de ce que tu as appris.\n\n— Étienne »\n\nVous relisez la dernière ligne. La lettre ne dit pas où est Étienne, ni s'il a survécu jusqu'à aujourd'hui. Elle ne transforme pas une hypothèse en preuve. Dehors, le jour baisse sur la côte; les cristaux gardent leur lueur, et le choix, lui, reste entre vos mains.",
+      },
+    },
+    {
+      id: "explorateur_complet",
+      condition: {
+        has_items: ["medaillon", "carte_montagne", "lanterne", "journal_pirate", "boussole"],
+        visited_zones: ["plage", "interieur_epave", "foret", "clairiere", "grotte", "village", "montagne"],
+      },
+      scene: {
+        background: "./assets/images/scenes/tresor_bonus.webp",
+        title: "L'Explorateur Accompli",
+        subtitle: "Fin secrète — Les archives de l'île",
+        text: "Vous avez parcouru l'île au-delà des pistes nécessaires. Dans les registres, les cartes annotées et les objets retrouvés, plusieurs détails se répondent enfin : des routes volontairement effacées, des noms recopiés à des années d'écart, la même marque au bord de pages qui n'auraient jamais dû se trouver ensemble. L'ensemble dessine une histoire cohérente — pas une réponse à toutes vos questions.\n\nRien ne prouve qu'Étienne ait vécu ici trente ans, ni qu'il ait dirigé seul la protection de l'île. Les dates et les écritures suggèrent plutôt plusieurs mains, plusieurs générations, et des choix dont les raisons ne sont pas toutes consignées. Vous notez les recoupements dans le journal, en séparant ce que vous avez vu de ce que vous en déduisez.\n\nSur une étagère, un carnet vierge attend près d'une plume sèche. Vous pourriez y inscrire une conclusion définitive. À la place, vous consignez les noms, les dates et les questions encore ouvertes — puis vous ajoutez votre propre témoignage, sans prétendre parler pour celles et ceux qui vous ont précédé.\n\nLa lumière baisse sur les cristaux bleus. Le carnet reste ouvert sur les noms, les dates et les questions; aucune réponse nouvelle ne vient des pierres.",
+      },
+    },
+    {
+    id: "depart_sans_tresor",
+    condition: {
+      has_items: [],
+      visited_zones: ["montagne"],
+    },
+      scene: {
+        background: "./assets/images/scenes/ending_departure.webp",
+        title: "Un Autre Jour",
+        subtitle: "Le Retour",
+        text: "Vous vous arrêtez au sommet, face à la paroi. Le passage est là, mais vous choisissez de ne pas le franchir aujourd'hui. Le vent remonte du large et s'engouffre entre les rochers; vous restez un moment à écouter, sans chercher à y entendre une réponse.\n\nVous redescendez lentement. Les marques sur la pierre, les plantes accrochées aux fissures et les changements de lumière vous paraissent moins familiers qu'à l'aller. Vous avez des notes, des questions et assez d'indices pour savoir que votre décision n'efface pas ce que vous avez découvert.\n\nSur la plage, l'embarcation vous attend. Vous regardez une dernière fois la montagne en forme de crâne. Son profil ne vous promet rien; c'est vous qui déciderez si vous reviendrez, et pour quelle raison.\n\nVous prenez le large sans emporter de trésor. La traversée sera longue, mais cette fois, vous savez quelles questions vous accompagneront.",
+      },
+    },
+  ],
+}
+
+export const gameContent: GameContentPackage = {
+  contentSchemaVersion: GAME_CONTENT_SCHEMA_VERSION,
+  config: gameConfig,
+  map: gameMap,
+}

@@ -1,0 +1,389 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================
+   Theme: Pirate Treasure Map — "L'Île aux Secrets"
+   Colors: Aged gold, deep navy, warm brown, parchment
+   ============================================= */
+
+:root {
+  /* Parchment / aged paper */
+  --background: oklch(0.92 0.02 80);
+  --foreground: oklch(0.2 0.04 50);
+
+  /* Card - darker parchment */
+  --card: oklch(0.88 0.03 75);
+  --card-foreground: oklch(0.18 0.04 50);
+
+  /* Popover - dark navy */
+  --popover: oklch(0.15 0.05 260);
+  --popover-foreground: oklch(0.92 0.03 80);
+
+  /* Primary - aged gold */
+  --primary: oklch(0.65 0.14 75);
+  --primary-foreground: oklch(0.15 0.04 50);
+
+  /* Secondary - warm brown */
+  --secondary: oklch(0.35 0.08 50);
+  --secondary-foreground: oklch(0.92 0.03 80);
+
+  /* Muted - faded parchment */
+  --muted: oklch(0.85 0.02 75);
+  --muted-foreground: oklch(0.45 0.04 50);
+
+  /* Accent - deep navy blue */
+  --accent: oklch(0.25 0.08 260);
+  --accent-foreground: oklch(0.92 0.03 80);
+
+  /* Destructive - blood red */
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.95 0.02 80);
+
+  --border: oklch(0.7 0.05 70);
+  --input: oklch(0.8 0.03 75);
+  --ring: oklch(0.65 0.14 75);
+
+  --chart-1: oklch(0.65 0.14 75);
+  --chart-2: oklch(0.35 0.08 50);
+  --chart-3: oklch(0.25 0.08 260);
+  --chart-4: oklch(0.5 0.2 25);
+  --chart-5: oklch(0.55 0.1 150);
+
+  --radius: 0.5rem;
+
+  --sidebar: oklch(0.15 0.05 260);
+  --sidebar-foreground: oklch(0.92 0.03 80);
+  --sidebar-primary: oklch(0.65 0.14 75);
+  --sidebar-primary-foreground: oklch(0.15 0.04 50);
+  --sidebar-accent: oklch(0.25 0.06 260);
+  --sidebar-accent-foreground: oklch(0.92 0.03 80);
+  --sidebar-border: oklch(0.35 0.05 260);
+  --sidebar-ring: oklch(0.65 0.14 75);
+}
+
+@theme inline {
+  --font-sans: var(--font-crimson), 'Crimson Text', 'Georgia', serif;
+  --font-serif: var(--font-cinzel), 'Cinzel', 'Times New Roman', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* =============================================
+   KEYFRAMES
+   ============================================= */
+
+/* Typewriter cursor blink */
+@keyframes typewriter-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Glow pulse for active hotspots */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px 2px oklch(0.65 0.14 75 / 0.4); }
+  50%       { box-shadow: 0 0 20px 8px oklch(0.65 0.14 75 / 0.75); }
+}
+
+/* Gentle fade-in + rise */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Float (map markers) */
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50%       { transform: translate(-50%, -50%) translateY(-5px); }
+}
+
+/* Slide up (choices panel) */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide in from right (stagger for choices) */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale pop (item notification, centré) */
+@keyframes scale-pop {
+  0%   { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  60%  { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* Pulse pop (highlight inventaire, sans translate) */
+@keyframes pulse-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); box-shadow: 0 0 12px oklch(0.65 0.14 75 / 0.6); }
+  100% { transform: scale(1); }
+}
+
+/* Shimmer (zones verrouillées) */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Particle drift — poussières flottantes */
+@keyframes particle-drift {
+  0%   { opacity: 0;   transform: translateY(0)   translateX(0); }
+  20%  { opacity: 0.6; }
+  80%  { opacity: 0.4; }
+  100% { opacity: 0;   transform: translateY(-80px) translateX(var(--drift-x, 12px)); }
+}
+
+/* Ink reveal — texte qui s'étend */
+@keyframes ink-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* Scene enter — fondu + légère montée */
+@keyframes scene-enter {
+  from { opacity: 0; transform: scale(1.02); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Wiggle — éléments interactifs non explorés */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-4deg); }
+  40%       { transform: rotate(4deg); }
+  60%       { transform: rotate(-2deg); }
+  80%       { transform: rotate(2deg); }
+}
+
+/* Item collect — l'objet monte vers l'inventaire */
+@keyframes item-collect {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  70%  { opacity: 0.8; transform: translateY(-60px) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-100px) scale(0.5); }
+}
+
+/* Map unlock — cercle qui s'étend */
+@keyframes map-unlock {
+  0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+/* Fog pulse — brouillard sur zones cachées */
+@keyframes fog-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 0.38; }
+}
+
+/* Intro slide */
+@keyframes intro-slide {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Bounce subtle — indicateur scroll */
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(4px); }
+}
+
+/* Stable scene regions keep narrative updates from resizing the artwork. */
+.scene-visual {
+  flex: 0 0 auto;
+  height: clamp(10rem, 32svh, 22rem);
+}
+
+.scene-narrative-copy {
+  flex: 0 0 auto;
+  height: clamp(5rem, 18svh, 9rem);
+}
+
+@media (min-width: 768px) {
+  .scene-visual {
+    height: clamp(18rem, 56svh, 36rem);
+  }
+}
+
+@media (max-height: 420px) {
+  .scene-visual {
+    height: clamp(6rem, 38svh, 10rem);
+  }
+}
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+.animate-glow-pulse      { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-fade-in         { animation: fade-in 0.5s ease-out forwards; }
+.animate-float           { animation: float 3s ease-in-out infinite; }
+.animate-typewriter-cursor { animation: typewriter-cursor 0.8s step-end infinite; }
+.animate-slide-up        { animation: slide-up 0.4s ease-out forwards; }
+.animate-scale-pop       { animation: scale-pop 0.4s ease-out forwards; }
+.animate-pulse-pop       { animation: pulse-pop 0.5s ease-out; }
+.animate-shimmer         {
+  background: linear-gradient(90deg, transparent 30%, oklch(0.65 0.14 75 / 0.15) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+.animate-scene-enter     { animation: scene-enter 0.7s ease-out forwards; }
+.animate-wiggle          { animation: wiggle 2s ease-in-out 2; }
+.animate-item-collect    { animation: item-collect 0.8s ease-out forwards; }
+.animate-map-unlock      { animation: map-unlock 0.7s ease-out forwards; }
+.animate-fog-pulse       { animation: fog-pulse 4s ease-in-out infinite; }
+.animate-intro-slide     { animation: intro-slide 0.6s ease-out forwards; }
+.animate-bounce-subtle   { animation: bounce-subtle 1.5s ease-in-out infinite; }
+.animate-ink-reveal      { animation: ink-reveal 1s ease-out forwards; }
+
+/* Stagger delays for choice buttons */
+.animate-choice-0 { animation: slide-in-right 0.35s 0ms    ease-out both; }
+.animate-choice-1 { animation: slide-in-right 0.35s 80ms   ease-out both; }
+.animate-choice-2 { animation: slide-in-right 0.35s 160ms  ease-out both; }
+.animate-choice-3 { animation: slide-in-right 0.35s 240ms  ease-out both; }
+.animate-choice-4 { animation: slide-in-right 0.35s 320ms  ease-out both; }
+
+/* =============================================
+   PARTICLES
+   ============================================= */
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-drift var(--drift-dur, 6s) ease-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+
+.game-scroll::-webkit-scrollbar       { width: 4px; }
+.game-scroll::-webkit-scrollbar-track { background: transparent; }
+.game-scroll::-webkit-scrollbar-thumb {
+  background: oklch(0.65 0.14 75 / 0.3);
+  border-radius: 2px;
+}
+.game-scroll::-webkit-scrollbar-thumb:hover { background: oklch(0.65 0.14 75 / 0.5); }
+
+/* =============================================
+   VISUAL EFFECTS
+   ============================================= */
+
+/* Vignette effect for scenes */
+.vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    oklch(0.1 0.03 260 / 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+/* Parchment texture overlay */
+.parchment-texture {
+  background-image:
+    repeating-linear-gradient(0deg,  oklch(0.65 0.14 75 / 0.03) 0px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, oklch(0.65 0.14 75 / 0.02) 0px, transparent 1px, transparent 5px);
+}
+
+/* Fog overlay on locked map zones */
+.zone-fog {
+  position: absolute;
+  inset: 0;
+  background: oklch(0.15 0.05 260 / 0.55);
+  backdrop-filter: blur(2px);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Decorative separator */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: oklch(0.65 0.14 75 / 0.4);
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: oklch(0.65 0.14 75 / 0.25);
+}
+
+/* Glow text effect */
+.text-glow {
+  text-shadow: 0 0 20px oklch(0.65 0.14 75 / 0.5), 0 0 40px oklch(0.65 0.14 75 / 0.25);
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-pulse,
+  .animate-float,
+  .animate-shimmer,
+  .animate-wiggle,
+  .animate-fog-pulse,
+  .animate-bounce-subtle,
+  .animate-typewriter-cursor { animation: none; }
+
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-scene-enter,
+  .animate-intro-slide,
+  .animate-choice-0,
+  .animate-choice-1,
+  .animate-choice-2,
+  .animate-choice-3,
+  .animate-choice-4 { animation-duration: 0.01ms !important; }
+}

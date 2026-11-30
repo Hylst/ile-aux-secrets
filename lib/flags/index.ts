@@ -1,0 +1,128 @@
+import type { NarrativeFlag } from "../game-data"
+
+export const narrativeFlags: NarrativeFlag[] = [
+  {
+    id: "message_bouteille_lu",
+    label: "Le message de la bouteille",
+    description: "Une note évoque la forêt et un arbre creux; elle se termine par l'initiale A.",
+    observation: "La note conseille de se méfier du silence de la forêt et se termine par l'initiale A.",
+    interpretation: "L'arbre creux semble être une piste préparée pour un lecteur; l'auteur n'est pas identifié.",
+    conclusion: "Le message existe; l'identité et les intentions de son auteur restent inconnues.",
+    nextStep: "Chercher un arbre creux et comparer les marques qu'on y trouve.",
+  },
+  {
+    id: "initiales_dechiffrees",
+    label: "Les initiales É.M. + M.L.",
+    description: "Deux paires d'initiales sont gravées avec la date 1961.",
+    observation: "L'écorce porte É.M. + M.L., entourés d'un cœur; la date 1961 est lisible et la surface paraît plus claire que le bois voisin.",
+    interpretation: "Les initiales pourraient désigner Étienne Moreau et Marie; la marque plus claire suggère une gravure moins ancienne que l'arbre.",
+    conclusion: "La date et les initiales sont établies; le lien entre ces personnes et la date exacte de la gravure ne le sont pas.",
+    nextStep: "Comparer ces lettres à la gravure du médaillon et aux documents datés.",
+  },
+  {
+    id: "fresque_observee",
+    label: "La fresque du trajet",
+    description: "Une ligne rouge relie la plage, la forêt, la clairière, la grotte, le village et le crâne.",
+    observation: "Une silhouette portant un médaillon se tient au sommet; des repères rouges forment un trajet jusqu'au crâne.",
+    interpretation: "La fresque peut servir de carte schématique; elle n'identifie ni la silhouette ni la personne qui l'a peinte.",
+    conclusion: "Le village est la prochaine étape indiquée; le sort d'Étienne n'est pas révélé.",
+    nextStep: "Comparer le trajet au terrain et vérifier la piste du village.",
+  },
+  {
+    id: "confiance_ermite",
+    label: "La confiance de l'ermite",
+    description: "Vous avez choisi une manière d'aborder Anselmo; cette relation peut encore évoluer.",
+    observation: "Anselmo a poursuivi la conversation après une confrontation ou une approche prudente.",
+    interpretation: "Votre manière de lui parler modifie son attitude, sans garantir l'exactitude de ses souvenirs.",
+    conclusion: "La confiance est un état de relation, pas une preuve du pacte.",
+    nextStep: "Recouper son témoignage avec les inscriptions et le journal.",
+  },
+  {
+    id: "ermite_rencontre",
+    label: "La rencontre avec Anselmo",
+    description: "Anselmo dit avoir connu Étienne et se souvenir de ses cartes.",
+    observation: "Anselmo vous reconnaît comme membre de la famille Moreau et raconte avoir vu Étienne dans la clairière.",
+    interpretation: "Il paraît se souvenir de ses cartes, mais ne sait pas ce qu'Étienne est devenu.",
+    conclusion: "C'est un témoignage direct d'Anselmo; aucune pièce indépendante ne le confirme encore.",
+    nextStep: "Comparer ses paroles aux dates, aux cartes et aux traces du village.",
+  },
+  {
+    id: "lanterne_allumee",
+    label: "La lanterne entretenue",
+    description: "La lanterne porte les initiales É.M. et contient encore de l'huile.",
+    observation: "Une lanterne marquée É.M. est retrouvée dans la forêt; son réservoir n'est pas vide.",
+    interpretation: "Elle a pu être entretenue ou conservée à l'abri, mais aucun indice ne date son dernier remplissage.",
+    conclusion: "La lanterne ne prouve pas qu'une personne veille actuellement sur l'île.",
+    nextStep: "L'utiliser dans la grotte et comparer ses marques aux autres objets.",
+  },
+  {
+    id: "lettre_marie",
+    label: "La lettre signée Marie",
+    description: "Une note signée Marie présente sa version du choix d'Étienne.",
+    observation: "La lettre sous la lentille du phare porte la signature « Marie » et n'indique pas de date.",
+    interpretation: "Son autrice affirme qu'Étienne a choisi de rester; sa localisation actuelle n'est pas donnée.",
+    conclusion: "La lettre établit ce que sa signataire affirme, pas le sort présent d'Étienne.",
+    nextStep: "Comparer cette version au journal, au registre et aux autres traces datées.",
+  },
+  {
+    id: "constellation_lue",
+    label: "La constellation du Serpent",
+    description: "L'alignement du disque révèle un signe et une inscription attribuée par ressemblance.",
+    observation: "Trois anneaux s'alignent avec une constellation gravée; une trappe découvre une phrase à l'encre.",
+    interpretation: "Le dispositif semble orienter vers un passage secondaire; l'écriture ressemble à celle du journal.",
+    conclusion: "Le lien avec Étienne est plausible, mais l'inscription n'est pas signée.",
+    nextStep: "Comparer la phrase aux autres écrits et observer le chemin qu'indique la boussole.",
+  },
+  {
+    id: "confession_marie",
+    label: "La note signée Marie",
+    description: "Une note signée Marie affirme qu'elle gardait une porte avec Étienne.",
+    observation: "Une note dans une fiole porte le nom de Marie, évoque Étienne et mentionne une porte; le flacon porte une date sans légende.",
+    interpretation: "La signataire décrit un choix commun de protection, mais la date ne précise pas quand le texte a été écrit.",
+    conclusion: "Le texte est un témoignage attribué à Marie; il ne confirme pas leur situation actuelle.",
+    nextStep: "Comparer la date et le vocabulaire de la note avec les archives et la carte.",
+  },
+  {
+    id: "trace_marie",
+    label: "Le fil bleu et la photographie",
+    description: "Un fil bleu et une photo portent les noms Marie et Émile sans préciser leur lien.",
+    observation: "Un fil bleu est pris dans une écharde; une photographie voisine porte les noms « Émile » et « Marie » au dos.",
+    interpretation: "Le tissu ressemble au foulard de la personne photographiée, mais la photo n'est pas datée.",
+    conclusion: "Les deux noms apparaissent ensemble; leur relation et le moment du passage restent inconnus.",
+    nextStep: "Chercher d'autres traces datées et comparer le tissu aux indices du sanctuaire.",
+  },
+  {
+    id: "pacte_etienne",
+    label: "L'inscription de la crique",
+    description: "Une ancre porte une phrase sur un gardien et un choix, sans signature.",
+    observation: "Sous la rouille, l'ancre indique : « Celui qui reste garde la porte. Celui qui revient doit choisir. » Une seconde ligne a été grattée.",
+    interpretation: "L'inscription évoque une règle ou un serment; ni son auteur ni le sens de la ligne effacée ne sont connus.",
+    conclusion: "Elle ne prouve pas qu'Étienne ait accepté un pacte ni qu'il soit resté sur l'île.",
+    nextStep: "Comparer cette phrase au message radio et aux archives avant de décider quoi transmettre.",
+  },
+]
+
+const additionalFlagIds = [
+  "carte_montagne_lue", "piste_veilleur", "piste_cartographe", "secret_preserve", "preuve_crique", "veilleur_vivant",
+  "piste_marie", "preuve_marie", "sanctuaire_visite", "carte_cachee", "piste_lagune", "pacte_compris", "marie_en_route",
+  "porte_refusee", "respect_gardien", "voix_etienne", "choix_marie", "jardin_lu", "piste_radio", "preuve_trois_cercles",
+  "date_disparition", "message_radio", "piste_etoiles", "promesse_respect", "signal_phare", "voix_confirmee", "triangle_veilleurs",
+  "choix_compassion", "ordre_lanternes", "piste_archives", "marie_veille", "veilleur_recent", "registre_veilleurs", "verite_complete",
+  "choix_final_connu", "route_crane", "chapelle_revelee", "piste_chapelle", "constellation_veilleurs", "lettre_observatoire",
+  "serment_chapelle", "choix_protection", "choix_transmission", "choix_revelation", "appel_chapelle", "voix_marie",
+  "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
+]
+
+/** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
+export const terminalNarrativeFlagIds = [
+  "carte_montagne_lue", "message_bouteille_lu", "piste_cartographe", "lettre_marie", "lanterne_allumee",
+  "initiales_dechiffrees", "secret_preserve", "preuve_crique", "pacte_etienne", "veilleur_vivant", "piste_marie", "preuve_marie",
+  "sanctuaire_visite", "piste_lagune", "pacte_compris", "marie_en_route", "respect_gardien", "voix_etienne",
+  "choix_marie", "piste_radio", "preuve_trois_cercles", "date_disparition", "piste_etoiles", "promesse_respect",
+  "signal_phare", "voix_confirmee", "triangle_veilleurs", "choix_compassion", "piste_archives", "marie_veille",
+  "veilleur_recent", "verite_complete", "choix_final_connu", "route_crane", "piste_chapelle", "constellation_veilleurs",
+  "lettre_observatoire", "choix_protection", "choix_revelation", "appel_chapelle", "voix_marie",
+  "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
+] as const
+
+export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

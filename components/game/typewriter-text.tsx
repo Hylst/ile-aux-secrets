@@ -1,0 +1,95 @@
+"use client"
+
+// =============================================
+// Effet machine a ecrire pour les textes narratifs
+// Click / Espace / Enter pour passer l'animation
+// =============================================
+
+import { useEffect, useState, useRef } from "react"
+
+interface TypewriterTextProps {
+  text: string
+  speed?: number
+  onComplete?: () => void
+  className?: string
+}
+
+export function TypewriterText({
+  text,
+  speed = 30,
+  onComplete,
+  className = "",
+}: TypewriterTextProps) {
+  const [displayedText, setDisplayedText] = useState("")
+  const [isComplete, setIsComplete] = useState(false)
+  const indexRef = useRef(0)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+  useEffect(() => {
+    setDisplayedText("")
+    setIsComplete(false)
+    indexRef.current = 0
+
+    const typeChar = () => {
+      if (indexRef.current < text.length) {
+        setDisplayedText(text.slice(0, indexRef.current + 1))
+        indexRef.current++
+        timeoutRef.current = setTimeout(typeChar, speed)
+      } else {
+        setIsComplete(true)
+        onComplete?.()
+      }
+    }
+
+    if (prefersReducedMotion) {
+      setDisplayedText(text)
+      setIsComplete(true)
+      onComplete?.()
+      return
+    }
+
+    timeoutRef.current = setTimeout(typeChar, speed)
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [text, speed, onComplete])
+
+  const skip = () => {
+    if (!isComplete) {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+      setDisplayedText(text)
+      setIsComplete(true)
+      onComplete?.()
+    }
+  }
+
+  return (
+    <div className="relative">
+      <p
+        className={`cursor-pointer ${className}`}
+        onClick={skip}
+        role="button"
+        tabIndex={0}
+        aria-label={isComplete ? undefined : "Cliquer pour passer le texte"}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            skip()
+          }
+        }}
+      >
+        {displayedText}
+        {!isComplete && (
+          <span className="inline-block w-[2px] h-[1em] bg-primary ml-0.5 align-text-bottom animate-typewriter-cursor" />
+        )}
+      </p>
+      {!isComplete && (
+        <span className="pointer-events-none absolute -top-1 right-0 text-[9px] uppercase tracking-wider text-primary/40">
+          Cliquer pour passer
+        </span>
+      )}
+    </div>
+  )
+}

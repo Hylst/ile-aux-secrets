@@ -1,0 +1,323 @@
+{
+  "version": "1.0.0",
+  "artDirection": "Painterly realistic tropical mystery adventure; muted indigo shadows, aged parchment, warm brass light, recurring explorer silhouette.",
+  "format": "webp",
+  "quality": 86,
+  "assets": [
+    {
+      "path": "characters/emile_jeune_portrait.webp",
+      "role": "character-portrait",
+      "alt": "Young Étienne Moreau, the explorer's grandfather",
+      "palette": [
+        "#b27b4c",
+        "#243642",
+        "#e0b66d"
+      ]
+    },
+    {
+      "path": "characters/ermite_portrait.webp",
+      "role": "character-portrait",
+      "alt": "The island hermit with a white beard and weathered face",
+      "palette": [
+        "#74816a",
+        "#b99b72",
+        "#2a3030"
+      ]
+    },
+    {
+      "path": "characters/explorer_turnaround.webp",
+      "role": "character-reference",
+      "alt": "Turnaround sheet of the unnamed explorer in a sand jacket and burgundy scarf",
+      "palette": [
+        "#b58a58",
+        "#432d29",
+        "#d9c29a"
+      ]
+    },
+    {
+      "path": "items/boussole.webp",
+      "role": "unclassified",
+      "alt": "items/boussole"
+    },
+    {
+      "path": "items/carte_montagne.webp",
+      "role": "unclassified",
+      "alt": "items/carte montagne"
+    },
+    {
+      "path": "items/cle_rouillee.webp",
+      "role": "unclassified",
+      "alt": "items/cle rouillee"
+    },
+    {
+      "path": "items/corde.webp",
+      "role": "unclassified",
+      "alt": "items/corde"
+    },
+    {
+      "path": "items/journal_pirate.webp",
+      "role": "unclassified",
+      "alt": "items/journal pirate"
+    },
+    {
+      "path": "items/lanterne.webp",
+      "role": "unclassified",
+      "alt": "items/lanterne"
+    },
+    {
+      "path": "items/medaillon.webp",
+      "role": "unclassified",
+      "alt": "items/medaillon"
+    },
+    {
+      "path": "items/pelle.webp",
+      "role": "unclassified",
+      "alt": "items/pelle"
+    },
+    {
+      "path": "map/carte_principale.webp",
+      "role": "unclassified",
+      "alt": "map/carte principale"
+    },
+    {
+      "path": "onboarding/intro_arrival.webp",
+      "role": "onboarding",
+      "alt": "The explorer arriving on the island beach",
+      "palette": [
+        "#c59c61",
+        "#32615c",
+        "#252b37"
+      ]
+    },
+    {
+      "path": "onboarding/intro_departure.webp",
+      "role": "onboarding",
+      "alt": "A lone ship leaving a misty port",
+      "palette": [
+        "#30445a",
+        "#bd8757",
+        "#172331"
+      ]
+    },
+    {
+      "path": "onboarding/intro_island.webp",
+      "role": "onboarding",
+      "alt": "The skull-shaped island under storm clouds",
+      "palette": [
+        "#364c55",
+        "#c18359",
+        "#171d26"
+      ]
+    },
+    {
+      "path": "onboarding/intro_letter.webp",
+      "role": "onboarding",
+      "alt": "An old letter and map on a family desk",
+      "palette": [
+        "#c9ad7a",
+        "#252b37",
+        "#873e35"
+      ]
+    },
+    {
+      "path": "scenes/ancres_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A hidden cove filled with rusted ship anchors and fresh footprints",
+      "palette": [
+        "#24464b",
+        "#9a6045",
+        "#c7aa78"
+      ]
+    },
+    {
+      "path": "scenes/archive_maritime_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A secret maritime archive carved into volcanic rock under an oil lamp",
+      "palette": [
+        "#202f3b",
+        "#bd8d55",
+        "#5b6956"
+      ]
+    },
+    {
+      "path": "scenes/cabane_cartographe_scene.webp",
+      "role": "narrative-scene",
+      "alt": "An abandoned cartographer cabin filled with nautical charts and candlelight",
+      "palette": [
+        "#263d43",
+        "#c2935d",
+        "#55644f"
+      ]
+    },
+    {
+      "path": "scenes/chapelle_memoires_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A hidden flooded memory chapel with candles and a sealed stone door",
+      "palette": [
+        "#173b42",
+        "#c1955d",
+        "#536b68"
+      ]
+    },
+    {
+      "path": "scenes/clairiere_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/clairiere scene"
+    },
+    {
+      "path": "scenes/cove_lanternes_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A hidden lantern cove with fresh footprints and blue-green tidal water",
+      "palette": [
+        "#1b3540",
+        "#c08a52",
+        "#47716d"
+      ]
+    },
+    {
+      "path": "scenes/ending_departure.webp",
+      "role": "ending",
+      "alt": "The explorer leaving the island with only a journal at dawn",
+      "palette": [
+        "#d59c64",
+        "#495a62",
+        "#263342"
+      ]
+    },
+    {
+      "path": "scenes/epave_interieur.webp",
+      "role": "unclassified",
+      "alt": "scenes/epave interieur"
+    },
+    {
+      "path": "scenes/foret_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/foret scene"
+    },
+    {
+      "path": "scenes/grotte_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/grotte scene"
+    },
+    {
+      "path": "scenes/jardin_lucioles_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/jardin lucioles scene"
+    },
+    {
+      "path": "scenes/lagune_echo_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A moonlit hidden lagoon beneath volcanic arches with a submerged stone door",
+      "palette": [
+        "#172d3b",
+        "#849ca0",
+        "#b88b52"
+      ]
+    },
+    {
+      "path": "scenes/montagne_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/montagne scene"
+    },
+    {
+      "path": "scenes/observatoire_nuit_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A moonlit island observatory with a brass telescope and blue stars",
+      "palette": [
+        "#18263b",
+        "#b98750",
+        "#456a75"
+      ]
+    },
+    {
+      "path": "scenes/observatoire_scene.webp",
+      "role": "narrative-scene",
+      "alt": "An abandoned cliff observatory with a brass star map mechanism",
+      "palette": [
+        "#2d4a43",
+        "#bd8b51",
+        "#202c3b"
+      ]
+    },
+    {
+      "path": "scenes/phare_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A ruined lighthouse glowing above a tropical cliff at blue hour",
+      "palette": [
+        "#1d3443",
+        "#b87f4f",
+        "#536b62"
+      ]
+    },
+    {
+      "path": "scenes/plage_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/plage scene"
+    },
+    {
+      "path": "scenes/sanctuaire_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A hidden tidal sanctuary beneath volcanic arches with a salt-covered altar",
+      "palette": [
+        "#24464b",
+        "#b87f4f",
+        "#202c3b"
+      ]
+    },
+    {
+      "path": "scenes/station_radio_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/station radio scene"
+    },
+    {
+      "path": "scenes/tresor_bonus.webp",
+      "role": "unclassified",
+      "alt": "scenes/tresor bonus"
+    },
+    {
+      "path": "scenes/tresor_detail.webp",
+      "role": "ending-detail",
+      "alt": "A golden medallion and journal above a treasure chamber",
+      "palette": [
+        "#d39a35",
+        "#47362b",
+        "#596d79"
+      ]
+    },
+    {
+      "path": "scenes/tresor_final.webp",
+      "role": "unclassified",
+      "alt": "scenes/tresor final"
+    },
+    {
+      "path": "scenes/village_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/village scene"
+    },
+    {
+      "path": "ui/parchment_panel.webp",
+      "role": "ui-texture",
+      "alt": "Subtle aged parchment texture",
+      "palette": [
+        "#d8c59d",
+        "#8b7350",
+        "#f0e5c9"
+      ]
+    },
+    {
+      "path": "ui/pause_background.webp",
+      "role": "menu-background",
+      "alt": "A lantern and open journal at an island camp at blue hour",
+      "palette": [
+        "#202d3c",
+        "#b98749",
+        "#52604f"
+      ]
+    },
+    {
+      "path": "ui/title_bg.webp",
+      "role": "unclassified",
+      "alt": "ui/title bg"
+    }
+  ]
+}

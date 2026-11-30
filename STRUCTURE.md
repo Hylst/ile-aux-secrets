@@ -1,0 +1,73 @@
+# Structure du projet
+
+## Arborescence
+
+```text
+app/
+  globals.css                 Styles globaux et thème
+  layout.tsx                  Layout racine et métadonnées
+  page.tsx                    Point d’entrée de l’application
+components/game/
+  audio-controls.tsx          Contrôles audio et activation après geste
+  ending-screen.tsx           Résumé, fin et options post-jeu
+  game-app.tsx                Composition des vues du jeu
+  intro-screen.tsx            Profil et introduction
+  inventory-bar.tsx           Inventaire et détails des objets
+  journal-modal.tsx           Journal, personnages, indices liés, événements et objectifs
+  pause-menu.tsx              Pause et réglages
+  scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
+  stone-sequence-puzzle.tsx   Puzzle de séquence
+  title-screen.tsx            Accueil et reprise
+  treasure-map.tsx            Carte, zones, objectifs et indices
+  typewriter-text.tsx         Affichage progressif du texte
+  view-transition.tsx         Transitions entre vues
+  zone-icon.tsx               Marqueurs de zones
+lib/
+  acts/                       Registre des actes/chapitres
+  flags/                      Identifiants et règles des flags
+  game-state/                 Événements, sélecteurs et invariants
+  puzzles/                    Contrats et logique des puzzles
+  scenes/                     Données et contrats de scènes
+  audio-service.ts            Lecture des MP3 locaux et effets
+  content-contracts.ts        Types/contrats éditoriaux
+  content-registry.ts         Registre et validation du contenu
+  game-context.tsx            Provider, reducer et accès UI à l’état
+  game-data.ts                Source de contenu canonique, profils et manifeste audio local
+  game-identifiers.ts         Identifiants historiques et alias
+  game-types.ts               Types partagés
+  narrative-engine.ts         Règles et analyses narratives déterministes
+  portable-data.ts            Enveloppe portable et sérialisation canonique
+  save-repository.ts          Contrat et adaptateur de persistance locale
+  storage-service.ts          Lecture, migration et écriture des sauvegardes
+  game-qa.test.ts             Tests des parcours et propriétés du jeu
+public/
+  assets/images/              Illustrations WebP et manifeste local
+  audio/music/                Boucles d’ambiance MP3
+  audio/sfx/                  Effets sonores MP3
+scripts/
+  ci-verify.mjs               Vérification automatisée agrégée
+  generate-asset-manifest.mjs Génération du manifeste visuel
+  generate-audio-assets.mjs   Génération des fichiers audio MP3
+  generate-content-report.mjs Rapport de contenu
+  validate-content.mjs        Validation du registre narratif
+reports/                      Rapports générés par les outils de contenu/CI
+tools/                        Utilitaires de conversion d’images
+```
+
+## Flux de données
+
+1. `lib/game-data.ts` définit le contenu canonique et les références narratives.
+2. `lib/narrative-engine.ts` et les modules `lib/game-state/` appliquent ou vérifient les règles déterministes.
+3. `lib/game-context.tsx` expose les actions au jeu et orchestre l’état d’interface.
+4. `lib/storage-service.ts` migre l’état joueur versionné et délègue sa persistance au contrat `SaveRepository` (adaptateur `localStorage`).
+5. `lib/portable-data.ts` décrit un export versionné distinct du stockage courant : le manifeste de contenu (version et identifiants stables) reste séparé de l’état joueur; la sérialisation trie les clés sans changer le format local.
+6. Les composants `components/game/` rendent l’état et dispatchent les interactions.
+7. `lib/audio-service.ts` sélectionne les fichiers MP3 statiques sous `public/audio/`.
+
+## Commandes de vérification
+
+- `pnpm ci:verify` : suite intégrée de validation.
+- `pnpm content:validate` et `pnpm content:report` : cohérence et rapport narratifs.
+- `pnpm assets:check` : manifeste des images.
+- `pnpm audio:generate` : régénération des sons locaux.
+- `pnpm build` : validation des assets puis build Next.js.
