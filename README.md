@@ -15,6 +15,26 @@ pnpm build
 Le build statique est écrit dans `out/` (`output: 'export'`, `basePath`
 `/ile-aux-secrets`). Il est servi sur https://games.hylst.fr/ile-aux-secrets/.
 
+## Comportement actuel
+
+- Sauvegarde locale versionnée (schéma 5, migrations 1 à 5, identifiants
+  validés). Une sauvegarde de secours est écrite à chaque passage, restaurée si
+  la principale est illisible, et supprimée avec la partie lors d'une
+  réinitialisation depuis le menu pause.
+- Reprise directe dans la scène en cours après rechargement ; une fin ou une
+  introduction ne sont jamais persistées comme vue courante.
+- L'entrée secrète de la montagne demande une confirmation. Annuler ne consomme
+  plus l'interaction : le joueur peut revenir et retenter la fin.
+- Progression identique sur la carte, dans la scène et dans les annonces
+  accessibles (zones visitées et objets sur le total réel).
+- Sur mobile (moins de 640 px), une rangée de destinations défilante double les
+  marqueurs de carte trop petits pour le doigt. Le menu pause défile dans la
+  hauteur de l'écran.
+- Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
+  (Hylst), assistance IA, graphismes générés par IA.
+- Aucune requête externe au runtime : images, audio et polices de secours
+  restent locaux.
+
 ## Notes de conversion
 
 Le prototype Next.js utilisait des en-têtes `headers()` incompatibles avec

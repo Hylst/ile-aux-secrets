@@ -93,12 +93,12 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
     >
       <div
         ref={panelRef}
-        className="relative m-4 w-full max-w-md overflow-hidden rounded-lg border-2 border-primary/40 bg-accent p-6 shadow-2xl"
+        className="relative m-4 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-lg border-2 border-primary/40 bg-accent p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: "url(/assets/images/ui/pause_background.webp)" }}
+          style={{ backgroundImage: "url(./assets/images/ui/pause_background.webp)" }}
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 bg-accent/60" aria-hidden="true" />
@@ -225,6 +225,9 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
           >
             Écran titre
           </button>
+          <p className="pt-1 text-center text-[10px] leading-relaxed text-primary/35">
+            Geoffroy Streit (Hylst) et assistance IA. Graphismes générés par IA.
+          </p>
         </div>
         </div>
       </div>

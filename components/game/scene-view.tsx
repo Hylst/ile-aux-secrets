@@ -253,12 +253,19 @@ export function SceneView() {
       return
     }
 
-    dispatch({ type: "INTERACT_HOTSPOT", payload: hotspot.id })
-
     const action = hotspot.required_item
       ? hotspot.on_use
       : hotspot.on_first_click ?? hotspot.on_click
     if (!action) return
+
+    // Une fin confirmée ne consomme l'interaction qu'une fois validée :
+    // annuler la confirmation ne doit pas condamner le hotspot.
+    if (action.type === "ending" && action.confirm) {
+      setPendingEndingAction(action)
+      return
+    }
+
+    dispatch({ type: "INTERACT_HOTSPOT", payload: hotspot.id })
 
     dispatch({
       type: "APPLY_HOTSPOT_ACTION",
@@ -300,10 +307,6 @@ export function SceneView() {
         break
 
       case "ending":
-        if (action.confirm) {
-          setPendingEndingAction(action)
-          return
-        }
         if (action.text) dispatch({ type: "SHOW_DIALOG", payload: action.text })
         endingTimerRef.current = setTimeout(() => {
           if (action.target) dispatch({ type: "NAVIGATE_TO_ENDING", payload: action.target })

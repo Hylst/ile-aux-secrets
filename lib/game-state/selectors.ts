@@ -11,11 +11,14 @@ export const selectIsZoneDiscovered = (state: GameState, zoneId: string) => stat
 export const selectIsHotspotInteracted = (state: GameState, hotspotId: string) => state.interactedHotspots.includes(hotspotId)
 export const selectZoneVisitCount = (state: GameState, zoneId: string) => state.visitCount[zoneId] ?? 0
 
-/** Progression agrégée utilisée par le HUD et les annonces accessibles. */
+const progressZoneIds = new Set(gameMap.zones.filter((zone) => (zone.coords.width ?? 0) > 0).map((zone) => zone.id))
+const progressTotal = progressZoneIds.size + gameMap.items.length
+
+/** Progression agrégée utilisée par le HUD, la carte et les annonces accessibles. */
 export function selectProgress(state: GameState) {
-  const total = 10
-  const value = Math.min(total, state.discoveredZones.length + state.cluesFound.length)
-  return { value, total, percent: Math.round((value / total) * 100) }
+  const discovered = state.discoveredZones.filter((zoneId) => progressZoneIds.has(zoneId)).length
+  const value = Math.min(progressTotal, discovered + state.inventory.length)
+  return { value, total: progressTotal, percent: Math.round((value / progressTotal) * 100) }
 }
 
 /** État de reprise exposé sans dépendre de la présentation de l'écran titre. */

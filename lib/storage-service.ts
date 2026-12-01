@@ -277,6 +277,7 @@ export function resetGameState(repository = getBrowserSaveRepository()): void {
   if (!repository) return
   try {
     repository.removePrimary()
+    repository.removeBackup?.()
   } catch (e) {
     console.warn("Erreur de réinitialisation:", e)
   }

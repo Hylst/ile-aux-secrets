@@ -22,9 +22,8 @@ export function TreasureMap() {
   const [hintZoneId, setHintZoneId] = useState<string | null>(null)
 
   const mapZones = gameMap.zones.filter((z) => z.coords.width && z.coords.width > 0)
-  const totalProgress = Math.round(
-    ((state.discoveredZones.length + state.inventory.length) / (mapZones.length + gameMap.items.length)) * 100
-  )
+  const progress = selectProgress(state)
+  const totalProgress = progress.percent
 
   const chapterObjectives: Record<string, { label: string; detail: string }> = {
     arrivee: {
@@ -49,7 +48,6 @@ export function TreasureMap() {
     },
   }
   const activeObjective = chapterObjectives[state.chapterId] ?? chapterObjectives.arrivee
-  const progress = selectProgress(state)
   const evidenceFlags = narrativeFlags.filter((flag) => state.flags.includes(flag.id))
 
   const getZoneHint = (zoneId: string) => {
@@ -161,7 +159,7 @@ export function TreasureMap() {
           <p className="truncate text-[11px] text-accent-foreground/55">{activeObjective.detail}</p>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-3">
-          <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="flex items-center gap-2">
+          <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="hidden items-center gap-2 sm:flex">
             <div className="h-1.5 w-12 overflow-hidden rounded-full bg-primary/15" aria-hidden="true">
               <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress.percent}%` }} />
             </div>
@@ -179,6 +177,34 @@ export function TreasureMap() {
           )}
         </div>
       </section>
+
+      {/* Zone chips for small screens: the map markers are too small for fingers */}
+      <nav
+        className="relative z-10 flex gap-2 overflow-x-auto border-b border-primary/10 bg-accent/90 px-3 py-2 sm:hidden"
+        aria-label="Destinations"
+      >
+        {mapZones.map((zone) => {
+          const unlocked = isZoneUnlocked(zone.id)
+          const discovered = isZoneDiscovered(zone.id)
+          return (
+            <button
+              key={zone.id}
+              type="button"
+              onClick={() => handleZoneClick(zone.id)}
+              aria-label={`${zone.name}${unlocked ? "" : " (verrouillé)"}${discovered ? " (visité)" : ""}`}
+              className={`min-h-11 shrink-0 rounded-full border px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                unlocked
+                  ? discovered
+                    ? "border-primary/60 bg-primary/20 text-primary"
+                    : "border-primary/40 bg-primary/10 text-primary/85"
+                  : "border-accent-foreground/15 text-accent-foreground/40"
+              }`}
+            >
+              {zone.name}
+            </button>
+          )
+        })}
+      </nav>
 
       {/* Help panel */}
       {showHelp && (
@@ -356,7 +382,7 @@ export function TreasureMap() {
         })}
 
         {/* Legend */}
-        <div className="absolute bottom-2 right-2 z-20 flex flex-col gap-1 rounded-md border border-primary/20 bg-accent/80 px-3 py-2 text-[10px] backdrop-blur-sm" aria-label="Légende">
+        <div className="absolute bottom-2 right-2 z-20 hidden flex-col gap-1 rounded-md border border-primary/20 bg-accent/80 px-3 py-2 text-[10px] backdrop-blur-sm sm:flex" aria-label="Légende">
           <div className="flex items-center gap-1.5">
             <div className="h-2 w-2 rounded-full border-2 border-primary bg-primary/30" aria-hidden="true" />
             <span className="text-accent-foreground/50">Accessible</span>

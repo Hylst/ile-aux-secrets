@@ -9,6 +9,7 @@ export interface SaveRepository {
   writePrimary(serialized: string): void
   writeBackup(serialized: string): void
   removePrimary(): void
+  removeBackup?(): void
 }
 
 export function createLocalStorageSaveRepository(
@@ -20,6 +21,7 @@ export function createLocalStorageSaveRepository(
     writePrimary: (serialized) => getStorage().setItem(STORAGE_KEY, serialized),
     writeBackup: (serialized) => getStorage().setItem(BACKUP_STORAGE_KEY, serialized),
     removePrimary: () => getStorage().removeItem(STORAGE_KEY),
+    removeBackup: () => getStorage().removeItem(BACKUP_STORAGE_KEY),
   }
 }
 

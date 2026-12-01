@@ -67,11 +67,11 @@ export function TitleScreen() {
     `transition-all duration-700 ${phase >= n ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`
 
   return (
-    <div className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 flex flex-col items-center justify-center overflow-y-auto">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
-        style={{ backgroundImage: "url(/assets/images/ui/title_bg.webp)" }}
+        style={{ backgroundImage: "url(./assets/images/ui/title_bg.webp)" }}
       />
       <div className="absolute inset-0 bg-accent/80" />
       <div className="vignette absolute inset-0" />
@@ -154,10 +154,15 @@ export function TitleScreen() {
           )}
         </div>
 
-        {/* Version */}
-        <p className="mt-4 text-[10px] tracking-widest text-accent-foreground/25 uppercase">
-          v{gameConfig.version}
-        </p>
+        {/* Version et crédits */}
+        <div className="mt-4 flex flex-col items-center gap-1">
+          <p className="text-[10px] tracking-widest text-accent-foreground/25 uppercase">
+            v{gameConfig.version}
+          </p>
+          <p className="max-w-xs text-[10px] leading-relaxed text-accent-foreground/40">
+            Un jeu de Geoffroy Streit (Hylst), avec l&apos;assistance IA. Graphismes générés par IA.
+          </p>
+        </div>
       </div>
 
       {/* Dialog de confirmation */}
