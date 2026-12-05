@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =============================================
-   Theme: Pirate Treasure Map — "L'Île aux Secrets"
+   Theme: Pirate Treasure Map, "L'Île aux Secrets"
    Colors: Aged gold, deep navy, warm brown, parchment
    ============================================= */
 
@@ -174,7 +174,7 @@
   100% { background-position: 200% 0; }
 }
 
-/* Particle drift — poussières flottantes */
+/* Particle drift : poussières flottantes */
 @keyframes particle-drift {
   0%   { opacity: 0;   transform: translateY(0)   translateX(0); }
   20%  { opacity: 0.6; }
@@ -182,19 +182,19 @@
   100% { opacity: 0;   transform: translateY(-80px) translateX(var(--drift-x, 12px)); }
 }
 
-/* Ink reveal — texte qui s'étend */
+/* Ink reveal : texte qui s'étend */
 @keyframes ink-reveal {
   from { clip-path: inset(0 100% 0 0); }
   to   { clip-path: inset(0 0% 0 0); }
 }
 
-/* Scene enter — fondu + légère montée */
+/* Scene enter : fondu + légère montée */
 @keyframes scene-enter {
   from { opacity: 0; transform: scale(1.02); }
   to   { opacity: 1; transform: scale(1); }
 }
 
-/* Wiggle — éléments interactifs non explorés */
+/* Wiggle : éléments interactifs non explorés */
 @keyframes wiggle {
   0%, 100% { transform: rotate(0deg); }
   20%       { transform: rotate(-4deg); }
@@ -203,20 +203,20 @@
   80%       { transform: rotate(2deg); }
 }
 
-/* Item collect — l'objet monte vers l'inventaire */
+/* Item collect : l'objet monte vers l'inventaire */
 @keyframes item-collect {
   0%   { opacity: 1; transform: translateY(0) scale(1); }
   70%  { opacity: 0.8; transform: translateY(-60px) scale(0.8); }
   100% { opacity: 0; transform: translateY(-100px) scale(0.5); }
 }
 
-/* Map unlock — cercle qui s'étend */
+/* Map unlock : cercle qui s'étend */
 @keyframes map-unlock {
   0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
   100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
 }
 
-/* Fog pulse — brouillard sur zones cachées */
+/* Fog pulse : brouillard sur zones cachées */
 @keyframes fog-pulse {
   0%, 100% { opacity: 0.55; }
   50%       { opacity: 0.38; }
@@ -228,13 +228,15 @@
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* Bounce subtle — indicateur scroll */
+/* Bounce subtle : indicateur scroll */
 @keyframes bounce-subtle {
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(4px); }
 }
 
-/* Stable scene regions keep narrative updates from resizing the artwork. */
+/* Stable scene regions keep narrative updates from resizing the artwork.
+   The visual stays cinematic without pushing the choices under the fixed
+   inventory bar; the copy keeps a floor but grows with the text. */
 .scene-visual {
   flex: 0 0 auto;
   height: clamp(10rem, 32svh, 22rem);
@@ -242,18 +244,24 @@
 
 .scene-narrative-copy {
   flex: 0 0 auto;
-  height: clamp(5rem, 18svh, 9rem);
+  min-height: clamp(4.5rem, 10svh, 6rem);
 }
 
 @media (min-width: 768px) {
   .scene-visual {
-    height: clamp(18rem, 56svh, 36rem);
+    height: clamp(16rem, 40svh, 28rem);
+  }
+}
+
+@media (max-height: 650px) {
+  .scene-visual {
+    height: clamp(8.5rem, 27svh, 12rem);
   }
 }
 
 @media (max-height: 420px) {
   .scene-visual {
-    height: clamp(6rem, 38svh, 10rem);
+    height: clamp(6rem, 30svh, 10rem);
   }
 }
 

@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Écran de fin — résumé stats, badge, replay
+// Écran de fin : résumé stats, badge, replay
 // =============================================
 
 import { useState, useEffect } from "react"
@@ -27,8 +27,13 @@ export function EndingScreen() {
   useEffect(() => {
     if (!ending) return
     if (state.endingId !== "depart_sans_tresor") audioService.playVictory()
+    // Le thème de la chapelle sert de conclusion calme, puis s'efface en quittant.
+    audioService.playMusic("ambiance_chapelle")
     const t = setTimeout(() => setPhase(1), 400)
-    return () => clearTimeout(t)
+    return () => {
+      clearTimeout(t)
+      audioService.stopMusic()
+    }
   }, [ending, state.endingId])
 
   const handleButtonsShow = () => {
@@ -100,7 +105,7 @@ export function EndingScreen() {
 
       {/* Text and stats panel */}
       <div className="flex-1 overflow-y-auto game-scroll border-t border-primary/20 bg-accent/97 backdrop-blur-sm">
-        <div className="px-5 py-5">
+        <div className="mx-auto w-full max-w-3xl px-5 py-5">
           <TypewriterText
             text={endingText}
             speed={18}
@@ -110,14 +115,14 @@ export function EndingScreen() {
         </div>
 
   {showButtons && (
-  <div className="mx-5 mb-4 rounded-lg border border-primary/15 bg-primary/5 p-4 animate-fade-in">
+  <div className="mx-auto mb-4 w-[calc(100%-2.5rem)] max-w-3xl rounded-lg border border-primary/15 bg-primary/5 p-4 animate-fade-in">
     <p className="text-[10px] font-bold uppercase tracking-widest text-primary/55">Pourquoi cette fin</p>
     <p className="mt-2 text-xs leading-relaxed text-accent-foreground/65">{endingRationale}</p>
   </div>
   )}
 
   {showButtons && state.endingHistory.length > 0 && (
-  <div className="mx-5 mb-4 rounded-lg border border-primary/15 bg-primary/5 p-4 animate-fade-in">
+  <div className="mx-auto mb-4 w-[calc(100%-2.5rem)] max-w-3xl rounded-lg border border-primary/15 bg-primary/5 p-4 animate-fade-in">
     <p className="text-[10px] font-bold uppercase tracking-widest text-primary/55">Fins découvertes</p>
     <div className="mt-2 flex flex-wrap gap-2">
       {state.endingHistory.map((endingId) => (
@@ -129,11 +134,11 @@ export function EndingScreen() {
 
   {/* Stats summary */}
   {showButtons && (
-          <div className="px-5 pb-2 animate-fade-in">
+          <div className="mx-auto w-full max-w-3xl px-5 pb-2 animate-fade-in">
             <div className="ornament-divider mb-4">
               <span className="text-[10px] tracking-widest text-primary/30 uppercase">Résumé</span>
             </div>
-            <div className="grid grid-cols-3 gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:grid-cols-3">
               <StatBlock label="Zones" value={`${visitedCount}/${mapZones.length}`} />
               <StatBlock label="Objets" value={`${state.inventory.length}/${gameMap.items.length}`} />
               <StatBlock label="Durée" value={playtimeLabel} />
@@ -150,7 +155,7 @@ export function EndingScreen() {
         )}
 
         {showButtons && (
-          <section className="mx-5 mt-4 rounded-xl border border-primary/15 bg-primary/[0.04] p-4 animate-fade-in" aria-labelledby="postgame-title">
+          <section className="mx-auto mt-4 w-[calc(100%-2.5rem)] max-w-3xl rounded-xl border border-primary/15 bg-primary/[0.04] p-4 animate-fade-in" aria-labelledby="postgame-title">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-primary/40">Post-jeu</p>
@@ -171,13 +176,15 @@ export function EndingScreen() {
             </p>
           </section>
         )}
+      </div>
 
-        {/* Action buttons */}
-        {showButtons && (
-          <div className="px-5 pb-[env(safe-area-inset-bottom)] py-5 flex flex-col gap-2.5 animate-slide-up">
+      {/* Sticky exit: the ending text can be long, the way out stays visible */}
+      {showButtons && (
+        <div className="shrink-0 border-t border-primary/20 bg-accent/97 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 sm:flex-row-reverse">
             <button
               onClick={() => { audioService.playClick(); dispatch({ type: "NAVIGATE_TO_MAP" }) }}
-              className="w-full rounded-lg border border-primary/40 bg-primary/10 px-6 py-3 font-serif text-sm tracking-wider text-primary transition-all duration-200 hover:border-primary hover:bg-primary/20 hover:shadow-[0_0_16px_rgba(180,140,60,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="min-h-12 w-full rounded-lg border border-primary/40 bg-primary/10 px-6 py-3 font-serif text-sm tracking-wider text-primary transition-all duration-200 hover:border-primary hover:bg-primary/20 hover:shadow-[0_0_16px_rgba(180,140,60,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-1"
             >
               Retour à la carte
             </button>
@@ -187,13 +194,13 @@ export function EndingScreen() {
                 dispatch({ type: "RESET_GAME" })
                 setTimeout(() => dispatch({ type: "NAVIGATE_TO_INTRO" }), 50)
               }}
-              className="w-full rounded-lg border border-primary/20 px-6 py-2 text-xs tracking-widest text-primary/45 transition-all duration-200 hover:border-primary/40 hover:text-primary/70 uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="min-h-11 w-full rounded-lg border border-primary/20 px-6 py-2 text-xs tracking-widest text-primary/45 transition-all duration-200 hover:border-primary/40 hover:text-primary/70 uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-1"
             >
               Rejouer depuis le début
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }

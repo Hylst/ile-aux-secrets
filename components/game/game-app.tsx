@@ -53,13 +53,13 @@ export function GameApp() {
         return
       }
 
-      // M — musique
+      // M : musique
       if (e.key === "m" || e.key === "M") {
         dispatch({ type: "TOGGLE_MUSIC" })
         return
       }
 
-      // J — journal (hors écran titre et intro)
+      // J : journal (hors écran titre et intro)
       if (
         (e.key === "j" || e.key === "J") &&
         state.view !== "title" &&
@@ -70,7 +70,7 @@ export function GameApp() {
         return
       }
 
-      // Échap — menu pause
+      // Échap : menu pause
       if (
         e.key === "Escape" &&
         state.view !== "title" &&
@@ -146,13 +146,6 @@ export function GameApp() {
         {state.view === "scene" && <SceneView />}
         {state.view === "ending" && <EndingScreen />}
       </ViewTransition>
-
-      {state.notificationText && (
-        <div className="fixed bottom-20 left-1/2 z-40 flex max-w-[min(90vw,32rem)] -translate-x-1/2 items-start gap-3 rounded-lg border border-primary/35 bg-accent/95 px-4 py-3 shadow-xl backdrop-blur-md" role="status" aria-live="polite">
-          <p className="text-xs leading-relaxed text-accent-foreground/80">{state.notificationText}</p>
-          <button onClick={() => dispatch({ type: "HIDE_NOTIFICATION" })} className="shrink-0 rounded px-1 text-primary/55 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Fermer la notification">×</button>
-        </div>
-      )}
 
       {/* Barre d'inventaire */}
       {showHud && <InventoryBar />}

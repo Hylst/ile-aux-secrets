@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Scène de jeu — image, texte, hotspots, choix
+// Scène de jeu : image, texte, hotspots, choix
 // Multi-paragraphes, stagger hotspots, audio, journal
 // =============================================
 
@@ -237,7 +237,7 @@ export function SceneView() {
         epave: "Vous avez déjà exploré l'extérieur de l'épave. Il faudra rentrer pour en savoir plus.",
         coffre_sable: "Le coffre est vide, vous avez déjà pris ce qu'il contenait.",
         bouteille: "La bouteille est brisée. Le message est toujours gravé dans votre mémoire.",
-        caisse: "La caisse est ouverte et vide — la clé est dans votre poche.",
+        caisse: "La caisse est ouverte et vide, la clé est dans votre poche.",
         journal_bord: "Ces pages détrempées n'ont plus rien à vous livrer.",
         arbre_creux: "Le compartiment de l'arbre est vide depuis que vous avez pris le médaillon.",
         arbre_grave: "Les initiales sont là, silencieuses. Vous ne les oublierez pas.",
@@ -393,10 +393,13 @@ export function SceneView() {
                     : "animate-glow-pulse border border-primary/40 bg-primary/15 hover:border-primary/60 hover:bg-primary/25"
                 }`}
                 style={{
-                  left: `${hotspot.coords.x}%`,
-                  top: `${hotspot.coords.y}%`,
+                  left: `${hotspot.coords.x + (hotspot.coords.width ?? 0) / 2}%`,
+                  top: `${hotspot.coords.y + (hotspot.coords.height ?? 0) / 2}%`,
                   width: `${hotspot.coords.width}%`,
                   height: `${hotspot.coords.height}%`,
+                  minWidth: 44,
+                  minHeight: 44,
+                  transform: "translate(-50%, -50%)",
                   animationDelay: `${idx * 150}ms`,
                 }}
                 aria-label={`${hotspot.name}${interacted ? " (exploré)" : ""}${needsItem ? " (objet requis)" : ""}`}
@@ -443,7 +446,7 @@ export function SceneView() {
 
         {/* Item notification */}
         {newItemNotif && (
-          <div className="absolute top-4 left-1/2 z-30 animate-scale-pop rounded-lg border-2 border-primary/65 bg-accent/95 px-5 py-3 backdrop-blur-sm shadow-[0_0_24px_rgba(180,140,60,0.35)]">
+          <div className="pointer-events-none absolute top-4 left-1/2 z-30 animate-scale-pop rounded-lg border-2 border-primary/65 bg-accent/95 px-5 py-3 backdrop-blur-sm shadow-[0_0_24px_rgba(180,140,60,0.35)]">
             <div className="flex items-center gap-2.5">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0" aria-hidden="true">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -455,13 +458,16 @@ export function SceneView() {
             </div>
           </div>
         )}
+      </div>
 
-        {/* Header bar */}
-        <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-end px-4 py-3">
-          <div className="flex items-center gap-2">
+      {/* Narrative panel */}
+      <div className="relative z-20 border-t border-primary/20 bg-accent/95 backdrop-blur-sm">
+        {/* Scene toolbar: stays reachable while the narrative scrolls */}
+        <div className="sticky top-0 z-30 border-b border-primary/10 bg-accent/95 py-1.5 backdrop-blur-sm">
+          <div className="mx-auto flex min-h-11 w-full max-w-3xl items-center justify-end gap-2 px-4">
             <button
               onClick={() => { audioService.playClick(); dispatch({ type: "NAVIGATE_TO_MAP" }) }}
-              className="flex items-center gap-1.5 rounded-md border border-primary/25 bg-accent/60 px-3 py-1.5 text-xs tracking-wider text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary uppercase"
+              className="flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 bg-accent/60 px-3 text-xs tracking-wider text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary uppercase"
               aria-label="Revenir à la carte"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -471,7 +477,7 @@ export function SceneView() {
             </button>
             <button
               onClick={() => { audioService.playClick(); dispatch({ type: "TOGGLE_JOURNAL" }) }}
-              className="flex items-center gap-1.5 rounded-md border border-primary/25 bg-accent/60 px-3 py-1.5 text-xs tracking-wider text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary uppercase"
+              className="flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 bg-accent/60 px-3 text-xs tracking-wider text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary uppercase"
               aria-label="Journal de bord"
               title="Journal (J)"
             >
@@ -484,19 +490,31 @@ export function SceneView() {
             <AudioControls variant="pill" />
           </div>
         </div>
-      </div>
 
-      {/* Narrative panel */}
-      <div className="relative z-20 border-t border-primary/20 bg-accent/95 backdrop-blur-sm">
+        {state.notificationText && (
+          <div className="border-b border-primary/10 bg-primary/10">
+            <div className="mx-auto flex w-full max-w-3xl items-start gap-3 px-4 py-1.5" role="status" aria-live="polite">
+              <p className="min-w-0 flex-1 text-xs leading-relaxed text-accent-foreground/80">{state.notificationText}</p>
+              <button
+                onClick={() => dispatch({ type: "HIDE_NOTIFICATION" })}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-primary/55 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="Fermer la notification"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Zone header */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-primary/10 px-4 py-2.5">
           <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-primary/45">{chapterLabels[state.chapterId]}</span>
           <span className="text-primary/20" aria-hidden="true">/</span>
           <h2 className="font-serif text-sm font-bold tracking-wider text-primary">{zone.name}</h2>
           {zone.description && (
-            <span className="hidden text-xs text-primary/40 sm:inline">— {zone.description}</span>
+            <span className="hidden text-xs text-primary/40 sm:inline">· {zone.description}</span>
           )}
-          {activeHotspots > 0 && <span className="ml-auto text-[10px] text-primary/45">{activeHotspots} piste{activeHotspots > 1 ? "s" : ""} à observer</span>}
+          {activeHotspots > 0 && <span className="ml-auto hidden text-[10px] text-primary/45 sm:inline">{activeHotspots} piste{activeHotspots > 1 ? "s" : ""} à observer</span>}
         </div>
         <div className="flex items-center gap-3 border-b border-primary/10 px-4 py-1.5" aria-label="Objectif du chapitre">
           <span className="min-w-0 flex-1 truncate text-[10px] text-accent-foreground/55">{chapterObjective.title}</span>
@@ -508,8 +526,8 @@ export function SceneView() {
           </div>
         </div>
 
-        {/* Narrative text — multi-paragraphe via typewriter */}
-        <div className="scene-narrative-copy shrink-0 overflow-y-auto game-scroll px-4 py-3">
+        {/* Narrative text : multi-paragraphe via typewriter */}
+        <div className="scene-narrative-copy mx-auto w-full max-w-3xl shrink-0 overflow-y-auto game-scroll px-4 py-3">
           <TypewriterText
             key={`${zone.id}-${choicesKey}`}
             text={sceneNarrativeText}
@@ -519,22 +537,13 @@ export function SceneView() {
           />
         </div>
 
-        {scene.detailText && (
-          <details className="mx-4 mb-3 rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-xs text-accent-foreground/65">
-            <summary className="cursor-pointer font-serif tracking-wide text-primary/70 outline-none marker:text-primary/45 focus-visible:ring-2 focus-visible:ring-primary">
-              Prendre le temps d&apos;observer
-            </summary>
-            <p className="mt-2 border-l border-primary/25 pl-3 leading-relaxed text-pretty">{scene.detailText}</p>
-          </details>
-        )}
-
         {zone.id === "grotte" && showChoices && <StoneSequencePuzzle />}
 
         {/* Choices */}
         {showChoices && scene.choices.length > 0 && (
           <div
             key={choicesKey}
-            className="flex flex-col gap-1.5 border-t border-primary/10 px-4 py-3 pb-[env(safe-area-inset-bottom)]"
+            className="mx-auto flex w-full max-w-3xl flex-col gap-1.5 border-t border-primary/10 px-4 py-3 pb-[env(safe-area-inset-bottom)]"
           >
             {scene.choices.map((choice, index) => {
               const needsItem = choice.requires_item && !hasItem(choice.requires_item)
@@ -552,7 +561,7 @@ export function SceneView() {
                 <button
                   key={choice.id ?? `${choice.action}-${choice.target ?? "map"}-${index}`}
                   onClick={() => handleChoiceClick(choice)}
-                  className={`animate-choice-${Math.min(index, 4)} rounded-md border px-3 py-2.5 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`animate-choice-${Math.min(index, 4)} min-h-11 rounded-md border px-3 py-2.5 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isUnavailable
                       ? "border-accent-foreground/15 text-accent-foreground/45 cursor-not-allowed"
                       : "border-primary/30 text-primary/80 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-[0.98]"
@@ -570,6 +579,15 @@ export function SceneView() {
             })}
           </div>
         )}
+
+        {scene.detailText && (
+          <details className="mx-auto mb-3 mt-1 w-[calc(100%-2rem)] max-w-3xl rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-xs text-accent-foreground/65">
+            <summary className="flex min-h-11 cursor-pointer items-center font-serif tracking-wide text-primary/70 outline-none marker:text-primary/45 focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">
+              Prendre le temps d&apos;observer
+            </summary>
+            <p className="mt-2 border-l border-primary/25 pl-3 leading-relaxed text-pretty">{scene.detailText}</p>
+          </details>
+        )}
       </div>
 
       {pendingEndingAction && portalRoot && createPortal(
@@ -579,8 +597,8 @@ export function SceneView() {
             <h3 id="ending-confirm-title" className="mt-2 font-serif text-lg font-bold text-primary">Confirmer cette décision ?</h3>
             <p id="ending-confirm-description" className="mt-3 text-sm leading-relaxed text-accent-foreground/75">Cette décision déclenchera la fin de cette traversée. Vous pourrez rejouer ensuite, mais ce choix ne pourra pas être annulé dans cette partie.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <button onClick={() => setPendingEndingAction(null)} className="rounded-md border border-primary/20 px-4 py-2.5 text-xs tracking-widest text-primary/60 uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Revenir</button>
-              <button onClick={confirmPendingEnding} className="rounded-md border border-primary/50 bg-primary/15 px-4 py-2.5 text-xs font-bold tracking-widest text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Confirmer</button>
+              <button onClick={() => setPendingEndingAction(null)} className="min-h-11 rounded-md border border-primary/20 px-4 py-2.5 text-xs tracking-widest text-primary/60 uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Revenir</button>
+              <button onClick={confirmPendingEnding} className="min-h-11 rounded-md border border-primary/50 bg-primary/15 px-4 py-2.5 text-xs font-bold tracking-widest text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Confirmer</button>
             </div>
           </div>
         </div>,
@@ -613,11 +631,11 @@ export function SceneView() {
               {state.dialogText}
             </p>
             {state.dialogText.length > 260 && state.journalEntries.some((entry) => entry.text === state.dialogText) && (
-              <p className="mt-3 text-[10px] uppercase tracking-widest text-primary/45">Détail long — consultez le journal pour le retrouver</p>
+              <p className="mt-3 text-[10px] uppercase tracking-widest text-primary/45">Détail long, à consulter dans le journal pour le retrouver</p>
             )}
             <button
               onClick={() => { audioService.playClick(); dispatch({ type: "HIDE_DIALOG" }) }}
-              className="mt-5 w-full rounded-md border border-primary/30 px-4 py-2 text-xs tracking-widest text-primary/65 transition-all duration-200 hover:border-primary hover:text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="mt-5 min-h-11 w-full rounded-md border border-primary/30 px-4 py-2 text-xs tracking-widest text-primary/65 transition-all duration-200 hover:border-primary hover:text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Continuer
             </button>

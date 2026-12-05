@@ -1,4 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 import { gameMap, chapterObjectives, calculateChapter, type Choice } from "./game-data"
 import { contentRegistry, validateContentRegistry } from "./content-registry"
 import { checkChoice, journalEventId, validateNarrativeGraph, validateNarrativeTransitions } from "./narrative-engine"
@@ -211,7 +214,7 @@ describe("registre et transitions narratives", () => {
   })
 })
 
-describe("reducer et parcours Actes I–III", () => {
+describe("reducer et parcours Actes I à III", () => {
   it("rend la motivation choisie immédiatement visible", () => {
     const next = gameReducer(state(), {
       type: "SET_PLAYER_PROFILE",
@@ -684,3 +687,36 @@ describe("migrations et sauvegarde corrompue", () => {
 
 // Le parcours responsive/accessibilité est couvert par la vérification navigateur :
 // les contrôles doivent rester accessibles au clavier aux largeurs mobile et desktop.
+describe("assets locaux et style éditorial", () => {
+  const root = new URL("..", import.meta.url)
+
+  it("fournit la narration des quatre slides, variantes de motivation comprises", () => {
+    const voiceDir = new URL("../public/audio/voice/", import.meta.url)
+    const files = [
+      "intro-1-verite.mp3",
+      "intro-1-heritage.mp3",
+      "intro-1-aventure.mp3",
+      "intro-2.mp3",
+      "intro-3.mp3",
+      "intro-4.mp3",
+    ]
+    for (const file of files) {
+      const path = new URL(file, voiceDir)
+      expect(existsSync(path), file).toBe(true)
+      expect(statSync(path).size, file).toBeGreaterThan(50_000)
+    }
+  })
+
+  it("n'utilise ni tiret cadratin ni tiret demi-cadratin dans le contenu joueur", () => {
+    const content = JSON.stringify(gameMap)
+    expect(content).not.toMatch(/[\u2014\u2013]/)
+  })
+
+  it("garde le même style dans les composants de l'interface", () => {
+    const dir = fileURLToPath(new URL("../components/game/", import.meta.url))
+    for (const file of readdirSync(dir).filter((name) => name.endsWith(".tsx"))) {
+      const text = readFileSync(join(dir, file), "utf8")
+      expect(text, file).not.toMatch(/[\u2014\u2013]/)
+    }
+  })
+})

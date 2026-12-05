@@ -105,7 +105,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
         <div className="relative z-10">
         <button
           onClick={() => act(onClose)}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-md text-primary/60 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-md text-primary/60 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Fermer le menu"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
@@ -120,7 +120,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
         </p>
 
         {/* Progression */}
-        <section className="mt-4 rounded-md border border-primary/20 bg-background/60 p-4">
+        <section className="mt-4 rounded-md border border-primary/20 bg-black/20 p-4">
           <h3 className="font-serif text-[10px] font-bold uppercase tracking-[0.15em] text-primary/70">
             Progression
           </h3>
@@ -147,7 +147,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
         </section>
 
         {/* Réglages audio */}
-        <section className="mt-3 flex items-center justify-between rounded-md border border-primary/20 bg-background/60 p-3">
+        <section className="mt-3 flex items-center justify-between rounded-md border border-primary/20 bg-black/20 p-3">
           <div>
             <h3 className="font-serif text-[10px] font-bold uppercase tracking-[0.15em] text-primary/70">Ambiance</h3>
             <p className="mt-1 text-xs text-primary/55">Musique et effets sonores</p>
@@ -156,7 +156,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
         </section>
 
         {/* Raccourcis */}
-        <section className="mt-3 rounded-md border border-primary/20 bg-background/60 p-4">
+        <section className="mt-3 rounded-md border border-primary/20 bg-black/20 p-4">
           <h3 className="font-serif text-[10px] font-bold uppercase tracking-[0.15em] text-primary/70">
             Raccourcis clavier
           </h3>
@@ -171,7 +171,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
         <div className="mt-4 flex flex-col gap-2">
           <button
             onClick={() => act(onClose)}
-            className="w-full rounded-md border border-primary/40 bg-primary/10 py-2.5 font-serif text-sm font-bold tracking-wide text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-11 w-full rounded-md border border-primary/40 bg-primary/10 py-2.5 font-serif text-sm font-bold tracking-wide text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Reprendre l&apos;aventure
           </button>
@@ -183,7 +183,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
                 dispatch({ type: "TOGGLE_JOURNAL" })
               })
             }
-            className="w-full rounded-md border border-primary/30 bg-transparent py-2 text-sm text-primary/80 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-11 w-full rounded-md border border-primary/30 bg-transparent py-2 text-sm text-primary/80 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Consulter le journal
           </button>
@@ -196,7 +196,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
                   dispatch({ type: "NAVIGATE_TO_MAP" })
                 })
               }
-              className="w-full rounded-md border border-primary/30 bg-transparent py-2 text-sm text-primary/80 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="min-h-11 w-full rounded-md border border-primary/30 bg-transparent py-2 text-sm text-primary/80 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Retour à la carte
             </button>
@@ -205,7 +205,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
           {!confirmReset ? (
             <button
               onClick={() => act(() => setConfirmReset(true))}
-              className="w-full rounded-md border border-destructive/30 bg-transparent py-2 text-xs text-destructive-foreground/75 transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive"
+              className="min-h-11 w-full rounded-md border border-destructive/30 bg-transparent py-2 text-xs text-destructive-foreground/75 transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive"
             >
               Réinitialiser la partie
             </button>
@@ -213,20 +213,20 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
             <div className="rounded-md border border-destructive/35 bg-destructive/10 p-3" role="alert">
               <p className="text-xs leading-relaxed text-destructive-foreground">Votre progression sera définitivement supprimée.</p>
               <div className="mt-2 flex gap-2">
-                <button type="button" onClick={() => setConfirmReset(false)} className="flex-1 rounded border border-primary/25 py-1.5 text-xs text-primary">Annuler</button>
-                <button type="button" onClick={() => act(() => { setConfirmReset(false); onClose(); dispatch({ type: "RESET_GAME" }) })} className="flex-1 rounded border border-destructive/50 bg-destructive/20 py-1.5 text-xs text-destructive-foreground">Confirmer</button>
+                <button type="button" onClick={() => setConfirmReset(false)} className="min-h-11 flex-1 rounded border border-primary/25 py-1.5 text-xs text-primary">Annuler</button>
+                <button type="button" onClick={() => act(() => { setConfirmReset(false); onClose(); dispatch({ type: "RESET_GAME" }) })} className="min-h-11 flex-1 rounded border border-destructive/50 bg-destructive/20 py-1.5 text-xs text-destructive-foreground">Confirmer</button>
               </div>
             </div>
           )}
 
           <button
             onClick={() => act(() => { onClose(); dispatch({ type: "NAVIGATE_TO_TITLE" }) })}
-            className="w-full rounded-md border border-primary/20 bg-transparent py-2 text-xs text-primary/60 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-11 w-full rounded-md border border-primary/20 bg-transparent py-2 text-xs text-primary/60 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Écran titre
           </button>
           <p className="pt-1 text-center text-[10px] leading-relaxed text-primary/35">
-            Geoffroy Streit (Hylst) et assistance IA. Graphismes générés par IA.
+            Geoffroy Streit (Hylst) et assistance IA. Graphismes et narration générés par IA.
           </p>
         </div>
         </div>

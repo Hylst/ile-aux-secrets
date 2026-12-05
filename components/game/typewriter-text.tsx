@@ -24,6 +24,8 @@ export function TypewriterText({
   const [isComplete, setIsComplete] = useState(false)
   const indexRef = useRef(0)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const onCompleteRef = useRef(onComplete)
+  onCompleteRef.current = onComplete
   const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   useEffect(() => {
@@ -38,14 +40,14 @@ export function TypewriterText({
         timeoutRef.current = setTimeout(typeChar, speed)
       } else {
         setIsComplete(true)
-        onComplete?.()
+        onCompleteRef.current?.()
       }
     }
 
     if (prefersReducedMotion) {
       setDisplayedText(text)
       setIsComplete(true)
-      onComplete?.()
+      onCompleteRef.current?.()
       return
     }
 
@@ -54,14 +56,14 @@ export function TypewriterText({
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
     }
-  }, [text, speed, onComplete])
+  }, [text, speed, prefersReducedMotion])
 
   const skip = () => {
     if (!isComplete) {
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
       setDisplayedText(text)
       setIsComplete(true)
-      onComplete?.()
+      onCompleteRef.current?.()
     }
   }
 

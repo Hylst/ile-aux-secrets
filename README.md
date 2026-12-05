@@ -1,8 +1,8 @@
 # L'Île aux secrets
 
-Aventure point-and-click en quatre zones. Une carte déchirée, un carnet, une île
-absente des cartes : on explore, on collecte, on résout les énigmes du vieux
-pirate.
+Aventure point-and-click en dix-huit lieux et quatre actes. Une carte déchirée,
+un carnet, une île absente des cartes : on explore, on collecte, on résout les
+énigmes du vieux pirate.
 
 ## Commandes
 
@@ -29,11 +29,21 @@ Le build statique est écrit dans `out/` (`output: 'export'`, `basePath`
   accessibles (zones visitées et objets sur le total réel).
 - Sur mobile (moins de 640 px), une rangée de destinations défilante double les
   marqueurs de carte trop petits pour le doigt. Le menu pause défile dans la
-  hauteur de l'écran.
-- Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
-  (Hylst), assistance IA, graphismes générés par IA.
+  hauteur de l'écran. L'onboarding tient en 320 x 568 : les trois motivations
+  deviennent une rangée compacte et le bouton du carnet reste visible.
+- Les commandes principales font au moins 44 px : hotspots de scène, barre de
+  scène, choix, journal, inventaire, réglages audio et pause.
+- La barre de scène (Carte, Journal, Audio) est sticky sous l'image ; elle ne
+  recouvre plus les hotspots. L'inventaire reste replié pour ne pas masquer le
+  texte, et les notifications s'affichent dans le flux.
+- Narration locale des quatre slides d'introduction (voix Piper
+  fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
+  écouter/pause. Le thème de la chapelle accompagne la fin et s'efface en
+  quittant l'écran de fin.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
+- Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
+  (Hylst), assistance IA, graphismes générés par IA.
 
 ## Notes de conversion
 

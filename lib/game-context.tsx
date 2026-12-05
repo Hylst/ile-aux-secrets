@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Contexte global du jeu — "L'Île aux Secrets"
+// Contexte global du jeu : "L'Île aux Secrets"
 // État complet : vue, inventaire, zones, journal, stats
 // =============================================
 
@@ -738,7 +738,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (!state.isLoaded || !hydrationFinished.current) return
     saveGameState({
       currentZone: state.currentZoneId,
-      // Ne jamais persister "ending" ou "intro" — le joueur reprend depuis la carte
+      // Ne jamais persister "ending" ou "intro" : le joueur reprend depuis la carte
       currentView: (state.view === "ending" || state.view === "intro") ? "map" : state.view,
       discoveredZones: state.discoveredZones,
       inventory: state.inventory,

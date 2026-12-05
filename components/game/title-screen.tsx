@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Écran titre — "L'Île aux Secrets"
+// Écran titre : "L'Île aux Secrets"
 // Particules flottantes, stagger d'entrée, accroche
 // =============================================
 
@@ -147,7 +147,7 @@ export function TitleScreen() {
           {resumeState.available && (
             <button
               onClick={handleNewGame}
-              className="w-full rounded-lg border border-primary/25 bg-transparent px-8 py-2 text-sm tracking-wider text-primary/55 transition-all duration-300 hover:border-primary/45 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="min-h-11 w-full rounded-lg border border-primary/25 bg-transparent px-8 py-2 text-sm tracking-wider text-primary/55 transition-all duration-300 hover:border-primary/45 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Nouvelle partie
             </button>
@@ -160,7 +160,7 @@ export function TitleScreen() {
             v{gameConfig.version}
           </p>
           <p className="max-w-xs text-[10px] leading-relaxed text-accent-foreground/40">
-            Un jeu de Geoffroy Streit (Hylst), avec l&apos;assistance IA. Graphismes générés par IA.
+            Un jeu de Geoffroy Streit (Hylst), avec l&apos;assistance IA. Graphismes et narration générés par IA.
           </p>
         </div>
       </div>
@@ -176,13 +176,13 @@ export function TitleScreen() {
             <div className="mt-5 flex gap-3">
               <button
                 onClick={() => { audioService.playClick(); setShowConfirm(false) }}
-                className="flex-1 rounded-md border border-primary/30 px-4 py-2 text-sm text-primary/60 transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="min-h-11 flex-1 rounded-md border border-primary/30 px-4 py-2 text-sm text-primary/60 transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Annuler
               </button>
               <button
                 onClick={() => { setShowConfirm(false); startNewGame() }}
-                className="flex-1 rounded-md border border-destructive/50 bg-destructive/20 px-4 py-2 text-sm text-destructive-foreground transition-colors hover:bg-destructive/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive"
+                className="min-h-11 flex-1 rounded-md border border-destructive/50 bg-destructive/20 px-4 py-2 text-sm text-destructive-foreground transition-colors hover:bg-destructive/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive"
               >
                 Recommencer
               </button>

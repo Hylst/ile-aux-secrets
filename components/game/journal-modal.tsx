@@ -128,7 +128,7 @@ export function JournalModal() {
           </div>
           <button
             onClick={handleClose}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-accent-foreground/40 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-accent-foreground/40 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Fermer le journal"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -138,7 +138,7 @@ export function JournalModal() {
         </div>
 
         {/* Tabs */}
-        <div className="flex shrink-0 overflow-x-auto border-b border-primary/15 px-5" role="tablist" aria-label="Sections du journal">
+        <div className="flex shrink-0 flex-wrap gap-x-4 border-b border-primary/15 px-5" role="tablist" aria-label="Sections du journal">
           {(["lieux", "objets", "personnages", "indices", "evenements", "fins", "objectifs"] as Tab[]).map((t) => (
             <button
               key={t}
@@ -147,7 +147,7 @@ export function JournalModal() {
               role="tab"
               aria-selected={tab === t}
               aria-controls="journal-tabpanel"
-              className={`shrink-0 pb-3 pt-3 pr-5 text-xs tracking-widest uppercase transition-all duration-200 focus-visible:outline-none ${
+              className={`min-h-11 shrink-0 text-xs tracking-widest uppercase transition-all duration-200 focus-visible:outline-none ${
                 tab === t
                   ? "border-b-2 border-primary text-primary font-medium"
                   : "text-accent-foreground/40 hover:text-accent-foreground/70"
@@ -392,7 +392,7 @@ function JournalItemEntry({ itemName, itemIcon, itemLore, text, timestamp, relat
         <p className="text-sm leading-relaxed text-accent-foreground/70 text-pretty italic">{text}</p>
         {itemLore && itemLore.trim() !== text.trim() && (
           <details className="mt-1 rounded-md border border-primary/15 bg-primary/[0.03] px-3 py-2 text-xs">
-            <summary className="cursor-pointer text-primary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Contexte et interprétation</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center text-primary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">Contexte et interprétation</summary>
             <p className="mt-2 leading-relaxed text-accent-foreground/65">{itemLore}</p>
           </details>
         )}
@@ -413,7 +413,7 @@ function RelatedClueLinks({ clues, onSelectClue }: { clues: NarrativeFlag[]; onS
           key={clue.id}
           type="button"
           onClick={() => onSelectClue(clue.id)}
-          className="rounded-full border border-primary/20 px-2 py-1 text-[10px] text-primary/70 transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex min-h-11 items-center rounded-full border border-primary/20 px-2 py-1 text-[10px] text-primary/70 transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0"
         >
           Voir : {clue.label}
         </button>

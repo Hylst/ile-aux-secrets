@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Carte interactive — L'Île aux Secrets
+// Carte interactive : L'Île aux Secrets
 // Brume sur zones verrouillées, légende, journal, progress badge
 // =============================================
 
@@ -27,23 +27,23 @@ export function TreasureMap() {
 
   const chapterObjectives: Record<string, { label: string; detail: string }> = {
     arrivee: {
-      label: "Objectif · Trouver une première piste",
+      label: "Objectif · Première piste",
       detail: state.flags.includes("message_bouteille_lu") ? "Le message vous mène vers l'arbre creux." : "Explorez la plage et examinez ce qui a échoué sur le rivage.",
     },
     traces: {
-      label: "Objectif · Suivre les traces d'Étienne",
+      label: "Objectif · Traces d'Étienne",
       detail: state.flags.includes("initiales_dechiffrees") ? "Les initiales ouvrent un chemin vers la clairière." : "Cherchez l'arbre creux et comparez les initiales que vous y trouverez.",
     },
     coeur: {
-      label: "Objectif · Comprendre le cœur de l'île",
+      label: "Objectif · Cœur de l'île",
       detail: state.flags.includes("fresque_observee") ? "La fresque révèle le passage vers la montagne." : "Réunissez les fragments et observez les symboles anciens.",
     },
     verite: {
-      label: "Objectif · Atteindre le sommet",
+      label: "Objectif · Le sommet",
       detail: state.inventory.includes("medaillon") ? "Le médaillon réagit à la fissure du sommet." : "Retournez sur les traces du médaillon familial.",
     },
     consequences: {
-      label: "Objectif · Porter l'héritage",
+      label: "Objectif · L'héritage",
       detail: "Votre journal conserve les conséquences de cette traversée.",
     },
   }
@@ -82,7 +82,7 @@ export function TreasureMap() {
       if (zone?.requires_item) {
         dispatch({
           type: "SHOW_NOTIFICATION",
-          payload: `Zone verrouillée — il vous faut : ${gameMap.items.find((i) => i.id === zone.requires_item)?.name ?? "un objet spécial"}`,
+          payload: `Zone verrouillée, il vous faut : ${gameMap.items.find((i) => i.id === zone.requires_item)?.name ?? "un objet spécial"}`,
         })
         setTimeout(() => dispatch({ type: "HIDE_NOTIFICATION" }), 3500)
       }
@@ -96,7 +96,7 @@ export function TreasureMap() {
         {/* Home */}
         <button
           onClick={() => { audioService.playClick(); dispatch({ type: "NAVIGATE_TO_TITLE" }) }}
-          className="flex h-10 w-10 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Retour à l'écran titre"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -105,17 +105,17 @@ export function TreasureMap() {
           </svg>
         </button>
 
-        <div className="flex flex-col items-center gap-0.5">
-          <h1 className="font-serif text-sm font-bold tracking-wider text-primary">{gameMap.name}</h1>
+        <div className="flex min-w-0 flex-col items-center gap-0.5">
+          <h1 className="whitespace-nowrap font-serif text-xs font-bold tracking-wider text-primary sm:text-sm">{gameMap.name}</h1>
           <p className="text-[10px] tracking-widest text-primary/40 uppercase">{totalProgress}% exploré</p>
         </div>
 
         {/* Right controls */}
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           {/* Journal button */}
           <button
             onClick={() => { audioService.playClick(); dispatch({ type: "TOGGLE_JOURNAL" }) }}
-            className="flex h-10 w-10 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Journal de bord"
             title="Journal (J)"
           >
@@ -131,7 +131,7 @@ export function TreasureMap() {
           {/* Help */}
           <button
             onClick={() => { audioService.playClick(); setShowHelp(!showHelp) }}
-            className="flex h-10 w-10 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-11 w-11 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Aide"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -156,7 +156,7 @@ export function TreasureMap() {
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[10px] font-bold uppercase tracking-widest text-primary/70">{activeObjective.label}</p>
-          <p className="truncate text-[11px] text-accent-foreground/55">{activeObjective.detail}</p>
+          <p className="line-clamp-2 text-[11px] text-accent-foreground/55">{activeObjective.detail}</p>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-3">
           <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="hidden items-center gap-2 sm:flex">
@@ -167,7 +167,7 @@ export function TreasureMap() {
           </div>
           {state.chapterId === "verite" && evidenceFlags.length > 0 && (
             <details className="shrink-0 text-[10px] text-primary/65">
-              <summary className="cursor-pointer list-none rounded border border-primary/20 px-2 py-1 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center rounded border border-primary/20 px-2 py-1 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">
                 Preuves ({evidenceFlags.length})
               </summary>
               <ul className="absolute right-4 top-full z-20 mt-1 w-64 space-y-1 rounded-md border border-primary/25 bg-accent/95 p-3 shadow-xl backdrop-blur-sm">
@@ -177,6 +177,22 @@ export function TreasureMap() {
           )}
         </div>
       </section>
+
+      {/* Notification */}
+      {state.notificationText && (
+        <div className="relative z-10 border-b border-primary/10 bg-primary/10">
+          <div className="mx-auto flex w-full max-w-3xl items-start gap-3 px-4 py-1.5" role="status" aria-live="polite">
+            <p className="min-w-0 flex-1 text-xs leading-relaxed text-accent-foreground/80">{state.notificationText}</p>
+            <button
+              onClick={() => dispatch({ type: "HIDE_NOTIFICATION" })}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-primary/55 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label="Fermer la notification"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Zone chips for small screens: the map markers are too small for fingers */}
       <nav
@@ -221,21 +237,10 @@ export function TreasureMap() {
           </ul>
           <button
             onClick={() => { audioService.playClick(); setShowHelp(false) }}
-            className="mt-3 text-xs text-primary/50 hover:text-primary transition-colors"
+            className="mt-3 flex min-h-11 items-center text-xs text-primary/50 hover:text-primary transition-colors"
           >
             Fermer
           </button>
-        </div>
-      )}
-
-      {/* Notification */}
-      {state.notificationText && (
-        <div
-          className="absolute top-16 left-1/2 z-30 -translate-x-1/2 animate-fade-in rounded-lg border border-primary/40 bg-accent/95 px-4 py-2 backdrop-blur-sm shadow-lg"
-          role="alert"
-          aria-live="assertive"
-        >
-          <p className="text-xs text-primary">{state.notificationText}</p>
         </div>
       )}
 
@@ -314,7 +319,7 @@ export function TreasureMap() {
                   height: `${hitH}%`,
                   transform: "translate(-50%, -50%)",
                 }}
-                aria-label={`${zone.name}${!unlocked ? " (verrouillé)" : ""}${discovered ? " (visité)" : ""}${isLastVisited ? " — dernière visite" : ""}`}
+                aria-label={`${zone.name}${!unlocked ? " (verrouillé)" : ""}${discovered ? " (visité)" : ""}${isLastVisited ? " (dernière visite)" : ""}`}
                 aria-pressed={discovered}
               >
                 <ZoneIcon zoneId={zone.id} unlocked={unlocked} discovered={discovered} />

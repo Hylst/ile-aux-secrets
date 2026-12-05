@@ -1,5 +1,5 @@
 // =============================================
-// Données de jeu — "L'Île aux Secrets"
+// Données de jeu : "L'Île aux Secrets"
 // Assemblage rétrocompatible des modules de contenu.
 // =============================================
 
@@ -270,7 +270,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.0.0",
+  version: "2.1.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -288,7 +288,7 @@ export const gameConfig: GameConfig = {
     },
     {
       text: "Au dos, une phrase à l'encre de Chine : « Si tu suis cette carte, note ce que tu vois avant de décider ce que cela signifie. »",
-      emphasis: "— Étienne Moreau",
+      emphasis: "Étienne Moreau",
       image: "./assets/images/onboarding/intro_island.webp",
     },
     {
@@ -338,7 +338,7 @@ export const gameMap: GameMap = {
         "La marée a laissé une ligne d'algues sombres au pied des rochers. Une coque brisée dépasse du sable; la brume masque encore l'intérieur de l'île.",
       relatedClueIds: ["message_bouteille_lu"],
       hints: [
-        "L'épave sur la côte recèle peut-être quelque chose d'utile — approchez-vous.",
+        "L'épave sur la côte recèle peut-être quelque chose d'utile : approchez-vous.",
         "Pour déterrer le coffre enfoui dans le sable, il vous faudra un outil adapté.",
         "Utilisez la pelle sur le coffre à demi enterré près de la coque rouillée.",
       ],
@@ -374,7 +374,7 @@ export const gameMap: GameMap = {
             on_use: {
               type: "give_item",
               item: "carte_montagne",
-  text: "Vos bras brûlent après dix minutes de creusage, mais le métal résonne sous la pelle. Vous dégagez un coffre de bois cerclé de fer, à demi pourri. À l'intérieur, protégé par une toile cirée, repose un fragment de carte — le tracé d'un sentier grimpant vers un sommet en forme de crâne. En bas, d'une écriture que vous reconnaissez aussitôt : « Mon enfant, suis le crâne. »",
+  text: "Vos bras brûlent après dix minutes de creusage, mais le métal résonne sous la pelle. Vous dégagez un coffre de bois cerclé de fer, à demi pourri. À l'intérieur, protégé par une toile cirée, repose un fragment de carte : le tracé d'un sentier grimpant vers un sommet en forme de crâne. En bas, d'une écriture que vous reconnaissez aussitôt : « Mon enfant, suis le crâne. »",
     sets_flags: ["carte_montagne_lue"],
     clueId: "trace_crane",
     journalText: "Le fragment de carte confirme une piste vers le sommet en forme de crâne.",
@@ -386,7 +386,7 @@ export const gameMap: GameMap = {
             coords: { x: 20, y: 58, width: 10, height: 10 },
             on_click: {
               type: "dialog",
-              text: "Une bouteille de verre épais, bouchée à la cire rouge. Vous brisez le sceau contre une pierre. À l'intérieur, enroulé sur lui-même, un court message à l'encre de Chine : « Méfie-toi du silence de la forêt. Ce qu'elle cache ne veut pas être trouvé — sauf par toi. L'arbre creux sait. » En bas, une seule initiale : A. Le « toi » peut s'adresser à n'importe quel lecteur; rien ne prouve que l'auteur savait qui découvrirait la bouteille.",
+              text: "Une bouteille de verre épais, bouchée à la cire rouge. Vous brisez le sceau contre une pierre. À l'intérieur, enroulé sur lui-même, un court message à l'encre de Chine : « Méfie-toi du silence de la forêt. Ce qu'elle cache ne veut pas être trouvé, sauf par toi. L'arbre creux sait. » En bas, une seule initiale : A. Le « toi » peut s'adresser à n'importe quel lecteur; rien ne prouve que l'auteur savait qui découvrirait la bouteille.",
               sets_flags: ["message_bouteille_lu"],
               clueId: "initiale_a",
               journalText: "La note porte une mise en garde à la deuxième personne et l'initiale A. Elle ne précise ni sa date ni l'identité de l'auteur.",
@@ -454,7 +454,7 @@ export const gameMap: GameMap = {
       journal_entry:
         "À l'intérieur de la coque, le bois travaille à chaque vague. Une caisse tient encore près d'un registre gonflé d'eau; la lumière du jour s'arrête à la brèche.",
       hints: [
-        "La caisse de bois dans le coin semble intacte — elle pourrait contenir quelque chose.",
+        "La caisse de bois dans le coin semble intacte : elle pourrait contenir quelque chose.",
         "Le journal de bord sur l'étagère recèle des informations précieuses.",
       ],
       scene: {
@@ -525,7 +525,7 @@ export const gameMap: GameMap = {
         "Le sentier se divise sous les fougères. La brume reste basse entre les troncs; une lanterne de cuivre repose près d'une racine, et le sous-bois craque derrière moi.",
       relatedClueIds: ["initiales_dechiffrees"],
       hints: [
-        "Les deux sentiers méritent d'être explorés — chacun cache quelque chose d'unique.",
+        "Les deux sentiers méritent d'être explorés : chacun cache quelque chose d'unique.",
         "Un arbre creux se distingue des autres par la forme de ses racines.",
         "La clé rouillée trouvée dans l'épave s'adapte à la serrure cachée dans l'arbre creux.",
       ],
@@ -556,7 +556,7 @@ export const gameMap: GameMap = {
             coords: { x: 68, y: 55, width: 12, height: 18 },
             on_click: {
               type: "dialog",
-              text: "Sur l'écorce d'un vieux fromager, deux paires d'initiales sont gravées dans le bois vif, entourées d'un cœur maladroit : « É.M. + M.L. — 1961 ». La date est ancienne, mais les entailles restent nettes. Qui est M.L. ? Vous pensez au médaillon et au prénom Marie; la netteté peut indiquer une reprise récente, sans en révéler l'auteur.",
+              text: "Sur l'écorce d'un vieux fromager, deux paires d'initiales sont gravées dans le bois vif, entourées d'un cœur maladroit : « É.M. + M.L., 1961 ». La date est ancienne, mais les entailles restent nettes. Qui est M.L. ? Vous pensez au médaillon et au prénom Marie; la netteté peut indiquer une reprise récente, sans en révéler l'auteur.",
               sets_flags: ["initiales_dechiffrees"],
               journalText: "L'inscription associe Étienne et Marie à 1961. Les entailles sont plus nettes que le bois voisin, ce qui peut indiquer une reprise; son auteur reste inconnu.",
             },
@@ -574,7 +574,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous avez quitté la plage et trouvé la lanterne au bord d'un sentier.",
           expectedEvolution: "La clé et les initiales relient l'épave, la forêt et Marie sans établir son rôle.",
           exitHint: "Observez l'arbre gravé ou choisissez un sentier.",
-          character: "Étienne et Marie — traces matérielles",
+          character: "Étienne et Marie, traces matérielles",
         },
         choices: [
           {
@@ -583,7 +583,7 @@ export const gameMap: GameMap = {
             target: "foret",
           },
           {
-            text: "Prendre le sentier de droite — vers les profondeurs",
+            text: "Prendre le sentier de droite, vers les profondeurs",
             action: "goto_zone",
             target: "grotte",
           },
@@ -637,7 +637,7 @@ export const gameMap: GameMap = {
             on_use: {
               type: "give_item",
               item: "boussole",
-              text: "Vous attachez la corde à l'un des menhirs et descendez dans le puits sombre. L'air y est froid et immobile. Vos doigts rencontrent une niche creusée dans la paroi — et à l'intérieur, enveloppée dans une peau de chamois, une boussole de laiton parfaitement conservée. L'aiguille oscille, puis se fixe... pas vers le nord. Elle pointe résolument vers le sommet de la montagne.",
+              text: "Vous attachez la corde à l'un des menhirs et descendez dans le puits sombre. L'air y est froid et immobile. Vos doigts rencontrent une niche creusée dans la paroi, et à l'intérieur, enveloppée dans une peau de chamois, une boussole de laiton parfaitement conservée. L'aiguille oscille, puis se fixe... pas vers le nord. Elle pointe résolument vers le sommet de la montagne.",
             },
           },
           {
@@ -722,7 +722,7 @@ export const gameMap: GameMap = {
       relatedClueIds: ["fresque_observee"],
       hints: [
         "Cette grotte est trop sombre sans éclairage. Trouvez une lanterne d'abord.",
-        "Les inscriptions sur les parois semblent importantes — lisez-les attentivement.",
+        "Les inscriptions sur les parois semblent importantes : lisez-les attentivement.",
         "Effleurer les cristaux au fond de la grotte révèle quelque chose d'inattendu.",
       ],
       scene: {
@@ -740,7 +740,7 @@ export const gameMap: GameMap = {
             coords: { x: 25, y: 35, width: 20, height: 15 },
             on_click: {
               type: "dialog",
-              text: "Vous approchez la lanterne des mots gravés dans la roche. Les plus anciennes sont en latin : « Veritas non quaeritur, sed merita — La vérité ne se cherche pas, elle se mérite. » Plus bas, tracées au charbon avec hâte, dans l'écriture de votre enfance : « Celui qui possède le médaillon et la carte verra s'ouvrir le chemin du sommet. Je t'attendrai là-haut. — Grand-père »",
+              text: "Vous approchez la lanterne des mots gravés dans la roche. Les plus anciennes sont en latin : « Veritas non quaeritur, sed merita. La vérité ne se cherche pas, elle se mérite. » Plus bas, tracées au charbon avec hâte, dans l'écriture de votre enfance : « Celui qui possède le médaillon et la carte verra s'ouvrir le chemin du sommet. Je t'attendrai là-haut. » En dessous, une signature : Grand-père.",
             },
           },
           {
@@ -777,7 +777,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous avez trouvé une lanterne et descendez dans la grotte avec de la lumière.",
           expectedEvolution: "Les marques orientent vers le village; l'identité du veilleur reste à établir.",
           exitHint: "Relisez la fresque avant de suivre le chemin indiqué vers le village.",
-          character: "Étienne — inscription attribuée, non confirmée",
+          character: "Étienne, inscription attribuée, non confirmée",
         },
         choices: [
           {
@@ -824,7 +824,7 @@ export const gameMap: GameMap = {
       relatedClueIds: ["trace_marie"],
       hints: [
         "Ce village a été habité récemment. Cherchez des indices sous les décombres.",
-        "La taverne est le bâtiment le mieux préservé — explorez-la en détail.",
+        "La taverne est le bâtiment le mieux préservé : explorez-la en détail.",
         "Le journal de bord caché sous les décombres contient un message de votre grand-père.",
       ],
       scene: {
@@ -894,7 +894,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous arrivez dans un village dont les bâtiments sont vides mais portent des signes d'usage.",
           expectedEvolution: "Les sources ouvrent des pistes sur Étienne et Marie; aucune ne confirme à elle seule leur sort actuel.",
           exitHint: "Comparez les traces puis choisissez une piste vers la cabane, la clairière ou la montagne.",
-          character: "Étienne et Marie — traces; auteur de la taverne inconnu",
+          character: "Étienne et Marie, traces; auteur de la taverne inconnu",
         },
         choices: [
           {
@@ -948,7 +948,7 @@ export const gameMap: GameMap = {
       scene: {
         background: "./assets/images/scenes/phare_scene.webp",
         music: "ambiance_montagne",
-        text: "Le phare domine le vide; une lumière tourne encore derrière les vitres brisées. Des pas frais montent les marches jusqu'à la lentille. Quelqu'un entretient cette tour — ou vient de le faire.",
+        text: "Le phare domine le vide; une lumière tourne encore derrière les vitres brisées. Des pas frais montent les marches jusqu'à la lentille. Quelqu'un entretient cette tour, ou vient de le faire.",
         detailText: "Le sel a blanchi la rampe, mais une bande nette traverse la poussière jusqu'à l'escalier. La lentille accroche la lumière par éclats; près du mur, une goutte de cire souple contraste avec les joints secs. Rien ne date ces traces.",
         revisitDescriptions: [
           { requires_flags: ["lettre_marie"], text: "La lettre signée Marie reste sans date. Les pas près de la lentille et son témoignage se répondent, sans établir qui a rallumé le phare." },
@@ -988,7 +988,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous atteignez la tour après avoir repéré une lumière ou des traces sur la côte.",
           expectedEvolution: "La lettre signée Marie ouvre une hypothèse; la date et le sort d'Étienne restent incertains.",
           exitHint: "Comparez la lettre aux autres traces puis retournez au village.",
-          character: "Marie — lettre signée, date inconnue",
+          character: "Marie, lettre signée, date inconnue",
         },
         choices: [
           { text: "Suivre les traces vers le village", action: "goto_zone", target: "village", sets_flags: ["piste_veilleur"], journalText: "Les traces du phare repartent vers le village." },
@@ -1041,7 +1041,7 @@ export const gameMap: GameMap = {
             coords: { x: 71, y: 63, width: 12, height: 15 },
             on_click: {
               type: "dialog",
-              text: "La lanterne est chaude. À l'intérieur, une mèche neuve et un morceau de tissu bleu — la couleur du foulard visible sur les dernières photos de Marie.",
+              text: "La lanterne est chaude. À l'intérieur, une mèche neuve et un morceau de tissu bleu, la couleur du foulard visible sur les dernières photos de Marie.",
               sets_flags: ["veilleur_vivant"],
               clueId: "veilleur_vivant",
             },
@@ -1059,7 +1059,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous descendez sous les falaises avec une corde et découvrez les ancres à marée montante.",
           expectedEvolution: "L'inscription propose une règle de choix; les traces ne révèlent pas l'identité du gardien.",
           exitHint: "Choisissez de préserver la crique ou d'emporter ses indices au village.",
-          character: "Les veilleurs — inscription sans signature",
+          character: "Les veilleurs, inscription sans signature",
         },
         choices: [
           { text: "Conserver le secret de la crique", action: "goto_zone", target: "clairiere", sets_flags: ["secret_preserve"], consequenceText: "Vous refermez la crique derrière vous." },
@@ -1120,7 +1120,7 @@ export const gameMap: GameMap = {
           entryContext: "La boussole vous a conduit vers le disque de laiton au-dessus de la canopée.",
           expectedEvolution: "L'alignement révèle un texte attribué à Étienne et un passage secondaire, sans certifier l'auteur.",
           exitHint: "Alignez les trois anneaux puis choisissez votre prochaine destination.",
-          character: "Étienne — attribution par comparaison d'écriture",
+          character: "Étienne, attribution par comparaison d'écriture",
         },
         choices: [
           { text: "Inscrire la constellation dans le journal", action: "goto_map", requires_flags: ["constellation_lue"], journalText: "La constellation du Serpent révèle un passage secondaire.", once: true },
@@ -1193,7 +1193,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous atteignez les arches à marée basse avec une boussole et une corde.",
           expectedEvolution: "La note attribuée à Marie éclaire le pacte; la fiole ne précise pas quand elle a été déposée.",
           exitHint: "Comparez le message et le foulard, puis choisissez où porter vos indices.",
-          character: "Marie — note signée, témoignage à recouper",
+          character: "Marie, note signée, témoignage à recouper",
         },
         choices: [
           {
@@ -1282,7 +1282,7 @@ export const gameMap: GameMap = {
           entryContext: "Le journal d'Étienne et une piste du phare vous ont mené à cette cabane.",
           expectedEvolution: "Le tracé mène à la lagune; les notes sur Marie et Étienne restent des sources attribuées.",
           exitHint: "Examinez la table des cartes puis suivez le tracé si vous le souhaitez.",
-          character: "Le cartographe — auteur non identifié",
+          character: "Le cartographe, auteur non identifié",
         },
         choices: [
           {
@@ -1362,7 +1362,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous suivez un tracé jusqu'à une porte de pierre au bord d'une lagune.",
           expectedEvolution: "L'inscription invite à respecter le refus; le timbre ne suffit pas à identifier la voix.",
           exitHint: "Lisez l'inscription puis repartez vers la montagne ou le sanctuaire.",
-          character: "Le gardien — voix non identifiée",
+          character: "Le gardien, voix non identifiée",
         },
         choices: [
           {
@@ -1443,7 +1443,7 @@ export const gameMap: GameMap = {
           entryContext: "La boussole dévie près des racines et vous conduit sous terre.",
           expectedEvolution: "Les cercles et la date donnent une piste vers la radio, sans identifier la main qui a laissé les marques.",
           exitHint: "Observez le bassin puis suivez les lucioles si vous le souhaitez.",
-          character: "Marie — initiale et date, attribution incertaine",
+          character: "Marie, initiale et date, attribution incertaine",
         },
         choices: [
           {
@@ -1523,7 +1523,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous entrez dans un ancien relais où le signal grésille encore.",
           expectedEvolution: "La voix attribuée à Étienne exprime une demande; sa date d'enregistrement reste inconnue.",
           exitHint: "Écoutez le message puis choisissez de répondre, le transmettre ou poursuivre les étoiles.",
-          character: "Voix attribuée à Étienne — enregistrement non daté",
+          character: "Voix attribuée à Étienne, enregistrement non daté",
         },
         choices: [
           {
@@ -1557,7 +1557,7 @@ export const gameMap: GameMap = {
     },
 
     // ------------------------------------------
-    // CRIQUE DES LANTERNES — nouvelle intrigue
+    // CRIQUE DES LANTERNES : nouvelle intrigue
     // ------------------------------------------
     {
       id: "crique_lanternes",
@@ -1588,7 +1588,7 @@ export const gameMap: GameMap = {
             coords: { x: 34, y: 34, width: 32, height: 28 },
             on_click: {
               type: "dialog",
-              text: "Vous suivez les marques de la jetée — marée basse, montante, haute — puis allumez les lanternes. La lumière bleue révèle sous le bois une note sans signature : « Marie n'a pas disparu. Elle a choisi un autre nom pour pouvoir veiller. » Une silhouette bouge de l'autre côté de l'eau, puis s'efface dans la brume.",
+              text: "Vous suivez les marques de la jetée, marée basse, montante, haute, puis allumez les lanternes. La lumière bleue révèle sous le bois une note sans signature : « Marie n'a pas disparu. Elle a choisi un autre nom pour pouvoir veiller. » Une silhouette bouge de l'autre côté de l'eau, puis s'efface dans la brume.",
               sets_flags: ["ordre_lanternes", "marie_veille"],
               clueId: "marie_veille",
               journalText: "Une note anonyme affirme que Marie aurait pris un autre nom. La silhouette ne permet pas de l'identifier; l'inscription reste à confronter à d'autres traces.",
@@ -1618,7 +1618,7 @@ export const gameMap: GameMap = {
           entryContext: "La boussole vous mène sous une arche de racines jusqu'à la jetée.",
           expectedEvolution: "La séquence révèle un message non signé et ouvre la piste des archives.",
           exitHint: "Suivez les marques de marée puis comparez la note aux autres traces.",
-          character: "Les veilleurs — note anonyme, auteur inconnu",
+          character: "Les veilleurs, note anonyme, auteur inconnu",
         },
         choices: [
           {
@@ -1637,7 +1637,7 @@ export const gameMap: GameMap = {
     },
 
     // ------------------------------------------
-    // ARCHIVES MARITIMES — nouvelle intrigue
+    // ARCHIVES MARITIMES : nouvelle intrigue
     // ------------------------------------------
     {
       id: "archives_maritimes",
@@ -1668,7 +1668,7 @@ export const gameMap: GameMap = {
             coords: { x: 37, y: 42, width: 28, height: 25 },
             on_click: {
               type: "dialog",
-              text: "Le registre porte plusieurs noms — Étienne, Marie, Anselmo — puis le vôtre, à l'encre plus fraîche. Une annotation demande de choisir entre rendre l'île publique et protéger les informations du registre. Rien n'indique qui a écrit cette consigne.",
+              text: "Le registre porte plusieurs noms (Étienne, Marie, Anselmo), puis le vôtre, à l'encre plus fraîche. Une annotation demande de choisir entre rendre l'île publique et protéger les informations du registre. Rien n'indique qui a écrit cette consigne.",
               sets_flags: ["registre_veilleurs", "choix_final_connu"],
               clueId: "registre_veilleurs",
               journalText: "Mon nom apparaît à l'encre fraîche dans le registre, sans date ni signature. Une annotation pose un choix de transmission; je ne sais pas qui l'a écrite ni si elle m'était destinée.",
@@ -1698,7 +1698,7 @@ export const gameMap: GameMap = {
           entryContext: "La porte de la crique mène à une salle sèche couverte de registres et de cartes.",
           expectedEvolution: "Le registre rassemble des noms et pose un choix; son auteur et l'origine de votre nom restent inconnus.",
           exitHint: "Lisez le registre puis décidez si vous montez au crâne ou retournez à la carte.",
-          character: "Les veilleurs — écritures multiples",
+          character: "Les veilleurs, écritures multiples",
         },
         choices: [
           {
@@ -1717,7 +1717,7 @@ export const gameMap: GameMap = {
     },
 
     // ------------------------------------------
-    // OBSERVATOIRE DE NUIT — intrigue des étoiles
+    // OBSERVATOIRE DE NUIT : intrigue des étoiles
     // ------------------------------------------
     {
       id: "observatoire_nuit",
@@ -1779,7 +1779,7 @@ export const gameMap: GameMap = {
           entryContext: "Le signal de la radio vous conduit à une coupole oubliée sur la crête.",
           expectedEvolution: "Le télescope révèle la chapelle; le carnet attribué à Étienne évoque un choix de protection.",
           exitHint: "Alignez les étoiles puis suivez le tracé vers la chapelle.",
-          character: "Étienne — écriture attribuée par ressemblance",
+          character: "Étienne, écriture attribuée par ressemblance",
         },
         choices: [
           {
@@ -1798,7 +1798,7 @@ export const gameMap: GameMap = {
     },
 
     // ------------------------------------------
-    // CHAPELLE DES MÉMOIRES — choix de transmission
+    // CHAPELLE DES MÉMOIRES : choix de transmission
     // ------------------------------------------
     {
       id: "chapelle_memoires",
@@ -1859,7 +1859,7 @@ export const gameMap: GameMap = {
           entryContext: "Les étoiles vous ont guidé sous les falaises jusqu'à une porte et des bougies gravées.",
           expectedEvolution: "Les preuves préparent le choix de protéger le pacte ou de transmettre l'histoire; aucune voie n'est imposée.",
           exitHint: "Écoutez la cloche et lisez le serment avant de choisir.",
-          character: "Marie — voix non identifiée et traces gravées",
+          character: "Marie, voix non identifiée et traces gravées",
         },
         choices: [
           {
@@ -1960,7 +1960,7 @@ export const gameMap: GameMap = {
               type: "ending",
               target: "tresor_trouve",
               confirm: true,
-              text: "Vous posez le médaillon contre la roche. Un son grave et profond résonne dans toute la montagne — une vibration qui remonte dans vos os. Les pierres glissent, s'écartent en silence. Un couloir s'ouvre, éclairé par les mêmes cristaux bleus que dans la grotte. Vous entrez.",
+              text: "Vous posez le médaillon contre la roche. Un son grave et profond résonne dans toute la montagne, une vibration qui remonte dans vos os. Les pierres glissent, s'écartent en silence. Un couloir s'ouvre, éclairé par les mêmes cristaux bleus que dans la grotte. Vous entrez.",
             },
           },
         ],
@@ -1976,7 +1976,7 @@ export const gameMap: GameMap = {
           entryContext: "Vous atteignez le sommet avec le fragment de carte et les indices recueillis sur l'île.",
           expectedEvolution: "Les traces éclairent le pacte sans établir le sort actuel d'Étienne; l'entrée reste facultative.",
           exitHint: "Examinez la fissure et choisissez d'entrer, de repartir ou de poursuivre l'enquête.",
-          character: "Étienne — traces, inscriptions et voix attribuées",
+          character: "Étienne, traces, inscriptions et voix attribuées",
         },
         choices: [
           {
@@ -2020,7 +2020,7 @@ export const gameMap: GameMap = {
       name: "Clé ornementée",
       icon: "./assets/images/items/cle_rouillee.webp",
       description: "Une clé ancienne en fer forgé, couverte de rouille mais structurellement intacte.",
-      lore: "L'anneau porte les mots latins « Clavis veritatis » — la clé de la vérité. Le motif végétal ressemble à celui des menhirs de la clairière; ce rapprochement suggère un lien, sans expliquer qui l'a voulu.",
+      lore: "L'anneau porte les mots latins « Clavis veritatis », la clé de la vérité. Le motif végétal ressemble à celui des menhirs de la clairière; ce rapprochement suggère un lien, sans expliquer qui l'a voulu.",
       relatedClueIds: ["initiales_dechiffrees"],
       usable_in: ["foret"],
     },
@@ -2072,7 +2072,7 @@ export const gameMap: GameMap = {
       id: "journal_pirate",
       name: "Journal de Grand-Père",
       icon: "./assets/images/items/journal_pirate.webp",
-      description: "Le journal en cuir d'Étienne Moreau, retrouvé dans le village — avec un message pour vous.",
+      description: "Le journal en cuir d'Étienne Moreau, retrouvé dans le village, avec un message pour vous.",
       lore: "Une page s'adresse à « mon enfant » et évoque le médaillon, la montagne et les ombres de la grotte. L'écriture ressemble à celle de la carte; la page n'est pas datée et ne donne pas le sort actuel d'Étienne.",
       relatedClueIds: ["ermite_rencontre", "lettre_marie", "pacte_etienne"],
     },
@@ -2092,7 +2092,7 @@ export const gameMap: GameMap = {
         background: "./assets/images/scenes/tresor_detail.webp",
         title: "Le Trésor de l'Île",
         subtitle: "L'Héritage",
-        text: "Au-delà de la porte, la roche s'ouvre sur une salle sèche, traversée de veines de cristal bleu. Il n'y a ni montagnes d'or ni coffres débordants. Des cartes roulées, des registres de navigation et des boîtes de métal occupent les étagères; sur chacune, une date, un nom, parfois une route barrée à l'encre. Le trésor ressemble moins à une fortune qu'à une mémoire qu'on a pris soin de mettre à l'abri.\n\nAu centre, une enveloppe de cuir ciré porte votre prénom — celui que votre grand-père employait dans ses lettres. Le papier a jauni, mais l'écriture reste ferme.\n\n« Mon enfant, si tu es arrivé jusqu'ici, tu as suivi des traces. Elles ne disent pas tout. Ce lieu n'est pas un héritage à posséder. Il garde les noms de celles et ceux qui ont protégé l'île, et les raisons pour lesquelles ils ont choisi le silence.\n\nJe ne peux pas te demander de me croire sur parole. Lis les registres. Compare les dates. Puis décide ce que tu feras de ce que tu as appris.\n\n— Étienne »\n\nVous relisez la dernière ligne. La lettre ne dit pas où est Étienne, ni s'il a survécu jusqu'à aujourd'hui. Elle ne transforme pas une hypothèse en preuve. Dehors, le jour baisse sur la côte; les cristaux gardent leur lueur, et le choix, lui, reste entre vos mains.",
+        text: "Au-delà de la porte, la roche s'ouvre sur une salle sèche, traversée de veines de cristal bleu. Il n'y a ni montagnes d'or ni coffres débordants. Des cartes roulées, des registres de navigation et des boîtes de métal occupent les étagères; sur chacune, une date, un nom, parfois une route barrée à l'encre. Le trésor ressemble moins à une fortune qu'à une mémoire qu'on a pris soin de mettre à l'abri.\n\nAu centre, une enveloppe de cuir ciré porte votre prénom, celui que votre grand-père employait dans ses lettres. Le papier a jauni, mais l'écriture reste ferme.\n\n« Mon enfant, si tu es arrivé jusqu'ici, tu as suivi des traces. Elles ne disent pas tout. Ce lieu n'est pas un héritage à posséder. Il garde les noms de celles et ceux qui ont protégé l'île, et les raisons pour lesquelles ils ont choisi le silence.\n\nJe ne peux pas te demander de me croire sur parole. Lis les registres. Compare les dates. Puis décide ce que tu feras de ce que tu as appris.\n\nÉtienne »\n\nVous relisez la dernière ligne. La lettre ne dit pas où est Étienne, ni s'il a survécu jusqu'à aujourd'hui. Elle ne transforme pas une hypothèse en preuve. Dehors, le jour baisse sur la côte; les cristaux gardent leur lueur, et le choix, lui, reste entre vos mains.",
       },
     },
     {
@@ -2104,8 +2104,8 @@ export const gameMap: GameMap = {
       scene: {
         background: "./assets/images/scenes/tresor_bonus.webp",
         title: "L'Explorateur Accompli",
-        subtitle: "Fin secrète — Les archives de l'île",
-        text: "Vous avez parcouru l'île au-delà des pistes nécessaires. Dans les registres, les cartes annotées et les objets retrouvés, plusieurs détails se répondent enfin : des routes volontairement effacées, des noms recopiés à des années d'écart, la même marque au bord de pages qui n'auraient jamais dû se trouver ensemble. L'ensemble dessine une histoire cohérente — pas une réponse à toutes vos questions.\n\nRien ne prouve qu'Étienne ait vécu ici trente ans, ni qu'il ait dirigé seul la protection de l'île. Les dates et les écritures suggèrent plutôt plusieurs mains, plusieurs générations, et des choix dont les raisons ne sont pas toutes consignées. Vous notez les recoupements dans le journal, en séparant ce que vous avez vu de ce que vous en déduisez.\n\nSur une étagère, un carnet vierge attend près d'une plume sèche. Vous pourriez y inscrire une conclusion définitive. À la place, vous consignez les noms, les dates et les questions encore ouvertes — puis vous ajoutez votre propre témoignage, sans prétendre parler pour celles et ceux qui vous ont précédé.\n\nLa lumière baisse sur les cristaux bleus. Le carnet reste ouvert sur les noms, les dates et les questions; aucune réponse nouvelle ne vient des pierres.",
+        subtitle: "Fin secrète : Les archives de l'île",
+        text: "Vous avez parcouru l'île au-delà des pistes nécessaires. Dans les registres, les cartes annotées et les objets retrouvés, plusieurs détails se répondent enfin : des routes volontairement effacées, des noms recopiés à des années d'écart, la même marque au bord de pages qui n'auraient jamais dû se trouver ensemble. L'ensemble dessine une histoire cohérente, pas une réponse à toutes vos questions.\n\nRien ne prouve qu'Étienne ait vécu ici trente ans, ni qu'il ait dirigé seul la protection de l'île. Les dates et les écritures suggèrent plutôt plusieurs mains, plusieurs générations, et des choix dont les raisons ne sont pas toutes consignées. Vous notez les recoupements dans le journal, en séparant ce que vous avez vu de ce que vous en déduisez.\n\nSur une étagère, un carnet vierge attend près d'une plume sèche. Vous pourriez y inscrire une conclusion définitive. À la place, vous consignez les noms, les dates et les questions encore ouvertes, puis vous ajoutez votre propre témoignage, sans prétendre parler pour celles et ceux qui vous ont précédé.\n\nLa lumière baisse sur les cristaux bleus. Le carnet reste ouvert sur les noms, les dates et les questions; aucune réponse nouvelle ne vient des pierres.",
       },
     },
     {

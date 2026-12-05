@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Contrôle audio inline — s'intègre dans les headers
+// Contrôle audio inline : s'intègre dans les headers
 // Bouton + panneau déployable (musique / SFX / volume)
 // =============================================
 
@@ -40,8 +40,8 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
 
   const buttonClass =
     variant === "pill"
-      ? "flex items-center justify-center rounded-md border border-primary/25 bg-accent/60 px-2.5 py-1.5 text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      : "flex h-10 w-10 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      ? "flex min-h-11 min-w-11 items-center justify-center rounded-md border border-primary/25 bg-accent/60 px-2.5 py-1.5 text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      : "flex h-11 w-11 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 
   const iconSize = variant === "pill" ? 14 : 17
 
@@ -88,7 +88,7 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
       </button>
 
       {open && (
-        <div className="animate-fade-in-up absolute right-0 top-full z-50 mt-2 w-56 rounded-lg border border-primary/30 bg-accent/95 p-4 shadow-xl backdrop-blur-md">
+        <div className="animate-fade-in-up absolute right-0 top-full z-50 mt-2 w-[min(16rem,calc(100vw-2rem))] rounded-lg border border-primary/30 bg-accent/95 p-4 shadow-xl backdrop-blur-md">
           <p className="mb-3 font-serif text-[10px] uppercase tracking-[0.2em] text-primary/60">
             Réglages audio
           </p>
@@ -131,7 +131,7 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
                   dispatch({ type: "SET_VOLUME", payload: Number(e.target.value) / 100 })
                 }
                 aria-label="Volume général"
-                className="h-1 w-full cursor-pointer appearance-none rounded-full bg-primary/20 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary"
+                className="h-11 w-full cursor-pointer appearance-none bg-transparent [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-primary/20 [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-primary/20 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-primary"
               />
             </div>
           </div>
@@ -164,15 +164,15 @@ function ToggleRow({
         role="switch"
         aria-checked={checked}
         aria-label={ariaLabel}
-        className={`relative h-5 w-9 shrink-0 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-          checked ? "border-primary bg-primary/30" : "border-primary/30 bg-background"
-        }`}
+        className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <span
-          className={`absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full transition-transform ${
-            checked ? "translate-x-4 bg-primary" : "translate-x-0 bg-primary/40"
-          }`}
-        />
+        <span className={`relative h-5 w-9 rounded-full border transition-colors ${checked ? "border-primary bg-primary/30" : "border-primary/30 bg-background"}`}>
+          <span
+            className={`absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full transition-transform ${
+              checked ? "translate-x-4 bg-primary" : "translate-x-0 bg-primary/40"
+            }`}
+          />
+        </span>
       </button>
     </div>
   )

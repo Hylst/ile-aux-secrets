@@ -1,7 +1,7 @@
 "use client"
 
 // =============================================
-// Barre d'inventaire — objets collectés
+// Barre d'inventaire : objets collectés
 // Icônes, lore, badge de clé, progress bar
 // =============================================
 
@@ -24,7 +24,8 @@ export function InventoryBar() {
     const prev = prevCountRef.current
     const curr = state.inventory.length
     if (curr > prev) {
-      setIsExpanded(true)
+      // La barre reste un HUD discret : l'objet est signalé dans la scène,
+      // le joueur ouvre l'inventaire quand il le souhaite.
       const newItem = state.inventory[curr - 1]
       setHighlightedItem(newItem)
       const t = setTimeout(() => setHighlightedItem(null), 2800)
@@ -75,7 +76,7 @@ export function InventoryBar() {
               {selectedItemData.lore && (
                 <button
                   onClick={() => { audioService.playClick(); setShowLore(!showLore) }}
-                  className="mt-1.5 flex items-center gap-1 text-[10px] tracking-wider text-primary/45 uppercase transition-colors hover:text-primary focus-visible:outline-none"
+                  className="mt-1.5 flex min-h-11 items-center gap-1 text-[10px] tracking-wider text-primary/45 uppercase transition-colors hover:text-primary focus-visible:outline-none sm:min-h-0"
                 >
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
@@ -91,7 +92,7 @@ export function InventoryBar() {
             </div>
             <button
               onClick={() => { audioService.playClick(); setSelectedItem(null); setShowLore(false) }}
-              className="flex-shrink-0 flex h-6 w-6 items-center justify-center rounded-full text-accent-foreground/35 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-accent-foreground/35 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Fermer"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -107,7 +108,7 @@ export function InventoryBar() {
         {/* Toggle header */}
         <button
           onClick={() => { audioService.playClick(); setIsExpanded(!isExpanded) }}
-          className="flex w-full items-center justify-between px-4 py-2 text-xs text-primary/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex min-h-11 w-full items-center justify-between px-4 py-2 text-xs text-primary/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-expanded={isExpanded}
           aria-label={`Inventaire : ${state.inventory.length} objet${state.inventory.length > 1 ? "s" : ""}`}
         >
@@ -167,7 +168,7 @@ export function InventoryBar() {
                       : "border-primary/30 hover:border-primary/65 hover:scale-105"
                   }`}
                   title={item.name}
-                  aria-label={`Objet : ${item.name}${isSelected ? " — sélectionné" : ""}`}
+                  aria-label={`Objet : ${item.name}${isSelected ? " (sélectionné)" : ""}`}
                   aria-pressed={isSelected}
                 >
                   <Image src={item.icon} alt={item.name} fill className="object-cover" />

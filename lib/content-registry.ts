@@ -189,7 +189,7 @@ export const contentValidationIssues = validateContentRegistry()
 export const narrativeValidationWarnings = validateNarrativeGraph(gameMap)
 
 if (contentValidationIssues.length > 0) {
-  throw new Error(`Contenu invalide au démarrage : ${contentValidationIssues.map(({ path, message }) => `${path} — ${message}`).join("; ")}`)
+  throw new Error(`Contenu invalide au démarrage : ${contentValidationIssues.map(({ path, message }) => `${path} : ${message}`).join("; ")}`)
 }
 
 if (narrativeValidationWarnings.length > 0 && typeof console !== "undefined") {
