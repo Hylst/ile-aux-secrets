@@ -34,6 +34,9 @@ const musicTracks = [
   { file: "radio.mp3", seconds: 28, seed: 173, texture: "radio", chord: [77.78, 116.54, 155.56, 233.08], movement: 0.09 },
   { file: "lagune.mp3", seconds: 28, seed: 179, texture: "underwater", chord: [65.41, 98, 130.81, 196], movement: 0.07 },
   { file: "observatoire-jour.mp3", seconds: 28, seed: 181, texture: "brass", chord: [110, 164.81, 220, 277.18], movement: 0.12 },
+  { file: "epilogue-tresor.mp3", seconds: 28, seed: 229, texture: "water", chord: [130.81, 196, 261.63, 329.63], movement: 0.1 },
+  { file: "epilogue-secret.mp3", seconds: 28, seed: 233, texture: "stars", chord: [110, 164.81, 220, 277.18], movement: 0.16 },
+  { file: "epilogue-depart.mp3", seconds: 28, seed: 239, texture: "surf", chord: [98, 146.83, 196, 293.66], movement: 0.09 },
 ]
 
 const soundEffects = [

@@ -7,7 +7,7 @@
 
 import { useEffect, useState, useRef } from "react"
 import { useGame } from "@/lib/game-context"
-import { gameConfig } from "@/lib/game-data"
+import { gameConfig, gameMap } from "@/lib/game-data"
 import { audioService } from "@/lib/audio-service"
 import { selectResumeState } from "@/lib/game-state/selectors"
 
@@ -36,7 +36,22 @@ export function TitleScreen() {
   const resumeState = selectResumeState(state)
   const [phase, setPhase] = useState(0) // 0=hidden 1=badge 2=title 3=accroche 4=buttons
   const [showConfirm, setShowConfirm] = useState(false)
+  const confirmRef = useRef<HTMLDivElement>(null)
+  const confirmOpenerRef = useRef<HTMLElement | null>(null)
   const particles = useParticles(22)
+
+  useEffect(() => {
+    if (!showConfirm) {
+      confirmOpenerRef.current?.focus()
+      confirmOpenerRef.current = null
+      return
+    }
+    confirmOpenerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const timer = window.setTimeout(() => {
+      confirmRef.current?.querySelector<HTMLButtonElement>("button")?.focus()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [showConfirm])
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 200)
@@ -60,7 +75,19 @@ export function TitleScreen() {
 
   const handleContinue = () => {
     audioService.playClick()
-    dispatch({ type: "NAVIGATE_TO_MAP" })
+    const zone = state.currentZoneId
+      ? gameMap.zones.find((candidate) => candidate.id === state.currentZoneId)
+      : undefined
+    const canResumeZone = Boolean(
+      zone &&
+      state.unlockedZones.includes(zone.id) &&
+      (!zone.requires_item || state.inventory.includes(zone.requires_item)),
+    )
+    if (canResumeZone && zone) {
+      dispatch({ type: "NAVIGATE_TO_ZONE", payload: zone.id })
+    } else {
+      dispatch({ type: "NAVIGATE_TO_MAP" })
+    }
   }
 
   const vis = (n: number) =>
@@ -167,10 +194,22 @@ export function TitleScreen() {
 
       {/* Dialog de confirmation */}
       {showConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-accent/80 p-6 backdrop-blur-sm">
-          <div className="w-full max-w-sm animate-fade-in rounded-xl border border-primary/40 bg-accent/95 p-6 shadow-2xl">
-            <h3 className="font-serif text-lg font-bold text-primary">Nouvelle partie</h3>
-            <p className="mt-2 text-sm leading-relaxed text-accent-foreground/70">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-accent/80 p-6 backdrop-blur-sm"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="new-game-title"
+          aria-describedby="new-game-description"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation()
+              setShowConfirm(false)
+            }
+          }}
+        >
+          <div ref={confirmRef} className="w-full max-w-sm animate-fade-in rounded-xl border border-primary/40 bg-accent/95 p-6 shadow-2xl">
+            <h3 id="new-game-title" className="font-serif text-lg font-bold text-primary">Nouvelle partie</h3>
+            <p id="new-game-description" className="mt-2 text-sm leading-relaxed text-accent-foreground/70">
               Votre progression actuelle sera perdue. Êtes-vous sûr de vouloir recommencer depuis le début ?
             </p>
             <div className="mt-5 flex gap-3">

@@ -2,6 +2,35 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.5.0] - 2026-12-06
+
+### Corrigé
+- Menu pause : le compteur de zones utilise les dix-huit marqueurs de la carte et n'affiche plus 19/18 après la visite de l'épave intérieure.
+- Fin sans trésor : la justification distingue un départ avant la convergence des preuves d'un départ choisi après avoir réuni la fresque et les initiales.
+- Fin : un seul carillon de victoire est joué. Le doublon entre la transition de vue et l'écran de fin est supprimé.
+- Foulard du sanctuaire : le tissu et son fragment de carte étoilée ont leur propre indice, `foulard_marie`. Le choix « Retourner au village avec le foulard » ne dépend plus de la photographie du village.
+- Ancienne sauvegarde : un foulard déjà marqué comme visité peut être reconsulter et pose le nouveau drapeau, ce qui évite de bloquer le choix de preuve.
+- Écran titre : Continuer reprend la scène en cours quand elle est encore accessible, au lieu de renvoyer systématiquement à la carte. Le libellé de reprise utilise le nom du lieu.
+- Confirmation de Nouvelle partie : dialogue `alertdialog` nommé, focus initial sur Annuler, fermeture par Échap et retour du focus au bouton d'origine.
+- `package.json` passe à 2.5.0 ; il était resté à 2.3.0 alors que le jeu affichait déjà 2.4.0.
+
+### Modifié
+- Le journal affiche sept fiches d'indice supplémentaires : foulard bleu, message radio, voix sous la lagune, trois cercles du jardin, carnet sous la coupole, cloche de la chapelle et serment de la chapelle.
+- Les liens d'indice des lieux sont complétés pour la Lagune, le Jardin, la Station radio, la Crique, les Archives, l'Observatoire de Nuit et la Chapelle. La Cabane ne renvoie plus vers l'acte de naissance, qui se trouve aux Archives.
+- Marie apparaît dans les personnages dès que l'acte de naissance ou le foulard est trouvé. Sa fiche adapte son texte quand l'acte est découvert.
+- La section « Pistes facultatives » rappelle que les deux énigmes ouvrent une issue réservée aux explorateurs accomplis.
+- L'image de la constellation des veilleurs est une illustration dédiée. Le disque de laiton et le serpent restent réservés à la constellation du phare.
+
+### Ajouté
+- Trois illustrations d'indice : `foulard_marie.webp`, `constellation_veilleurs.webp` et `serment_chapelle.webp`, générées localement en 1024 x 1024 avec Z-Image Turbo, format WebP qualité 86.
+- Trois musiques de fin : `epilogue-tresor.mp3`, `epilogue-secret.mp3` et `epilogue-depart.mp3`. Le jeu passe à vingt-trois boucles locales.
+- Tests de la distinction foulard/photographie, de la révélation de Marie, de la justification de fin, du foulard bleu dans l'épilogue et de l'existence des trois musiques de fin.
+
+### Vérification
+- 80 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
+- E2E locale : parcours complet onboarding vers fin Explorateur accompli, 23 contrôles ; 34 contrôles ciblés ; 48 hotspots ; 19 pistes de zone ; 320, 390 et 1440 px sans débordement ni erreur console.
+- `check-touch` local 13/13, `check-a11y --games=ile-aux-secrets` à 0 commande sans nom, aucune requête HTTP en erreur.
+
 ## [2.4.0] - 2026-12-06
 
 ### Corrigé

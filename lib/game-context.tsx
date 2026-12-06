@@ -321,7 +321,6 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
       return {
         ...state,
         view: "title",
-        currentZoneId: null,
         dialogText: null,
         endingId: null,
       }

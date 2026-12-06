@@ -95,6 +95,16 @@
       ]
     },
     {
+      "path": "clues/constellation_veilleurs.webp",
+      "role": "unclassified",
+      "alt": "clues/constellation veilleurs"
+    },
+    {
+      "path": "clues/foulard_marie.webp",
+      "role": "unclassified",
+      "alt": "clues/foulard marie"
+    },
+    {
       "path": "clues/lanternes_crique.webp",
       "role": "clue-illustration",
       "alt": "Quatre lanternes suspendues au-dessus de la crique, dont une bleue",
@@ -133,6 +143,11 @@
         "#b08d45",
         "#1b2430"
       ]
+    },
+    {
+      "path": "clues/serment_chapelle.webp",
+      "role": "unclassified",
+      "alt": "clues/serment chapelle"
     },
     {
       "path": "clues/silhouette_marie.webp",

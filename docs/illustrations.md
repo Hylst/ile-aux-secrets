@@ -1,6 +1,6 @@
 # Provenance des illustrations d'indice
 
-Les sept illustrations de `public/assets/images/clues/`, les fonds de scène
+Les dix illustrations de `public/assets/images/clues/`, les fonds de scène
 réutilisés comme indices et les quatre portraits de
 `public/assets/images/characters/` sont produits pour le jeu. Les images
 d'indice sont générées localement avec `wainsfw`, modèle `z-image-turbo-sdcpp`,
@@ -19,18 +19,24 @@ ne doit être lisible dans l'image finale.
 | --- | --- | ---: | --- |
 | `photo_emile_marie.webp` | photographie ancienne d'Émile et Marie devant une maison coloniale | 6401 | indice `trace_marie` |
 | `registre_veilleurs.webp` | registre de cuir fermé par un sceau de cire | 6412 | indice `registre_veilleurs` |
-| `constellation_serpent.webp` | disque astronomique de laiton et constellation de serpent | 6403 | indices `constellation_lue` et `constellation_veilleurs` |
+| `constellation_serpent.webp` | disque astronomique de laiton et constellation de serpent | 6403 | indice `constellation_lue` |
 | `silhouette_marie.webp` | silhouette au foulard bleu sur la jetée, dans la brume | 6404 | indice `marie_veille` |
 | `acte_naissance_emile.webp` | sceau de cire rouge sur un document d'état civil | 6418 | indice `acte_naissance_emile` |
 | `lanternes_crique.webp` | quatre lanternes sur la jetée, dont une bleue | 6406 | énigme des lanternes et indice `ordre_lanternes` |
 | `lettre_marie.webp` | enveloppe scellée de cire rouge sur un bureau | 6407 | indice `lettre_marie` |
+| `foulard_marie.webp` | foulard bleu et fragment de carte à trois étoiles sur un autel de basalte | 703761906 | indice `foulard_marie` |
+| `constellation_veilleurs.webp` | trois étoiles bleues projetées par un télescope vers une chapelle de pierre | 616097398 | indice `constellation_veilleurs` |
+| `serment_chapelle.webp` | bougie de cire sur une plaque de pierre mouillée, spirale gravée | 1950434629 | indice `serment_chapelle` |
 
 Les fonds de scène déjà présents servent aussi d'illustration pour certains
 indices : `foret_scene.webp` pour les initiales, `grotte_scene.webp` pour la
 fresque et la séquence des pierres, `phare_scene.webp` pour la spirale,
 `ancres_scene.webp` pour le pacte, `sanctuaire_scene.webp` pour la confession,
-`montagne_scene.webp` pour la révélation du sommet, et
-`items/carte_montagne.webp` pour le fragment de carte.
+`montagne_scene.webp` pour la révélation du sommet, `station_radio_scene.webp`
+pour le message radio, `lagune_echo_scene.webp` pour la voix sous la lagune,
+`jardin_lucioles_scene.webp` pour les trois cercles, `observatoire_nuit_scene.webp`
+pour le carnet sous la coupole, `chapelle_memoires_scene.webp` pour la cloche,
+et `items/carte_montagne.webp` pour le fragment de carte.
 
 ## Portraits
 
@@ -48,3 +54,9 @@ contraintes communes sont : `painterly realistic`, `muted indigo shadows`,
 `warm brass light`, `no readable text`, `no lettering`, `no watermark`. Les
 documents (registre, acte, lettre) sont cadrés serrés pour éviter tout en-tête
 lisible ; le contenu narratif reste dans le texte du jeu.
+
+Les trois images de la version 2.5.0 suivent les mêmes contraintes. Le foulard
+est posé sur un autel de basalte avec un fragment de carte à trois étoiles. La
+projection des veilleurs montre un télescope de laiton et trois étoiles bleues
+au-dessus d'une chapelle de pierre. Le serment montre une bougie de cire et une
+spirale gravée dans la pierre mouillée, sans initiales ni texte lisible.

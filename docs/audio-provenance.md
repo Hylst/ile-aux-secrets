@@ -10,7 +10,7 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 - Commande de régénération : `pnpm audio:generate`.
 - Les fichiers existants sont déterministes : les seeds et les textures
   produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 20 boucles sont dans `public/audio/music/`, les 7 effets dans
+- Les 23 boucles sont dans `public/audio/music/`, les 7 effets dans
   `public/audio/sfx/`.
 
 ## Boucles d'ambiance
@@ -37,6 +37,9 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 | `observatory.mp3` | Observatoire de Nuit | 101 | stars | 28,06 s |
 | `archives.mp3` | Archives Maritimes | 97 | paper | 28,06 s |
 | `chapel.mp3` | Chapelle des Mémoires | 113 | water | 28,06 s |
+| `epilogue-tresor.mp3` | Fin Trésor découvert | 229 | water | 28,06 s |
+| `epilogue-secret.mp3` | Fin Explorateur accompli | 233 | stars | 28,06 s |
+| `epilogue-depart.mp3` | Fin Départ sans trésor | 239 | surf | 28,06 s |
 
 ## Effets sonores
 

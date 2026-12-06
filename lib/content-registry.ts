@@ -40,6 +40,16 @@ export function validateContentRegistry(): ContentValidationIssue[] {
       issues.push({ path: `characters.${character.id}`, message: "Nom, traces connues et incertitudes sont requis" })
     }
     character.clueIds.forEach((clueId) => addUnknownReference(issues, `characters.${character.id}.clueIds`, clueId, clueIds, "Indice éditorial"))
+    character.variants?.forEach((variant, index) => {
+      const path = `characters.${character.id}.variants.${index}`
+      if (!variant.known?.trim() && !variant.unknowns?.trim()) {
+        issues.push({ path, message: "Variante sans texte" })
+      }
+      if (!variant.requires_flags.length) {
+        issues.push({ path, message: "Variante sans condition" })
+      }
+      variant.requires_flags.forEach((flag) => addUnknownReference(issues, `${path}.requires_flags`, flag, flagIds, "Drapeau"))
+    })
   })
   const hotspotIds = new Set<string>()
   const sceneTextLocations = new Map<string, string>()

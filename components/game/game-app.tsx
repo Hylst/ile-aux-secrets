@@ -92,7 +92,7 @@ export function GameApp() {
   useEffect(() => {
     if (!state.isLoaded) return
     if (prevViewKey.current !== null && prevViewKey.current !== viewKey) {
-      if (state.view === "ending") {
+      if (state.view === "ending" && state.endingId !== "depart_sans_tresor") {
         audioService.playVictory()
       } else if (state.view === "scene" || state.view === "map") {
         audioService.playSceneTransition()

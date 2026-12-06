@@ -110,6 +110,7 @@ export function JournalModal() {
     { id: "acte_naissance_emile", label: "Retrouver la trace d'Émile", done: state.flags.includes("acte_naissance_emile") || state.cluesFound.includes("acte_naissance_emile") },
   ]
   const optionalDone = optionalObjectives.filter((objective) => objective.done).length
+  const bothPuzzlesDone = ["sequence_pierres", "ordre_lanternes"].every((flag) => state.flags.includes(flag))
 
   return (
     <div
@@ -248,7 +249,9 @@ export function JournalModal() {
               <EmptyState message="Les noms apparaîtront ici lorsque vos découvertes fourniront une première trace." />
             ) : (
               <div className="flex flex-col gap-4">
-                {revealedCharacters.map((character) => (
+                {revealedCharacters.map((character) => {
+                  const copy = getCharacterCopy(character, state.flags)
+                  return (
                   <article key={character.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
                     <div className="flex items-start gap-4">
                       {character.portrait ? (
@@ -265,11 +268,11 @@ export function JournalModal() {
                         <dl className="mt-2 grid gap-3 text-xs leading-relaxed">
                           <div>
                             <dt className="font-semibold text-primary/65">Ce que les traces permettent de dire</dt>
-                            <dd className="mt-1 text-accent-foreground/65">{character.known}</dd>
+                            <dd className="mt-1 text-accent-foreground/65">{copy.known}</dd>
                           </div>
                           <div>
                             <dt className="font-semibold text-primary/65">Ce qui reste incertain</dt>
-                            <dd className="mt-1 text-accent-foreground/65">{character.unknowns}</dd>
+                            <dd className="mt-1 text-accent-foreground/65">{copy.unknowns}</dd>
                           </div>
                         </dl>
                       </div>
@@ -278,7 +281,8 @@ export function JournalModal() {
                       <RelatedClueLinks clues={getRelatedClues(character.clueIds, knownClueIds)} onSelectClue={handleSelectClue} />
                     </div>
                   </article>
-                ))}
+                  )
+                })}
               </div>
             )
           )}
@@ -383,6 +387,11 @@ export function JournalModal() {
                       </li>
                     ))}
                   </ul>
+                  <p className="mt-3 rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/55">
+                    {bothPuzzlesDone
+                      ? "Les deux énigmes se répondent : l'issue de l'Explorateur accompli vous attend au sommet."
+                      : "Les deux énigmes de la Grotte et de la Crique ouvrent une issue réservée aux explorateurs accomplis."}
+                  </p>
                 </div>
               </section>
             )
@@ -483,6 +492,14 @@ function getRelatedClues(ids: string[] | undefined, discoveredIds: string[]): Na
     const clue = narrativeFlags.find((entry) => entry.id === id)
     return clue && discoveredIds.includes(id) ? [clue] : []
   })
+}
+
+function getCharacterCopy(character: (typeof journalCharacters)[number], flags: string[]) {
+  const variant = character.variants?.find((entry) => entry.requires_flags.every((flag) => flags.includes(flag)))
+  return {
+    known: variant?.known ?? character.known,
+    unknowns: variant?.unknowns ?? character.unknowns,
+  }
 }
 
 function EmptyState({ message }: { message: string }) {

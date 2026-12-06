@@ -65,9 +65,11 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
   if (!open) return null
 
   const explorableZones = gameMap.zones.filter((z) => (z.coords.width ?? 0) > 0)
+  const explorableZoneIds = new Set(explorableZones.map((zone) => zone.id))
   const totalZones = explorableZones.length
   const totalItems = gameMap.items.length
-  const visitedCount = state.discoveredZones.length
+  // L'épave intérieure est une scène de la plage, pas un marqueur de carte.
+  const visitedCount = state.discoveredZones.filter((zoneId) => explorableZoneIds.has(zoneId)).length
   const itemsCount = state.inventory.length
 
   const zonePct = Math.round((visitedCount / totalZones) * 100)

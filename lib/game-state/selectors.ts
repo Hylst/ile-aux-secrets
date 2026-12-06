@@ -23,10 +23,11 @@ export function selectProgress(state: GameState) {
 
 /** État de reprise exposé sans dépendre de la présentation de l'écran titre. */
 export function selectResumeState(state: GameState) {
+  const zone = state.currentZoneId ? gameMap.zones.find((candidate) => candidate.id === state.currentZoneId) : undefined
   return {
     available: state.currentZoneId !== null || state.discoveredZones.length > 0 ||
       state.playerName.trim().length > 0 || state.motivation !== null || state.gameCompleted,
-    label: state.currentZoneId ? `Reprendre à ${state.currentZoneId}` : "Reprendre l'aventure",
+    label: state.currentZoneId ? `Reprendre à ${zone?.name ?? state.currentZoneId}` : "Reprendre l'aventure",
   }
 
 }

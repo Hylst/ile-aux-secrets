@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { gameMap, chapterObjectives, calculateChapter, type Choice } from "./game-data"
+import { gameMap, chapterObjectives, calculateChapter, journalCharacters, type Choice } from "./game-data"
 import { contentRegistry, validateContentRegistry } from "./content-registry"
 import { checkChoice, journalEventId, validateNarrativeGraph, validateNarrativeTransitions } from "./narrative-engine"
 import { gameReducer, initialState, type GameState } from "./game-context"
@@ -109,6 +109,25 @@ describe("registre et transitions narratives", () => {
     expect(lanterns.on_use?.clueId).toBe("marie_veille")
   })
 
+  it("distingue le foulard du sanctuaire de la photographie du village", () => {
+    const sanctuary = gameMap.zones.find((zone) => zone.id === "sanctuaire")!
+    const scarf = sanctuary.scene.hotspots!.find((hotspot) => hotspot.id === "foulard_bleu")!
+    expect(scarf.on_click?.clueId).toBe("foulard_marie")
+    expect(scarf.on_click?.sets_flags).toContain("foulard_marie")
+    expect(scarf.on_click?.sets_flags ?? []).not.toContain("trace_marie")
+    expect(scarf.on_repeat_click?.clueId).toBe("foulard_marie")
+    const choice = sanctuary.scene.choices.find((candidate) => candidate.text === "Retourner au village avec le foulard")!
+    expect(choice.requires_flags).toContain("foulard_marie")
+    expect(choice.requires_flags ?? []).not.toContain("trace_marie")
+  })
+
+  it("révèle Marie par l'acte de naissance et adapte sa fiche", () => {
+    const marie = journalCharacters.find((character) => character.id === "marie")!
+    expect(marie.clueIds).toContain("acte_naissance_emile")
+    expect(marie.clueIds).toContain("foulard_marie")
+    expect(marie.variants?.some((variant) => variant.requires_flags.includes("acte_naissance_emile"))).toBe(true)
+  })
+
   it("récompense les détails facultatifs sans modifier la progression", () => {
     for (const [zoneId, hotspotId] of [["plage", "coquillage_poli"], ["village", "banc_deplace"]]) {
       const initial = state({ currentZoneId: zoneId, discoveredZones: [zoneId], visitCount: { [zoneId]: 1 } })
@@ -166,6 +185,7 @@ describe("registre et transitions narratives", () => {
     expect(selectResumeState(initialState).available).toBe(false)
     expect(selectResumeState(state({ playerName: "Ariane" })).available).toBe(true)
     expect(selectResumeState(state({ currentZoneId: "plage" })).available).toBe(true)
+    expect(selectResumeState(state({ currentZoneId: "foret" })).label).toContain("Forêt Maudite")
   })
 
   it("n'autorise que les destinations connues et déverrouillées", () => {
@@ -764,6 +784,16 @@ describe("assets locaux et style éditorial", () => {
       const path = new URL(file, voiceDir)
       expect(existsSync(path), file).toBe(true)
       expect(statSync(path).size, file).toBeGreaterThan(50_000)
+    }
+  })
+
+  it("fournit les trois musiques de fin et le thème du titre", () => {
+    for (const trackId of ["theme_titre", "ambiance_epilogue_tresor", "ambiance_epilogue_secret", "ambiance_epilogue_depart"]) {
+      const track = gameMap.audio_tracks.find((candidate) => candidate.id === trackId)
+      expect(track, trackId).toBeDefined()
+      const path = new URL(`../public/${track!.url.replace(/^\.\//, "")}`, import.meta.url)
+      expect(existsSync(path), track!.url).toBe(true)
+      expect(statSync(path).size, track!.url).toBeGreaterThan(100_000)
     }
   })
 

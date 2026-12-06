@@ -48,9 +48,9 @@ lib/
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo et Émile
-  assets/images/clues/        Sept nouvelles illustrations d’indice du journal
+  assets/images/clues/        Dix illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
-  audio/music/                Vingt boucles d’ambiance MP3, une par zone
+  audio/music/                Vingt-trois boucles d’ambiance MP3, une par zone, le titre et les trois fins
   audio/sfx/                  Effets sonores MP3
 docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio
@@ -58,7 +58,7 @@ docs/
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel
-  generate-audio-assets.mjs   Génération des 20 boucles et des effets MP3
+  generate-audio-assets.mjs   Génération des 23 boucles et des effets MP3
   generate-content-report.mjs Rapport de contenu
   validate-content.mjs        Validation du registre narratif
 reports/                      Rapports générés par les outils de contenu/CI

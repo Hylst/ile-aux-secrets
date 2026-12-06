@@ -23,6 +23,9 @@ const MUSIC_TRACKS: Record<string, string> = {
   ambiance_archives: "./audio/music/archives.mp3",
   ambiance_observatoire: "./audio/music/observatory.mp3",
   ambiance_chapelle: "./audio/music/chapel.mp3",
+  ambiance_epilogue_tresor: "./audio/music/epilogue-tresor.mp3",
+  ambiance_epilogue_secret: "./audio/music/epilogue-secret.mp3",
+  ambiance_epilogue_depart: "./audio/music/epilogue-depart.mp3",
 }
 
 const SOUND_EFFECTS: Record<SoundEffect, string> = {

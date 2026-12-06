@@ -21,9 +21,12 @@ export function EndingScreen() {
 
   useEffect(() => {
     if (!ending) return
-    if (state.endingId !== "depart_sans_tresor") audioService.playVictory()
-    // Le thème de la chapelle sert de conclusion calme, puis s'efface en quittant.
-    audioService.playMusic("ambiance_chapelle")
+    const endingMusic = state.endingId === "explorateur_complet"
+      ? "ambiance_epilogue_secret"
+      : state.endingId === "tresor_trouve"
+        ? "ambiance_epilogue_tresor"
+        : "ambiance_epilogue_depart"
+    audioService.playMusic(endingMusic)
     const t = setTimeout(() => setPhase(1), 400)
     return () => {
       clearTimeout(t)
@@ -62,7 +65,17 @@ export function EndingScreen() {
   const minutes = Math.floor(playtime / 60)
   const seconds = playtime % 60
   const playtimeLabel = `${minutes}min ${seconds}s`
-  const meaningfulChoiceCount = ["anselmo_confronte", "anselmo_prudent", "choix_protection", "choix_transmission", "choix_revelation", "choix_compassion"].filter((flag) => state.flags.includes(flag)).length
+  const decisionGroups = [
+    ["anselmo_confronte", "anselmo_prudent"],
+    ["secret_preserve", "preuve_crique"],
+    ["piste_marie", "preuve_marie"],
+    ["promesse_respect", "signal_phare", "respect_gardien"],
+    ["choix_protection", "choix_revelation"],
+    ["choix_compassion"],
+  ]
+  const meaningfulChoiceCount = decisionGroups.filter((group) =>
+    group.some((flag) => state.flags.includes(flag)),
+  ).length
   const endingText = getPersonalizedEndingText(ending.scene.text, state)
   const endingRationale = getEndingRationale(state)
 

@@ -32,6 +32,12 @@ export interface NarrativeFlag {
   imageAlt?: string
 }
 
+export interface JournalCharacterVariant {
+  requires_flags: string[]
+  known?: string
+  unknowns?: string
+}
+
 export interface JournalCharacter {
   id: string
   name: string
@@ -40,6 +46,8 @@ export interface JournalCharacter {
   clueIds: string[]
   /** Portrait local affiché dans la fiche du personnage, quand il existe. */
   portrait?: string
+  /** Variantes de texte révélées par des découvertes précises, de la plus spécifique à la plus générale. */
+  variants?: JournalCharacterVariant[]
 }
 
 export const journalCharacters: JournalCharacter[] = [
@@ -48,7 +56,7 @@ export const journalCharacters: JournalCharacter[] = [
     name: "Étienne Moreau",
     known: "La carte, le carnet et plusieurs témoignages relient son nom aux traces de l'île; chaque source doit être évaluée selon son auteur et sa date.",
     unknowns: "Les documents ne fixent ni la date de tous ces écrits ni sa situation actuelle.",
-    clueIds: ["initiales_dechiffrees", "ermite_rencontre", "lettre_marie", "pacte_etienne"],
+    clueIds: ["initiales_dechiffrees", "ermite_rencontre", "lettre_marie", "pacte_etienne", "message_radio", "lettre_observatoire"],
     portrait: "./assets/images/characters/etienne_portrait.webp",
   },
   {
@@ -56,8 +64,20 @@ export const journalCharacters: JournalCharacter[] = [
     name: "Marie",
     known: "Son nom apparaît sur une lettre signée et au dos d'une photographie; une autre note lui attribue un rôle auprès du gardien.",
     unknowns: "Le lien exact avec Émile et sa situation après les traces retrouvées restent inconnus.",
-    clueIds: ["lettre_marie", "trace_marie", "confession_marie"],
+    clueIds: ["lettre_marie", "trace_marie", "confession_marie", "foulard_marie", "acte_naissance_emile"],
     portrait: "./assets/images/characters/marie_portrait.webp",
+    variants: [
+      {
+        requires_flags: ["acte_naissance_emile"],
+        known: "Une page d'état civil la présente comme la mère d'Émile Lefèvre, né le 3 mars 1962. La lettre du phare et la note du sanctuaire la décrivent comme une veilleuse.",
+        unknowns: "Le nom du père n'est pas inscrit; la date et les circonstances exactes de son départ restent à établir.",
+      },
+      {
+        requires_flags: ["foulard_marie"],
+        known: "Un foulard bleu lui est attribué par ressemblance; il porte un fragment de carte avec trois étoiles et le mot observatoire.",
+        unknowns: "La ressemblance ne prouve pas que le tissu lui appartienne; le lien avec Émile reste à confirmer.",
+      },
+    ],
   },
   {
     id: "anselmo",
@@ -280,7 +300,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.4.0",
+  version: "2.5.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -339,6 +359,9 @@ export const gameMap: GameMap = {
     { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire_nuit" },
     { id: "ambiance_chapelle", url: "./audio/music/chapel.mp3", loop: true, volume_modifier: 0.7, zone_id: "chapelle_memoires" },
     { id: "theme_titre", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
+    { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
+    { id: "ambiance_epilogue_secret", url: "./audio/music/epilogue-secret.mp3", loop: true, volume_modifier: 0.55 },
+    { id: "ambiance_epilogue_depart", url: "./audio/music/epilogue-depart.mp3", loop: true, volume_modifier: 0.5 },
     { id: "stinger_tresor", url: "./audio/sfx/victory-chime.mp3", loop: false, volume_modifier: 1.0 },
   ],
 
@@ -1203,7 +1226,7 @@ export const gameMap: GameMap = {
       requires_item: "boussole",
       journal_entry:
         "Les arches de basalte émergent avec la marée basse. Sur l'autel, des traces interrompent la croûte de sel; l'eau remonte déjà entre les pierres.",
-      relatedClueIds: ["confession_marie", "trace_marie"],
+      relatedClueIds: ["confession_marie", "foulard_marie"],
       hints: [
         "La boussole ne pointe pas toujours vers la montagne. Suivez-la quand la marée descend.",
         "Le passage sous les arches volcaniques est au sud-ouest de la carte.",
@@ -1237,8 +1260,16 @@ export const gameMap: GameMap = {
             on_click: {
               type: "dialog",
               text: "Le tissu est humide, mais il n'a pas été oublié. Une épingle retient un minuscule morceau de carte où l'on distingue trois étoiles et le mot « observatoire ».",
-              sets_flags: ["trace_marie"],
-              clueId: "trace_marie",
+              sets_flags: ["foulard_marie"],
+              clueId: "foulard_marie",
+              journalText: "Le foulard porte un fragment de carte avec trois étoiles et le mot observatoire. La ressemblance avec le tissu de la photographie ne prouve pas qu'il appartienne à Marie.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "Le foulard est toujours humide sur la pierre. Le fragment de carte indique les trois étoiles et le mot observatoire; rien n'a bougé depuis votre dernière visite.",
+              sets_flags: ["foulard_marie"],
+              clueId: "foulard_marie",
+              journalText: "Le foulard porte un fragment de carte avec trois étoiles et le mot observatoire. La ressemblance avec le tissu de la photographie ne prouve pas qu'il appartienne à Marie.",
             },
           },
         ],
@@ -1251,7 +1282,7 @@ export const gameMap: GameMap = {
           tension: "moderee",
           objective: "Comprendre la trace laissée par Marie",
           revealLevel: "revelation",
-          entryContext: "Vous atteignez les arches à marée basse avec une boussole et une corde.",
+          entryContext: "Vous atteignez les arches à marée basse avec votre boussole.",
           expectedEvolution: "La note attribuée à Marie éclaire le pacte; la fiole ne précise pas quand elle a été déposée.",
           exitHint: "Comparez le message et le foulard, puis choisissez où porter vos indices.",
           character: "Marie, note signée, témoignage à recouper",
@@ -1270,7 +1301,7 @@ export const gameMap: GameMap = {
             text: "Retourner au village avec le foulard",
             action: "goto_zone",
             target: "village",
-            requires_flags: ["trace_marie"],
+            requires_flags: ["foulard_marie"],
             hint: "Cherchez d'abord la trace laissée par Marie près de l'autel.",
             sets_flags: ["preuve_marie"],
             consequenceText: "Le foulard devient une preuve, pas seulement un souvenir.",
@@ -1292,7 +1323,7 @@ export const gameMap: GameMap = {
       visited: false,
       requires_item: "journal_pirate",
       journal_entry: "La cabane est basse et sèche sous les lianes. Des cartes couvrent les murs; une longue-vue fendue pointe vers le phare et la poussière garde des traces de doigts.",
-      relatedClueIds: ["lettre_marie", "pacte_etienne", "acte_naissance_emile"],
+      relatedClueIds: ["lettre_marie", "pacte_etienne"],
       hints: [
         "Le village conserve peut-être un journal capable de lire les cartes invisibles.",
         "La piste du phare doit être suivie avec le journal de Grand-Père.",
@@ -1373,6 +1404,7 @@ export const gameMap: GameMap = {
       visited: false,
       requires_item: "corde",
       journal_entry: "La porte de pierre affleure sous l'eau calme. Une corde permet d'approcher du seuil; le courant tire vers les arches et emporte les mots prononcés trop bas.",
+      relatedClueIds: ["voix_etienne"],
       hints: [
         "La carte cachée mène aux arches à l'est, mais il faudra descendre prudemment.",
         "La corde permet d'atteindre la porte noyée sans se laisser emporter par la marée.",
@@ -1456,6 +1488,7 @@ export const gameMap: GameMap = {
       requires_item: "boussole",
       journal_entry:
         "Sous les racines, un bassin de pierre recueille l'eau qui filtre du plafond. Les lucioles bleues se regroupent dans la mousse, puis se dispersent au moindre mouvement.",
+      relatedClueIds: ["preuve_trois_cercles"],
       hints: [
         "La boussole quitte le nord près des racines au nord-ouest.",
         "Cherchez une clairière sous les lianes, là où les lucioles ne s'éteignent jamais.",
@@ -1537,6 +1570,7 @@ export const gameMap: GameMap = {
       requires_item: "journal_pirate",
       journal_entry:
         "La station relayait les messages du large. Une date apparaît sur la console, mais aucun registre n'indique quand le signal a été reçu ni qui l'a réglée.",
+      relatedClueIds: ["message_radio"],
       hints: [
         "Le journal permet de comprendre les fréquences gravées sur la console.",
         "La piste des lucioles mène à une tour basse près du phare.",
@@ -1634,6 +1668,7 @@ export const gameMap: GameMap = {
       visited: false,
       requires_item: "boussole",
       journal_entry: "Une arche de racines abrite une rangée de lanternes au-dessus de la jetée. La marée a effacé une partie des marques dans le bois; l'une des lampes garde encore de la chaleur.",
+      relatedClueIds: ["ordre_lanternes", "marie_veille"],
       hints: [
         "La boussole dévie près de la côte est, là où les racines plongent dans la mer.",
         "Allumez les lanternes dans l'ordre des marées gravé sur la jetée.",
@@ -1721,6 +1756,7 @@ export const gameMap: GameMap = {
       visited: false,
       requires_item: "journal_pirate",
       journal_entry: "Les archives rassemblent des noms, des cartes et des annotations autour du pacte. Plusieurs écritures se côtoient; le registre ne précise pas qui a ajouté chaque note ni à quelle date.",
+      relatedClueIds: ["registre_veilleurs", "acte_naissance_emile"],
       hints: [
         "Le journal de Grand-Père permet de lire les annotations marginales.",
         "Cherchez le registre dont la couverture porte le même symbole que le médaillon.",
@@ -1814,6 +1850,7 @@ export const gameMap: GameMap = {
       visited: false,
       journal_entry:
         "La coupole fermée laisse passer un filet d'air salé. Trois étoiles bleues restent visibles dans la fente du dôme; le vieux télescope porte une bague de réglage couverte de poussière.",
+      relatedClueIds: ["constellation_veilleurs", "lettre_observatoire"],
       hints: [
         "Le message de la station radio donne la date à régler sur le télescope.",
         "Alignez les trois étoiles bleues avec la fente de la coupole.",
@@ -1895,6 +1932,7 @@ export const gameMap: GameMap = {
       visited: false,
       journal_entry:
         "L'eau vous arrive aux chevilles. Des bougies brûlent sous leurs coupelles et la dernière flamme vacille près d'une porte de pierre; la cire porte vos initiales.",
+      relatedClueIds: ["serment_chapelle", "appel_chapelle"],
       hints: [
         "La constellation mène à une porte cachée sous les falaises.",
         "Approchez-vous de la cloche immergée et écoutez son écho.",

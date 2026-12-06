@@ -36,4 +36,19 @@ describe("textes de fin", () => {
     expect(rationale).toContain("preuves de la fresque")
     expect(rationale).toContain("protéger le pacte")
   })
+
+  it("ne prétend pas que les preuves manquaient quand le joueur choisit de repartir", () => {
+    const rationale = getEndingRationale({
+      endingId: "depart_sans_tresor",
+      motivation: "verite",
+      flags: ["fresque_observee", "initiales_dechiffrees"],
+    })
+    expect(rationale).toContain("réuni les preuves")
+    expect(rationale).not.toContain("avant que les preuves ne convergent")
+  })
+
+  it("reconnaît le foulard bleu comme trace de Marie", () => {
+    const text = getPersonalizedEndingText("Fin.", { ...base, flags: ["foulard_marie"] })
+    expect(text).toContain("trace bleue de Marie")
+  })
 })

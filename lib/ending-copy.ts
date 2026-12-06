@@ -43,6 +43,9 @@ export function getEndingRationale(state: EndingCopyState) {
   if (state.flags.includes("choix_compassion")) {
     return "Vous avez privilégié la transmission et la retenue. Le jeu reconnaît ce choix comme une résolution, pas comme un échec de progression."
   }
+  if (state.flags.includes("fresque_observee") && state.flags.includes("initiales_dechiffrees")) {
+    return "Vous avez réuni les preuves de la fresque et des initiales, puis choisi de repartir sans franchir le passage. Cette retenue prend acte de ce que vous avez compris sans transformer le secret en trophée."
+  }
   return "Vous avez choisi de repartir avant que les preuves ne convergent. Cette issue reste une trace de votre parcours et laisse d'autres routes à découvrir."
 }
 
@@ -74,7 +77,7 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
       ? " La prudence envers Anselmo vous a rappelé que certaines alliances se construisent sans bruit."
       : ""
 
-  const marieText = state.flags.includes("trace_marie")
+  const marieText = state.flags.includes("trace_marie") || state.flags.includes("foulard_marie")
     ? " La trace bleue de Marie vous rappelle que cette histoire appartient aussi au présent : ce que vous avez compris devra être transmis, pas seulement gardé."
     : ""
 
