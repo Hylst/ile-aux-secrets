@@ -2,8 +2,9 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.6.0 (6 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
-dépendances et les critères d'acceptation.
+2.7.0 (6 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
+est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
 ## 1. Objet
 
@@ -23,7 +24,7 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.6.0
+## 2. État de référence 2.7.0
 
 | Élément | État |
 | --- | --- |
@@ -34,9 +35,9 @@ preuves.
 | Journal | Lieux, objets, personnages, indices, événements, fins, objectifs |
 | Audio | 25 boucles, 8 effets, 6 narrations d'introduction |
 | Images | 59 WebP, dont 13 illustrations d'indice et 4 portraits |
-| Sauvegarde | Schéma 5, copie de secours, migrations 1 à 5 |
-| Tests | 87 tests Vitest, E2E local, garde-fous plateforme |
-| Production | Version 2.6.0 à déployer après validation |
+| Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
+| Tests | 101 tests Vitest, E2E local, garde-fous plateforme |
+| Production | Version 2.7.0, vérifiée après le déploiement de la vague 1 |
 
 ## 3. Principes éditoriaux
 
@@ -113,6 +114,8 @@ Critères d'acceptation :
 - E2E : parcours depuis la fin du trésor, retour carte, nouvelle zone, fin.
 
 ### Lot 2. Tableau des preuves et hypothèses
+
+Statut : fait en 2.7.0, voir le rapport du lot 2 et le suivi des vagues.
 
 Objectif : transformer le journal en outil d'enquête active, pas seulement en
 archive.
@@ -277,10 +280,10 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 1.4 | 1 | Chapelle basse et horloge de marées | Moyenne | à faire | 1.3 | Lieu accessible |
 | 1.5 | 1 | Nouvelle fin « La Passeuse » | Haute | à décider | 1.4 | Fin dans l'historique |
 | 1.6 | 1 | Deux images et deux musiques | Moyenne | à faire | 1.2 | Manifeste et OCR |
-| 2.1 | 2 | Onglet Hypothèses | Haute | à faire | 0.2 | Quatre questions |
-| 2.2 | 2 | Relier des indices | Haute | à faire | 2.1 | Sauvegarde et relecture |
-| 2.3 | 2 | Effets sur l'épilogue | Moyenne | à faire | 2.2 | Textes conditionnels |
-| 2.4 | 2 | Recherche et filtre du journal | Moyenne | à faire | 2.1 | 320 px clavier |
+| 2.1 | 2 | Onglet Hypothèses | Haute | fait | 0.2 | Quatre questions |
+| 2.2 | 2 | Relier des indices | Haute | fait | 2.1 | Sauvegarde et relecture |
+| 2.3 | 2 | Effets sur l'épilogue | Moyenne | fait | 2.2 | Textes conditionnels |
+| 2.4 | 2 | Recherche et filtre du journal | Moyenne | fait | 2.1 | 320 px clavier |
 | 3.1 | 3 | Voix radio d'Étienne | Haute | à faire | - | MP3 local et sous-titre |
 | 3.2 | 3 | Voix de la lagune | Moyenne | à faire | 3.1 | Lecture et pause |
 | 3.3 | 3 | Voix de Marie | Haute | à faire | 3.1 | Fiche et transcription |
@@ -293,7 +296,7 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 5.1 | 5 | Trois fragments de cartes | Moyenne | à faire | 0.2 | Sources et fiches |
 | 5.2 | 5 | Calques de la carte | Haute | à faire | 5.1 | 320 px et clavier |
 | 5.3 | 5 | Route alternative | Moyenne | à faire | 5.2 | Pas de régression |
-| 6.1 | 6 | Recherche du journal | Haute | à faire | 2.1 | Clavier et 320 |
+| 6.1 | 6 | Recherche du journal | Haute | fait | 2.1 | Clavier et 320 |
 | 6.2 | 6 | Deux emplacements de sauvegarde | Moyenne | à décider | - | Migration sûre |
 | 6.3 | 6 | Mode texte seul | Moyenne | à faire | - | Préférence persistée |
 | 6.4 | 6 | Audit a11y complet | Haute | à faire | 6.1 | Zéro commande sans nom |
@@ -399,10 +402,15 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 | 2026-12-06 | Le son d'indice est distinct du son d'objet | Donner un retour clair aux découvertes documentaires |
 | 2026-12-06 | Les musiques utilisent leur modificateur de volume | Respecter la hiérarchie prévue dans le catalogue audio |
 | 2026-12-06 | Le plan est un document vivant | Éviter un backlog oral et garder les critères d'acceptation |
+| 2026-12-06 | Le carnet consigne les hypothèses contestées | Une contradiction est une information, pas un blocage |
+| 2026-12-06 | Les liens d'hypothèse invalides sont retirés au chargement | Protéger les anciennes sauvegardes sans erreur bloquante |
+| 2026-12-06 | La recherche ignore les accents | Le clavier mobile et les noms du jeu ne coïncident pas toujours |
+| 2026-12-06 | Le lot 2 est livré avant le lot 1 | Il ne dépend d'aucun média et éprouve le journal tout de suite |
 
 ## 12. Prochaine action recommandée
 
-Commencer par le lot 2.1, l'onglet Hypothèses. Il ne demande aucun nouveau lieu,
-réutilise les indices existants et vérifie immédiatement si le journal peut
-supporter l'enquête active. Le lot 1.1, l'écriture du livre de bord de 1782,
-peut avancer en parallèle car il ne touche ni l'interface ni la sauvegarde.
+Le lot 2 est livré. Commencer la vague 2 par le lot 1.1, l'écriture du livre de
+bord de 1782, qui ne touche ni l'interface ni la sauvegarde. Avant les lots 1.2
+a 1.5, décider si « La Passeuse » est une quatrième fin autonome ou une variante
+conditionnelle des trois fins existantes. Le plan recommande une fin
+supplémentaire enregistrée dans l'historique, sans écraser les autres.

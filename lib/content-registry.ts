@@ -1,6 +1,7 @@
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type ChapterId } from "./game-data"
 import { chapterIds } from "./acts"
 import { narrativeFlagIds, terminalNarrativeFlagIds } from "./flags"
+import { hypothesisQuestions } from "./hypotheses"
 import { getPuzzleIds, puzzleOutcomeFlags } from "./puzzles"
 import { getSceneIds } from "./scenes"
 import type { ContentRegistry, ContentValidationIssue } from "./game-types"
@@ -53,6 +54,31 @@ export function validateContentRegistry(): ContentValidationIssue[] {
   })
   const hotspotIds = new Set<string>()
   const sceneTextLocations = new Map<string, string>()
+
+  const hypothesisQuestionIds = new Set<string>()
+  hypothesisQuestions.forEach((question) => {
+    if (hypothesisQuestionIds.has(question.id)) issues.push({ path: `hypotheses.${question.id}`, message: "Identifiant de question dupliqué" })
+    hypothesisQuestionIds.add(question.id)
+    if (!question.question.trim() || !question.intro.trim()) issues.push({ path: `hypotheses.${question.id}`, message: "Question ou mise en garde vide" })
+    if (question.options.length < 2) issues.push({ path: `hypotheses.${question.id}.options`, message: "Deux lectures au minimum sont requises" })
+    const optionIds = new Set<string>()
+    question.options.forEach((option) => {
+      const path = `hypotheses.${question.id}.${option.id}`
+      if (optionIds.has(option.id)) issues.push({ path, message: "Identifiant d'hypothèse dupliqué" })
+      optionIds.add(option.id)
+      if (!option.label.trim() || !option.summary.trim() || !option.epilogue.trim()) issues.push({ path, message: "Libellé, résumé ou épilogue vide" })
+      if (option.minimumClues < 2 || option.minimumClues > 3) issues.push({ path, message: "Le nombre d'indices à relier doit rester entre deux et trois" })
+      if (option.evidence.length < option.minimumClues) issues.push({ path, message: "Moins de preuves que d'indices exigés" })
+      if (!option.evidence.some((evidence) => evidence.stance === "soutient")) issues.push({ path, message: "Hypothèse sans preuve à l'appui" })
+      const evidenceIds = new Set<string>()
+      option.evidence.forEach((evidence) => {
+        if (evidenceIds.has(evidence.clueId)) issues.push({ path: `${path}.${evidence.clueId}`, message: "Indice relié deux fois à la même hypothèse" })
+        evidenceIds.add(evidence.clueId)
+        if (!evidence.note.trim()) issues.push({ path: `${path}.${evidence.clueId}`, message: "Note de preuve vide" })
+        addUnknownReference(issues, `${path}.${evidence.clueId}`, evidence.clueId, clueIds, "Indice éditorial")
+      })
+    })
+  })
 
   for (const [path, ids] of Object.entries(contentRegistry)) {
     if (new Set(ids).size !== ids.length) issues.push({ path, message: "Identifiants dupliqués" })

@@ -8,6 +8,7 @@
 - Objectifs de chapitre évalués sur des signaux réels (scène, drapeau, indice ou objet) et pistes de reprise pour guider le joueur sans bloquer l’exploration facultative.
 - Plusieurs conclusions calculées à partir des preuves, des objets et des décisions ; résumé, archive et rejouabilité après la fin.
 - Depuis la 2.6.0, l'acte IV exige le village après une preuve du cœur de l'île : trouver le journal trop tôt ne saute plus deux actes. La porte du sommet nomme les preuves manquantes et laisse le hotspot disponible si le parcours n'est pas encore convergent.
+- Depuis la 2.7.0, le journal contient un onglet Hypothèses : quatre questions, des lectures opposées, des indices à relier, des verdicts qui gardent les contradictions visibles et des épilogues conditionnels. Les hypothèses sont sauvegardées, consultables après la fin et ne bloquent aucune issue. La recherche et les filtres du journal distinguent les indices reliés de ceux qui restent à relire.
 - La carte ne donne plus le nom des lieux secrets non visités ; ils restent des médaillons verrouillés et deviennent identifiables après la première visite.
 
 ## Exploration et énigmes

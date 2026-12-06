@@ -13,7 +13,8 @@ components/game/
   game-app.tsx                Composition des vues du jeu
   intro-screen.tsx            Profil et introduction
   inventory-bar.tsx           Inventaire et détails des objets
-  journal-modal.tsx           Journal, portraits, illustrations d'indice, notes, événements et objectifs
+  hypothesis-section.tsx      Onglet Hypothèses, preuves reliées et verdicts prudents
+  journal-modal.tsx           Journal, recherche, filtres, portraits, illustrations, notes, événements et objectifs
   lantern-sequence-puzzle.tsx Énigme des quatre lanternes de la Crique et bannière peinte
   pause-menu.tsx              Pause et réglages
   scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
@@ -37,6 +38,8 @@ lib/
   game-data.ts                Source de contenu canonique, profils et manifeste audio local
   game-identifiers.ts         Identifiants historiques et alias
   game-types.ts               Types partagés
+  hypotheses.ts               Questions ouvertes, preuves et nettoyage des hypothèses
+  journal-search.ts           Recherche sans accents et filtres des indices
   narrative-engine.ts         Règles et analyses narratives déterministes
   objectives.ts               Évaluation des signaux d’objectif de chapitre
   portable-data.ts            Enveloppe portable et sérialisation canonique
@@ -44,6 +47,7 @@ lib/
   storage-service.ts          Lecture, migration et écriture des sauvegardes
   treasure-gate.ts            Preuves requises avant d'ouvrir la porte du sommet
   ending-copy.test.ts         Tests des textes de fin
+  hypotheses.test.ts          Tests des hypothèses, de la recherche, de la sauvegarde et des épilogues
   game-qa.test.ts             Tests des parcours et propriétés du jeu
   objectives.test.ts          Tests des objectifs de chapitre
   treasure-gate.test.ts       Tests de la porte du sommet
@@ -58,6 +62,7 @@ docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio
   illustrations.md            Prompts, seeds et licences des illustrations d’indice
   plan-enrichissement.md      Plan de progression, backlog et suivi des lots
+  rapports/lot-2-hypotheses.md Rapport du lot 2, contrôles et limites
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel

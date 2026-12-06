@@ -12,13 +12,13 @@ pnpm dev
 pnpm build
 ```
 
-Version du jeu : 2.6.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.7.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
 ## Comportement actuel
 
-- Sauvegarde locale versionnée (schéma 5, migrations 1 à 5, identifiants
+- Sauvegarde locale versionnée (schéma 6, migrations 1 à 6, identifiants
   validés). Une sauvegarde de secours est écrite à chaque passage, restaurée si
   la principale est illisible, et supprimée avec la partie lors d'une
   réinitialisation depuis le menu pause.
@@ -43,6 +43,7 @@ https://games.hylst.fr/ile-aux-secrets/.
   foulard même si le point d'intérêt était déjà marqué comme visité.
 - Depuis la 2.6.0, la carte ne révèle plus le nom des lieux secrets non visités. Les actes progressent sur des preuves réelles : le journal du village ne suffit plus à sauter à l'acte IV, et la porte du sommet exige la fresque, les initiales et un parcours qui relie les lieux. Une tentative trop tôt affiche les preuves manquantes sans consommer l'interaction.
 - Depuis la 2.6.0, l'écran titre et la carte gagnent un thème musical dédié; le sommet passe à une version climax quand les deux énigmes sont résolues, et un son d'indice distinct accompagne les découvertes.
+- Depuis la 2.7.0, le journal ouvre un onglet Hypothèses : quatre questions ouvertes, deux lectures par question, deux ou trois indices découverts à relier, verdicts prudents (compatible, contradictoire, fragile) et phrases d'épilogue propres à l'hypothèse retenue. Le carnet ne valide aucune réponse unique. Un filtre « À relire » et une recherche par nom, lieu ou mot-clé accompagnent les indices.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la

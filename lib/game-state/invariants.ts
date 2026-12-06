@@ -1,5 +1,6 @@
 import { chapterObjectives, gameMap } from "../game-data"
 import { narrativeFlagIds } from "../flags"
+import { getHypothesisOption, getHypothesisQuestion } from "../hypotheses"
 import type { GameState } from "../game-context"
 
 const zoneIds = new Set(gameMap.zones.map((zone) => zone.id))
@@ -33,6 +34,15 @@ export function assertStateInvariant(state: GameState): void {
   }
   if (Object.values(state.visitCount).some((count) => !Number.isInteger(count) || count < 0)) {
     throw new Error("État invalide : compteur de visite négatif ou non entier")
+  }
+  for (const [questionId, link] of Object.entries(state.hypotheses)) {
+    const question = getHypothesisQuestion(questionId)
+    const option = getHypothesisOption(questionId, link.optionId)
+    if (!question || !option) throw new Error(`État invalide : hypothèse inconnue « ${questionId} »`)
+    if (link.clueIds.length < option.minimumClues || link.clueIds.length > 3) {
+      throw new Error(`État invalide : nombre d'indices incohérent pour « ${questionId} »`)
+    }
+    assertUniqueKnownIds(link.clueIds, new Set(option.evidence.map((evidence) => evidence.clueId)), `hypothèse ${questionId}`)
   }
 }
 

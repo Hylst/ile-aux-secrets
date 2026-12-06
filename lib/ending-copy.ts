@@ -3,6 +3,8 @@
 // Séparé de l'écran pour être testable sans rendu React.
 // =============================================
 
+import { getHypothesisEpilogue, type HypothesisLinks } from "./hypotheses"
+
 export const ENDING_BADGES: Record<string, { emoji: string; label: string; color: string }> = {
   explorateur_complet: { emoji: "★", label: "Explorateur Accompli", color: "text-primary" },
   tresor_trouve: { emoji: "◆", label: "Trésor Découvert", color: "text-primary" },
@@ -21,6 +23,7 @@ interface EndingCopyState {
   endingId: string | null
   motivation: string | null
   flags: string[]
+  hypotheses?: HypothesisLinks
 }
 
 function transmissionSentence(flags: string[]): string {
@@ -57,12 +60,15 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
   const emileText = state.flags.includes("acte_naissance_emile")
     ? " La page d'état civil relie Émile à Marie; sans nommer le père, elle donne à votre histoire un contour plus précis."
     : ""
+  const hypothesisText = getHypothesisEpilogue(state.hypotheses)
 
   if (state.endingId === "depart_sans_tresor" && state.flags.includes("choix_compassion")) {
-    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${emileText}${transmissionText}${secretText}`
+    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${emileText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
   }
-  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}${emileText}${transmissionText}`
-  if (state.endingId !== "tresor_trouve" && state.endingId !== "explorateur_complet") return text
+  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}${emileText}${transmissionText}${hypothesisText ? ` ${hypothesisText}` : ""}`
+  if (state.endingId !== "tresor_trouve" && state.endingId !== "explorateur_complet") {
+    return hypothesisText ? `${text}\n\n${hypothesisText}` : text
+  }
 
   const motivation = state.motivation ?? "aventure"
   const motivationText = {
@@ -81,5 +87,5 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
     ? " La trace bleue de Marie vous rappelle que cette histoire appartient aussi au présent : ce que vous avez compris devra être transmis, pas seulement gardé."
     : ""
 
-  return `${text}\n\n${motivationText}${relationText}${marieText}${emileText}${transmissionText}${secretText}`
+  return `${text}\n\n${motivationText}${relationText}${marieText}${emileText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
 }

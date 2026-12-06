@@ -10,14 +10,19 @@ import { useGame } from "@/lib/game-context"
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type NarrativeFlag } from "@/lib/game-data"
 import { isObjectiveSignalMet } from "@/lib/objectives"
 import { audioService } from "@/lib/audio-service"
+import { filterJournalClues, type ClueFilter } from "@/lib/journal-search"
+import { hypothesisQuestions, linkedClueIds } from "@/lib/hypotheses"
+import { HypothesisSection } from "./hypothesis-section"
 import Image from "next/image"
 
-type Tab = "lieux" | "objets" | "personnages" | "indices" | "evenements" | "fins" | "objectifs"
+type Tab = "lieux" | "objets" | "personnages" | "indices" | "hypotheses" | "evenements" | "fins" | "objectifs"
 
 export function JournalModal() {
   const { state, dispatch, getItem } = useGame()
   const [tab, setTab] = useState<Tab>("lieux")
   const [selectedClueId, setSelectedClueId] = useState<string | null>(null)
+  const [clueQuery, setClueQuery] = useState("")
+  const [clueFilter, setClueFilter] = useState<ClueFilter>("tous")
   const [visible, setVisible] = useState(false)
   const overlayRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -99,6 +104,10 @@ export function JournalModal() {
   const revealedCharacters = journalCharacters.filter((character) => character.clueIds.some((id) => knownClueIds.includes(id)))
   const clueNotes = state.journalEntries.filter((entry) => entry.category === "indice")
   const visibleClueNotes = clueNotes.filter((entry) => !entry.clueId || !discoveredClues.some((clue) => clue.id === entry.clueId))
+  const linkedIds = new Set(linkedClueIds(state.hypotheses))
+  const filteredClues = filterJournalClues(discoveredClues, { query: clueQuery, filter: clueFilter, linkedIds })
+  const linkedDiscoveredCount = discoveredClues.filter((clue) => linkedIds.has(clue.id)).length
+  const retainedHypotheses = Object.keys(state.hypotheses).length
   const mapZoneCount = gameMap.zones.filter((zone) => zone.coords.width && zone.coords.width > 0).length
   const discoveredMapZoneCount = state.discoveredZones.filter((zoneId) =>
     gameMap.zones.some((zone) => zone.id === zoneId && zone.coords.width && zone.coords.width > 0),
@@ -155,7 +164,7 @@ export function JournalModal() {
 
         {/* Tabs */}
         <div className="flex shrink-0 flex-wrap gap-x-4 border-b border-primary/15 px-5" role="tablist" aria-label="Sections du journal">
-          {(["lieux", "objets", "personnages", "indices", "evenements", "fins", "objectifs"] as Tab[]).map((t) => (
+          {(["lieux", "objets", "personnages", "indices", "hypotheses", "evenements", "fins", "objectifs"] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => { audioService.playClick(); setTab(t) }}
@@ -177,6 +186,8 @@ export function JournalModal() {
                       ? `Personnages (${revealedCharacters.length})`
                       : t === "indices"
                       ? `Indices (${discoveredClues.length + visibleClueNotes.length})`
+                    : t === "hypotheses"
+                      ? `Hypothèses (${retainedHypotheses}/${hypothesisQuestions.length})`
                     : t === "evenements"
                       ? `Événements (${eventEntries.length})`
                       : t === "fins"
@@ -288,52 +299,97 @@ export function JournalModal() {
           )}
 
           {tab === "indices" && (
-            discoveredClues.length === 0 && visibleClueNotes.length === 0 ? (
-              <EmptyState message="Les indices apparaîtront ici lorsque l'île vous livrera ses premiers secrets." />
-            ) : (
-              <div className="flex flex-col gap-4">
-                {discoveredClues.map((clue) => (
-                  <article
-                    key={clue.id}
-                    id={`journal-clue-${clue.id}`}
-                    aria-current={selectedClueId === clue.id ? "true" : undefined}
-                    className={`rounded-lg border p-4 ${selectedClueId === clue.id ? "border-primary/45 bg-primary/10" : "border-primary/15 bg-primary/5"}`}
-                  >
-                    <h3 className="font-serif text-sm font-semibold text-primary">{clue.label}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-accent-foreground/65">{clue.description}</p>
-                    {clue.image && (
-                      <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-lg border border-primary/15 bg-accent/40">
-                        <Image
-                          src={clue.image}
-                          alt={clue.imageAlt ?? clue.label}
-                          fill
-                          sizes="(min-width: 640px) 480px, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <dl className="mt-3 grid gap-2 text-xs leading-relaxed">
-                      <div><dt className="font-semibold text-primary/65">Observation</dt><dd className="text-accent-foreground/65">{clue.observation}</dd></div>
-                      <div><dt className="font-semibold text-primary/65">Interprétation</dt><dd className="text-accent-foreground/65">{clue.interpretation}</dd></div>
-                      <div><dt className="font-semibold text-primary/65">Conclusion provisoire</dt><dd className="text-accent-foreground/65">{clue.conclusion}</dd></div>
-                      <div><dt className="font-semibold text-primary/65">Piste suivante</dt><dd className="text-accent-foreground/65">{clue.nextStep}</dd></div>
-                    </dl>
-                  </article>
-                ))}
-                {visibleClueNotes.length > 0 && (
-                  <section className="flex flex-col gap-3" aria-label="Notes d'indice">
-                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Notes d'indice</h3>
-                    {visibleClueNotes.map((note) => (
-                      <article key={note.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
-                        <p className="text-sm leading-relaxed text-accent-foreground/70">{note.text}</p>
-                        <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/40">Source : {note.source ?? "observation"}</p>
-                      </article>
-                    ))}
-                  </section>
-                )}
+            <>
+              <div className="mb-4 flex flex-col gap-2">
+                <label htmlFor="journal-clue-search" className="text-[10px] font-bold uppercase tracking-widest text-primary/50">
+                  Rechercher dans les indices
+                </label>
+                <input
+                  id="journal-clue-search"
+                  type="search"
+                  value={clueQuery}
+                  onChange={(event) => setClueQuery(event.target.value)}
+                  placeholder="Nom, lieu ou mot-clé"
+                  className="min-h-11 w-full rounded-md border border-primary/20 bg-accent/40 px-3 py-2 text-sm text-accent-foreground/80 placeholder:text-accent-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les indices">
+                  {([
+                    ["tous", `Tous (${discoveredClues.length})`],
+                    ["a_relire", `À relire (${discoveredClues.length - linkedDiscoveredCount})`],
+                    ["relies", `Reliés (${linkedDiscoveredCount})`],
+                  ] as Array<[ClueFilter, string]>).map(([filter, label]) => (
+                    <button
+                      key={filter}
+                      type="button"
+                      aria-pressed={clueFilter === filter}
+                      onClick={() => { audioService.playClick(); setClueFilter(filter) }}
+                      className={`min-h-11 rounded-full border px-3 py-1 text-[10px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                        clueFilter === filter
+                          ? "border-primary/45 bg-primary/10 text-primary"
+                          : "border-primary/15 text-accent-foreground/50 hover:border-primary/30 hover:text-primary/70"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            )
+              {discoveredClues.length === 0 && visibleClueNotes.length === 0 ? (
+                <EmptyState message="Les indices apparaîtront ici lorsque l'île vous livrera ses premiers secrets." />
+              ) : filteredClues.length === 0 ? (
+                <EmptyState message={clueQuery.trim()
+                  ? "Aucun indice ne correspond à cette recherche. Essayez un nom, un lieu ou un mot plus court."
+                  : "Aucun indice dans ce filtre pour l'instant. Reliez des indices dans l'onglet Hypothèses ou poursuivez l'exploration."} />
+              ) : (
+                <div className="flex flex-col gap-4">
+                  {filteredClues.map((clue) => (
+                    <article
+                      key={clue.id}
+                      id={`journal-clue-${clue.id}`}
+                      aria-current={selectedClueId === clue.id ? "true" : undefined}
+                      className={`rounded-lg border p-4 ${selectedClueId === clue.id ? "border-primary/45 bg-primary/10" : "border-primary/15 bg-primary/5"}`}
+                    >
+                      <h3 className="font-serif text-sm font-semibold text-primary">{clue.label}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-accent-foreground/65">{clue.description}</p>
+                      {clue.image && (
+                        <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-lg border border-primary/15 bg-accent/40">
+                          <Image
+                            src={clue.image}
+                            alt={clue.imageAlt ?? clue.label}
+                            fill
+                            sizes="(min-width: 640px) 480px, 100vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <dl className="mt-3 grid gap-2 text-xs leading-relaxed">
+                        <div><dt className="font-semibold text-primary/65">Observation</dt><dd className="text-accent-foreground/65">{clue.observation}</dd></div>
+                        <div><dt className="font-semibold text-primary/65">Interprétation</dt><dd className="text-accent-foreground/65">{clue.interpretation}</dd></div>
+                        <div><dt className="font-semibold text-primary/65">Conclusion provisoire</dt><dd className="text-accent-foreground/65">{clue.conclusion}</dd></div>
+                        <div><dt className="font-semibold text-primary/65">Piste suivante</dt><dd className="text-accent-foreground/65">{clue.nextStep}</dd></div>
+                      </dl>
+                      {linkedIds.has(clue.id) && (
+                        <p className="mt-3 text-[10px] uppercase tracking-wider text-primary/45">Relié à une hypothèse du carnet</p>
+                      )}
+                    </article>
+                  ))}
+                  {clueFilter === "tous" && !clueQuery.trim() && visibleClueNotes.length > 0 && (
+                    <section className="flex flex-col gap-3" aria-label="Notes d'indice">
+                      <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Notes d'indice</h3>
+                      {visibleClueNotes.map((note) => (
+                        <article key={note.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
+                          <p className="text-sm leading-relaxed text-accent-foreground/70">{note.text}</p>
+                          <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/40">Source : {note.source ?? "observation"}</p>
+                        </article>
+                      ))}
+                    </section>
+                  )}
+                </div>
+              )}
+            </>
           )}
+
+          {tab === "hypotheses" && <HypothesisSection discoveredClues={discoveredClues} />}
 
           {(tab === "evenements" || tab === "fins") && (
             (tab === "evenements" ? eventEntries : endingEntries).length === 0 ? (
@@ -402,6 +458,7 @@ export function JournalModal() {
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 px-5 py-3 text-[10px] text-accent-foreground/35 sm:text-xs">
           <span>{discoveredMapZoneCount} / {mapZoneCount} zones</span>
           <span>{state.inventory.length} / {gameMap.items.length} objets</span>
+          <span>{linkedIds.size} indices reliés</span>
           <span>{state.totalMoves} déplacements</span>
         </div>
       </div>

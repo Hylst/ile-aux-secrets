@@ -1,6 +1,6 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 6 décembre 2026 (version 2.5.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 6 décembre 2026 (version 2.7.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
 
@@ -11,7 +11,7 @@
 - [x] Interface responsive et interactions clavier/tactile avec annonces accessibles et mouvement réduit.
 - [x] Journal enrichi : profils de personnages, lore d’objets, indices structurés et liens internes; descriptions de revisite conditionnelles dans les 19 scènes, détails sensoriels facultatifs, avec priorité aux conditions les plus spécifiques.
 - [x] Dialogues de scène en portail accessible avec focus initial, restitution au déclencheur et fermeture clavier; onglets du journal visibles sur petit écran et choix accessibles après défilement vertical.
-- [x] Audio local : 23 ambiances, dont une par zone, une pour le titre et trois pour les fins, et 7 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
+- [x] Audio local : 25 boucles, dont une par zone, un thème de titre, un thème de voyage, un climax et trois fins, et 8 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
 - [x] 2.3.0 : objectifs de chapitre évalués sur des signaux réels, notes d'indice et objets auto-collectés dans le journal, portraits d'Étienne, Marie et Anselmo, énigme des quatre lanternes à la Crique, sentier de gauche vers la clairière, marqueurs de carte de 48 px sans chevauchement et épilogue qui reprend le choix de la chapelle.
 - [x] 2.3.0 : QA locale en 1440 x 900, 1920 x 1080, 1024 x 768, 390 x 844 et 320 x 568 ; énigme des lanternes résolue, archives déverrouillées, journal des objets et portraits vérifiés, aucun chevauchement de marqueurs, aucune erreur console, aucun débordement horizontal.
 - [x] 2.4.0 : pelle, lanterne et corde trouvées par un point d’intérêt, énigmes des lanternes et des pierres avec boutons mélangés, fresque à quatre signes, fin secrète conditionnée aux deux puzzles, page d’état civil d’Émile, quatre portraits carrés, sept illustrations d’indice et des fonds de scène réutilisés.
@@ -23,7 +23,10 @@
 - [x] 2.6.0 : porte du sommet avec preuves nommées, calcul d'acte corrigé, carte initiale limitée à la plage et à la forêt, noms des lieux secrets masqués avant visite, lien de la bouteille vers `message_bouteille_lu`, journal protégé derrière un dialogue, focus du menu pause stabilisé et date du télescope clarifiée.
 - [x] 2.6.0 : trois illustrations d'indice supplémentaires (bouteille, lanterne, Anselmo), trois sons (thème de titre, climax du sommet, indice), volume par piste et thème de la carte. E2E : parcours complet, fin secrète avec climax, porte incomplète, sauvegarde/reprise, restauration de secours, énigmes et fin en 320.
 - [x] 2.6.0 : plan d'enrichissement et fichier de suivi dans [`docs/plan-enrichissement.md`](./docs/plan-enrichissement.md), avec lots, dépendances, critères d'acceptation et backlog.
-- [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (87 tests, types, lint, validation/rapport éditorial et assets).
+- [x] 2.7.0, lot 2 : onglet Hypothèses avec quatre questions et deux lectures par question, deux ou trois indices découverts à relier, verdicts prudents, note de journal, effets d'épilogue, filtre À relire et recherche par nom, lieu ou mot-clé. Le menu pause affiche les preuves reliées.
+- [x] 2.7.0, sauvegarde : schéma 6, migration 5 vers 6 et nettoyage des liens inconnus, non découverts ou sans appui.
+- [x] 2.7.0, contrôles : 101 tests Vitest, typecheck, validation et rapport de contenu, build. E2E local 320, 390, 1024, 1440 et 1920 px : relier, délier, recharger, rechercher, filtrer, compteur pause, contradiction visible, zéro erreur console.
+- [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (101 tests, types, lint, validation/rapport éditorial et assets).
 - [x] Preview navigateur : à 562×392, panneau de détail consultable, puis interaction bouteille → retour carte → revisite de la plage vérifiée; le texte conditionnel apparaît et aucune erreur applicative n'est relevée en console.
 - [x] Build de production : `pnpm build` réussi.
 - [x] Preview navigateur : sauvegarde manipulée chargée sans blocage ; reprise sur la carte, alias canonique visible dans l’inventaire, sauvegarde nettoyée et réécrite.

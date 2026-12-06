@@ -2,6 +2,27 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.7.0] - 2026-12-06
+
+### Ajouté
+- Onglet « Hypothèses » dans le journal : quatre questions ouvertes (paternité d'Étienne, autre nom de Marie, choix du gardien, usage du trésor), deux lectures par question et deux ou trois indices découverts à relier.
+- Verdicts prudents qui gardent les contradictions visibles : compatible, contradictoire, fragile, indices insuffisants. Le carnet ne valide aucune réponse unique.
+- Note de journal et phrase d'épilogue propres à chaque hypothèse retenue, sans modifier ni bloquer les trois fins existantes.
+- Compteur « preuves reliées » dans le menu pause et rappel des indices liés dans le journal.
+- Recherche sans accents dans les indices et filtres Tous, À relire et Reliés.
+- `lib/hypotheses.ts`, `lib/journal-search.ts`, `components/game/hypothesis-section.tsx`, `lib/hypotheses.test.ts` et le rapport `docs/rapports/lot-2-hypotheses.md`.
+- Sauvegarde schéma 6 : migration 5 vers 6, nettoyage des hypothèses inconnues, des indices non découverts et des liens sans appui.
+
+### Modifié
+- Le journal passe à huit onglets, avec un compteur d'hypothèses retenues et une largeur vérifiée de 320 à 1920 px.
+- Les hypothèses restent consultables après une fin et après un rechargement.
+- La version du jeu passe à 2.7.0.
+
+### Vérification
+- 101 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
+- E2E local en 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : relier, délier, contradiction, sauvegarde et rechargement, recherche, filtres, compteur du menu pause, zéro débordement, zéro erreur console.
+- La production est vérifiée après déploiement ; voir `continue.md` de la plateforme.
+
 ## [2.6.0] - 2026-12-06
 
 ### Corrigé

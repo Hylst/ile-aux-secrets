@@ -22,6 +22,12 @@ import { assertStateInvariant, canEnterZone } from "./game-state/invariants"
 import { checkChoice, journalEntryForEvent } from "./narrative-engine"
 import { narrativeFlagIds } from "./flags"
 import {
+  canCommitHypothesis,
+  getHypothesisOption,
+  normalizeHypothesisClues,
+  type HypothesisLinks,
+} from "./hypotheses"
+import {
   selectAvailableEnding,
   selectCurrentZone,
   selectHasItem,
@@ -81,6 +87,7 @@ export interface GameState {
   playerName: string
   motivation: "verite" | "heritage" | "aventure" | null
   endingHistory: string[]
+  hypotheses: HypothesisLinks
   // UI state
   showJournal: boolean
   introSlideIndex: number
@@ -114,6 +121,8 @@ export type GameAction =
   | { type: typeof GAME_ACTION_TYPES.CLEAR_FLAG; payload: string }
   | { type: typeof GAME_ACTION_TYPES.ADD_CLUE; payload: string }
   | { type: typeof GAME_ACTION_TYPES.RECORD_CHOICE; payload: string }
+  | { type: typeof GAME_ACTION_TYPES.SET_HYPOTHESIS; payload: { questionId: string; optionId: string; clueIds: string[] } }
+  | { type: typeof GAME_ACTION_TYPES.CLEAR_HYPOTHESIS; payload: string }
   | { type: typeof GAME_ACTION_TYPES.APPLY_CHOICE; payload: Choice }
   | { type: typeof GAME_ACTION_TYPES.APPLY_HOTSPOT_ACTION; payload: { hotspotId: string; action: import("./game-data").HotspotAction; hotspotFlags?: string[]; hotspotClueId?: string } }
   | { type: typeof GAME_ACTION_TYPES.NARRATIVE_EVENT; payload: NarrativeEvent }
@@ -151,6 +160,7 @@ export const initialState: GameState = {
   playerName: "",
   motivation: null,
   endingHistory: [],
+  hypotheses: {},
   showJournal: false,
   introSlideIndex: 0,
 }
@@ -192,6 +202,7 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         playerName: saved.playerName || "",
         motivation: saved.motivation || null,
         endingHistory: saved.endingHistory || [],
+        hypotheses: saved.hypotheses || {},
         isLoaded: true,
         offlineStatus: action.payload.status,
         recoveryMessage: action.payload.message ?? null,
@@ -561,6 +572,46 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         ? state
         : { ...state, choiceHistory: [...state.choiceHistory, action.payload] }
 
+    case "SET_HYPOTHESIS": {
+      const { questionId, optionId, clueIds } = action.payload
+      const option = getHypothesisOption(questionId, optionId)
+      const discovered = new Set([...state.flags, ...state.cluesFound])
+      const normalizedClues = option ? normalizeHypothesisClues(option, clueIds, discovered) : []
+      if (!option || !canCommitHypothesis(option, normalizedClues, discovered)) {
+        return {
+          ...state,
+          notificationText: `Reliez au moins ${option?.minimumClues ?? 2} indices découverts, dont un qui soutient l'hypothèse.`,
+        }
+      }
+      const entryId = `hypothese_${questionId}`
+      return {
+        ...state,
+        hypotheses: { ...state.hypotheses, [questionId]: { optionId, clueIds: normalizedClues } },
+        journalEntries: [
+          ...state.journalEntries.filter((entry) => entry.id !== entryId),
+          {
+            id: entryId,
+            text: `Hypothèse retenue : ${option.label}. ${option.summary} ${normalizedClues.length} indices reliés; le carnet ne la valide pas.`,
+            timestamp: now(),
+            category: "indice",
+            status: "revele",
+            source: "hypothèse",
+          },
+        ],
+      }
+    }
+
+    case "CLEAR_HYPOTHESIS": {
+      if (!state.hypotheses[action.payload]) return state
+      const hypotheses = { ...state.hypotheses }
+      delete hypotheses[action.payload]
+      return {
+        ...state,
+        hypotheses,
+        journalEntries: state.journalEntries.filter((entry) => entry.id !== `hypothese_${action.payload}`),
+      }
+    }
+
     case "APPLY_CHOICE": {
       const requestedChoice = action.payload
       const activeZone = state.currentZoneId ? gameMap.zones.find((zone) => zone.id === state.currentZoneId) : undefined
@@ -785,6 +836,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       playerName: state.playerName,
       motivation: state.motivation,
       endingHistory: state.endingHistory,
+      hypotheses: state.hypotheses,
     })
   }, [
     state.isLoaded,
@@ -809,6 +861,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     state.playerName,
     state.motivation,
     state.endingHistory,
+    state.hypotheses,
   ])
 
   const getCurrentZone = useCallback(() => selectCurrentZone(state), [state])

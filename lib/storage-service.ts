@@ -6,8 +6,9 @@
 import { gameMap } from "./game-data"
 import { narrativeFlagIds } from "./flags"
 import { LEGACY_ITEM_ID_ALIASES } from "./game-identifiers"
+import { sanitizeHypothesisLinks, type HypothesisLinks } from "./hypotheses"
 import { getBrowserSaveRepository, type SaveRepository } from "./save-repository"
-export const CURRENT_SCHEMA_VERSION = 5
+export const CURRENT_SCHEMA_VERSION = 6
 
 // Migrations explicites : chaque version transforme uniquement le contrat précédent.
 function migrateV1ToV2(state: Record<string, unknown>): Record<string, unknown> {
@@ -26,6 +27,10 @@ function migrateV4ToV5(state: Record<string, unknown>): Record<string, unknown> 
   return { ...state, journalEntries: asJournalEntries(state.journalEntries) }
 }
 
+function migrateV5ToV6(state: Record<string, unknown>): Record<string, unknown> {
+  return { ...state, hypotheses: state.hypotheses ?? {} }
+}
+
 function migrateSchema(state: Record<string, unknown>): Record<string, unknown> {
   let version = typeof state.schemaVersion === "number" ? state.schemaVersion : 1
   if (!Number.isInteger(version) || version < 1 || version > CURRENT_SCHEMA_VERSION) {
@@ -36,6 +41,7 @@ function migrateSchema(state: Record<string, unknown>): Record<string, unknown> 
   if (version < 3) { migrated = migrateV2ToV3(migrated); version = 3 }
   if (version < 4) { migrated = migrateV3ToV4(migrated); version = 4 }
   if (version < 5) { migrated = migrateV4ToV5(migrated); version = 5 }
+  if (version < 6) { migrated = migrateV5ToV6(migrated); version = 6 }
   return { ...migrated, schemaVersion: CURRENT_SCHEMA_VERSION }
 }
 const VALID_VIEWS = new Set<GameSaveState["currentView"]>(["title", "intro", "map", "scene", "ending"])
@@ -111,6 +117,9 @@ function migrateSave(raw: unknown): GameSaveState {
   const endingHistory = completedEndingId && !savedEndingHistory.includes(completedEndingId)
     ? [...savedEndingHistory, completedEndingId]
     : savedEndingHistory
+  const flags = asKnownIds(source.flags, KNOWN_FLAG_IDS)
+  const cluesFound = asKnownIds(source.cluesFound, KNOWN_CLUE_IDS)
+  const discoveredClues = new Set([...flags, ...cluesFound])
   return {
     ...defaultState,
     ...source,
@@ -128,8 +137,9 @@ function migrateSave(raw: unknown): GameSaveState {
           return KNOWN_ZONE_IDS.has(key) && count > 0 ? [[key, count]] : []
         }))
       : {},
-    flags: asKnownIds(source.flags, KNOWN_FLAG_IDS),
-    cluesFound: asKnownIds(source.cluesFound, KNOWN_CLUE_IDS),
+    flags,
+    cluesFound,
+    hypotheses: sanitizeHypothesisLinks(source.hypotheses, discoveredClues),
     choiceHistory: asStringArray(source.choiceHistory),
     endingHistory,
     completedEndingId,
@@ -184,6 +194,7 @@ export interface GameSaveState {
   playerName: string
   motivation: "verite" | "heritage" | "aventure" | null
   endingHistory: string[]
+  hypotheses: HypothesisLinks
 }
 
 const defaultState: GameSaveState = {
@@ -211,6 +222,7 @@ const defaultState: GameSaveState = {
   playerName: "",
   motivation: null,
   endingHistory: [],
+  hypotheses: {},
 }
 
 export type SaveLoadStatus = "ready" | "recovering" | "error"

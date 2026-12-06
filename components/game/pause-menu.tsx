@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useGame } from "@/lib/game-context"
 import { gameMap } from "@/lib/game-data"
+import { countLinkedClues } from "@/lib/hypotheses"
 import { audioService } from "@/lib/audio-service"
 import { AudioControls } from "./audio-controls"
 
@@ -143,8 +144,9 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
             />
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-primary/15 pt-3 font-mono text-[10px] text-primary/50">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 pt-3 font-mono text-[10px] text-primary/50">
             <span>{state.journalEntries.length} entrées de journal</span>
+            <span>{countLinkedClues(state.hypotheses)} preuves reliées</span>
             <span>{state.totalMoves} déplacements</span>
           </div>
         </section>
