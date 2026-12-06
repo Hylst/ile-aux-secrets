@@ -511,7 +511,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
             </div>
 
             {zone.id === "grotte" && showChoices && state.flags.includes("fresque_observee") && <StoneSequencePuzzle />}
-            {zone.id === "crique_lanternes" && showChoices && <LanternSequencePuzzle />}
+            {zone.id === "crique_lanternes" && showChoices && (state.flags.includes("marques_jetee_lues") || state.flags.includes("ordre_lanternes")) && <LanternSequencePuzzle />}
 
             {showChoices && scene.choices.length > 0 && (
               <div className="mt-4 border-t border-primary/15 pt-3" data-scene-choices>
@@ -523,12 +523,27 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
 
                 <div key={choicesKey} className="mt-2.5 flex flex-col gap-1.5">
                   {scene.choices.map((choice, index) => {
-                    const needsItem = Boolean(choice.requires_item && !hasItem(choice.requires_item))
+                    const targetZone = choice.action === "goto_zone" && choice.target
+                      ? gameMap.zones.find((zone) => zone.id === choice.target)
+                      : undefined
+                    const choiceItemMissing = Boolean(choice.requires_item && !hasItem(choice.requires_item))
+                    const targetItemMissing = Boolean(targetZone?.requires_item && !hasItem(targetZone.requires_item))
+                    const needsItem = choiceItemMissing || targetItemMissing
+                    const missingItemId = choiceItemMissing
+                      ? choice.requires_item
+                      : targetItemMissing
+                        ? targetZone?.requires_item
+                        : undefined
                     const missingFlags = (choice.requires_flags ?? []).filter((flag) => !state.flags.includes(flag))
                     const alreadyChosen = Boolean(choice.once && state.choiceHistory.includes(choice.id ?? choice.text))
-                    const requiredItemName = choice.requires_item
-                      ? gameMap.items.find((item) => item.id === choice.requires_item)?.name ?? choice.requires_item
+                    const requiredItemName = missingItemId
+                      ? gameMap.items.find((item) => item.id === missingItemId)?.name ?? missingItemId
                       : null
+                    const usedItemName = choice.requires_item
+                      ? gameMap.items.find((item) => item.id === choice.requires_item)?.name ?? choice.requires_item
+                      : targetZone?.requires_item
+                        ? gameMap.items.find((item) => item.id === targetZone.requires_item)?.name ?? targetZone.requires_item
+                        : null
                     const unavailableReason = needsItem
                       ? `Objet requis : ${requiredItemName}`
                       : missingFlags.length > 0
@@ -561,9 +576,9 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                             <span id={hintId} className="mt-1 flex items-center gap-1 text-[11px] leading-relaxed text-destructive/75">
                               <Lock size={9} aria-hidden="true" /> {unavailableReason}
                             </span>
-                          ) : requiredItemName ? (
+                          ) : usedItemName ? (
                             <span className="mt-1 flex items-center gap-1 text-[10px] uppercase tracking-wider text-primary/45">
-                              <KeyRound size={9} aria-hidden="true" /> Utilise : {requiredItemName}
+                              <KeyRound size={9} aria-hidden="true" /> Utilise : {usedItemName}
                             </span>
                           ) : null}
                         </span>

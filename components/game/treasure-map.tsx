@@ -26,6 +26,9 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
   const [hintZoneId, setHintZoneId] = useState<string | null>(null)
 
   const mapZones = gameMap.zones.filter((z) => z.coords.width && z.coords.width > 0)
+  const discoveredMapZoneCount = state.discoveredZones.filter((zoneId) =>
+    mapZones.some((zone) => zone.id === zoneId),
+  ).length
   const progress = selectProgress(state)
   const totalProgress = progress.percent
 
@@ -36,11 +39,11 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
     },
     traces: {
       label: "Objectif · Traces d'Étienne",
-      detail: state.flags.includes("initiales_dechiffrees") ? "Les initiales ouvrent un chemin vers la clairière." : "Cherchez l'arbre creux et comparez les initiales que vous y trouverez.",
+      detail: state.flags.includes("initiales_dechiffrees") ? "Les initiales relient Étienne et Marie; comparez-les au médaillon." : "Cherchez l'arbre creux et comparez les initiales que vous y trouverez.",
     },
     coeur: {
       label: "Objectif · Cœur de l'île",
-      detail: state.flags.includes("fresque_observee") ? "La fresque révèle le passage vers la montagne." : "Réunissez les fragments et observez les symboles anciens.",
+      detail: state.flags.includes("fresque_observee") ? "La fresque donne l'ordre du trajet jusqu'au village." : "Réunissez les fragments et observez les symboles anciens.",
     },
     verite: {
       label: "Objectif · Le sommet",
@@ -83,13 +86,11 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
     } else {
       audioService.playError()
       const zone = gameMap.zones.find((z) => z.id === zoneId)
-      if (zone?.requires_item) {
-        dispatch({
-          type: "SHOW_NOTIFICATION",
-          payload: `Zone verrouillée, il vous faut : ${gameMap.items.find((i) => i.id === zone.requires_item)?.name ?? "un objet spécial"}`,
-        })
-        setTimeout(() => dispatch({ type: "HIDE_NOTIFICATION" }), 3500)
-      }
+      const message = zone?.requires_item
+        ? `Zone verrouillée, il vous faut : ${gameMap.items.find((i) => i.id === zone.requires_item)?.name ?? "un objet spécial"}`
+        : "Cette zone n'est pas encore révélée. Suivez les traces de l'île avant d'y retourner."
+      dispatch({ type: "SHOW_NOTIFICATION", payload: message })
+      setTimeout(() => dispatch({ type: "HIDE_NOTIFICATION" }), 3500)
     }
   }
 
@@ -434,7 +435,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[10px] tracking-wider text-primary/45 uppercase">
-            {state.discoveredZones.length}/{mapZones.length} zones
+            {discoveredMapZoneCount}/{mapZones.length} zones
           </span>
           <span className="text-[10px] tracking-widest text-primary/35 uppercase">
             {totalProgress}%

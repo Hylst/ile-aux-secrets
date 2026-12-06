@@ -2,6 +2,35 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.4.0] - 2026-12-06
+
+### Corrigé
+- Compteurs de zones : l'épave intérieure n'est plus comptée dans le total des dix-huit marqueurs de la carte, du journal et de l'écran de fin. Le jeu n'affiche plus 19/18 après une exploration complète.
+- Carte : un clic sur une zone verrouillée sans objet requis affiche désormais une raison, au lieu de rester silencieux.
+- Choix : une destination dont la zone exige un objet affiche l'objet manquant et se verrouille avant le clic. Les choix de la Cabane, de la Station radio, de la Lagune, des Archives, de l'Observatoire et de la Chapelle indiquent maintenant la corde, la lanterne, le journal ou la carte nécessaires.
+- La lanterne n'est plus ramassée automatiquement dans la forêt. Le drapeau `lanterne_allumee` est posé en la trouvant, plus en lisant la lettre du phare.
+
+### Modifié
+- La pelle, la lanterne et la corde se trouvent par un point d'intérêt visible, avec un dialogue et un retour en cas de nouvelle visite. Le coffre, le puits et la grotte redeviennent de vraies étapes d'exploration.
+- L'énigme des lanternes ne s'affiche qu'après l'examen des marques de la jetée. Les quatre boutons sont mélangés, la consigne rappelle le cycle des marées et une illustration de la Crique accompagne l'énigme.
+- Le puzzle des pierres mélange aussi ses boutons. La fresque donne explicitement l'ordre spirale, lune, œil, soleil, et le texte parle de quatre signes au lieu de cinq.
+- La fin secrète de l'Explorateur accompli demande maintenant les deux énigmes facultatives, `sequence_pierres` et `ordre_lanternes`, en plus des objets et des lieux. La fin trésor reste accessible sans les puzzles.
+- Les objectifs de carte de la forêt et du cœur de l'île ne promettent plus une ouverture de chemin qui n'existe pas.
+
+### Ajouté
+- Une page d'état civil aux Archives maritimes : Émile, fils de Marie, né en 1962, sans nom de père. Le journal des personnages gagne Émile et son portrait.
+- Dix illustrations d'indice : la photographie d'Émile et Marie, le registre des veilleurs, le disque de la constellation, la silhouette de Marie, l'acte de naissance, les quatre lanternes, la lettre scellée, le fragment de carte, la fresque et la révélation du sommet. Elles s'affichent dans les fiches d'indice du journal.
+- Trois portraits carrés recadrés pour Étienne, Anselmo et Émile, en plus de Marie.
+- Neuf ambiances MP3 supplémentaires : épave, ancres, phare, sanctuaire, cabane, lagune, jardin, radio et observatoire de jour. Chaque zone a désormais sa propre piste, soit vingt boucles locales.
+- Une section « Pistes facultatives » dans l'onglet Objectifs du journal, avec quatre curiosités suivies.
+- Un document `docs/audio-provenance.md` et un document `docs/illustrations.md` qui répertorient les nouveaux médias, leurs prompts, leurs seeds et leur licence.
+
+### Vérification
+- 75 tests Vitest, typecheck, validation et rapport de contenu, build de production.
+- QA locale 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : énigme visible après les marques, boutons mélangés à 48 px, dix images d'indice chargées, quatre portraits carrés, zéro débordement, zéro erreur console.
+- `check-touch` local 13/13, dont le parcours de la pelle et de la lanterne, les marqueurs de carte et le desktop 1440 x 900.
+- Fin trésor et fin Explorateur accompli vérifiées en navigateur, avec et sans les deux puzzles.
+
 ## [2.3.0] - 2026-12-06
 
 ### Corrigé

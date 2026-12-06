@@ -54,8 +54,10 @@ export function EndingScreen() {
   }
 
   const badge = ENDING_BADGES[state.endingId ?? ""] ?? null
-  const visitedCount = state.discoveredZones.length
   const mapZones = gameMap.zones.filter((z) => z.coords.width && z.coords.width > 0)
+  const visitedCount = state.discoveredZones.filter((zoneId) =>
+    mapZones.some((zone) => zone.id === zoneId),
+  ).length
   const playtime = getPlaytimeSeconds()
   const minutes = Math.floor(playtime / 60)
   const seconds = playtime % 60

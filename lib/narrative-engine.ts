@@ -31,6 +31,13 @@ export function checkChoice(choice: Choice, snapshot: NarrativeSnapshot, map: Ga
     const item = map.items.find((entry) => entry.id === choice.requires_item)
     return { allowed: false, reason: `Il vous faut : ${item?.name ?? choice.requires_item}` }
   }
+  if (choice.action === "goto_zone" && choice.target) {
+    const targetZone = map.zones.find((zone) => zone.id === choice.target)
+    if (targetZone?.requires_item && !snapshot.inventory.includes(targetZone.requires_item)) {
+      const item = map.items.find((entry) => entry.id === targetZone.requires_item)
+      return { allowed: false, reason: `Il vous faut : ${item?.name ?? targetZone.requires_item}` }
+    }
+  }
   const missingFlag = (choice.requires_flags ?? []).find((flag) => !snapshot.flags.includes(flag))
   if (missingFlag) return { allowed: false, reason: choice.hint ?? "Vous ne possédez pas encore les indices nécessaires." }
   if ((choice.action === "goto_zone" || choice.action === "goto_scene") && !choice.target) {

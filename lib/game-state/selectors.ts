@@ -61,6 +61,7 @@ export function selectAvailableEnding(state: GameState): Ending | null {
     .find((ending) =>
       ending.condition.has_items.every((item) => state.inventory.includes(item)) &&
       (!ending.condition.visited_zones || ending.condition.visited_zones.every((zone) => state.discoveredZones.includes(zone))) &&
-      (!ending.condition.not_has_items || ending.condition.not_has_items.every((item) => !state.inventory.includes(item)))
+      (!ending.condition.not_has_items || ending.condition.not_has_items.every((item) => !state.inventory.includes(item))) &&
+      (!ending.condition.requires_flags || ending.condition.requires_flags.every((flag) => state.flags.includes(flag)))
     ) ?? null
 }

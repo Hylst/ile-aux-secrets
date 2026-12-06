@@ -13,8 +13,8 @@ components/game/
   game-app.tsx                Composition des vues du jeu
   intro-screen.tsx            Profil et introduction
   inventory-bar.tsx           Inventaire et détails des objets
-  journal-modal.tsx           Journal, portraits, notes d'indice, événements et objectifs
-  lantern-sequence-puzzle.tsx Énigme des quatre lanternes de la Crique
+  journal-modal.tsx           Journal, portraits, illustrations d'indice, notes, événements et objectifs
+  lantern-sequence-puzzle.tsx Énigme des quatre lanternes de la Crique et bannière peinte
   pause-menu.tsx              Pause et réglages
   scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
   stone-sequence-puzzle.tsx   Puzzle de séquence de la Grotte
@@ -47,12 +47,18 @@ lib/
   objectives.test.ts          Tests des objectifs de chapitre
 public/
   assets/images/              Illustrations WebP et manifeste local
-  audio/music/                Boucles d’ambiance MP3
+  assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo et Émile
+  assets/images/clues/        Dix illustrations d’indice du journal
+  assets/images/scenes/       Fonds de scène
+  audio/music/                Vingt boucles d’ambiance MP3, une par zone
   audio/sfx/                  Effets sonores MP3
+docs/
+  audio-provenance.md         Sources, seeds et licences des pistes audio
+  illustrations.md            Prompts, seeds et licences des illustrations d’indice
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel
-  generate-audio-assets.mjs   Génération des fichiers audio MP3
+  generate-audio-assets.mjs   Génération des 20 boucles et des effets MP3
   generate-content-report.mjs Rapport de contenu
   validate-content.mjs        Validation du registre narratif
 reports/                      Rapports générés par les outils de contenu/CI

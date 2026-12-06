@@ -13,10 +13,14 @@
 - Carte interactive avec zones accessibles, zones verrouillées et indices progressifs; dix-huit marqueurs de 48 px qui ne se chevauchent pas, l’épave intérieure restant une scène de la plage.
 - Scènes illustrées avec texte narratif, interactions, inventaire et journal.
 - Journal organisé en lieux, objets, personnages, indices, événements, fins et objectifs; les profils s’ouvrent avec les premières traces découvertes, affichent un portrait local quand il existe et renvoient uniquement vers des indices déjà trouvés.
-- Notes d’indice pour les découvertes sans fiche complète, contexte des objets ramassés automatiquement et portraits d’Étienne, Marie et Anselmo.
+- Notes d’indice pour les découvertes sans fiche complète, contexte des objets trouvés et portraits d’Étienne, Marie, Anselmo et Émile.
+- Dix illustrations d’indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes, lettre, fragment de carte, fresque et révélation du sommet.
 - Lore des objets, détails sensoriels consultables dans chacune des 19 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
-- Puzzle de séquence à la Grotte des Murmures, proposé après l’observation de la fresque, jouable au clavier et au tactile, avec feedback non punitif et un drapeau distinct.
-- Énigme des quatre lanternes à la Crique des Lanternes : ordre des marées gravé sur la jetée, retour non punitif et ouverture des archives maritimes.
+- Pelle, lanterne et corde se trouvent par un point d’intérêt visible, avec un dialogue et un retour en cas de nouvelle visite. Le coffre, le puits et la grotte redeviennent de vraies étapes d’exploration.
+- Puzzle de séquence à la Grotte des Murmures, proposé après l’observation de la fresque, avec quatre signes gravés, boutons mélangés, feedback non punitif et un drapeau distinct.
+- Énigme des quatre lanternes à la Crique des Lanternes : le puzzle n’apparaît qu’après l’examen des marques de la jetée, les boutons sont mélangés, le retour n’est pas punitif et la récompense ouvre les archives maritimes.
+- Une section « Pistes facultatives » du journal suit les deux puzzles, le registre des veilleurs et la trace d’Émile.
+- La fin secrète de l’Explorateur accompli demande les deux énigmes facultatives en plus des objets et des lieux ; la fin trésor reste accessible sans elles.
 - Des lieux secondaires et des preuves optionnelles enrichissent les branches sans constituer des prérequis obligatoires aux chemins principaux.
 
 ## Sauvegarde et fonctionnement hors ligne
@@ -28,7 +32,7 @@
 
 ## Audio
 
-- 11 boucles musicales d’ambiance et 7 effets sonores personnalisés au format MP3.
+- 20 boucles musicales d’ambiance, une par zone, et 7 effets sonores personnalisés au format MP3.
 - Les fichiers sont rangés dans `public/audio/music/` et `public/audio/sfx/`.
 - La lecture ne démarre qu’après une interaction utilisateur, pour respecter la politique d’autoplay des navigateurs.
 - Commandes de volume, activation de la musique et activation des effets sonores.

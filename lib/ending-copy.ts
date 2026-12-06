@@ -51,11 +51,14 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
     ? " L'inscription sous la mousse vous revient : certains secrets se mesurent à ce que vous choisissez de ne pas prendre."
     : ""
   const transmissionText = transmissionSentence(state.flags)
+  const emileText = state.flags.includes("acte_naissance_emile")
+    ? " La page d'état civil relie Émile à Marie; sans nommer le père, elle donne à votre histoire un contour plus précis."
+    : ""
 
   if (state.endingId === "depart_sans_tresor" && state.flags.includes("choix_compassion")) {
-    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${transmissionText}${secretText}`
+    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${emileText}${transmissionText}${secretText}`
   }
-  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}${transmissionText}`
+  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}${emileText}${transmissionText}`
   if (state.endingId !== "tresor_trouve" && state.endingId !== "explorateur_complet") return text
 
   const motivation = state.motivation ?? "aventure"
@@ -75,5 +78,5 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
     ? " La trace bleue de Marie vous rappelle que cette histoire appartient aussi au présent : ce que vous avez compris devra être transmis, pas seulement gardé."
     : ""
 
-  return `${text}\n\n${motivationText}${relationText}${marieText}${transmissionText}${secretText}`
+  return `${text}\n\n${motivationText}${relationText}${marieText}${emileText}${transmissionText}${secretText}`
 }

@@ -1,8 +1,8 @@
 # L'Île aux secrets
 
-Aventure point-and-click en dix-neuf lieux et quatre actes. Une carte déchirée,
-un carnet, une île absente des cartes : on explore, on collecte, on résout les
-énigmes du vieux pirate.
+Aventure point-and-click en dix-neuf lieux, quatre actes et un épilogue. Une
+carte déchirée, un carnet, une île absente des cartes : on explore, on collecte,
+on résout les énigmes du vieux pirate.
 
 ## Commandes
 
@@ -12,7 +12,7 @@ pnpm dev
 pnpm build
 ```
 
-Version du jeu : 2.3.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.4.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -32,11 +32,22 @@ https://games.hylst.fr/ile-aux-secrets/.
   signal réel (scène, drapeau, indice ou objet) : atteindre la clairière, parler
   à Anselmo ou lire le disque des marées ne restent plus cochés en attente.
 - Le journal affiche les notes d'indice qui n'ont pas encore de fiche complète,
-  le contexte des objets ramassés automatiquement (pelle, lanterne, corde) et
-  trois portraits locaux : Étienne, Marie et Anselmo.
+  le contexte des objets trouvés et quatre portraits locaux : Étienne, Marie,
+  Anselmo et Émile.
+- Depuis la 2.4.0, la pelle, la lanterne et la corde se trouvent par un point
+  d'intérêt visible, avec un dialogue et un retour en cas de nouvelle visite.
+  Le coffre, le puits et la grotte redeviennent de vraies étapes.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
-  l'ordre des marées. Les marques de la jetée donnent l'ordre, la mauvaise
-  séquence ne punit pas et la récompense ouvre les archives maritimes.
+  l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
+  jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
+  récompense ouvre les archives maritimes.
+- Le puzzle des pierres de la Grotte mélange ses boutons et suit les quatre
+  signes de la fresque : spirale, lune, œil, soleil. La fin secrète de
+  l'Explorateur accompli demande les deux énigmes facultatives.
+- Dix illustrations d'indice accompagnent le journal : photographie d'Émile et
+  Marie, registre des veilleurs, disque de la constellation, silhouette de
+  Marie, acte de naissance, quatre lanternes, lettre scellée, fragment de carte,
+  fresque et révélation du sommet. Une page d'état civil relie Émile à Marie.
 - La carte place dix-huit marqueurs de 48 px (l'épave intérieure reste une scène
   de la plage). Les paires Cabane/Archives, Observatoire/Observatoire de Nuit et
   Ancres/Crique ne se chevauchent plus, et `check-touch` refuse une superposition.
@@ -59,6 +70,9 @@ https://games.hylst.fr/ile-aux-secrets/.
   fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
   écouter/pause. Le thème de la chapelle accompagne la fin et s'efface en
   quittant l'écran de fin.
+- Vingt boucles d'ambiance MP3 locales, une par zone, et sept effets sonores.
+  Les nouvelles pistes couvrent l'épave, les ancres, le phare, le sanctuaire,
+  la cabane, la lagune, le jardin, la radio et l'observatoire de jour.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit

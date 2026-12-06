@@ -1,7 +1,7 @@
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type ChapterId } from "./game-data"
 import { chapterIds } from "./acts"
 import { narrativeFlagIds, terminalNarrativeFlagIds } from "./flags"
-import { getPuzzleIds } from "./puzzles"
+import { getPuzzleIds, puzzleOutcomeFlags } from "./puzzles"
 import { getSceneIds } from "./scenes"
 import type { ContentRegistry, ContentValidationIssue } from "./game-types"
 import { validateNarrativeGraph, validateNarrativeTransitions } from "./narrative-engine"
@@ -150,6 +150,9 @@ export function validateContentRegistry(): ContentValidationIssue[] {
     for (const zoneId of ending.condition.visited_zones ?? []) {
       addUnknownReference(issues, `endings.${ending.id}.condition.visited_zones`, zoneId, zoneIds, "Zone")
     }
+    for (const flag of ending.condition.requires_flags ?? []) {
+      addUnknownReference(issues, `endings.${ending.id}.condition.requires_flags`, flag, flagIds, "Drapeau")
+    }
   })
   gameMap.items.forEach((item) => {
     for (const zoneId of item.usable_in ?? []) addUnknownReference(issues, `items.${item.id}.usable_in`, zoneId, zoneIds, "Zone")
@@ -175,6 +178,10 @@ export function validateContentRegistry(): ContentValidationIssue[] {
         action?.clears_flags?.forEach((flag) => consumedFlags.add(flag))
       })
     })
+  })
+  puzzleOutcomeFlags.forEach((flag) => producedFlags.add(flag))
+  gameMap.endings.forEach((ending) => {
+    ending.condition.requires_flags?.forEach((flag) => consumedFlags.add(flag))
   })
   for (const flag of producedFlags) {
     if (!consumedFlags.has(flag) && !terminalNarrativeFlagIds.includes(flag as (typeof terminalNarrativeFlagIds)[number])) {

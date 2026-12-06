@@ -27,6 +27,9 @@ export interface NarrativeFlag {
   interpretation: string
   conclusion: string
   nextStep: string
+  /** Illustration locale facultative affichée dans la fiche d'indice. */
+  image?: string
+  imageAlt?: string
 }
 
 export interface JournalCharacter {
@@ -46,7 +49,7 @@ export const journalCharacters: JournalCharacter[] = [
     known: "La carte, le carnet et plusieurs témoignages relient son nom aux traces de l'île; chaque source doit être évaluée selon son auteur et sa date.",
     unknowns: "Les documents ne fixent ni la date de tous ces écrits ni sa situation actuelle.",
     clueIds: ["initiales_dechiffrees", "ermite_rencontre", "lettre_marie", "pacte_etienne"],
-    portrait: "./assets/images/characters/emile_jeune_portrait.webp",
+    portrait: "./assets/images/characters/etienne_portrait.webp",
   },
   {
     id: "marie",
@@ -62,14 +65,15 @@ export const journalCharacters: JournalCharacter[] = [
     known: "Il dit avoir connu Étienne et se souvenir de ses cartes. La relation évolue selon la manière dont vous l'abordez.",
     unknowns: "Ses souvenirs ne sont pas confirmés par une source indépendante.",
     clueIds: ["ermite_rencontre", "confiance_ermite"],
-    portrait: "./assets/images/characters/ermite_portrait.webp",
+    portrait: "./assets/images/characters/anselmo_portrait.webp",
   },
   {
     id: "emile",
     name: "Émile",
-    known: "Son prénom est inscrit au dos d'une photographie où figure aussi celui de Marie.",
-    unknowns: "La photo ne précise ni leur lien, ni sa date, ni le rôle d'Émile dans l'histoire de l'île.",
-    clueIds: ["trace_marie"],
+    known: "Son prénom apparaît au dos d'une photographie avec Marie. Une page d'état civil le présente comme le fils de Marie, né en 1962; le nom du père n'est pas inscrit.",
+    unknowns: "La page ne nomme pas le père et ne permet pas d'affirmer qu'Étienne soit le sien. Le lien exact avec le narrateur reste une hypothèse.",
+    clueIds: ["trace_marie", "acte_naissance_emile"],
+    portrait: "./assets/images/characters/emile_portrait.webp",
   },
 ]
 
@@ -202,6 +206,7 @@ export interface Ending {
     has_items: string[]
     visited_zones?: string[]
     not_has_items?: string[]
+    requires_flags?: string[]
   }
   scene: {
     background: string
@@ -275,7 +280,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.3.0",
+  version: "2.4.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -315,14 +320,23 @@ export const gameMap: GameMap = {
   // Catalogue local des pistes MP3; AudioService gère les préférences et les transitions.
   audio_tracks: [
     { id: "ambiance_plage", url: "./audio/music/shoreline.mp3", loop: true, volume_modifier: 0.8, zone_id: "plage" },
+    { id: "ambiance_epave", url: "./audio/music/epave.mp3", loop: true, volume_modifier: 0.7, zone_id: "interieur_epave" },
     { id: "ambiance_foret", url: "./audio/music/woodland.mp3", loop: true, volume_modifier: 0.7, zone_id: "foret" },
     { id: "ambiance_clairiere", url: "./audio/music/glade.mp3", loop: true, volume_modifier: 0.6, zone_id: "clairiere" },
     { id: "ambiance_grotte", url: "./audio/music/cavern.mp3", loop: true, volume_modifier: 0.7, zone_id: "grotte" },
     { id: "ambiance_village", url: "./audio/music/ruins.mp3", loop: true, volume_modifier: 0.6, zone_id: "village" },
     { id: "ambiance_montagne", url: "./audio/music/highlands.mp3", loop: true, volume_modifier: 0.9, zone_id: "montagne" },
-    { id: "ambiance_crique", url: "./audio/music/cove.mp3", loop: true, volume_modifier: 0.7, zone_id: "ancres" },
+    { id: "ambiance_crique", url: "./audio/music/cove.mp3", loop: true, volume_modifier: 0.7, zone_id: "crique_lanternes" },
+    { id: "ambiance_ancres", url: "./audio/music/ancres.mp3", loop: true, volume_modifier: 0.7, zone_id: "ancres" },
+    { id: "ambiance_phare", url: "./audio/music/phare.mp3", loop: true, volume_modifier: 0.7, zone_id: "phare" },
+    { id: "ambiance_sanctuaire", url: "./audio/music/sanctuaire.mp3", loop: true, volume_modifier: 0.7, zone_id: "sanctuaire" },
+    { id: "ambiance_cabane", url: "./audio/music/cabane.mp3", loop: true, volume_modifier: 0.65, zone_id: "cabane_cartographe" },
+    { id: "ambiance_lagune", url: "./audio/music/lagune.mp3", loop: true, volume_modifier: 0.7, zone_id: "lagune_echo" },
+    { id: "ambiance_jardin", url: "./audio/music/jardin.mp3", loop: true, volume_modifier: 0.65, zone_id: "jardin_lucioles" },
+    { id: "ambiance_radio", url: "./audio/music/radio.mp3", loop: true, volume_modifier: 0.65, zone_id: "station_radio" },
+    { id: "ambiance_observatoire_jour", url: "./audio/music/observatoire-jour.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire" },
     { id: "ambiance_archives", url: "./audio/music/archives.mp3", loop: true, volume_modifier: 0.7, zone_id: "archives_maritimes" },
-    { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire" },
+    { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire_nuit" },
     { id: "ambiance_chapelle", url: "./audio/music/chapel.mp3", loop: true, volume_modifier: 0.7, zone_id: "chapelle_memoires" },
     { id: "theme_titre", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "stinger_tresor", url: "./audio/sfx/victory-chime.mp3", loop: false, volume_modifier: 1.0 },
@@ -341,7 +355,7 @@ export const gameMap: GameMap = {
       visited: false,
       journal_entry:
         "La marée a laissé une ligne d'algues sombres au pied des rochers. Une coque brisée dépasse du sable; la brume masque encore l'intérieur de l'île.",
-      relatedClueIds: ["message_bouteille_lu"],
+      relatedClueIds: ["message_bouteille_lu", "trace_crane"],
       hints: [
         "L'épave sur la côte recèle peut-être quelque chose d'utile : approchez-vous.",
         "Pour déterrer le coffre enfoui dans le sable, il vous faudra un outil adapté.",
@@ -411,6 +425,20 @@ export const gameMap: GameMap = {
               text: "La flaque s'est vidée. Le coquillage a roulé quelques centimètres plus bas.",
             },
           },
+          {
+            id: "pelle_rouillee",
+            name: "Pelle rouillée",
+            coords: { x: 8, y: 88, width: 8, height: 8 },
+            on_click: {
+              type: "give_item",
+              item: "pelle",
+              text: "Une pelle rouillée dépasse d'un tas de varech. Le manche en frêne a gonflé, mais la lame tient encore. Personne ne peut dire depuis quand elle attend là.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "La pelle est dans votre inventaire; le tas de varech ne cache rien d'autre.",
+            },
+          },
         ],
         metadata: {
           schemaVersion: 2,
@@ -442,7 +470,6 @@ export const gameMap: GameMap = {
             action: "goto_map",
           },
         ],
-        items_found: ["pelle"],
       },
     },
 
@@ -464,7 +491,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/epave_interieur.webp",
-        music: "ambiance_plage",
+        music: "ambiance_epave",
         text: "L'eau frappe la coque au rythme des vagues. Le sel a blanchi les cloisons; vos yeux s'habituent peu à peu. Une caisse et un registre sont restés à l'abri de la brèche.",
         detailText: "Les membrures gémissent au-dessus de vous. L'odeur de varech se mêle au fer mouillé et au papier détrempé. La lumière atteint la caisse, pas le fond de la cale; chaque mouvement du navire fait trembler les pages du registre.",
         revisitDescriptions: [
@@ -528,7 +555,7 @@ export const gameMap: GameMap = {
       visited: false,
       journal_entry:
         "Le sentier se divise sous les fougères. La brume reste basse entre les troncs; une lanterne de cuivre repose près d'une racine, et le sous-bois craque derrière moi.",
-      relatedClueIds: ["initiales_dechiffrees"],
+      relatedClueIds: ["initiales_dechiffrees", "lanterne_allumee"],
       hints: [
         "Les deux sentiers méritent d'être explorés : chacun cache quelque chose d'unique.",
         "Un arbre creux se distingue des autres par la forme de ses racines.",
@@ -564,6 +591,22 @@ export const gameMap: GameMap = {
               text: "Sur l'écorce d'un vieux fromager, deux paires d'initiales sont gravées dans le bois vif, entourées d'un cœur maladroit : « É.M. + M.L., 1961 ». La date est ancienne, mais les entailles restent nettes. Qui est M.L. ? Vous pensez au médaillon et au prénom Marie; la netteté peut indiquer une reprise récente, sans en révéler l'auteur.",
               sets_flags: ["initiales_dechiffrees"],
               journalText: "L'inscription associe Étienne et Marie à 1961. Les entailles sont plus nettes que le bois voisin, ce qui peut indiquer une reprise; son auteur reste inconnu.",
+            },
+          },
+          {
+            id: "lanterne_boue",
+            name: "Lanterne dans la boue",
+            coords: { x: 20, y: 68, width: 12, height: 10 },
+            on_click: {
+              type: "give_item",
+              item: "lanterne",
+              sets_flags: ["lanterne_allumee"],
+              clueId: "lanterne_allumee",
+              text: "La lanterne de cuivre sort de la boue avec un bruit de succion. Le verre est intact; le réservoir contient encore assez d'huile pour une nuit. Sur le laiton, deux initiales : É.M.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "La lanterne est dans votre inventaire; le creux de boue ne cache rien d'autre.",
             },
           },
         ],
@@ -603,7 +646,6 @@ export const gameMap: GameMap = {
             action: "goto_map",
           },
         ],
-        items_found: ["lanterne"],
       },
     },
 
@@ -657,6 +699,20 @@ export const gameMap: GameMap = {
               journalText: "Anselmo dit avoir connu Étienne et se souvenir de ses cartes. Il ne sait pas ce qu'il est devenu; son récit reste un témoignage, à confronter aux traces matérielles.",
             },
           },
+          {
+            id: "corde_menhir",
+            name: "Corde au pied d'un menhir",
+            coords: { x: 70, y: 65, width: 10, height: 12 },
+            on_click: {
+              type: "give_item",
+              item: "corde",
+              text: "Une corde de chanvre est enroulée au pied d'un menhir, à demi recouverte de mousse. Les nœuds sont encore serrés; elle pourrait tenir le poids d'une personne jusqu'au fond du puits.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "La corde est dans votre inventaire; le pied du menhir est nu.",
+            },
+          },
         ],
         metadata: {
           schemaVersion: 2,
@@ -708,7 +764,6 @@ export const gameMap: GameMap = {
             action: "goto_map",
           },
         ],
-        items_found: ["corde"],
       },
     },
 
@@ -764,10 +819,10 @@ export const gameMap: GameMap = {
             coords: { x: 11, y: 55, width: 16, height: 18 },
             on_click: {
               type: "dialog",
-              text: "Une silhouette porte un médaillon au sommet. Les repères rouges suivent la plage, la forêt, la clairière, la grotte, le village, puis le crâne. Le trait indique un trajet; il ne dit pas ce qui attend au bout.",
+              text: "Une silhouette porte un médaillon au sommet. Les repères rouges suivent la plage, la forêt, la clairière, la grotte, le village, puis le crâne. Sous la silhouette, quatre signes se succèdent : une spirale, une lune, un œil et un soleil. Le trait indique un trajet; il ne dit pas ce qui attend au bout.",
               sets_flags: ["fresque_observee"],
               clueId: "fresque_observee",
-              journalText: "La fresque donne le trajet : plage, forêt, clairière, grotte, village, puis le crâne. Les repères indiquent un ordre, pas le contenu du sommet; le village est l'étape suivante.",
+              journalText: "La fresque donne le trajet : plage, forêt, clairière, grotte, village, puis le crâne. Quatre signes y sont gravés dans l'ordre : spirale, lune, œil, soleil. Le village est l'étape suivante; le sommet garde son secret.",
             },
           },
         ],
@@ -953,7 +1008,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/phare_scene.webp",
-        music: "ambiance_montagne",
+        music: "ambiance_phare",
         text: "Le phare domine le vide; une lumière tourne encore derrière les vitres brisées. Des pas frais montent les marches jusqu'à la lentille. Quelqu'un entretient cette tour, ou vient de le faire.",
         detailText: "Le sel a blanchi la rampe, mais une bande nette traverse la poussière jusqu'à l'escalier. La lentille accroche la lumière par éclats; près du mur, une goutte de cire souple contraste avec les joints secs. Rien ne date ces traces.",
         revisitDescriptions: [
@@ -967,7 +1022,7 @@ export const gameMap: GameMap = {
             on_click: {
               type: "dialog",
               text: "Sous la lentille, une enveloppe cirée porte une note signée « Marie » : « Étienne n'a pas disparu. Il a choisi de rester quand la mer a demandé son prix. Ne confondez pas son silence avec un abandon. » La cire est souple; la lettre ne précise pas sa date ni où se trouve Étienne.",
-              sets_flags: ["lettre_marie", "lanterne_allumee"],
+              sets_flags: ["lettre_marie"],
               clueId: "lettre_marie",
             },
           },
@@ -1023,7 +1078,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/ancres_scene.webp",
-        music: "ambiance_village",
+        music: "ambiance_ancres",
         text: "La corde vous dépose dans une crique absente de la carte. Des ancres percent le sable; près des chaînes, une lanterne fume encore. La marée monte contre la roche et recouvre peu à peu les traces.",
         detailText: "Les chaînes disparaissent sous une pellicule d'eau à chaque vague. Le sable autour des anneaux est tassé, puis rayé par un passage récent; la lanterne protège une flamme minuscule derrière son verre. L'inscription sous la rouille demande de s'approcher avant que la marée remonte.",
         revisitDescriptions: [
@@ -1094,7 +1149,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/observatoire_scene.webp",
-        music: "ambiance_clairiere",
+        music: "ambiance_observatoire_jour",
         text: "L'observatoire domine la canopée. Sous le dôme brisé, un disque de laiton bouge avec la marée; votre boussole dévie vers un serpent gravé dans la pierre, la queue entre les dents.",
         detailText: "La pluie a creusé une ligne sombre dans le sol du dôme. Les anneaux du disque sont piqués de sel; ils bougent à peine, mais l'aiguille de la boussole tressaute chaque fois qu'ils se croisent. Une trappe affleure sous la poussière.",
         revisitDescriptions: [
@@ -1130,7 +1185,7 @@ export const gameMap: GameMap = {
         },
         choices: [
           { text: "Inscrire la constellation dans le journal", action: "goto_map", requires_flags: ["constellation_lue"], journalText: "La constellation du Serpent confirme le chemin du sommet.", once: true },
-          { text: "Descendre vers la montagne", action: "goto_zone", target: "montagne", requires_flags: ["constellation_lue"], hint: "Le disque doit être aligné avant de suivre ce chemin." },
+          { text: "Descendre vers la montagne", action: "goto_zone", target: "montagne", requires_item: "carte_montagne", requires_flags: ["constellation_lue"], hint: "Le disque doit être aligné avant de suivre ce chemin." },
         ],
       },
     },
@@ -1156,7 +1211,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/sanctuaire_scene.webp",
-        music: "ambiance_grotte",
+        music: "ambiance_sanctuaire",
         text: "À marée basse, les arches de basalte émergent. Sur l'autel, une fiole et un foulard bleu reposent près d'un motif gravé. La mer remonte déjà; vous avez peu de temps pour examiner les objets avant que l'eau ne les recouvre.",
         detailText: "Le sel craque sous vos semelles. Une ligne de varech marque le niveau atteint à la marée précédente; autour de l'autel, une zone sèche protège la fiole et le tissu. Les arches résonnent par intermittence, mais aucun son ne permet d'en trouver la source.",
         revisitDescriptions: [
@@ -1237,7 +1292,7 @@ export const gameMap: GameMap = {
       visited: false,
       requires_item: "journal_pirate",
       journal_entry: "La cabane est basse et sèche sous les lianes. Des cartes couvrent les murs; une longue-vue fendue pointe vers le phare et la poussière garde des traces de doigts.",
-      relatedClueIds: ["lettre_marie", "pacte_etienne"],
+      relatedClueIds: ["lettre_marie", "pacte_etienne", "acte_naissance_emile"],
       hints: [
         "Le village conserve peut-être un journal capable de lire les cartes invisibles.",
         "La piste du phare doit être suivie avec le journal de Grand-Père.",
@@ -1245,7 +1300,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/cabane_cartographe_scene.webp",
-        music: "ambiance_foret",
+        music: "ambiance_cabane",
         text: "Sous les lianes, une cabane garde ses cartes à l'abri de la pluie. Le journal d'Étienne est ouvert sur la table; une longue-vue fendue, tournée vers le phare, porte des empreintes dans la poussière.",
         detailText: "L'air y sent le papier sec et le bois gonflé. Des lignes de crayon se superposent sur les cartes murales; certaines s'arrêtent au bord de zones arrachées. Une chaise est tournée vers la longue-vue, dont le verre fendu capte encore un point de lumière du phare.",
         revisitDescriptions: [
@@ -1295,6 +1350,7 @@ export const gameMap: GameMap = {
             text: "Suivre le tracé jusqu'à la lagune",
             action: "goto_zone",
             target: "lagune_echo",
+            requires_item: "corde",
             requires_flags: ["carte_cachee"],
             hint: "La table doit être inspectée avant de comprendre le tracé.",
             sets_flags: ["piste_lagune"],
@@ -1324,7 +1380,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/lagune_echo_scene.webp",
-        music: "ambiance_grotte",
+        music: "ambiance_lagune",
         text: "Une porte de pierre affleure sous l'eau. À chaque vague, des mots remontent des arches avec un timbre qui vous semble familier; ils demandent d'abord de comprendre. La corde vous maintient au bord, hors du courant.",
         detailText: "Les algues s'écartent puis se rabattent sur les lettres gravées au seuil. La corde tendue vibre sous votre paume à chaque retour du courant; plus loin, une lanterne dérive sans franchir les arches. L'eau déforme les sons avant qu'ils atteignent la rive.",
         revisitDescriptions: [
@@ -1375,6 +1431,7 @@ export const gameMap: GameMap = {
             text: "Respecter la porte et préparer le sommet",
             action: "goto_zone",
             target: "montagne",
+            requires_item: "carte_montagne",
             requires_flags: ["porte_refusee"],
             hint: "La porte ne s'ouvre pas avec une clé. Écoutez d'abord la voix.",
             sets_flags: ["respect_gardien"],
@@ -1406,7 +1463,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/jardin_lucioles_scene.webp",
-        music: "ambiance_clairiere",
+        music: "ambiance_jardin",
         text: "Derrière les racines, un jardin souterrain s'ouvre autour d'un bassin de pierre. Les lucioles bleues dessinent un visage, puis se figent quand la boussole cesse de trembler. Une voix d'enfant semble venir de la mousse.",
         detailText: "L'eau du bassin est si calme qu'elle reflète les racines comme un plafond inversé. Trois cercles pâles marquent la margelle; la mousse les recouvre par endroits, et les lucioles s'y regroupent quand vous approchez le médaillon. Leur mouvement ne révèle pas qui les attire.",
         revisitDescriptions: [
@@ -1456,6 +1513,7 @@ export const gameMap: GameMap = {
             text: "Suivre les lucioles vers la station radio",
             action: "goto_zone",
             target: "station_radio",
+            requires_item: "journal_pirate",
             requires_flags: ["jardin_lu"],
             hint: "Le bassin doit être observé avant de suivre la nouvelle piste.",
             sets_flags: ["piste_radio"],
@@ -1486,7 +1544,7 @@ export const gameMap: GameMap = {
       ],
       scene: {
         background: "./assets/images/scenes/station_radio_scene.webp",
-        music: "ambiance_montagne",
+        music: "ambiance_radio",
         text: "La station sent la poussière, l'huile et l'orage. Une lampe reste allumée; le foulard bleu de Marie est épinglé à la carte. Le haut-parleur grésille, mais la voix s'interrompt avant de donner un nom.",
         detailText: "Un cadran oscille entre deux fréquences malgré l'interrupteur abaissé. La poussière a été essuyée autour des commandes; des gouttes d'huile marquent le bord de la table. Le foulard est maintenu par une épingle rouillée, au-dessus d'une carte pliée en trois.",
         revisitDescriptions: [
@@ -1544,6 +1602,7 @@ export const gameMap: GameMap = {
             text: "Répondre : je respecterai votre choix",
             action: "goto_zone",
             target: "montagne",
+            requires_item: "carte_montagne",
             requires_flags: ["message_radio"],
             hint: "Écoutez le message jusqu'au bout avant de répondre.",
             sets_flags: ["promesse_respect"],
@@ -1553,6 +1612,7 @@ export const gameMap: GameMap = {
             text: "Transmettre le signal au phare",
             action: "goto_zone",
             target: "phare",
+            requires_item: "lanterne",
             requires_flags: ["message_radio"],
             sets_flags: ["signal_phare"],
             journalText: "J'ai transmis au phare la voix attribuée à Étienne. Le signal a changé; je ne sais pas qui l'entendra."
@@ -1595,6 +1655,7 @@ export const gameMap: GameMap = {
             on_click: {
               type: "dialog",
               text: "Les marques de la jetée suivent le cycle des marées : basse, montante, haute, descendante. Quatre lanternes attendent sur leurs crochets; la bleue est froide au toucher.",
+              sets_flags: ["marques_jetee_lues"],
               journalText: "Les marques de la jetée donnent l'ordre des quatre lanternes : basse, montante, haute, descendante.",
             },
             on_use: {
@@ -1636,6 +1697,7 @@ export const gameMap: GameMap = {
             text: "Suivre le symbole vers les archives maritimes",
             action: "goto_zone",
             target: "archives_maritimes",
+            requires_item: "journal_pirate",
             requires_flags: ["ordre_lanternes"],
             hint: "Les lanternes doivent être allumées dans l'ordre des marées.",
             sets_flags: ["piste_archives"],
@@ -1696,6 +1758,18 @@ export const gameMap: GameMap = {
               clueId: "route_crane",
             },
           },
+          {
+            id: "registre_naissances",
+            name: "Registre des naissances",
+            coords: { x: 18, y: 68, width: 18, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Une liasse de pages d'état civil repose sous un poids de laiton. Une ligne est encore lisible : « Émile, né le 3 mars 1962, fils de Marie Lefèvre. » Le nom du père n'est pas inscrit. En marge, une main plus récente a ajouté : « Ne pas confondre silence et abandon. »",
+              sets_flags: ["acte_naissance_emile"],
+              clueId: "acte_naissance_emile",
+              journalText: "Une page d'état civil présente Émile comme le fils de Marie, né en 1962. Le père n'est pas nommé; le lien avec Étienne reste une hypothèse.",
+            },
+          },
         ],
         metadata: {
           schemaVersion: 2,
@@ -1716,6 +1790,7 @@ export const gameMap: GameMap = {
             text: "Monter vers le crâne avec la vérité complète",
             action: "goto_zone",
             target: "montagne",
+            requires_item: "carte_montagne",
             requires_flags: ["registre_veilleurs"],
             hint: "Lisez le registre des veilleurs avant de partir.",
             sets_flags: ["verite_complete"],
@@ -1877,6 +1952,7 @@ export const gameMap: GameMap = {
             text: "Protéger le pacte des veilleurs",
             action: "goto_zone",
             target: "montagne",
+            requires_item: "carte_montagne",
             requires_flags: ["serment_chapelle"],
             hint: "Lisez le serment gravé sous la dernière bougie.",
             sets_flags: ["choix_protection"],
@@ -1912,6 +1988,7 @@ export const gameMap: GameMap = {
       requires_item: "carte_montagne",
       journal_entry:
         "Le sentier atteint une paroi en forme de crâne. Une fissure porte le motif du médaillon; des pas vont jusqu'au seuil puis repartent vers le bas. Je ne sais pas qui les a laissés ni ce qui se trouve derrière la roche.",
+      relatedClueIds: ["sequence_pierres", "revelation_montagne"],
       hints: [
         "Il vous manque la carte indiquant le chemin vers ce sommet.",
         "Un coffre enfoui sur la plage contient le fragment de carte.",
@@ -1923,6 +2000,7 @@ export const gameMap: GameMap = {
         text: "Le sentier s'achève devant une paroi en forme de crâne. Entre les orbites de pierre, une fissure cache une entrée taillée dans la roche. Le vent qui s'en échappe semble porter une voix.",
         detailText: "Derrière vous, la côte se découpe en criques minuscules et le village n'est plus qu'une poignée de toits sous la brume. Ici, le vent siffle dans les cavités du roc avec une régularité presque humaine. La poussière devant la fissure porte des pas dans les deux sens : quelqu'un est venu jusqu'au seuil, puis a choisi de repartir.",
         revisitDescriptions: [
+          { requires_flags: ["sequence_pierres"], text: "La séquence des pierres répond aux cristaux de la fissure : le passage semble moins hostile, sans révéler ce qui l'attend. Vous pouvez encore repartir sans l'ouvrir." },
           { requires_flags: ["revelation_montagne"], text: "Le motif des cristaux rejoint celui de la fresque, mais la fissure ne révèle pas ce qu'il y a derrière la paroi. Vous pouvez encore repartir sans l'ouvrir." },
         ],
         hotspots: [
@@ -2111,6 +2189,7 @@ export const gameMap: GameMap = {
       condition: {
         has_items: ["medaillon", "carte_montagne", "lanterne", "journal_pirate", "boussole"],
         visited_zones: ["plage", "interieur_epave", "foret", "clairiere", "grotte", "village", "montagne"],
+        requires_flags: ["sequence_pierres", "ordre_lanternes"],
       },
       scene: {
         background: "./assets/images/scenes/tresor_bonus.webp",

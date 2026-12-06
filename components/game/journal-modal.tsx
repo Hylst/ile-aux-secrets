@@ -99,6 +99,17 @@ export function JournalModal() {
   const revealedCharacters = journalCharacters.filter((character) => character.clueIds.some((id) => knownClueIds.includes(id)))
   const clueNotes = state.journalEntries.filter((entry) => entry.category === "indice")
   const visibleClueNotes = clueNotes.filter((entry) => !entry.clueId || !discoveredClues.some((clue) => clue.id === entry.clueId))
+  const mapZoneCount = gameMap.zones.filter((zone) => zone.coords.width && zone.coords.width > 0).length
+  const discoveredMapZoneCount = state.discoveredZones.filter((zoneId) =>
+    gameMap.zones.some((zone) => zone.id === zoneId && zone.coords.width && zone.coords.width > 0),
+  ).length
+  const optionalObjectives = [
+    { id: "sequence_pierres", label: "Déchiffrer la fresque de la Grotte", done: state.flags.includes("sequence_pierres") },
+    { id: "ordre_lanternes", label: "Allumer les quatre lanternes de la Crique", done: state.flags.includes("ordre_lanternes") },
+    { id: "registre_veilleurs", label: "Lire le registre des archives", done: state.flags.includes("registre_veilleurs") },
+    { id: "acte_naissance_emile", label: "Retrouver la trace d'Émile", done: state.flags.includes("acte_naissance_emile") || state.cluesFound.includes("acte_naissance_emile") },
+  ]
+  const optionalDone = optionalObjectives.filter((objective) => objective.done).length
 
   return (
     <div
@@ -286,6 +297,17 @@ export function JournalModal() {
                   >
                     <h3 className="font-serif text-sm font-semibold text-primary">{clue.label}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-accent-foreground/65">{clue.description}</p>
+                    {clue.image && (
+                      <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-lg border border-primary/15 bg-accent/40">
+                        <Image
+                          src={clue.image}
+                          alt={clue.imageAlt ?? clue.label}
+                          fill
+                          sizes="(min-width: 640px) 480px, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
                     <dl className="mt-3 grid gap-2 text-xs leading-relaxed">
                       <div><dt className="font-semibold text-primary/65">Observation</dt><dd className="text-accent-foreground/65">{clue.observation}</dd></div>
                       <div><dt className="font-semibold text-primary/65">Interprétation</dt><dd className="text-accent-foreground/65">{clue.interpretation}</dd></div>
@@ -345,6 +367,23 @@ export function JournalModal() {
                     </li>
                   ))}
                 </ol>
+                <div className="mt-1 border-t border-primary/15 pt-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Pistes facultatives</p>
+                      <p className="mt-1 text-xs text-accent-foreground/55">Les curiosités qui ne sont pas nécessaires pour atteindre le sommet.</p>
+                    </div>
+                    <span className="shrink-0 text-xs font-bold text-primary/70">{optionalDone}/{optionalObjectives.length}</span>
+                  </div>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {optionalObjectives.map((optional) => (
+                      <li key={optional.id} className={`flex items-center gap-3 rounded-lg border p-2.5 ${optional.done ? "border-primary/25 bg-primary/10" : "border-primary/10 bg-primary/[0.03]"}`}>
+                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${optional.done ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary/50"}`} aria-hidden="true">{optional.done ? "✓" : "·"}</span>
+                        <span className={`text-xs ${optional.done ? "text-primary" : "text-accent-foreground/60"}`}>{optional.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </section>
             )
           })()}
@@ -352,7 +391,7 @@ export function JournalModal() {
 
         {/* Footer stats */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 px-5 py-3 text-[10px] text-accent-foreground/35 sm:text-xs">
-          <span>{state.discoveredZones.length} / {gameMap.zones.filter(z => z.coords.width && z.coords.width > 0).length} zones</span>
+          <span>{discoveredMapZoneCount} / {mapZoneCount} zones</span>
           <span>{state.inventory.length} / {gameMap.items.length} objets</span>
           <span>{state.totalMoves} déplacements</span>
         </div>

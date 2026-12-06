@@ -18,6 +18,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Les initiales pourraient désigner Étienne Moreau et Marie; la marque plus claire suggère une gravure moins ancienne que l'arbre.",
     conclusion: "La date et les initiales sont établies; le lien entre ces personnes et la date exacte de la gravure ne le sont pas.",
     nextStep: "Comparer ces lettres à la gravure du médaillon et aux documents datés.",
+    image: "./assets/images/scenes/foret_scene.webp",
+    imageAlt: "L'arbre aux initiales gravées dans la forêt",
   },
   {
     id: "fresque_observee",
@@ -27,6 +29,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "La fresque peut servir de carte schématique; elle n'identifie ni la silhouette ni la personne qui l'a peinte.",
     conclusion: "Le village est la prochaine étape indiquée; le sort d'Étienne n'est pas révélé.",
     nextStep: "Comparer le trajet au terrain et vérifier la piste du village.",
+    image: "./assets/images/scenes/grotte_scene.webp",
+    imageAlt: "La fresque rupestre de la grotte",
   },
   {
     id: "confiance_ermite",
@@ -63,6 +67,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Son autrice affirme qu'Étienne a choisi de rester; sa localisation actuelle n'est pas donnée.",
     conclusion: "La lettre établit ce que sa signataire affirme, pas le sort présent d'Étienne.",
     nextStep: "Comparer cette version au journal, au registre et aux autres traces datées.",
+    image: "./assets/images/clues/lettre_marie.webp",
+    imageAlt: "Une enveloppe scellée de cire rouge, posée sur un bureau",
   },
   {
     id: "constellation_lue",
@@ -72,6 +78,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Le dispositif semble orienter vers un passage secondaire; l'écriture ressemble à celle du journal.",
     conclusion: "Le lien avec Étienne est plausible, mais l'inscription n'est pas signée.",
     nextStep: "Comparer la phrase aux autres écrits et observer le chemin qu'indique la boussole.",
+    image: "./assets/images/clues/constellation_serpent.webp",
+    imageAlt: "Le disque astronomique de laiton et sa constellation de serpent",
   },
   {
     id: "confession_marie",
@@ -81,6 +89,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "La signataire décrit un choix commun de protection, mais la date ne précise pas quand le texte a été écrit.",
     conclusion: "Le texte est un témoignage attribué à Marie; il ne confirme pas leur situation actuelle.",
     nextStep: "Comparer la date et le vocabulaire de la note avec les archives et la carte.",
+    image: "./assets/images/scenes/sanctuaire_scene.webp",
+    imageAlt: "L'autel du sanctuaire des marées",
   },
   {
     id: "trace_marie",
@@ -90,6 +100,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Le tissu ressemble au foulard de la personne photographiée, mais la photo n'est pas datée.",
     conclusion: "Les deux noms apparaissent ensemble; leur relation et le moment du passage restent inconnus.",
     nextStep: "Chercher d'autres traces datées et comparer le tissu aux indices du sanctuaire.",
+    image: "./assets/images/clues/photo_emile_marie.webp",
+    imageAlt: "Une photographie ancienne d'Émile et Marie devant une maison coloniale",
   },
   {
     id: "pacte_etienne",
@@ -99,6 +111,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "L'inscription évoque une règle ou un serment; ni son auteur ni le sens de la ligne effacée ne sont connus.",
     conclusion: "Elle ne prouve pas qu'Étienne ait accepté un pacte ni qu'il soit resté sur l'île.",
     nextStep: "Comparer cette phrase au message radio et aux archives avant de décider quoi transmettre.",
+    image: "./assets/images/scenes/ancres_scene.webp",
+    imageAlt: "Les ancres rouillées de la crique, à marée montante",
   },
   {
     id: "trace_crane",
@@ -108,6 +122,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Le fragment confirme une direction, pas ce qui attend au sommet ni la date du message.",
     conclusion: "La montagne est une piste sérieuse; son contenu reste inconnu.",
     nextStep: "Comparer ce tracé à la fresque et au médaillon avant de monter.",
+    image: "./assets/images/items/carte_montagne.webp",
+    imageAlt: "Le fragment de carte indiquant le sentier du crâne",
   },
   {
     id: "veilleur_phare",
@@ -117,6 +133,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Quelqu'un a attendu ici récemment; le motif rappelle celui du médaillon sans prouver l'identité du veilleur.",
     conclusion: "Le phare est encore fréquenté; la personne qui l'entretient n'est pas identifiée.",
     nextStep: "Comparer la spirale aux objets et aux récits du village.",
+    image: "./assets/images/scenes/phare_scene.webp",
+    imageAlt: "Le phare des veilleurs et sa lentille",
   },
   {
     id: "sequence_pierres",
@@ -126,6 +144,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "La grotte transmet un ordre, pas une promesse; le grondement ne dit pas ce qui attend au sommet.",
     conclusion: "Le passage des pierres est déchiffré; la montagne reste une épreuve.",
     nextStep: "Inscrire la séquence dans le journal et comparer les symboles aux autres lieux.",
+    image: "./assets/images/scenes/grotte_scene.webp",
+    imageAlt: "Les cristaux et la fresque de la grotte",
   },
   {
     id: "marie_veille",
@@ -135,6 +155,63 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "La note et la silhouette se répondent, mais aucune ne permet d'identifier la personne ni de dater son passage.",
     conclusion: "Marie pourrait veiller sur l'île sous un autre nom; la preuve reste indirecte.",
     nextStep: "Confronter cette note aux archives et aux témoignages du village.",
+    image: "./assets/images/clues/silhouette_marie.webp",
+    imageAlt: "Une silhouette au foulard bleu sur la jetée, dans la brume",
+  },
+  {
+    id: "ordre_lanternes",
+    label: "L'ordre des lanternes",
+    description: "Les quatre lanternes de la Crique ont été allumées dans l'ordre du cycle des marées.",
+    observation: "Les marques de la jetée donnent basse, montante, haute, descendante; les quatre lanternes répondent dans cet ordre.",
+    interpretation: "La crique transmet un signal préparé, mais la note révélée ne porte aucune signature.",
+    conclusion: "Le passage vers les archives est ouvert; l'identité de celle ou celui qui a laissé la note reste inconnue.",
+    nextStep: "Suivre le symbole jusqu'aux archives maritimes et comparer la note aux registres.",
+    image: "./assets/images/clues/lanternes_crique.webp",
+    imageAlt: "Quatre lanternes suspendues au-dessus de la crique, dont une bleue",
+  },
+  {
+    id: "registre_veilleurs",
+    label: "Le registre des veilleurs",
+    description: "Le registre des archives porte plusieurs noms, dont celui du narrateur à l'encre fraîche.",
+    observation: "Étienne, Marie et Anselmo figurent dans le registre; une annotation demande de choisir entre rendre l'île publique et protéger ses informations.",
+    interpretation: "Le registre rassemble des générations de gardiens; la main qui a ajouté le nom du narrateur n'est pas identifiée.",
+    conclusion: "Le pacte est documenté; la raison de la présence du nom du narrateur reste ouverte.",
+    nextStep: "Comparer l'annotation finale aux choix de la chapelle et au serment gravé.",
+    image: "./assets/images/clues/registre_veilleurs.webp",
+    imageAlt: "Un registre de cuir fermé par un sceau de cire rouge",
+  },
+  {
+    id: "acte_naissance_emile",
+    label: "L'acte de naissance d'Émile",
+    description: "Une page d'état civil présente Émile comme le fils de Marie, né en 1962.",
+    observation: "La page porte le nom de Marie Lefèvre et la date du 3 mars 1962; le nom du père n'est pas inscrit.",
+    interpretation: "Émile est lié à Marie; le lien avec Étienne reste une hypothèse, faute de nom paternel.",
+    conclusion: "La famille du narrateur prend une forme plus précise, sans que le mystère du père soit refermé.",
+    nextStep: "Comparer cette page au médaillon de 1961 et aux lettres adressées à la famille.",
+    image: "./assets/images/clues/acte_naissance_emile.webp",
+    imageAlt: "Un sceau de cire rouge sur un document d'état civil ancien",
+  },
+  {
+    id: "constellation_veilleurs",
+    label: "La constellation des veilleurs",
+    description: "Le télescope de l'Observatoire de Nuit projette la chapelle des mémoires.",
+    observation: "Trois étoiles bleues s'alignent et dessinent un cercle de lumière vers la chapelle, sous les falaises de l'ouest.",
+    interpretation: "Le dispositif semble préparé pour guider un lecteur; il ne dit pas qui l'a réglé.",
+    conclusion: "La chapelle est localisée; la dernière porte s'ouvre par la compréhension, pas par la force.",
+    nextStep: "Suivre la projection jusqu'à la chapelle et écouter la cloche.",
+    image: "./assets/images/clues/constellation_serpent.webp",
+    imageAlt: "Le disque astronomique de laiton et sa constellation de serpent",
+  },
+  {
+    id: "revelation_montagne",
+    label: "La révélation du sommet",
+    description: "Les cristaux de la fissure reprennent le motif de la fresque.",
+    observation: "Les lignes bleues rejoignent l'entrée; elles suggèrent un plan sans montrer ce qui est conservé derrière la paroi.",
+    interpretation: "Le trésor est une responsabilité, pas une fortune; l'inscription sous la mousse le confirme.",
+    conclusion: "La montagne garde un passage; le choix d'entrer reste au joueur.",
+    nextStep: "Décider d'ouvrir la fissure avec le médaillon ou de repartir.",
+    image: "./assets/images/scenes/montagne_scene.webp",
+    imageAlt: "La paroi en forme de crâne et les cristaux de la fissure",
   },
 ]
 
@@ -147,6 +224,7 @@ const additionalFlagIds = [
   "choix_final_connu", "route_crane", "chapelle_revelee", "piste_chapelle", "constellation_veilleurs", "lettre_observatoire",
   "serment_chapelle", "choix_protection", "choix_transmission", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
+  "marques_jetee_lues", "acte_naissance_emile",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -159,6 +237,7 @@ export const terminalNarrativeFlagIds = [
   "veilleur_recent", "verite_complete", "choix_final_connu", "route_crane", "piste_chapelle", "constellation_veilleurs",
   "lettre_observatoire", "choix_protection", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "confiance_ermite", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
+  "marques_jetee_lues", "acte_naissance_emile",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

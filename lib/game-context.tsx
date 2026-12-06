@@ -337,7 +337,8 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
       const conditionsMet = (ending: Ending) =>
         ending.condition.has_items.every((item) => state.inventory.includes(item)) &&
         (ending.condition.visited_zones ?? []).every((zoneId) => state.discoveredZones.includes(zoneId) || state.currentZoneId === zoneId) &&
-        (ending.condition.not_has_items ?? []).every((item) => !state.inventory.includes(item))
+        (ending.condition.not_has_items ?? []).every((item) => !state.inventory.includes(item)) &&
+        (ending.condition.requires_flags ?? []).every((flag) => state.flags.includes(flag))
       let chosenEnding = action.payload
       const requestedEndingConditionsMet = conditionsMet(requestedEnding)
       const hasConvergedEvidence = state.flags.includes("fresque_observee") && state.flags.includes("initiales_dechiffrees")
@@ -363,7 +364,8 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
                 (z) => state.discoveredZones.includes(z) || z === "montagne"
               )
             : true
-          if (hasAllItems && hasAllZones) chosenEnding = "explorateur_complet"
+          const hasAllFlags = (bonus.condition.requires_flags ?? []).every((flag) => state.flags.includes(flag))
+          if (hasAllItems && hasAllZones && hasAllFlags) chosenEnding = "explorateur_complet"
         }
       }
 

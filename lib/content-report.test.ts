@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { chapterObjectives, gameContent, gameMap, GAME_CONTENT_SCHEMA_VERSION } from "./game-data"
 import { contentRegistry } from "./content-registry"
 import { terminalNarrativeFlagIds } from "./flags"
+import { puzzleOutcomeFlags } from "./puzzles"
 import { validateNarrativeGraph } from "./narrative-engine"
 
 type SceneReport = {
@@ -86,12 +87,13 @@ describe("content inventory report", () => {
     expect(gameContent.config).toBeDefined()
     expect(gameContent.map).toBe(gameMap)
     const scenes = collectSceneReport()
-    const flagsProduced = new Set(scenes.flatMap((scene) => scene.effects))
+    const flagsProduced = new Set([...scenes.flatMap((scene) => scene.effects), ...puzzleOutcomeFlags])
     const chapterSignals = Object.values(chapterObjectives)
       .flatMap((objective) => objective.signals)
       .filter((signal) => contentRegistry.flags.includes(signal))
     const flagsConsumed = new Set([
       ...scenes.flatMap((scene) => scene.requirements).filter((id) => contentRegistry.flags.includes(id)),
+      ...gameMap.endings.flatMap((ending) => ending.condition.requires_flags ?? []),
       ...chapterSignals,
     ])
     const itemSources = new Set(scenes.flatMap((scene) => scene.itemSources))

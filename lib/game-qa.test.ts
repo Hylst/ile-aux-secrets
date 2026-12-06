@@ -187,6 +187,20 @@ describe("registre et transitions narratives", () => {
     expect(forged.notificationText).toContain("pas disponible")
   })
 
+  it("refuse un choix dont la zone cible exige un objet non possédé", () => {
+    const village = gameMap.zones.find((zone) => zone.id === "village")!
+    const mountainChoice = village.scene.choices.find((candidate) => candidate.target === "montagne")!
+    const result = checkChoice(mountainChoice, {
+      inventory: ["medaillon"],
+      flags: [],
+      discoveredZones: ["village"],
+      choiceHistory: [],
+      currentZoneId: "village",
+    }, gameMap)
+    expect(result.allowed).toBe(false)
+    expect(result.reason).toContain("Carte de la montagne")
+  })
+
   it("acquiert la preuve lorsque la fresque est réellement observée", () => {
     const grotto = gameMap.zones.find((zone) => zone.id === "grotte")!
     const fresco = grotto.scene.hotspots!.find((hotspot) => hotspot.id === "fresque")!
@@ -318,8 +332,9 @@ describe("reducer et parcours Actes I à III", () => {
     expect(unrelated.notificationText).toContain("inaccessible")
   })
 
-  it("ajoute le contexte des objets auto-collectés au journal", () => {
-    const next = gameReducer(state(), { type: "NAVIGATE_TO_ZONE", payload: "plage" })
+  it("ajoute le contexte des objets trouvés au journal", () => {
+    const beach = gameReducer(state(), { type: "NAVIGATE_TO_ZONE", payload: "plage" })
+    const next = activateAuthoredHotspot(beach, "plage", "pelle_rouillee")
     const entry = next.journalEntries.find((candidate) => candidate.itemId === "pelle")
     expect(next.inventory).toContain("pelle")
     expect(entry?.text.toLowerCase()).toContain("pelle")
@@ -328,6 +343,7 @@ describe("reducer et parcours Actes I à III", () => {
 
   it("termine un parcours canonique avec les vrais objets, hotspots et destinations", () => {
     let current = gameReducer(state(), { type: "NAVIGATE_TO_ZONE", payload: "plage" })
+    current = activateAuthoredHotspot(current, "plage", "pelle_rouillee")
     expect(current.inventory).toContain("pelle")
     current = activateAuthoredHotspot(current, "plage", "coffre_sable")
     expect(current.inventory).toContain("carte_montagne")
@@ -335,11 +351,14 @@ describe("reducer et parcours Actes I à III", () => {
     current = activateAuthoredHotspot(current, "interieur_epave", "caisse")
     expect(current.inventory).toContain("cle_rouillee")
     current = gameReducer(current, { type: "NAVIGATE_TO_ZONE", payload: "foret" })
+    current = activateAuthoredHotspot(current, "foret", "lanterne_boue")
     expect(current.inventory).toContain("lanterne")
     current = activateAuthoredHotspot(current, "foret", "arbre_grave")
     current = activateAuthoredHotspot(current, "foret", "arbre_creux")
     expect(current.inventory).toContain("medaillon")
     current = gameReducer(current, { type: "NAVIGATE_TO_ZONE", payload: "clairiere" })
+    current = activateAuthoredHotspot(current, "clairiere", "corde_menhir")
+    expect(current.inventory).toContain("corde")
     current = gameReducer(current, { type: "NAVIGATE_TO_ZONE", payload: "grotte" })
     current = activateAuthoredHotspot(current, "grotte", "fresque")
     current = gameReducer(current, { type: "NAVIGATE_TO_ZONE", payload: "village" })
@@ -430,6 +449,23 @@ describe("reducer et parcours Actes I à III", () => {
       payload: "tresor_trouve",
     })
     expect(next.endingId).toBe("tresor_trouve")
+  })
+
+  it("réserve la fin d'explorateur accompli aux deux énigmes facultatives", () => {
+    const base = state({
+      currentZoneId: "montagne",
+      inventory: ["medaillon", "carte_montagne", "lanterne", "journal_pirate", "boussole"],
+      unlockedZones: ["plage", "foret", "clairiere", "village", "grotte", "montagne"],
+      discoveredZones: ["plage", "interieur_epave", "foret", "clairiere", "grotte", "village", "montagne"],
+      flags: ["fresque_observee", "initiales_dechiffrees"],
+    })
+    const withoutPuzzles = gameReducer(base, { type: "NAVIGATE_TO_ENDING", payload: "tresor_trouve" })
+    expect(withoutPuzzles.endingId).toBe("tresor_trouve")
+    const withPuzzles = gameReducer({
+      ...base,
+      flags: [...base.flags, "sequence_pierres", "ordre_lanternes"],
+    }, { type: "NAVIGATE_TO_ENDING", payload: "tresor_trouve" })
+    expect(withPuzzles.endingId).toBe("explorateur_complet")
   })
 
   it("fait produire la preuve de la fresque par son hotspot canonique", () => {

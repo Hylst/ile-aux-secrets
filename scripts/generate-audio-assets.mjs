@@ -25,6 +25,15 @@ const musicTracks = [
   { file: "archives.mp3", seconds: 28, seed: 97, texture: "paper", chord: [82.41, 110, 164.81, 220], movement: 0.06 },
   { file: "observatory.mp3", seconds: 28, seed: 101, texture: "stars", chord: [110, 164.81, 220, 277.18], movement: 0.18 },
   { file: "chapel.mp3", seconds: 28, seed: 113, texture: "water", chord: [98, 146.83, 196, 293.66], movement: 0.08 },
+  { file: "epave.mp3", seconds: 28, seed: 131, texture: "hull", chord: [73.42, 110, 146.83, 220], movement: 0.06 },
+  { file: "ancres.mp3", seconds: 28, seed: 139, texture: "chains", chord: [82.41, 123.47, 164.81, 246.94], movement: 0.08 },
+  { file: "phare.mp3", seconds: 28, seed: 151, texture: "beacon", chord: [87.31, 130.81, 174.61, 261.63], movement: 0.1 },
+  { file: "sanctuaire.mp3", seconds: 28, seed: 157, texture: "basalt", chord: [73.42, 110, 146.83, 220], movement: 0.06 },
+  { file: "jardin.mp3", seconds: 28, seed: 163, texture: "fireflies", chord: [98, 146.83, 196, 293.66], movement: 0.14 },
+  { file: "cabane.mp3", seconds: 28, seed: 167, texture: "paper", chord: [87.31, 130.81, 174.61, 220], movement: 0.07 },
+  { file: "radio.mp3", seconds: 28, seed: 173, texture: "radio", chord: [77.78, 116.54, 155.56, 233.08], movement: 0.09 },
+  { file: "lagune.mp3", seconds: 28, seed: 179, texture: "underwater", chord: [65.41, 98, 130.81, 196], movement: 0.07 },
+  { file: "observatoire-jour.mp3", seconds: 28, seed: 181, texture: "brass", chord: [110, 164.81, 220, 277.18], movement: 0.12 },
 ]
 
 const soundEffects = [
@@ -117,6 +126,22 @@ function createMusicRenderer(track) {
         texture = lowpass[side] * 0.05 + filteredAir * 0.018
       } else if (track.texture === "glade" || track.texture === "stars") {
         texture = lowpass[side] * 0.025 + filteredAir * 0.018
+      } else if (track.texture === "hull") {
+        texture = lowpass[side] * (0.048 + 0.02 * swell) + filteredAir * 0.01 + Math.sin(time * Math.PI * 2 * 0.19 + track.seed) * 0.004
+      } else if (track.texture === "chains") {
+        texture = lowpass[side] * 0.04 + filteredAir * (0.018 + 0.022 * swell) + Math.sin(time * Math.PI * 2 * 0.63 + track.seed) * 0.003
+      } else if (track.texture === "beacon") {
+        texture = lowpass[side] * 0.055 + filteredAir * 0.018 + Math.sin(time * Math.PI * 2 * 0.11 + track.seed) * 0.005
+      } else if (track.texture === "basalt") {
+        texture = lowpass[side] * 0.075 + filteredAir * 0.008 + Math.sin(time * Math.PI * 2 * 0.08 + track.seed) * 0.004
+      } else if (track.texture === "fireflies") {
+        texture = lowpass[side] * 0.022 + filteredAir * 0.014 + Math.sin(time * Math.PI * 2 * 0.07 + track.seed) * 0.006
+      } else if (track.texture === "radio") {
+        texture = lowpass[side] * 0.03 + filteredAir * 0.04 + Math.sin(time * Math.PI * 2 * 0.5 + track.seed) * 0.002
+      } else if (track.texture === "underwater") {
+        texture = lowpass[side] * 0.09 + filteredAir * 0.006 + Math.sin(time * Math.PI * 2 * 0.05 + track.seed) * 0.004
+      } else if (track.texture === "brass") {
+        texture = lowpass[side] * 0.035 + filteredAir * 0.022 + Math.sin(time * Math.PI * 2 * 0.42 + track.seed) * 0.003
       } else {
         texture = lowpass[side] * 0.045 + filteredAir * 0.014
       }

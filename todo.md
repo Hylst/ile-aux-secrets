@@ -1,6 +1,6 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 6 décembre 2026 (version 2.3.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 6 décembre 2026 (version 2.4.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
 
@@ -11,10 +11,13 @@
 - [x] Interface responsive et interactions clavier/tactile avec annonces accessibles et mouvement réduit.
 - [x] Journal enrichi : profils de personnages, lore d’objets, indices structurés et liens internes; descriptions de revisite conditionnelles dans les 19 scènes, détails sensoriels facultatifs, avec priorité aux conditions les plus spécifiques.
 - [x] Dialogues de scène en portail accessible avec focus initial, restitution au déclencheur et fermeture clavier; onglets du journal visibles sur petit écran et choix accessibles après défilement vertical.
-- [x] Audio local : 11 ambiances et 7 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
+- [x] Audio local : 20 ambiances, une par zone, et 7 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
 - [x] 2.3.0 : objectifs de chapitre évalués sur des signaux réels, notes d'indice et objets auto-collectés dans le journal, portraits d'Étienne, Marie et Anselmo, énigme des quatre lanternes à la Crique, sentier de gauche vers la clairière, marqueurs de carte de 48 px sans chevauchement et épilogue qui reprend le choix de la chapelle.
 - [x] 2.3.0 : QA locale en 1440 x 900, 1920 x 1080, 1024 x 768, 390 x 844 et 320 x 568 ; énigme des lanternes résolue, archives déverrouillées, journal des objets et portraits vérifiés, aucun chevauchement de marqueurs, aucune erreur console, aucun débordement horizontal.
-- [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections et les descriptions contextuelles (73 tests, types, lint, validation/rapport éditorial et assets).
+- [x] 2.4.0 : pelle, lanterne et corde trouvées par un point d’intérêt, énigmes des lanternes et des pierres avec boutons mélangés, fresque à quatre signes, fin secrète conditionnée aux deux puzzles, page d’état civil d’Émile, quatre portraits carrés et dix illustrations d’indice.
+- [x] 2.4.0 : compteurs de zones corrigés (l’épave intérieure ne compte plus dans les dix-huit marqueurs), retour visible sur une zone verrouillée sans objet, objets manquants affichés sur les choix de destination.
+- [x] 2.4.0 : QA locale en 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 ; bannière et boutons de l’énigme à 48 px, dix images d’indice chargées, quatre portraits carrés, zéro débordement, zéro erreur console ; fins trésor et Explorateur accompli vérifiées avec et sans puzzles ; `check-touch` local 13/13.
+- [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections et les descriptions contextuelles (75 tests, types, lint, validation/rapport éditorial et assets).
 - [x] Preview navigateur : à 562×392, panneau de détail consultable, puis interaction bouteille → retour carte → revisite de la plage vérifiée; le texte conditionnel apparaît et aucune erreur applicative n'est relevée en console.
 - [x] Build de production : `pnpm build` réussi.
 - [x] Preview navigateur : sauvegarde manipulée chargée sans blocage ; reprise sur la carte, alias canonique visible dans l’inventaire, sauvegarde nettoyée et réécrite.
@@ -28,7 +31,7 @@
 
 ## Vérifications exécutées
 
-- [x] `pnpm ci:verify` : réussi après les dernières corrections (73 tests, types, lint, contenu et assets).
-- [x] `pnpm build` : réussi avec Next.js 16 et manifeste de 43 assets WebP.
+- [x] `pnpm ci:verify` : réussi après les dernières corrections (75 tests, types, lint, contenu et assets).
+- [x] `pnpm build` : réussi avec Next.js 16 et manifeste de 53 assets WebP.
 
 Limite connue : le preview confirme le chargement des pistes locales et les commutateurs ; l’audibilité et le comportement sur un appareil réel restent à confirmer manuellement.
