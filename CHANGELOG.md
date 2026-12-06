@@ -10,7 +10,8 @@ Toutes les modifications notables du projet sont consignées ici.
 - Fin : un seul carillon de victoire est joué. Le doublon entre la transition de vue et l'écran de fin est supprimé.
 - Foulard du sanctuaire : le tissu et son fragment de carte étoilée ont leur propre indice, `foulard_marie`. Le choix « Retourner au village avec le foulard » ne dépend plus de la photographie du village.
 - Ancienne sauvegarde : un foulard déjà marqué comme visité peut être reconsulter et pose le nouveau drapeau, ce qui évite de bloquer le choix de preuve.
-- Écran titre : Continuer reprend la scène en cours quand elle est encore accessible, au lieu de renvoyer systématiquement à la carte. Le libellé de reprise utilise le nom du lieu.
+- Écran titre : Continuer reprend la scène en cours quand elle est encore accessible, au lieu de renvoyer systématiquement à la carte. Le libellé de reprise utilise le nom du lieu. Après une fin, Continuer revient à la carte pour laisser le post-jeu respirer.
+- Le raccourci J n'ouvre plus le journal derrière le menu pause.
 - Confirmation de Nouvelle partie : dialogue `alertdialog` nommé, focus initial sur Annuler, fermeture par Échap et retour du focus au bouton d'origine.
 - `package.json` passe à 2.5.0 ; il était resté à 2.3.0 alors que le jeu affichait déjà 2.4.0.
 

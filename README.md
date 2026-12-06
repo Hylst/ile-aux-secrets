@@ -63,7 +63,7 @@ https://games.hylst.fr/ile-aux-secrets/.
   Ancres/Crique ne se chevauchent plus, et `check-touch` refuse une superposition.
 - Le menu pause compte les dix-huit marqueurs de carte, sans ajouter l'épave
   intérieure. Depuis l'écran titre, Continuer reprend la scène en cours quand
-  elle est encore accessible; sinon, il revient à la carte.
+  elle est encore accessible; après une fin, il revient à la carte.
 - La confirmation de Nouvelle partie est un dialogue nommé, avec focus sur
   Annuler, fermeture par Échap et retour du focus au bouton d'origine.
 - La fin reprend le choix de la chapelle : protéger le pacte ou préparer sa
