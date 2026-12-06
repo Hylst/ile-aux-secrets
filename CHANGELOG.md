@@ -2,6 +2,28 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.8.0] - 2026-12-06
+
+### Ajouté
+- Cale de 1782 sous l'épave, accessible depuis la plage après la première fin : trois scènes courtes (la cale, le carré du capitaine, la chambre des cartes), un livre de bord en trois pages et un compas de marées.
+- Chapelle basse sous la chapelle des Mémoires, avec une horloge de marées à régler et deux plaques qui rappellent que protéger et transmettre ont coexisté.
+- Fin supplémentaire « La Passeuse », quatrième issue autonome enregistrée dans l'historique. Elle ne remplace ni le Trésor de l'Île, ni l'Explorateur accompli, ni Un Autre Jour.
+- Fiche du premier veilleur Yves Le Goff, trois pages du livre de bord et deux indices de la chapelle basse.
+- `livre_bord_1782`, neuvième objet, auto-collecté dans le carré du capitaine.
+- Deux illustrations d'indice (livre de bord, horloge des marées), une illustration de lieu (chapelle basse) et trois boucles audio (cale de 1782, chapelle basse, épilogue de La Passeuse).
+- Choix `requires_completed_game` et `hideUntilAvailable` : la route de la cale reste absente avant la première fin, et le reducer refuse une navigation forgée.
+
+### Modifié
+- Le jeu passe à 23 scènes, 9 objets, 62 images WebP et 28 boucles audio, sans ajouter de dix-neuvième marqueur de carte.
+- L'écran de fin compte quatre fins, affiche l'historique complet et garde La Passeuse distincte des trois autres.
+- Le journal affiche la fiche du premier veilleur, les trois pages de 1782 et les deux serments de la chapelle basse.
+- La version du jeu passe à 2.8.0.
+
+### Vérification
+- 110 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
+- E2E local en 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : route masquée avant la fin, parcours complet de la cale à la chapelle basse, fin La Passeuse, historique 2/4, sauvegarde et rechargement, zéro débordement, zéro erreur console.
+- Médias locaux vérifiés : aucune image générée ne contient de mots lisibles ; les trois boucles sont déterministes et documentées dans `docs/audio-provenance.md`.
+
 ## [2.7.0] - 2026-12-06
 
 ### Ajouté

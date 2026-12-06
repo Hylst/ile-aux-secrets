@@ -9,6 +9,7 @@
 - Plusieurs conclusions calculées à partir des preuves, des objets et des décisions ; résumé, archive et rejouabilité après la fin.
 - Depuis la 2.6.0, l'acte IV exige le village après une preuve du cœur de l'île : trouver le journal trop tôt ne saute plus deux actes. La porte du sommet nomme les preuves manquantes et laisse le hotspot disponible si le parcours n'est pas encore convergent.
 - Depuis la 2.7.0, le journal contient un onglet Hypothèses : quatre questions, des lectures opposées, des indices à relier, des verdicts qui gardent les contradictions visibles et des épilogues conditionnels. Les hypothèses sont sauvegardées, consultables après la fin et ne bloquent aucune issue. La recherche et les filtres du journal distinguent les indices reliés de ceux qui restent à relire.
+- Depuis la 2.8.0, une cale de 1782 s'ouvre sous l'épave après la première fin. Trois pages du livre de bord, un compas de marées et une chambre des cartes mènent à la chapelle basse, où l'horloge et les deux serments révèlent que protéger et transmettre ont coexisté. La fin supplémentaire « La Passeuse » s'inscrit dans l'historique sans effacer les trois fins existantes.
 - La carte ne donne plus le nom des lieux secrets non visités ; ils restent des médaillons verrouillés et deviennent identifiables après la première visite.
 
 ## Exploration et énigmes
@@ -17,15 +18,15 @@
 - Scènes illustrées avec texte narratif, interactions, inventaire et journal.
 - Journal organisé en lieux, objets, personnages, indices, événements, fins et objectifs; les profils s’ouvrent avec les premières traces découvertes, affichent un portrait local quand il existe et renvoient uniquement vers des indices déjà trouvés.
 - Notes d’indice pour les découvertes sans fiche complète, contexte des objets trouvés et portraits d’Étienne, Marie, Anselmo et Émile.
-- Treize illustrations d'indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes, lettre, foulard aux trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée, lanterne dans la boue et Anselmo dans la clairière. Des fonds de scène réutilisés complètent les fiches du fragment de carte, de la fresque, de la révélation du sommet, du message radio, de la voix de la lagune, des trois cercles du jardin, du carnet de l'observatoire et de la cloche de la chapelle.
-- Lore des objets, détails sensoriels consultables dans chacune des 19 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
+- Quinze illustrations d'indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes, lettre, foulard aux trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée, lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782 et horloge des marées. Des fonds de scène réutilisés complètent les fiches du fragment de carte, de la fresque, de la révélation du sommet, du message radio, de la voix de la lagune, des trois cercles du jardin, du carnet de l'observatoire et de la cloche de la chapelle.
+- Lore des objets, détails sensoriels consultables dans chacune des 23 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
 - Pelle, lanterne et corde se trouvent par un point d’intérêt visible, avec un dialogue et un retour en cas de nouvelle visite. Le coffre, le puits et la grotte redeviennent de vraies étapes d’exploration.
 - Puzzle de séquence à la Grotte des Murmures, proposé après l’observation de la fresque, avec quatre signes gravés, boutons mélangés, feedback non punitif et un drapeau distinct.
 - Énigme des quatre lanternes à la Crique des Lanternes : le puzzle n’apparaît qu’après l’examen des marques de la jetée, les boutons sont mélangés, le retour n’est pas punitif et la récompense ouvre les archives maritimes.
 - Une section « Pistes facultatives » du journal suit les deux puzzles, le registre des veilleurs et la trace d’Émile. Elle rappelle que les deux énigmes de la Grotte et de la Crique ouvrent une issue réservée aux explorateurs accomplis.
 - Le foulard du sanctuaire possède son propre indice, `foulard_marie`; le choix de preuve au village ne dépend plus de la photographie. Une ancienne sauvegarde peut le reconsulter même si le point d’intérêt était déjà visité.
 - La justification de la fin sans trésor distingue un départ avant les preuves d’un départ choisi après les avoir réunies.
-- Les trois fins ont leur propre musique : trésor, Explorateur accompli et départ sans trésor.
+- Les quatre fins ont leur propre musique : trésor, Explorateur accompli, départ sans trésor et La Passeuse.
 - La fin secrète de l’Explorateur accompli demande les deux énigmes facultatives en plus des objets et des lieux ; la fin trésor reste accessible sans elles.
 - Des lieux secondaires et des preuves optionnelles enrichissent les branches sans constituer des prérequis obligatoires aux chemins principaux.
 
@@ -38,7 +39,7 @@
 
 ## Audio
 
-- 25 boucles musicales d'ambiance, dont une par zone, un thème de titre, le thème du voyage, une version climax du sommet et trois fins, et 8 effets sonores personnalisés au format MP3.
+- 28 boucles musicales d'ambiance, dont une par zone, un thème de titre, le thème du voyage, une version climax du sommet, la cale de 1782, la chapelle basse et quatre fins, et 8 effets sonores personnalisés au format MP3.
 - Les fichiers sont rangés dans `public/audio/music/` et `public/audio/sfx/`.
 - La lecture ne démarre qu’après une interaction utilisateur, pour respecter la politique d’autoplay des navigateurs.
 - Commandes de volume, activation de la musique et activation des effets sonores.

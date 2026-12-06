@@ -95,6 +95,13 @@ export const journalCharacters: JournalCharacter[] = [
     clueIds: ["trace_marie", "acte_naissance_emile"],
     portrait: "./assets/images/characters/emile_portrait.webp",
   },
+  {
+    id: "premier_veilleur",
+    name: "Yves Le Goff",
+    known: "Le livre de bord de 1782 le nomme premier veilleur des archives de l'île. Il commandait un navire chargé de cartes et de registres, pas d'or.",
+    unknowns: "Aucun acte ne prouve qu'il soit l'ancêtre d'Étienne Moreau. La note en marge vient d'une autre main et n'est pas datée.",
+    clueIds: ["page_route_1782", "page_cargaison_1782", "page_marge_1782"],
+  },
 ]
 
 export interface HotspotAction {
@@ -138,6 +145,10 @@ export interface Choice {
   journalText?: string
   clueId?: string
   once?: boolean
+  /** Route de post-jeu, révélée seulement après une première fin. */
+  requires_completed_game?: boolean
+  /** Masque le choix tant que ses préconditions ne sont pas remplies. */
+  hideUntilAvailable?: boolean
 }
 
 export type SceneTone = "mystere" | "tension" | "decouverte" | "revelation" | "repos"
@@ -310,7 +321,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.7.0",
+  version: "2.8.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -369,11 +380,14 @@ export const gameMap: GameMap = {
     { id: "ambiance_archives", url: "./audio/music/archives.mp3", loop: true, volume_modifier: 0.7, zone_id: "archives_maritimes" },
     { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire_nuit" },
     { id: "ambiance_chapelle", url: "./audio/music/chapel.mp3", loop: true, volume_modifier: 0.7, zone_id: "chapelle_memoires" },
+    { id: "ambiance_epave_1782", url: "./audio/music/epave-1782.mp3", loop: true, volume_modifier: 0.62, zone_id: "epave_1782" },
+    { id: "ambiance_chapelle_basse", url: "./audio/music/chapelle-basse.mp3", loop: true, volume_modifier: 0.6, zone_id: "chapelle_basse" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
     { id: "ambiance_epilogue_secret", url: "./audio/music/epilogue-secret.mp3", loop: true, volume_modifier: 0.55 },
     { id: "ambiance_epilogue_depart", url: "./audio/music/epilogue-depart.mp3", loop: true, volume_modifier: 0.5 },
+    { id: "ambiance_epilogue_passeuse", url: "./audio/music/epilogue-passeuse.mp3", loop: true, volume_modifier: 0.55 },
     { id: "stinger_tresor", url: "./audio/sfx/victory-chime.mp3", loop: false, volume_modifier: 1.0 },
   ],
 
@@ -499,6 +513,15 @@ export const gameMap: GameMap = {
             text: "Longer la côte vers la forêt",
             action: "goto_zone",
             target: "foret",
+          },
+          {
+            text: "Descendre dans la cale révélée par la marée",
+            action: "goto_zone",
+            target: "epave_1782",
+            requires_completed_game: true,
+            hideUntilAvailable: true,
+            hint: "Cette cale ne s'ouvre qu'après une première fin.",
+            journalText: "La marée basse a découvert une cale plus ancienne sous l'épave.",
           },
           {
             text: "Consulter la carte de l'île",
@@ -2140,6 +2163,373 @@ export const gameMap: GameMap = {
         ],
       },
     },
+
+    // ------------------------------------------
+    // ÉPAVE DE 1782, CALE BASSE
+    // ------------------------------------------
+    {
+      id: "epave_1782",
+      name: "Cale de 1782",
+      description: "La cale basse de l'épave, découverte par la marée",
+      coords: { x: 18, y: 72, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Sous la coque, la marée basse a découvert une trappe. Une échelle descend vers une cale plus ancienne, où le sel a gardé des caisses, un livre de bord et un compas mural.",
+      relatedClueIds: ["page_route_1782"],
+      hints: [
+        "La cale basse n'est accessible qu'après une première fin.",
+        "Lisez la page de route avant de monter dans le carré du capitaine.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/epave_interieur.webp",
+        music: "ambiance_epave_1782",
+        text: "Sous la coque, la marée basse a découvert une trappe. Une échelle descend dans une cale plus ancienne, où le sel a gardé des caisses, un livre de bord et un compas mural. L'air sent le cuir froid et le fer.",
+        detailText: "L'eau suinte entre les membrures et forme des flaques immobiles. Les caisses portent des marques de douane effacées; le livre de bord repose sur un lutrin de bois noirci, ouvert à la première page lisible. Plus haut, le compas du capitaine attend sous une vitre fendue.",
+        revisitDescriptions: [
+          { requires_flags: ["page_route_1782"], text: "La page de route est lue; le compas du carré peut être réglé sur la marée indiquée. La cale reste froide, mais elle ne cache plus son point de départ." },
+        ],
+        hotspots: [
+          {
+            id: "livre_route_1782",
+            name: "Livre de bord, page de route",
+            coords: { x: 22, y: 38, width: 16, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "La première page encore lisible est datée du 14 mars 1782. Le navire transportait des cartes, des registres et des noms, et l'ordre était de ne pas porter l'île sur les cartes du roi. Une main plus récente a ajouté : « Ce que nous cachons n'est pas un trésor. C'est une dette. »",
+              sets_flags: ["page_route_1782"],
+              clueId: "page_route_1782",
+              journalText: "La page de route de 1782 décrit une île volontairement absente des cartes et une cargaison d'archives, pas d'or.",
+            },
+          },
+          {
+            id: "caisses_sel_1782",
+            name: "Caisses marquées par le sel",
+            coords: { x: 62, y: 52, width: 14, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "Les caisses sont vides. Le sel a mangé les étiquettes, mais une marque de douane répète le même triangle qu'au registre du village. La cale servait à stocker des documents, pas des marchandises.",
+              journalText: "Les caisses de la cale basse portent le triangle des veilleurs. Elles ont contenu des documents, pas des marchandises.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Ouvrir le passé lointain par un document de bord, sans transformer la découverte en révélation surnaturelle.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "croissante",
+          objective: "Retrouver la première page du livre de bord",
+          revealLevel: "clue",
+          entryContext: "Après une première fin, la marée basse découvre une trappe sous l'épave.",
+          expectedEvolution: "La page de route établit une cargaison d'archives et une dissimulation organisée; le premier veilleur reste à identifier.",
+          exitHint: "Lisez la page de route, puis montez dans le carré du capitaine.",
+          character: "Yves Le Goff, par le livre de bord",
+        },
+        choices: [
+          {
+            text: "Monter dans le carré du capitaine",
+            action: "goto_zone",
+            target: "carre_capitaine",
+            requires_flags: ["page_route_1782"],
+            hint: "Lisez d'abord la page de route.",
+          },
+          {
+            text: "Remonter sur la plage",
+            action: "goto_zone",
+            target: "plage",
+          },
+          {
+            text: "Consulter la carte",
+            action: "goto_map",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CARRÉ DU CAPITAINE
+    // ------------------------------------------
+    {
+      id: "carre_capitaine",
+      name: "Carré du Capitaine",
+      description: "La cabine du maître, envahie par le sel",
+      coords: { x: 18, y: 72, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Le carré du capitaine tient encore autour d'une table fixée au sol. Un compas de laiton est vissé au mur; des pages sèches reposent sous une vitre. Par la cloison, la mer compte les secondes.",
+      relatedClueIds: ["page_cargaison_1782"],
+      hints: [
+        "La page de cargaison nomme le premier veilleur.",
+        "Le compas mural attend une heure de marée précise.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/epave_interieur.webp",
+        music: "ambiance_epave_1782",
+        items_found: ["livre_bord_1782"],
+        text: "Le carré du capitaine tient encore autour d'une table fixée au sol. Un compas de laiton est vissé au mur; des pages sèches reposent sous une vitre. Par la cloison, la mer compte les secondes.",
+        detailText: "Une couchette étroite occupe le fond, sous une étagère vide. Le compas mural garde son aiguille inclinée vers l'ouest; un cadran de cuivre porte des heures de marée plutôt que des points cardinaux. La page de cargaison est protégée par une vitre fendue, comme si quelqu'un avait voulu la relire souvent.",
+        revisitDescriptions: [
+          { requires_flags: ["compas_marees_resolu"], text: "Le compas est réglé. L'aiguille pointe vers la cloison du fond, là où la chambre des cartes attend derrière une porte basse." },
+        ],
+        hotspots: [
+          {
+            id: "page_cargaison_1782",
+            name: "Page de cargaison",
+            coords: { x: 18, y: 35, width: 16, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "Le 15 mars 1782, le livre de bord liste des coffres de cartes, des registres de noms et un dépôt confié à Yves Le Goff, premier veilleur. Une ligne plus bas précise que la cargaison ne doit jamais être vendue, seulement recopiée et confiée.",
+              sets_flags: ["page_cargaison_1782"],
+              clueId: "page_cargaison_1782",
+              journalText: "La page de cargaison nomme Yves Le Goff premier veilleur et confie les archives à sa garde, sans établir de lien avec les Moreau.",
+            },
+          },
+          {
+            id: "compas_mural",
+            name: "Compas mural",
+            coords: { x: 48, y: 30, width: 16, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Le compas ne marque pas le nord : son cadran est gradué en heures de marée. L'aiguille reste bloquée sur un cran, comme si le mécanisme attendait une date. Le livre de bord donne cette date; la page de cargaison donne le nom du gardien.",
+              journalText: "Le compas mural est gradué en heures de marée. Il attend la date du livre de bord, pas une simple rotation.",
+            },
+          },
+          {
+            id: "cadre_capitaine",
+            name: "Cadre du capitaine",
+            coords: { x: 68, y: 58, width: 14, height: 12 },
+            on_click: {
+              type: "dialog",
+              text: "Le cadre est vide. Une poussière plus claire dessine un rectangle et une phrase grattée au couteau : « Le nom reste, la route change. » Rien n'indique qui a gratté le portrait.",
+              journalText: "Un cadre vide dans le carré du capitaine porte une phrase grattée : « Le nom reste, la route change. »",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire de la cargaison et du compas deux preuves complémentaires, sans résoudre la parenté.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Identifier le premier veilleur et régler le compas",
+          revealLevel: "clue",
+          entryContext: "La page de route vous a conduit dans la cabine du capitaine.",
+          expectedEvolution: "Le premier veilleur est nommé; son lien avec Étienne reste une hypothèse.",
+          exitHint: "Lisez la page de cargaison, puis réglez le compas sur la marée de 1782.",
+          character: "Yves Le Goff, premier veilleur",
+        },
+        choices: [
+          {
+            text: "Régler le compas sur la marée de 1782",
+            action: "goto_zone",
+            target: "chambre_cartes",
+            requires_flags: ["page_route_1782", "page_cargaison_1782"],
+            hint: "Il vous faut la date de la page de route et le nom de la page de cargaison.",
+            sets_flags: ["compas_marees_resolu"],
+            consequenceText: "L'aiguille se débloque et pointe vers une porte basse. Derrière, un escalier descend vers la chambre des cartes.",
+            journalText: "En croisant la date de 1782 et le nom du premier veilleur, le compas mural ouvre la chambre des cartes.",
+          },
+          {
+            text: "Redescendre dans la cale",
+            action: "goto_zone",
+            target: "epave_1782",
+          },
+          {
+            text: "Remonter sur la plage",
+            action: "goto_zone",
+            target: "plage",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CHAMBRE DES CARTES
+    // ------------------------------------------
+    {
+      id: "chambre_cartes",
+      name: "Chambre des Cartes",
+      description: "La pièce où les routes de l'île étaient corrigées",
+      coords: { x: 18, y: 72, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La chambre des cartes est plus basse que la cale. Des rouleaux pendent à des cordes et une carte de l'île porte deux écritures différentes. Une trappe de service descend vers la chapelle basse.",
+      relatedClueIds: ["page_marge_1782"],
+      hints: [
+        "La note en marge explique la formule familiale.",
+        "Le passage vers la chapelle basse s'ouvre après la lecture de la marge.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/epave_interieur.webp",
+        music: "ambiance_epave_1782",
+        text: "La chambre des cartes est plus basse que la cale. Des rouleaux pendent à des cordes et une carte de l'île porte deux écritures différentes. Une trappe de service descend vers la chapelle basse.",
+        detailText: "Les cartes sont suspendues comme du linge, loin du sol humide. Certaines portent le tracé d'origine, d'autres des corrections à l'encre rouge. La page de marge du livre de bord est posée sur une table, sous une pierre plate; l'écriture n'est pas celle du capitaine.",
+        revisitDescriptions: [
+          { requires_flags: ["page_marge_1782"], text: "La note en marge est lue. La trappe de service rejoint la chapelle basse, mais la dernière porte demande encore un serment." },
+        ],
+        hotspots: [
+          {
+            id: "page_marge_1782",
+            name: "Note en marge",
+            coords: { x: 25, y: 40, width: 16, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "La note n'est pas de la même main que le livre. Elle raconte qu'un étranger a livré une partie des archives et que la formule « Ne faites confiance qu'au sang » est devenue une règle de famille. Elle ajoute : « Le sang n'est pas une pureté. C'est le nom de ceux qui acceptent de porter ce qui reste. »",
+              sets_flags: ["page_marge_1782"],
+              clueId: "page_marge_1782",
+              journalText: "La note en marge explique la formule familiale : elle vient d'une trahison et désigne la transmission, pas une pureté du sang.",
+            },
+          },
+          {
+            id: "carte_deux_mains",
+            name: "Carte aux deux écritures",
+            coords: { x: 62, y: 38, width: 18, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Deux mains ont corrigé la même carte. La première a barré une route côtière; la seconde a ajouté un passage vers la chapelle. Aucune des deux ne signe, et leurs corrections ne se contredisent pas toujours.",
+              journalText: "Une carte de l'île porte deux corrections successives, dont un passage vers la chapelle basse.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Expliquer la formule familiale sans transformer le passé en dogme, et préparer la chapelle basse.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "forte",
+          objective: "Lire la note en marge et trouver le passage vers la chapelle",
+          revealLevel: "revelation",
+          entryContext: "Le compas réglé vous a ouvert la chambre des cartes.",
+          expectedEvolution: "La formule est expliquée comme une règle de transmission; la parenté d'Yves Le Goff reste incertaine.",
+          exitHint: "Lisez la note en marge, puis suivez le passage vers la chapelle basse.",
+          character: "La main anonyme de la marge, Yves Le Goff",
+        },
+        choices: [
+          {
+            text: "Suivre le passage vers la chapelle basse",
+            action: "goto_zone",
+            target: "chapelle_basse",
+            requires_flags: ["page_marge_1782", "compas_marees_resolu"],
+            hint: "La note en marge indique le passage.",
+          },
+          {
+            text: "Redescendre dans le carré",
+            action: "goto_zone",
+            target: "carre_capitaine",
+          },
+          {
+            text: "Remonter sur la plage",
+            action: "goto_zone",
+            target: "plage",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // CHAPELLE BASSE
+    // ------------------------------------------
+    {
+      id: "chapelle_basse",
+      name: "Chapelle Basse",
+      description: "La chapelle sous la chapelle, ouverte par l'horloge des marées",
+      coords: { x: 29, y: 62, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "L'eau recouvre le sol de la chapelle basse. Une horloge de laiton est encastrée dans la pierre, entre deux plaques gravées. Derrière une dernière dalle, une salle attend ceux qui savent ce qu'ils transmettent.",
+      relatedClueIds: ["horloge_marees", "deux_serments"],
+      hints: [
+        "L'horloge reprend les heures de marée du livre de bord.",
+        "Les deux plaques rappellent que protéger et transmettre ont coexisté.",
+        "La dernière porte exige le serment de la chapelle des Mémoires.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/chapelle_basse_scene.webp",
+        music: "ambiance_chapelle_basse",
+        text: "L'eau recouvre le sol de la chapelle basse. Une horloge de laiton est encastrée dans la pierre, entre deux plaques gravées. Derrière une dernière dalle, une salle attend ceux qui savent ce qu'ils transmettent.",
+        detailText: "Les murs suintent et l'horloge avance d'un cran à chaque vague. Les deux plaques ne portent pas la même écriture : l'une demande de protéger le pacte, l'autre de transmettre les noms. La dernière dalle n'a ni poignée ni serrure, seulement un creux à la taille d'une main.",
+        revisitDescriptions: [
+          { requires_flags: ["horloge_marees_reglee"], text: "L'horloge est réglée. La dernière dalle s'est déplacée de quelques millimètres; le passage ne demande plus qu'un choix assumé." },
+        ],
+        hotspots: [
+          {
+            id: "horloge_marees",
+            name: "Horloge des marées",
+            coords: { x: 38, y: 35, width: 24, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Le cadran est gradué en heures de marée, comme le compas du capitaine. Un cran porte la date de 1782 et une encoche plus petite attend une main. Le mécanisme est usé, mais il n'a rien de magique : il reproduit une marée, pas un destin.",
+              sets_flags: ["horloge_marees_lue"],
+              clueId: "horloge_marees",
+              journalText: "L'horloge de la chapelle basse reproduit une marée précise. Elle attend la date du livre de bord, pas une formule.",
+            },
+          },
+          {
+            id: "deux_serments",
+            name: "Les deux plaques",
+            coords: { x: 74, y: 36, width: 14, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "Une plaque demande de protéger le pacte. L'autre, gravée la même année par une autre main, demande de transmettre les noms. Aucune ne dit que l'autre a tort. Entre les deux, la cire d'un vieux cierge a coulé jusqu'au sol.",
+              sets_flags: ["deux_serments"],
+              clueId: "deux_serments",
+              journalText: "Deux serments ont coexisté : protéger le pacte et transmettre les noms. La chapelle ne tranche pas entre eux.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire converger l'horloge, les deux serments et le choix de transmission sans imposer une morale.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "climax",
+          objective: "Régler l'horloge et choisir ce qui sera transmis",
+          revealLevel: "climax",
+          entryContext: "Le passage de la chambre des cartes rejoint la chapelle basse.",
+          expectedEvolution: "Les deux serments sont reconnus; la dernière porte peut s'ouvrir sur une quatrième fin.",
+          exitHint: "Lisez l'horloge et les deux plaques, puis réglez l'horloge avant d'ouvrir la dernière dalle.",
+          character: "Yves Le Goff, les deux mains anonymes, la Passeuse",
+        },
+        choices: [
+          {
+            text: "Régler l'horloge sur la marée de 1782",
+            action: "goto_zone",
+            target: "chapelle_basse",
+            requires_flags: ["horloge_marees_lue", "page_route_1782"],
+            hint: "Il vous faut l'heure du livre de bord et le cadran de l'horloge.",
+            once: true,
+            sets_flags: ["horloge_marees_reglee"],
+            consequenceText: "L'horloge avance d'un cran. La dernière dalle tremble dans son cadre de pierre.",
+            journalText: "L'horloge est réglée sur la marée de 1782. La dernière dalle de la chapelle basse peut s'ouvrir.",
+          },
+          {
+            text: "Ouvrir la dernière porte et reprendre le flambeau",
+            action: "ending",
+            target: "la_passeuse",
+            requires_item: "livre_bord_1782",
+            requires_flags: ["horloge_marees_reglee", "deux_serments", "serment_chapelle"],
+            hint: "L'horloge doit être réglée et le serment de la chapelle lu.",
+          },
+          {
+            text: "Remonter vers la chambre des cartes",
+            action: "goto_zone",
+            target: "chambre_cartes",
+          },
+          {
+            text: "Revenir à la carte",
+            action: "goto_map",
+          },
+        ],
+      },
+    },
   ],
 
   // ------------------------------------------
@@ -2215,6 +2605,15 @@ export const gameMap: GameMap = {
       lore: "Une page s'adresse à « mon enfant » et évoque le médaillon, la montagne et les ombres de la grotte. L'écriture ressemble à celle de la carte; la page n'est pas datée et ne donne pas le sort actuel d'Étienne.",
       relatedClueIds: ["ermite_rencontre", "lettre_marie", "pacte_etienne"],
     },
+    {
+      id: "livre_bord_1782",
+      name: "Livre de bord de 1782",
+      icon: "./assets/images/clues/livre_bord_1782.webp",
+      description: "Un livre de bord gonflé par l'eau, retrouvé dans la cale basse de l'épave.",
+      lore: "Les pages de 1782 décrivent une île absente des cartes et une cargaison de registres. Une note ajoutée plus tard, d'une autre main, explique la formule « Ne faites confiance qu'au sang » comme une règle de famille, pas comme une preuve de surnaturel. Une copie postérieure reprend la formule sans le nom du premier veilleur.",
+      relatedClueIds: ["page_route_1782", "page_cargaison_1782", "page_marge_1782"],
+      usable_in: ["chapelle_basse"],
+    },
   ],
 
   // ------------------------------------------
@@ -2259,6 +2658,20 @@ export const gameMap: GameMap = {
         title: "Un Autre Jour",
         subtitle: "Le Retour",
         text: "Vous vous arrêtez au sommet, face à la paroi. Le passage est là, mais vous choisissez de ne pas le franchir aujourd'hui. Le vent remonte du large et s'engouffre entre les rochers; vous restez un moment à écouter, sans chercher à y entendre une réponse.\n\nVous redescendez lentement. Les marques sur la pierre, les plantes accrochées aux fissures et les changements de lumière vous paraissent moins familiers qu'à l'aller. Vous avez des notes, des questions et assez d'indices pour savoir que votre décision n'efface pas ce que vous avez découvert.\n\nSur la plage, l'embarcation vous attend. Vous regardez une dernière fois la montagne en forme de crâne. Son profil ne vous promet rien; c'est vous qui déciderez si vous reviendrez, et pour quelle raison.\n\nVous prenez le large sans emporter de trésor. La traversée sera longue, mais cette fois, vous savez quelles questions vous accompagneront.",
+      },
+    },
+    {
+      id: "la_passeuse",
+      condition: {
+        has_items: ["livre_bord_1782"],
+        visited_zones: ["epave_1782", "carre_capitaine", "chambre_cartes", "chapelle_basse"],
+        requires_flags: ["serment_chapelle", "horloge_marees_reglee", "deux_serments"],
+      },
+      scene: {
+        background: "./assets/images/scenes/chapelle_basse_scene.webp",
+        title: "La Passeuse",
+        subtitle: "Fin supplémentaire : Ce qui reste à transmettre",
+        text: "Vous posez la main sur la dernière dalle. Derrière, ce n'est pas un trésor : une salle basse remplie de carnets, de cartes corrigées et de lettres sans destinataire. Sur le seuil, une lampe de laiton porte les initiales de trois générations; aucune ne prouve la suivante.\n\nLe livre de bord de 1782 dit seulement qu'Yves Le Goff a reçu la garde des archives. La note en marge ajoute que « le sang » n'est pas une pureté, mais le nom donné à ceux qui acceptent de porter ce qui reste. Vous comprenez que la transmission n'a jamais été un seul geste : chaque époque a protégé une part et confié l'autre.\n\nUne inscription au-dessus de la porte donne un nom à ce rôle : la Passeuse. Le mot ne dit rien de vous; il dit ce que vous faites. Vous n'emportez pas les registres. Vous laissez une page blanche dans le carnet, avec la date du jour et les questions encore ouvertes.\n\nDehors, la marée reprend la cale. La chapelle basse garde les noms; vous gardez la manière de les raconter.",
       },
     },
   ],

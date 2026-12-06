@@ -9,6 +9,7 @@ export const ENDING_BADGES: Record<string, { emoji: string; label: string; color
   explorateur_complet: { emoji: "★", label: "Explorateur Accompli", color: "text-primary" },
   tresor_trouve: { emoji: "◆", label: "Trésor Découvert", color: "text-primary" },
   depart_sans_tresor: { emoji: "◈", label: "Premier Pas", color: "text-accent-foreground/50" },
+  la_passeuse: { emoji: "✧", label: "La Passeuse", color: "text-primary" },
 }
 
 export function formatEndingLabel(endingId: string) {
@@ -16,6 +17,7 @@ export function formatEndingLabel(endingId: string) {
     explorateur_complet: "Explorateur accompli",
     tresor_trouve: "Trésor découvert",
     depart_sans_tresor: "Départ sans trésor",
+    la_passeuse: "La Passeuse",
   }[endingId] ?? endingId.replaceAll("_", " ")
 }
 
@@ -37,6 +39,9 @@ function transmissionSentence(flags: string[]): string {
 }
 
 export function getEndingRationale(state: EndingCopyState) {
+  if (state.endingId === "la_passeuse") {
+    return "Vous avez relié le livre de bord de 1782, les deux serments et l'horloge des marées. Cette quatrième fin ne remplace pas les trois autres : elle ajoute ce que vous avez choisi de transmettre."
+  }
   if (state.endingId === "explorateur_complet") {
     return `Vous avez réuni les preuves principales et recoupé les traces de l'île, sans prétendre dissiper tous ses silences.${transmissionSentence(state.flags)}`
   }
@@ -62,6 +67,14 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
     : ""
   const hypothesisText = getHypothesisEpilogue(state.hypotheses)
 
+  if (state.endingId === "la_passeuse") {
+    const marginText = state.flags.includes("page_marge_1782")
+      ? " La note en marge vous revient : le sang n'est pas une pureté, c'est le nom de ceux qui acceptent de porter ce qui reste."
+      : ""
+    return `${text}
+
+Vous ne tranchez pas entre protéger et transmettre : vous choisissez ce qui peut être confié sans être possédé.${marginText}${emileText}${hypothesisText ? ` ${hypothesisText}` : ""}`
+  }
   if (state.endingId === "depart_sans_tresor" && state.flags.includes("choix_compassion")) {
     return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${emileText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
   }

@@ -2,15 +2,16 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.7.0 (6 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.8.0 (6 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
 ## 1. Objet
 
-Le jeu est aujourd'hui une aventure point-and-click complète en dix-neuf lieux,
-quatre actes et un épilogue, avec trois fins, deux énigmes facultatives, un
-journal d'enquête et des médias locaux. Le prochain palier ne consiste pas à
+Le jeu est aujourd'hui une aventure point-and-click complète en dix-huit
+marqueurs de carte et vingt-trois scènes, quatre actes et un épilogue, avec
+quatre fins, deux énigmes facultatives, un journal d'enquête et des médias
+locaux. Le prochain palier ne consiste pas à
 ajouter des zones pour la carte, mais à faire vivre plus longtemps les questions
 déjà posées :
 
@@ -24,20 +25,20 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.7.0
+## 2. État de référence 2.8.0
 
 | Élément | État |
 | --- | --- |
-| Lieux jouables | 19 scènes, 18 marqueurs de carte, l'épave intérieure étant une scène de la plage |
+| Lieux jouables | 23 scènes, 18 marqueurs de carte, l'épave intérieure et la cale de 1782 étant des scènes de la plage |
 | Actes | 5 chapitres, de l'arrivée aux conséquences |
-| Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour |
-| Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique) |
-| Journal | Lieux, objets, personnages, indices, événements, fins, objectifs |
-| Audio | 25 boucles, 8 effets, 6 narrations d'introduction |
-| Images | 59 WebP, dont 13 illustrations d'indice et 4 portraits |
+| Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
+| Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
+| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs |
+| Audio | 28 boucles, 8 effets, 6 narrations d'introduction |
+| Images | 62 WebP, dont 15 illustrations d'indice et 4 portraits |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 101 tests Vitest, E2E local, garde-fous plateforme |
-| Production | Version 2.7.0, vérifiée après le déploiement de la vague 1 |
+| Tests | 110 tests Vitest, E2E local, garde-fous plateforme |
+| Production | Version 2.8.0, vérifiée après le déploiement de la vague 2 |
 
 ## 3. Principes éditoriaux
 
@@ -83,6 +84,8 @@ chantiers.
 - [x] E2E multi-viewports, sauvegarde, restauration de secours, OCR.
 
 ### Lot 1. Acte V : la mémoire des veilleurs
+
+Statut : fait en 2.8.0, voir le rapport du lot 1 et le suivi des vagues.
 
 Objectif : ajouter un chapitre post-générique facultatif qui répond à la
 question laissée ouverte par les trois fins, sans effacer leur ambiguïté.
@@ -248,7 +251,7 @@ Objectif : garder le jeu fiable et le documenter à chaque lot.
 
 Contenu :
 
-- E2E Playwright dans la CI : parcours principal, trois fins, deux énigmes,
+- E2E Playwright dans la CI : parcours principal, quatre fins, deux énigmes,
   sauvegarde, restauration de secours, 320, 390, 1440.
 - `check-ocr-names` et OCR ciblé des nouvelles illustrations.
 - Lighthouse mobile sur l'accueil du jeu et une scène longue.
@@ -274,12 +277,12 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 0.2 | 0 | Calcul d'acte et carte initiale | Haute | fait | - | Tests chapitre et carte |
 | 0.3 | 0 | Son d'indice et musiques de titre, carte, climax | Moyenne | fait | - | Fichiers et E2E |
 | 0.4 | 0 | Trois illustrations d'indice | Moyenne | fait | - | OCR sans texte |
-| 1.1 | 1 | Écrire le livre de bord de 1782 | Haute | à faire | 0.1 | Trois pages, trois sources |
-| 1.2 | 1 | Construire l'épave de 1782 | Haute | à faire | 1.1 | Trois scènes jouables |
-| 1.3 | 1 | Énigme du compas et des marées | Moyenne | à faire | 1.2 | Solution testée |
-| 1.4 | 1 | Chapelle basse et horloge de marées | Moyenne | à faire | 1.3 | Lieu accessible |
-| 1.5 | 1 | Nouvelle fin « La Passeuse » | Haute | à décider | 1.4 | Fin dans l'historique |
-| 1.6 | 1 | Deux images et deux musiques | Moyenne | à faire | 1.2 | Manifeste et OCR |
+| 1.1 | 1 | Écrire le livre de bord de 1782 | Haute | fait | 0.1 | Trois pages, trois sources |
+| 1.2 | 1 | Construire l'épave de 1782 | Haute | fait | 1.1 | Trois scènes jouables |
+| 1.3 | 1 | Énigme du compas et des marées | Moyenne | fait | 1.2 | Solution testée |
+| 1.4 | 1 | Chapelle basse et horloge de marées | Moyenne | fait | 1.3 | Lieu accessible |
+| 1.5 | 1 | Nouvelle fin « La Passeuse » | Haute | fait | 1.4 | Fin dans l'historique |
+| 1.6 | 1 | Trois images et trois musiques | Moyenne | fait | 1.2 | Manifeste et OCR |
 | 2.1 | 2 | Onglet Hypothèses | Haute | fait | 0.2 | Quatre questions |
 | 2.2 | 2 | Relier des indices | Haute | fait | 2.1 | Sauvegarde et relecture |
 | 2.3 | 2 | Effets sur l'épilogue | Moyenne | fait | 2.2 | Textes conditionnels |
@@ -406,11 +409,14 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 | 2026-12-06 | Les liens d'hypothèse invalides sont retirés au chargement | Protéger les anciennes sauvegardes sans erreur bloquante |
 | 2026-12-06 | La recherche ignore les accents | Le clavier mobile et les noms du jeu ne coïncident pas toujours |
 | 2026-12-06 | Le lot 2 est livré avant le lot 1 | Il ne dépend d'aucun média et éprouve le journal tout de suite |
+| 2026-12-06 | La Passeuse est une quatrième fin autonome | Prolonger la transmission sans effacer les trois fins existantes |
+| 2026-12-06 | La cale de 1782 se rejoint depuis la plage | Éviter un dix-neuvième marqueur et garder les compteurs de carte |
+| 2026-12-06 | La route de la cale exige une première fin | Utiliser `gameCompleted`, sans nouveau drapeau persisté |
+| 2026-12-06 | Le livre de bord distingue trois pages et une copie | Garder la chaîne des mains et des dates visible |
 
 ## 12. Prochaine action recommandée
 
-Le lot 2 est livré. Commencer la vague 2 par le lot 1.1, l'écriture du livre de
-bord de 1782, qui ne touche ni l'interface ni la sauvegarde. Avant les lots 1.2
-a 1.5, décider si « La Passeuse » est une quatrième fin autonome ou une variante
-conditionnelle des trois fins existantes. Le plan recommande une fin
-supplémentaire enregistrée dans l'historique, sans écraser les autres.
+Les lots 1 et 2 sont livrés. La vague 3 peut commencer par le lot 3.1, la voix
+radio d'Étienne, puis le carnet sonore. La voix de Marie dépend encore du lot 4
+et de la maison d'Émile. Avant la vague 3, vérifier que la nouvelle fin et les
+médias de 2.8.0 sont bien servis en production.

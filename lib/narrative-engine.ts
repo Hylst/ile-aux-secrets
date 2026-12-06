@@ -10,6 +10,8 @@ export interface NarrativeSnapshot {
   discoveredZones: string[]
   choiceHistory: string[]
   currentZoneId: string | null
+  /** Une route de post-jeu ne s'ouvre qu'après une première fin. */
+  gameCompleted?: boolean
 }
 
 export interface TransitionCheck {
@@ -26,6 +28,9 @@ export function checkChoice(choice: Choice, snapshot: NarrativeSnapshot, map: Ga
   const choiceId = choice.id ?? choice.text
   if (choice.once && snapshot.choiceHistory.includes(choiceId)) {
     return { allowed: false, reason: "Cette décision a déjà été prise." }
+  }
+  if (choice.requires_completed_game && snapshot.gameCompleted !== true) {
+    return { allowed: false, reason: choice.hint ?? "Cette route ne s'ouvre qu'après une première fin." }
   }
   if (choice.requires_item && !snapshot.inventory.includes(choice.requires_item)) {
     const item = map.items.find((entry) => entry.id === choice.requires_item)

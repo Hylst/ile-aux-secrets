@@ -1,8 +1,8 @@
 # L'Île aux secrets
 
-Aventure point-and-click en dix-neuf lieux, quatre actes et un épilogue. Une
-carte déchirée, un carnet, une île absente des cartes : on explore, on collecte,
-on résout les énigmes du vieux pirate.
+Aventure point-and-click en dix-huit marqueurs de carte et vingt-trois scènes,
+quatre actes et un épilogue. Une carte déchirée, un carnet, une île absente des
+cartes : on explore, on collecte, on résout les énigmes du vieux pirate.
 
 ## Commandes
 
@@ -12,7 +12,7 @@ pnpm dev
 pnpm build
 ```
 
-Version du jeu : 2.7.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.8.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -44,6 +44,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.6.0, la carte ne révèle plus le nom des lieux secrets non visités. Les actes progressent sur des preuves réelles : le journal du village ne suffit plus à sauter à l'acte IV, et la porte du sommet exige la fresque, les initiales et un parcours qui relie les lieux. Une tentative trop tôt affiche les preuves manquantes sans consommer l'interaction.
 - Depuis la 2.6.0, l'écran titre et la carte gagnent un thème musical dédié; le sommet passe à une version climax quand les deux énigmes sont résolues, et un son d'indice distinct accompagne les découvertes.
 - Depuis la 2.7.0, le journal ouvre un onglet Hypothèses : quatre questions ouvertes, deux lectures par question, deux ou trois indices découverts à relier, verdicts prudents (compatible, contradictoire, fragile) et phrases d'épilogue propres à l'hypothèse retenue. Le carnet ne valide aucune réponse unique. Un filtre « À relire » et une recherche par nom, lieu ou mot-clé accompagnent les indices.
+- Depuis la 2.8.0, une cale plus ancienne s'ouvre sous l'épave après la première fin. Le livre de bord de 1782, le compas des marées et la chambre des cartes mènent à la chapelle basse, où l'horloge des marées et les deux serments éclairent la transmission. La fin supplémentaire « La Passeuse » s'ajoute aux trois fins existantes, sans les effacer.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -53,11 +54,12 @@ https://games.hylst.fr/ile-aux-secrets/.
   l'Explorateur accompli demande les deux énigmes facultatives. Le journal
   rappelle que ces deux énigmes ouvrent une issue réservée aux explorateurs
   accomplis.
-- Treize illustrations d'indice accompagnent le journal : photographie d'Émile et
+- Quinze illustrations d'indice accompagnent le journal : photographie d'Émile et
   Marie, registre des veilleurs, disque de la constellation, silhouette de
   Marie, acte de naissance, quatre lanternes, lettre scellée, foulard bleu aux
   trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée,
-  lanterne dans la boue et Anselmo dans la clairière. Des fonds de scène servent
+  lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782 et
+  horloge des marées. Des fonds de scène servent
   aussi pour le fragment de carte, la fresque, la révélation du sommet, le message
   radio, la voix de la lagune, les trois cercles du jardin, le carnet de
   l'observatoire et la cloche de la chapelle. Une page d'état civil relie Émile à

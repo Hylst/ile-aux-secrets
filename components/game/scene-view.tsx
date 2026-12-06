@@ -369,6 +369,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
       discoveredZones: state.discoveredZones,
       choiceHistory: state.choiceHistory,
       currentZoneId: state.currentZoneId,
+      gameCompleted: state.gameCompleted,
     }, gameMap)
     if (!transition.allowed) {
       audioService.playError()
@@ -564,7 +565,16 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                 </div>
 
                 <div key={choicesKey} className="mt-2.5 flex flex-col gap-1.5">
-                  {scene.choices.map((choice, index) => {
+                  {scene.choices.filter((choice) => !choice.hideUntilAvailable || (choice.requires_completed_game
+                    ? state.gameCompleted
+                    : checkChoice(choice, {
+                        inventory: state.inventory,
+                        flags: state.flags,
+                        discoveredZones: state.discoveredZones,
+                        choiceHistory: state.choiceHistory,
+                        currentZoneId: zone.id,
+                        gameCompleted: state.gameCompleted,
+                      }, gameMap).allowed)).map((choice, index) => {
                     const targetZone = choice.action === "goto_zone" && choice.target
                       ? gameMap.zones.find((zone) => zone.id === choice.target)
                       : undefined

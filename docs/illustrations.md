@@ -1,10 +1,11 @@
 # Provenance des illustrations d'indice
 
-Les treize illustrations de `public/assets/images/clues/`, les fonds de scène
+Les quinze illustrations de `public/assets/images/clues/`, les fonds de scène
 réutilisés comme indices et les quatre portraits de
 `public/assets/images/characters/` sont produits pour le jeu. Les images
 d'indice sont générées localement avec `wainsfw`, modèle `z-image-turbo-sdcpp`,
-en 1024 x 1024, 8 steps, format WebP qualité 86. Aucun texte, logo ou filigrane
+en 1024 x 1024, 8 steps, format WebP qualité 86. Les trois images de la vague 2
+ont été produites le 6 décembre 2026 avec les seeds 6427 et 6430. Aucun texte, logo ou filigrane
 ne doit être lisible dans l'image finale.
 
 - Licence : AGPL-3.0-or-later, comme le projet.
@@ -30,6 +31,8 @@ ne doit être lisible dans l'image finale.
 | `bouteille_message.webp` | bouteille de verre scellée de cire rouge sur le sable humide | 6421 | indice `message_bouteille_lu` |
 | `lanterne_boue.webp` | lanterne de laiton dans la boue et les fougères, flamme chaude | 6422 | indice `lanterne_allumee` |
 | `ermite_rencontre.webp` | Anselmo assis près des menhirs, dans la brume de la clairière | 6423 | indices `ermite_rencontre` et `confiance_ermite` |
+| `livre_bord_1782.webp` | livre de bord fermé, cuir salé, fermoir de laiton et sceau de cire | 6427 | page de route, page de cargaison, note en marge et objet `livre_bord_1782` |
+| `horloge_marees.webp` | horloge de laiton à cadran vierge, encastrée dans la pierre humide | 6427 | indice `horloge_marees` |
 
 Les fonds de scène déjà présents servent aussi d'illustration pour certains
 indices : `foret_scene.webp` pour les initiales, `grotte_scene.webp` pour la
@@ -39,7 +42,9 @@ fresque et la séquence des pierres, `phare_scene.webp` pour la spirale,
 pour le message radio, `lagune_echo_scene.webp` pour la voix sous la lagune,
 `jardin_lucioles_scene.webp` pour les trois cercles, `observatoire_nuit_scene.webp`
 pour le carnet sous la coupole, `chapelle_memoires_scene.webp` pour la cloche,
-et `items/carte_montagne.webp` pour le fragment de carte.
+et `items/carte_montagne.webp` pour le fragment de carte. La chapelle basse
+utilise `scenes/chapelle_basse_scene.webp`, une vue intérieure carrée avec un
+mécanisme de laiton et deux plaques, sans numéros ni mots lisibles.
 
 ## Portraits
 

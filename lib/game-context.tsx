@@ -245,6 +245,7 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
       const hasAuthoredChoiceRoute = activeZone?.scene.choices.some((choice) =>
         (choice.action === "goto_zone" || choice.action === "goto_scene") &&
         choice.target === zoneId &&
+        (!choice.requires_completed_game || state.gameCompleted) &&
         (!choice.requires_item || state.inventory.includes(choice.requires_item)) &&
         (choice.requires_flags ?? []).every((flag) => state.flags.includes(flag)),
       )
@@ -626,6 +627,7 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
           discoveredZones: state.discoveredZones,
           choiceHistory: state.choiceHistory,
           currentZoneId: state.currentZoneId,
+          gameCompleted: state.gameCompleted,
         }, gameMap)
         if (!check.allowed) return { ...state, notificationText: check.reason ?? "Ce choix n'est pas encore accessible." }
         choice = authoredChoice

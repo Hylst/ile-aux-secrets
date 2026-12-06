@@ -21,11 +21,13 @@ export function EndingScreen() {
 
   useEffect(() => {
     if (!ending) return
-    const endingMusic = state.endingId === "explorateur_complet"
-      ? "ambiance_epilogue_secret"
-      : state.endingId === "tresor_trouve"
-        ? "ambiance_epilogue_tresor"
-        : "ambiance_epilogue_depart"
+    const endingMusic = state.endingId === "la_passeuse"
+      ? "ambiance_epilogue_passeuse"
+      : state.endingId === "explorateur_complet"
+        ? "ambiance_epilogue_secret"
+        : state.endingId === "tresor_trouve"
+          ? "ambiance_epilogue_tresor"
+          : "ambiance_epilogue_depart"
     audioService.playMusic(endingMusic)
     const t = setTimeout(() => setPhase(1), 400)
     return () => {
@@ -171,16 +173,16 @@ export function EndingScreen() {
                 <p className="text-[10px] uppercase tracking-widest text-primary/40">Post-jeu</p>
                 <h3 id="postgame-title" className="mt-1 font-serif text-sm font-semibold text-primary">Les traces de votre traversée</h3>
               </div>
-              <span className="text-xs font-bold text-primary/70">{state.endingHistory.length}/3 fins</span>
+              <span className="text-xs font-bold text-primary/70">{state.endingHistory.length}/4 fins</span>
             </div>
-            <div className="mt-3 flex gap-1.5" aria-label={`${state.endingHistory.length} fin(s) découverte(s) sur 3`}>
+            <div className="mt-3 flex gap-1.5" aria-label={`${state.endingHistory.length} fin(s) découverte(s) sur 4`}>
               {Object.keys(ENDING_BADGES).map((endingId) => {
                 const discovered = state.endingHistory.includes(endingId)
                 return <span key={endingId} className={`h-1.5 flex-1 rounded-full ${discovered ? "bg-primary" : "bg-primary/15"}`} aria-hidden="true" />
               })}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-accent-foreground/55">
-              {state.endingHistory.length >= 3
+              {state.endingHistory.length >= 4
                 ? "Toutes les issues de l'île sont désormais inscrites dans votre journal."
                 : "Chaque décision ouvre une autre lecture de l'île. Rejouez pour suivre les indices laissés de côté."}
             </p>

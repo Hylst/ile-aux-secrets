@@ -8,11 +8,18 @@ const base = {
 }
 
 describe("textes de fin", () => {
-  it("nomme les trois fins", () => {
+  it("nomme les quatre fins", () => {
     expect(formatEndingLabel("tresor_trouve")).toBe("Trésor découvert")
     expect(formatEndingLabel("depart_sans_tresor")).toBe("Départ sans trésor")
     expect(formatEndingLabel("explorateur_complet")).toBe("Explorateur accompli")
+    expect(formatEndingLabel("la_passeuse")).toBe("La Passeuse")
     expect(formatEndingLabel("fin_inconnue")).toBe("fin inconnue")
+  })
+
+  it("explique la quatrième fin sans effacer les autres", () => {
+    const rationale = getEndingRationale({ ...base, endingId: "la_passeuse", flags: ["page_marge_1782"] })
+    expect(rationale).toContain("quatrième fin")
+    expect(rationale).toContain("ne remplace pas les trois autres")
   })
 
   it("ajoute un épilogue quand le pacte est protégé", () => {

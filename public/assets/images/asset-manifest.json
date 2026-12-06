@@ -115,6 +115,16 @@
       "alt": "clues/foulard marie"
     },
     {
+      "path": "clues/horloge_marees.webp",
+      "role": "clue-illustration",
+      "alt": "An antique brass tide clock with a blank dial set into wet stone above shallow water",
+      "palette": [
+        "#8a6428",
+        "#c1955d",
+        "#173b42"
+      ]
+    },
+    {
       "path": "clues/lanterne_boue.webp",
       "role": "unclassified",
       "alt": "clues/lanterne boue"
@@ -137,6 +147,16 @@
         "#c9b48a",
         "#8b2f2a",
         "#1b2430"
+      ]
+    },
+    {
+      "path": "clues/livre_bord_1782.webp",
+      "role": "clue-illustration",
+      "alt": "A closed leather ships logbook with a brass clasp and a red wax seal on a wet wooden table",
+      "palette": [
+        "#5d3a25",
+        "#c1955d",
+        "#173b42"
       ]
     },
     {
@@ -287,6 +307,16 @@
         "#263d43",
         "#c2935d",
         "#55644f"
+      ]
+    },
+    {
+      "path": "scenes/chapelle_basse_scene.webp",
+      "role": "narrative-scene",
+      "alt": "A low flooded stone crypt beneath the chapel, with a brass tide mechanism and two carved plaques",
+      "palette": [
+        "#2b2a24",
+        "#c2954e",
+        "#4f6f74"
       ]
     },
     {

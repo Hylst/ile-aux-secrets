@@ -20,6 +20,7 @@ const SCENE_ASSET_ASPECTS: Record<string, number> = {
   "archive_maritime_scene.webp": 1376 / 768,
   "cabane_cartographe_scene.webp": 1376 / 768,
   "chapelle_memoires_scene.webp": 1376 / 768,
+  "chapelle_basse_scene.webp": 1,
   "cove_lanternes_scene.webp": 1376 / 768,
   "jardin_lucioles_scene.webp": 1376 / 768,
   "lagune_echo_scene.webp": 1376 / 768,

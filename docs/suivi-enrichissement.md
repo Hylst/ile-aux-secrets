@@ -17,7 +17,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
-| 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | à faire | dépend de la décision sur la fin de la Passeuse |
+| 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait localement | 110 tests, 5 viewports, E2E du parcours post-fin |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
@@ -66,11 +66,62 @@ Statut : fait, déployé en 2701, production vérifiée.
 - Le compteur additionne les liens, pas les indices uniques, pour refléter le
   travail d'enquête question par question.
 
-## Vague 2 : lot 1, à faire
+## Vague 2 : lot 1, la mémoire des veilleurs
 
-La vague 2 ne démarre qu'après une décision explicite sur la fin de la
-Passeuse : quatrième fin autonome ou variante conditionnelle des trois fins
-existantes. Le plan penche pour une fin supplémentaire enregistrée dans
-l'historique, sans écraser les autres. Tant que la décision n'est pas prise, les
-tâches 1.2 à 1.5 restent bloquées ; la tâche 1.1, le livre de bord de 1782,
-peut être écrite sans risque.
+Statut : fait localement en 2.8.0, production à vérifier après déploiement.
+
+### Livré
+
+- Route de la cale révélée par la marée après la première fin, depuis la plage.
+- Trois scènes dans l'épave de 1782 : la cale, le carré du capitaine et la
+  chambre des cartes.
+- Trois pages du livre de bord : route, cargaison et note en marge, avec une
+  copie postérieure distinguée dans la fiche de l'objet.
+- Énigme du compas et des marées : la date de la page de route et le nom du
+  premier veilleur débloquent la chambre des cartes.
+- Chapelle basse, horloge des marées et deux plaques qui rappellent que protéger
+  et transmettre ont coexisté.
+- Quatrième fin autonome « La Passeuse », enregistrée dans l'historique sans
+  effacer les trois fins existantes.
+- Fiche du premier veilleur Yves Le Goff, neuvième objet `livre_bord_1782` et
+  deux indices de la chapelle basse.
+- Trois images locales (chapelle basse, livre de bord fermé, horloge) et trois
+  boucles audio (cale de 1782, chapelle basse, épilogue de La Passeuse).
+- Rapport détaillé : [`rapports/lot-1-memoire-veilleurs.md`](./rapports/lot-1-memoire-veilleurs.md).
+
+### Preuves
+
+- 110 tests Vitest, 8 fichiers.
+- Typecheck, validation de contenu, rapport de contenu et `ci:verify` verts.
+- Build de production vert, 23 scènes, 9 objets, 62 images WebP et 28 boucles.
+- E2E local 1440, 390 et 320 px : route masquée avant la première fin, parcours
+  complet de la plage à la chapelle basse, fin La Passeuse, historique 2/4,
+  sauvegarde et rechargement, journal, zéro débordement, zéro erreur console.
+- Revue visuelle des trois images : livre fermé, horloge sans chiffres et
+  chapelle basse sans mots lisibles.
+
+### Limites
+
+- Pas de test sur iPhone ou Android réel.
+- La production de 2.8.0 reste à déployer et à vérifier.
+- Le parcours « fragment de carte trouvé dans les archives » du plan n'est pas
+  implémenté : la cale se rejoint uniquement depuis la plage après une fin.
+- Les trois nouvelles boucles n'ont pas été écoutées sur appareil réel.
+
+### Écarts au plan
+
+- Le plan prévoyait deux boucles ; une troisième accompagne la fin La Passeuse.
+- Le plan prévoyait une illustration de lieu et deux d'indice ; les trois sont
+  livrées, et la cale réutilise le fond de l'épave intérieure.
+- La nouvelle zone n'apparaît pas sur la carte : elle reste une scène intérieure
+  pour ne pas ajouter un dix-neuvième marqueur.
+- La tâche 1.6 est renommée « Trois images et trois musiques » dans le tableau.
+
+### Décisions
+
+- La Passeuse est une quatrième fin autonome, pas une variante qui remplace une
+  fin existante.
+- La route de la cale utilise `gameCompleted`, sans nouveau drapeau persisté.
+- Le livre de bord garde trois pages et une copie postérieure : la formule
+  familiale reste une règle de transmission, pas une preuve de surnaturel.
+- Le premier veilleur n'est pas rattaché généalogiquement à Étienne.

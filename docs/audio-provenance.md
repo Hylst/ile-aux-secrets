@@ -10,7 +10,7 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 - Commande de régénération : `pnpm audio:generate`.
 - Les fichiers existants sont déterministes : les seeds et les textures
   produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 25 boucles sont dans `public/audio/music/`, les 8 effets dans
+- Les 28 boucles sont dans `public/audio/music/`, les 8 effets dans
   `public/audio/sfx/`.
 
 ## Boucles d'ambiance
@@ -42,6 +42,9 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 | `epilogue-tresor.mp3` | Fin Trésor découvert | 229 | water | 28,06 s |
 | `epilogue-secret.mp3` | Fin Explorateur accompli | 233 | stars | 28,06 s |
 | `epilogue-depart.mp3` | Fin Départ sans trésor | 239 | surf | 28,06 s |
+| `epave-1782.mp3` | Cale de 1782 | 271 | hull | 28,06 s |
+| `chapelle-basse.mp3` | Chapelle Basse | 277 | water | 28,06 s |
+| `epilogue-passeuse.mp3` | Fin La Passeuse | 281 | water | 28,06 s |
 
 ## Effets sonores
 
