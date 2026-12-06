@@ -6,7 +6,7 @@ Toutes les modifications notables du projet sont consignées ici.
 
 ### Corrigé
 - Porte du sommet : une tentative avec le médaillon mais sans les preuves convergentes n'ouvre plus silencieusement la fin « Un Autre Jour ». La fissure reste fermée, le dialogue nomme les preuves manquantes et le hotspot reste disponible pour la suite.
-- Actes : le journal du village ne fait plus sauter directement à l'acte IV. L'acte de la vérité exige le village après une preuve du cœur de l'île; une visite trop tôt reste dans les traces.
+- Actes : le journal du village ne fait plus sauter directement à l'acte IV. L'acte de la vérité exige le village après une preuve du cœur de l'île; une visite trop tôt reste dans les traces. Le chapitre est recalculé au chargement d'une sauvegarde au lieu de faire confiance au libellé enregistré.
 - Carte : la Clairière et le Village ne sont plus accessibles depuis la carte au premier écran ; le joueur les rejoint par les sentiers ou les choix narratifs. Les lieux secrets non visités affichent « Lieu non identifié » au lieu de leur nom.
 - Journal : la bouteille de la plage pointe vers l'indice `message_bouteille_lu` au lieu d'un identifiant `initiale_a` sans fiche. Le contenu valide désormais tous les `clueId` contre les drapeaux connus.
 - Le raccourci J n'ouvre plus le journal derrière un dialogue ou une confirmation de fin.
