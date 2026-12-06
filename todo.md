@@ -20,7 +20,10 @@
 - [x] 2.5.0 : foulard du sanctuaire séparé de la photographie, fiche de Marie adaptée à l’acte de naissance, sept fiches d’indice enrichies, liens d’indice complétés et rappel des deux énigmes dans les pistes facultatives.
 - [x] 2.5.0 : compteur du menu pause borné à dix-huit zones, reprise directe depuis l’écran titre, confirmation de Nouvelle partie accessible, justification de la fin sans trésor corrigée et carillon de victoire unique.
 - [x] 2.5.0 : trois illustrations d’indice sur mesure et trois musiques de fin, soit vingt-trois boucles locales. E2E : parcours complet vers l’Explorateur accompli (23 contrôles), 34 contrôles ciblés, 48 hotspots, 19 pistes de zone, 320, 390 et 1440 px sans débordement ni erreur.
-- [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (80 tests, types, lint, validation/rapport éditorial et assets).
+- [x] 2.6.0 : porte du sommet avec preuves nommées, calcul d'acte corrigé, carte initiale limitée à la plage et à la forêt, noms des lieux secrets masqués avant visite, lien de la bouteille vers `message_bouteille_lu`, journal protégé derrière un dialogue, focus du menu pause stabilisé et date du télescope clarifiée.
+- [x] 2.6.0 : trois illustrations d'indice supplémentaires (bouteille, lanterne, Anselmo), trois sons (thème de titre, climax du sommet, indice), volume par piste et thème de la carte. E2E : parcours complet, fin secrète avec climax, porte incomplète, sauvegarde/reprise, restauration de secours, énigmes et fin en 320.
+- [x] 2.6.0 : plan d'enrichissement et fichier de suivi dans [`docs/plan-enrichissement.md`](./docs/plan-enrichissement.md), avec lots, dépendances, critères d'acceptation et backlog.
+- [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (86 tests, types, lint, validation/rapport éditorial et assets).
 - [x] Preview navigateur : à 562×392, panneau de détail consultable, puis interaction bouteille → retour carte → revisite de la plage vérifiée; le texte conditionnel apparaît et aucune erreur applicative n'est relevée en console.
 - [x] Build de production : `pnpm build` réussi.
 - [x] Preview navigateur : sauvegarde manipulée chargée sans blocage ; reprise sur la carte, alias canonique visible dans l’inventaire, sauvegarde nettoyée et réécrite.
@@ -34,7 +37,8 @@
 
 ## Vérifications exécutées
 
-- [x] `pnpm ci:verify` : réussi après les dernières corrections (80 tests, types, lint, contenu et assets).
-- [x] `pnpm build` : réussi avec Next.js 16 et manifeste de 53 assets WebP.
+- [x] `pnpm ci:verify` : réussi après les dernières corrections (86 tests, types, lint, contenu et assets).
+- [x] `pnpm build` : réussi avec Next.js 16 et manifeste de 59 assets WebP.
+- [x] E2E 2.6.0 : parcours complet vers le trésor, fin secrète avec `montagne-climax.mp3`, porte incomplète sans fin, reprise après rechargement, restauration de secours, énigmes et fin en 320 px, aucune erreur console.
 
 Limite connue : le preview confirme le chargement des pistes locales et les commutateurs ; l’audibilité et le comportement sur un appareil réel restent à confirmer manuellement.

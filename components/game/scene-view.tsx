@@ -17,6 +17,7 @@ import { selectSceneNarrativeText } from "@/lib/scene-copy"
 import { getHotspotAnchor, getSceneAspectRatio, WIDE_SCENE_DESKTOP_ASPECT } from "@/lib/scene-geometry"
 import { TypewriterText } from "./typewriter-text"
 import { audioService } from "@/lib/audio-service"
+import { formatMissingEvidence, getTreasureGateMissing } from "@/lib/treasure-gate"
 import { StoneSequencePuzzle } from "./stone-sequence-puzzle"
 import { LanternSequencePuzzle } from "./lantern-sequence-puzzle"
 import { HotspotMarker } from "./hotspot-marker"
@@ -139,7 +140,11 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
   }, [pendingEndingAction])
 
   const zone = getCurrentZone()
-  const sceneMusic = zone?.scene.music
+  const sceneMusic = zone?.id === "montagne" &&
+    state.flags.includes("sequence_pierres") &&
+    state.flags.includes("ordre_lanternes")
+    ? "ambiance_montagne_climax"
+    : zone?.scene.music
   const progress = selectProgress(state)
   const chapterObjective = chapterObjectives[state.chapterId]
 
@@ -185,24 +190,28 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
         : state.motivation === "aventure"
           ? "Tu regardes les chemins avant les noms. N'oublie pas que chaque récit a aussi son auteur."
           : "Commence par ce que tu as observé; les récits de l'île peuvent se contredire."
+    const bottleLine = state.flags.includes("message_bouteille_lu")
+      ? "La bouteille de la plage portait un A. Mon nom commence par la même lettre; cela ne prouve pas que je l'aie écrite. Je ne signe pas mes messages, et je n'écris pas à ceux que je ne connais pas."
+      : ""
+    const closing = bottleLine ? `${profileLine} ${bottleLine}` : profileLine
 
     if (hasMedaillon && hasCarte) {
-      return `Tu as réuni le médaillon et le fragment de carte. Ils relient plusieurs lieux, mais ne disent pas ce qu'est devenu Étienne. ${profileLine}`
+      return `Tu as réuni le médaillon et le fragment de carte. Ils relient plusieurs lieux, mais ne disent pas ce qu'est devenu Étienne. ${closing}`
     }
     if (hasJournal) {
-      return `Le carnet porte le nom d'Étienne et des phrases adressées à sa famille. Je me souviens de ses cartes, pas de la date à laquelle ces pages ont été écrites. ${profileLine}`
+      return `Le carnet porte le nom d'Étienne et des phrases adressées à sa famille. Je me souviens de ses cartes, pas de la date à laquelle ces pages ont été écrites. ${closing}`
     }
     if (hasMedaillon) {
-      return `Le médaillon me rappelle celui qu'Étienne portait. Le revers nomme Marie; je ne peux pas te dire quel rôle elle a joué. ${profileLine}`
+      return `Le médaillon me rappelle celui qu'Étienne portait. Le revers nomme Marie; je ne peux pas te dire quel rôle elle a joué. ${closing}`
     }
     if (hasCarte) {
-      return `Le fragment indique un chemin vers le crâne. Je reconnais le soin du tracé, mais cela ne prouve pas qu'Étienne soit arrivé au bout. ${profileLine}`
+      return `Le fragment indique un chemin vers le crâne. Je reconnais le soin du tracé, mais cela ne prouve pas qu'Étienne soit arrivé au bout. ${closing}`
     }
 
     const initialsLine = state.flags.includes("initiales_dechiffrees")
       ? "J'ai vu ces initiales sur l'écorce; la date de 1961 mérite d'être comparée à tes autres indices."
       : "Si tu trouves des initiales ou une date, note-les avant de leur donner un sens."
-    return `Tu es de la famille d'Étienne, n'est-ce pas ? Je l'ai connu et je me rappelle ses cartes, mais je ne sais pas ce qu'il est devenu. ${initialsLine} ${profileLine}`
+    return `Tu es de la famille d'Étienne, n'est-ce pas ? Je l'ai connu et je me rappelle ses cartes, mais je ne sais pas ce qu'il est devenu. ${initialsLine} ${closing}`
   }, [hasItem, state.flags, state.motivation])
 
   const handleHotspotClick = (hotspot: Hotspot) => {
@@ -269,6 +278,31 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
       : hotspot.on_first_click ?? hotspot.on_click
     if (!action) return
 
+    const isNewClue = Boolean(
+      action.clueId &&
+      !state.cluesFound.includes(action.clueId) &&
+      !state.flags.includes(action.clueId),
+    )
+
+    // La fissure ne s'ouvre pas sur une simple possession : il faut un parcours
+    // qui relie les traces. Sinon, le hotspot reste disponible pour la suite.
+    if (action.type === "ending" && action.target === "tresor_trouve") {
+      const missing = getTreasureGateMissing({
+        inventory: state.inventory,
+        discoveredZones: state.discoveredZones,
+        flags: state.flags,
+        currentZoneId: state.currentZoneId,
+      })
+      if (missing.length > 0) {
+        audioService.playError()
+        dispatch({
+          type: "SHOW_DIALOG",
+          payload: `Le médaillon reste froid contre la roche. Le passage ne s'ouvre pas encore : il manque ${formatMissingEvidence(missing)}. Revenez quand votre parcours reliera ces traces.`,
+        })
+        return
+      }
+    }
+
     // Une fin confirmée ne consomme l'interaction qu'une fois validée :
     // annuler la confirmation ne doit pas condamner le hotspot.
     if (action.type === "ending" && action.confirm) {
@@ -291,6 +325,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
       case "give_item":
         if (action.item) {
           audioService.playItemCollect()
+          if (isNewClue) window.setTimeout(() => audioService.playClue(), 360)
           dispatch({ type: "ADD_ITEM", payload: action.item })
           const itemData = gameMap.items.find((i) => i.id === action.item)
           setNewItemNotif(itemData?.name ?? action.item)
@@ -301,13 +336,14 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
           }, 3500)
         }
         if (action.text) {
-          audioService.playDialog()
+          if (!isNewClue) audioService.playDialog()
           dispatch({ type: "SHOW_DIALOG", payload: action.text })
         }
         break
 
       case "dialog":
-        audioService.playDialog()
+        if (isNewClue) audioService.playClue()
+        else audioService.playDialog()
         if (action.text) dispatch({ type: "SHOW_DIALOG", payload: action.text })
         break
 
@@ -339,7 +375,13 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
       dispatch({ type: "SHOW_DIALOG", payload: transition.reason ?? "Cette décision est indisponible." })
       return
     }
-    audioService.playClick()
+    const isNewClue = Boolean(
+      choice.clueId &&
+      !state.cluesFound.includes(choice.clueId) &&
+      !state.flags.includes(choice.clueId),
+    )
+    if (isNewClue) audioService.playClue()
+    else audioService.playClick()
     dispatch({ type: "NARRATIVE_EVENT", payload: { type: "CHOICE_MADE", choice } })
     dispatch({ type: "SHOW_NOTIFICATION", payload: choice.consequenceText ?? `Décision enregistrée : ${choice.text}` })
     switch (choice.action) {
@@ -578,7 +620,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                             </span>
                           ) : usedItemName ? (
                             <span className="mt-1 flex items-center gap-1 text-[10px] uppercase tracking-wider text-primary/45">
-                              <KeyRound size={9} aria-hidden="true" /> Utilise : {usedItemName}
+                              <KeyRound size={9} aria-hidden="true" /> Nécessite : {usedItemName}
                             </span>
                           ) : null}
                         </span>

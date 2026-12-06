@@ -109,6 +109,13 @@ describe("registre et transitions narratives", () => {
     expect(lanterns.on_use?.clueId).toBe("marie_veille")
   })
 
+  it("relie le message de la bouteille à son indice éditorial", () => {
+    const beach = gameMap.zones.find((zone) => zone.id === "plage")!
+    const bottle = beach.scene.hotspots!.find((hotspot) => hotspot.id === "bouteille")!
+    expect(bottle.on_click?.sets_flags).toContain("message_bouteille_lu")
+    expect(bottle.on_click?.clueId).toBe("message_bouteille_lu")
+  })
+
   it("distingue le foulard du sanctuaire de la photographie du village", () => {
     const sanctuary = gameMap.zones.find((zone) => zone.id === "sanctuaire")!
     const scarf = sanctuary.scene.hotspots!.find((hotspot) => hotspot.id === "foulard_bleu")!
@@ -319,7 +326,19 @@ describe("reducer et parcours Actes I à III", () => {
     expect(actIII.chapterId).not.toBe("arrivee")
     expect(calculateChapter({ discoveredZones: ["foret"], inventory: [], flags: [], gameCompleted: false })).toBe("traces")
     expect(calculateChapter({ discoveredZones: ["grotte"], inventory: [], flags: [], gameCompleted: false })).toBe("coeur")
-    expect(calculateChapter({ discoveredZones: [], inventory: ["journal_pirate"], flags: [], gameCompleted: false })).toBe("verite")
+    expect(calculateChapter({ discoveredZones: [], inventory: ["journal_pirate"], flags: [], gameCompleted: false })).toBe("arrivee")
+    expect(calculateChapter({
+      discoveredZones: ["grotte", "village"],
+      inventory: ["journal_pirate"],
+      flags: ["fresque_observee"],
+      gameCompleted: false,
+    })).toBe("verite")
+    expect(calculateChapter({
+      discoveredZones: ["village"],
+      inventory: ["journal_pirate"],
+      flags: [],
+      gameCompleted: false,
+    })).toBe("arrivee")
   })
 
   it("borne le volume et ignore les valeurs non finies", () => {
@@ -788,13 +807,19 @@ describe("assets locaux et style éditorial", () => {
   })
 
   it("fournit les trois musiques de fin et le thème du titre", () => {
-    for (const trackId of ["theme_titre", "ambiance_epilogue_tresor", "ambiance_epilogue_secret", "ambiance_epilogue_depart"]) {
+    for (const trackId of ["theme_titre", "ambiance_epilogue_tresor", "ambiance_epilogue_secret", "ambiance_epilogue_depart", "ambiance_montagne_climax"]) {
       const track = gameMap.audio_tracks.find((candidate) => candidate.id === trackId)
       expect(track, trackId).toBeDefined()
       const path = new URL(`../public/${track!.url.replace(/^\.\//, "")}`, import.meta.url)
       expect(existsSync(path), track!.url).toBe(true)
       expect(statSync(path).size, track!.url).toBeGreaterThan(100_000)
     }
+  })
+
+  it("fournit le son d'indice distinct des autres effets", () => {
+    const path = new URL("../public/audio/sfx/clue-reveal.mp3", import.meta.url)
+    expect(existsSync(path)).toBe(true)
+    expect(statSync(path).size).toBeGreaterThan(4_000)
   })
 
   it("n'utilise ni tiret cadratin ni tiret demi-cadratin dans le contenu joueur", () => {

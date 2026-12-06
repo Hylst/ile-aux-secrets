@@ -12,7 +12,7 @@ pnpm dev
 pnpm build
 ```
 
-Version du jeu : 2.5.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.6.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -41,6 +41,8 @@ https://games.hylst.fr/ile-aux-secrets/.
   fragment de carte étoilée. Le choix qui mène au village ne dépend plus de la
   photographie trouvée au village, et une ancienne sauvegarde peut reconsulter le
   foulard même si le point d'intérêt était déjà marqué comme visité.
+- Depuis la 2.6.0, la carte ne révèle plus le nom des lieux secrets non visités. Les actes progressent sur des preuves réelles : le journal du village ne suffit plus à sauter à l'acte IV, et la porte du sommet exige la fresque, les initiales et un parcours qui relie les lieux. Une tentative trop tôt affiche les preuves manquantes sans consommer l'interaction.
+- Depuis la 2.6.0, l'écran titre et la carte gagnent un thème musical dédié; le sommet passe à une version climax quand les deux énigmes sont résolues, et un son d'indice distinct accompagne les découvertes.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -50,14 +52,15 @@ https://games.hylst.fr/ile-aux-secrets/.
   l'Explorateur accompli demande les deux énigmes facultatives. Le journal
   rappelle que ces deux énigmes ouvrent une issue réservée aux explorateurs
   accomplis.
-- Dix illustrations d'indice accompagnent le journal : photographie d'Émile et
+- Treize illustrations d'indice accompagnent le journal : photographie d'Émile et
   Marie, registre des veilleurs, disque de la constellation, silhouette de
   Marie, acte de naissance, quatre lanternes, lettre scellée, foulard bleu aux
-  trois étoiles, projection de la chapelle et bougie du serment. Des fonds de
-  scène servent aussi pour le fragment de carte, la fresque, la révélation du
-  sommet, le message radio, la voix de la lagune, les trois cercles du jardin,
-  le carnet de l'observatoire et la cloche de la chapelle. Une page d'état civil
-  relie Émile à Marie.
+  trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée,
+  lanterne dans la boue et Anselmo dans la clairière. Des fonds de scène servent
+  aussi pour le fragment de carte, la fresque, la révélation du sommet, le message
+  radio, la voix de la lagune, les trois cercles du jardin, le carnet de
+  l'observatoire et la cloche de la chapelle. Une page d'état civil relie Émile à
+  Marie.
 - La carte place dix-huit marqueurs de 48 px (l'épave intérieure reste une scène
   de la plage). Les paires Cabane/Archives, Observatoire/Observatoire de Nuit et
   Ancres/Crique ne se chevauchent plus, et `check-touch` refuse une superposition.
@@ -83,15 +86,23 @@ https://games.hylst.fr/ile-aux-secrets/.
   texte, et les notifications s'affichent dans le flux.
 - Narration locale des quatre slides d'introduction (voix Piper
   fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
-  écouter/pause. Le thème de la chapelle accompagne la fin et s'efface en
-  quittant l'écran de fin.
-- Vingt-trois boucles d'ambiance MP3 locales, dont une par zone, une pour le
-  titre et trois pour les fins, et sept effets sonores. Les trois musiques de fin
-  distinguent le trésor, l'Explorateur accompli et le départ sans trésor.
+  écouter/pause. Les trois musiques d'épilogue accompagnent les fins et
+  s'effacent en quittant l'écran.
+- Vingt-cinq boucles d'ambiance MP3 locales : une par zone, un thème de titre,
+  le thème du voyage pour l'introduction et la carte, une version climax du
+  sommet et trois musiques de fin. Huit effets sonores, dont un son d'indice
+  distinct. Les trois musiques de fin distinguent le trésor, l'Explorateur
+  accompli et le départ sans trésor.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
   (Hylst), assistance IA, graphismes générés par IA.
+
+## Suivi et enrichissement
+
+Le plan de progression, le backlog narratif et le tableau de suivi des lots
+vivent dans [`docs/plan-enrichissement.md`](./docs/plan-enrichissement.md).
+Chaque lot terminé doit y passer au statut `fait` avec ses tests et ses médias.
 
 ## Notes de conversion
 

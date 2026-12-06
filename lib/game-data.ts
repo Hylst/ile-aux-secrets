@@ -291,16 +291,26 @@ export function calculateChapter(state: {
   gameCompleted?: boolean
 }): ChapterId {
   if (state.gameCompleted) return "consequences"
-  if (state.discoveredZones.includes("montagne") || state.inventory.includes("journal_pirate")) return "verite"
-  if (state.discoveredZones.includes("grotte") || state.flags.includes("fresque_observee")) return "coeur"
-  if (state.discoveredZones.includes("foret") || state.discoveredZones.includes("clairiere")) return "traces"
+  const discovered = new Set(state.discoveredZones)
+  const flags = new Set(state.flags)
+  const hasTrace = discovered.has("foret") || discovered.has("clairiere") ||
+    flags.has("initiales_dechiffrees") || flags.has("ermite_rencontre")
+  const hasCore = discovered.has("grotte") || flags.has("fresque_observee") || flags.has("constellation_lue")
+  const hasVillageKey = state.inventory.includes("journal_pirate") || flags.has("pacte_etienne")
+
+  // Le journal du village peut être trouvé tôt; il ne suffit pas à ouvrir l'acte IV.
+  // L'acte de la vérité exige le village après une preuve du cœur de l'île.
+  if (discovered.has("montagne")) return "verite"
+  if (discovered.has("village") && hasCore && hasVillageKey) return "verite"
+  if (hasCore) return "coeur"
+  if (hasTrace) return "traces"
   return "arrivee"
 }
 
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.5.0",
+  version: "2.6.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -346,6 +356,7 @@ export const gameMap: GameMap = {
     { id: "ambiance_grotte", url: "./audio/music/cavern.mp3", loop: true, volume_modifier: 0.7, zone_id: "grotte" },
     { id: "ambiance_village", url: "./audio/music/ruins.mp3", loop: true, volume_modifier: 0.6, zone_id: "village" },
     { id: "ambiance_montagne", url: "./audio/music/highlands.mp3", loop: true, volume_modifier: 0.9, zone_id: "montagne" },
+    { id: "ambiance_montagne_climax", url: "./audio/music/montagne-climax.mp3", loop: true, volume_modifier: 0.85, zone_id: "montagne" },
     { id: "ambiance_crique", url: "./audio/music/cove.mp3", loop: true, volume_modifier: 0.7, zone_id: "crique_lanternes" },
     { id: "ambiance_ancres", url: "./audio/music/ancres.mp3", loop: true, volume_modifier: 0.7, zone_id: "ancres" },
     { id: "ambiance_phare", url: "./audio/music/phare.mp3", loop: true, volume_modifier: 0.7, zone_id: "phare" },
@@ -358,7 +369,8 @@ export const gameMap: GameMap = {
     { id: "ambiance_archives", url: "./audio/music/archives.mp3", loop: true, volume_modifier: 0.7, zone_id: "archives_maritimes" },
     { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire_nuit" },
     { id: "ambiance_chapelle", url: "./audio/music/chapel.mp3", loop: true, volume_modifier: 0.7, zone_id: "chapelle_memoires" },
-    { id: "theme_titre", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
+    { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
+    { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
     { id: "ambiance_epilogue_secret", url: "./audio/music/epilogue-secret.mp3", loop: true, volume_modifier: 0.55 },
     { id: "ambiance_epilogue_depart", url: "./audio/music/epilogue-depart.mp3", loop: true, volume_modifier: 0.5 },
@@ -430,7 +442,7 @@ export const gameMap: GameMap = {
               type: "dialog",
               text: "Une bouteille de verre épais, bouchée à la cire rouge. Vous brisez le sceau contre une pierre. À l'intérieur, enroulé sur lui-même, un court message à l'encre de Chine : « Méfie-toi du silence de la forêt. Ce qu'elle cache ne veut pas être trouvé, sauf par toi. L'arbre creux sait. » En bas, une seule initiale : A. Le « toi » peut s'adresser à n'importe quel lecteur; rien ne prouve que l'auteur savait qui découvrirait la bouteille.",
               sets_flags: ["message_bouteille_lu"],
-              clueId: "initiale_a",
+              clueId: "message_bouteille_lu",
               journalText: "La note porte une mise en garde à la deuxième personne et l'initiale A. Elle ne précise ni sa date ni l'identité de l'auteur.",
             },
           },
@@ -1871,10 +1883,10 @@ export const gameMap: GameMap = {
             coords: { x: 38, y: 32, width: 26, height: 29 },
             on_click: {
               type: "dialog",
-              text: "Vous tournez la bague sur la date gravée dans le métal. Les trois étoiles s'alignent et projettent un cercle de lumière sur le sol. Une carte apparaît : la chapelle des mémoires, sous les falaises de l'ouest. Au centre, une phrase : « Ne forcez jamais la porte. Elle s'ouvre à celui qui se souvient. »",
+              text: "Vous tournez la bague sur le 12 novembre, la date que la radio a laissée dans votre mémoire. Les trois étoiles s'alignent et projettent un cercle de lumière sur le sol. Une carte apparaît : la chapelle des mémoires, sous les falaises de l'ouest. Au centre, une phrase : « Ne forcez jamais la porte. Elle s'ouvre à celui qui se souvient. »",
               sets_flags: ["constellation_veilleurs", "chapelle_revelee"],
               clueId: "constellation_veilleurs",
-              journalText: "La constellation des veilleurs révèle la chapelle des mémoires et rappelle que la dernière porte s'ouvre par la compréhension, non par la force.",
+              journalText: "La constellation des veilleurs, réglée sur le 12 novembre, révèle la chapelle des mémoires et rappelle que la dernière porte s'ouvre par la compréhension, non par la force.",
             },
           },
           {

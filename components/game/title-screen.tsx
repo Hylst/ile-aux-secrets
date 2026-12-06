@@ -61,6 +61,11 @@ export function TitleScreen() {
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
   }, [])
 
+  useEffect(() => {
+    audioService.playMusic("theme_titre")
+    return () => audioService.stopMusic()
+  }, [])
+
   const handleNewGame = () => {
     audioService.playClick()
     if (resumeState.available) setShowConfirm(true)

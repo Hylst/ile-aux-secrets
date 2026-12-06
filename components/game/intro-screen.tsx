@@ -40,6 +40,10 @@ export function IntroScreen() {
     return () => clearTimeout(t)
   }, [currentIndex])
 
+  useEffect(() => {
+    audioService.playMusic("onboarding-voyage")
+  }, [])
+
   // La narration s'arrête dès qu'on quitte le passage ou l'écran.
   useEffect(() => {
     const player = voiceRef.current

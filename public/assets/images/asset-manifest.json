@@ -85,6 +85,11 @@
       ]
     },
     {
+      "path": "clues/bouteille_message.webp",
+      "role": "unclassified",
+      "alt": "clues/bouteille message"
+    },
+    {
       "path": "clues/constellation_serpent.webp",
       "role": "clue-illustration",
       "alt": "Le disque astronomique de laiton et sa constellation de serpent",
@@ -100,9 +105,19 @@
       "alt": "clues/constellation veilleurs"
     },
     {
+      "path": "clues/ermite_rencontre.webp",
+      "role": "unclassified",
+      "alt": "clues/ermite rencontre"
+    },
+    {
       "path": "clues/foulard_marie.webp",
       "role": "unclassified",
       "alt": "clues/foulard marie"
+    },
+    {
+      "path": "clues/lanterne_boue.webp",
+      "role": "unclassified",
+      "alt": "clues/lanterne boue"
     },
     {
       "path": "clues/lanternes_crique.webp",

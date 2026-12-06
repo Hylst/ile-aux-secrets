@@ -68,6 +68,11 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
   // Échap ferme le panneau d'aide. Les autres raccourcis (J, M, Échap → pause)
   // sont gérés globalement dans GameApp pour éviter les doubles déclenchements.
   useEffect(() => {
+    audioService.playMusic("onboarding-voyage")
+    return () => audioService.stopMusic()
+  }, [])
+
+  useEffect(() => {
     if (!showHelp) return
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -215,15 +220,19 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
         className="relative z-10 flex gap-2 overflow-x-auto border-b border-primary/10 bg-accent/90 px-3 py-2 sm:hidden"
         aria-label="Destinations"
       >
-        {mapZones.map((zone) => {
+        {mapZones
+          .filter((zone) => isZoneUnlocked(zone.id) || isZoneDiscovered(zone.id) || Boolean(zone.requires_item))
+          .map((zone) => {
           const unlocked = isZoneUnlocked(zone.id)
           const discovered = isZoneDiscovered(zone.id)
+          const secretUnknown = !unlocked && !discovered && !zone.requires_item
+          const displayName = secretUnknown ? "Lieu non identifié" : zone.name
           return (
             <button
               key={zone.id}
               type="button"
               onClick={() => handleZoneClick(zone.id)}
-              aria-label={`${zone.name}${unlocked ? "" : " (verrouillé)"}${discovered ? " (visité)" : ""}`}
+              aria-label={`${displayName}${unlocked ? "" : " (verrouillé)"}${discovered ? " (visité)" : ""}`}
               className={`min-h-11 shrink-0 rounded-full border px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 unlocked
                   ? discovered
@@ -232,7 +241,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
                   : "border-accent-foreground/15 text-accent-foreground/40"
               }`}
             >
-              {zone.name}
+              {displayName}
             </button>
           )
         })}
@@ -276,6 +285,9 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           const discovered = isZoneDiscovered(zone.id)
           const isHovered = hoveredZone === zone.id
           const isLastVisited = state.discoveredZones[state.discoveredZones.length - 1] === zone.id
+          const secretUnknown = !unlocked && !discovered && !zone.requires_item
+          const displayName = secretUnknown ? "Lieu non identifié" : zone.name
+          const displayDescription = secretUnknown ? "Cette piste reste à découvrir." : zone.description
 
           return (
             <div key={zone.id}>
@@ -324,7 +336,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
                   top: `${zone.coords.y}%`,
                   transform: "translate(-50%, -50%)",
                 }}
-                aria-label={`${zone.name}${!unlocked ? " (verrouillé)" : ""}${discovered ? " (visité)" : ""}${isLastVisited ? " (dernière visite)" : ""}`}
+                aria-label={`${displayName}${!unlocked ? " (verrouillé)" : ""}${discovered ? " (visité)" : ""}${isLastVisited ? " (dernière visite)" : ""}`}
                 aria-pressed={discovered}
               >
                 <span
@@ -383,15 +395,15 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
                   }}
                   role="tooltip"
                 >
-                  <p className="font-serif text-xs font-bold text-primary">{zone.name}</p>
-                  {zone.description && (
-                    <p className="text-[10px] text-accent-foreground/55">{zone.description}</p>
+                  <p className="font-serif text-xs font-bold text-primary">{displayName}</p>
+                  {displayDescription && (
+                    <p className="text-[10px] text-accent-foreground/55">{displayDescription}</p>
                   )}
                   {!unlocked && (
                     <p className="text-[10px] text-destructive/80">
                       {zone.requires_item
                         ? `Nécessite : ${gameMap.items.find((i) => i.id === zone.requires_item)?.name ?? "objet"}`
-                        : "Verrouillé"}
+                        : secretUnknown ? "Piste non révélée" : "Verrouillé"}
                     </p>
                   )}
                   {discovered && (

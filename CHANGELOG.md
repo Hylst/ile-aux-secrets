@@ -2,6 +2,39 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.6.0] - 2026-12-06
+
+### Corrigé
+- Porte du sommet : une tentative avec le médaillon mais sans les preuves convergentes n'ouvre plus silencieusement la fin « Un Autre Jour ». La fissure reste fermée, le dialogue nomme les preuves manquantes et le hotspot reste disponible pour la suite.
+- Actes : le journal du village ne fait plus sauter directement à l'acte IV. L'acte de la vérité exige le village après une preuve du cœur de l'île; une visite trop tôt reste dans les traces.
+- Carte : la Clairière et le Village ne sont plus accessibles depuis la carte au premier écran ; le joueur les rejoint par les sentiers ou les choix narratifs. Les lieux secrets non visités affichent « Lieu non identifié » au lieu de leur nom.
+- Journal : la bouteille de la plage pointe vers l'indice `message_bouteille_lu` au lieu d'un identifiant `initiale_a` sans fiche. Le contenu valide désormais tous les `clueId` contre les drapeaux connus.
+- Le raccourci J n'ouvre plus le journal derrière un dialogue ou une confirmation de fin.
+- Le menu pause ne perd plus le focus après un changement de réglage audio ; les callbacks de fermeture sont stabilisés.
+- L'Observatoire de Nuit rappelle explicitement la date du 12 novembre pour le réglage du télescope.
+- Le libellé « Utilise : » des choix devient « Nécessite : », plus juste pour une destination qui demande un objet sans le consommer.
+- Le volume des musiques respecte enfin le modificateur de chaque piste au lieu d'un gain fixe.
+
+### Modifié
+- Anselmo réagit à la bouteille de la plage quand elle a été lue : il ne revendique pas l'initiale A et laisse la piste ouverte.
+- Les fiches de la bouteille, de la lanterne et de la rencontre avec Anselmo ont une illustration dédiée.
+- La carte utilise le thème du voyage et l'écran titre un thème propre. Le sommet bascule sur une version climax quand `sequence_pierres` et `ordre_lanternes` sont réunies.
+- Le jeu gagne un son d'indice distinct des effets d'objet, de page et d'énigme.
+
+### Ajouté
+- `title-theme.mp3`, `montagne-climax.mp3` et `clue-reveal.mp3`. Le jeu passe à vingt-cinq boucles et huit effets sonores locaux.
+- `bouteille_message.webp`, `lanterne_boue.webp` et `ermite_rencontre.webp`, générées localement en 1024 x 1024 avec Z-Image Turbo, format WebP qualité 86, sans texte lisible.
+- `lib/treasure-gate.ts` et ses tests : la porte du sommet nomme les preuves manquantes sans consommer l'interaction.
+- `lib/treasure-gate.test.ts` et un test du lien entre la bouteille et son indice éditorial.
+- `docs/plan-enrichissement.md` : plan de progression en plusieurs lots pour allonger l'histoire, les zones, les énigmes et les médias.
+
+### Vérification
+- 86 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
+- E2E locale : parcours complet onboarding vers Trésor de l'Île, fin secrète Explorateur accompli avec musique climax, tentative de porte incomplète, sauvegarde/reprise et restauration de secours.
+- Matrice 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : zéro débordement, zéro image cassée, zéro erreur console. Énigmes et écran de fin vérifiés en 320.
+- OCR local des trois nouvelles illustrations : aucun texte lisible.
+- `check-touch` local 13/13, `check-a11y --games=ile-aux-secrets` à 0 commande sans nom.
+
 ## [2.5.0] - 2026-12-06
 
 ### Corrigé

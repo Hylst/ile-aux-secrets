@@ -42,23 +42,26 @@ lib/
   portable-data.ts            Enveloppe portable et sérialisation canonique
   save-repository.ts          Contrat et adaptateur de persistance locale
   storage-service.ts          Lecture, migration et écriture des sauvegardes
+  treasure-gate.ts            Preuves requises avant d'ouvrir la porte du sommet
   ending-copy.test.ts         Tests des textes de fin
   game-qa.test.ts             Tests des parcours et propriétés du jeu
   objectives.test.ts          Tests des objectifs de chapitre
+  treasure-gate.test.ts       Tests de la porte du sommet
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo et Émile
-  assets/images/clues/        Dix illustrations d’indice du journal
+  assets/images/clues/        Treize illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
-  audio/music/                Vingt-trois boucles d’ambiance MP3, une par zone, le titre et les trois fins
-  audio/sfx/                  Effets sonores MP3
+  audio/music/                Vingt-cinq boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax et trois fins
+  audio/sfx/                  Huit effets sonores MP3
 docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio
   illustrations.md            Prompts, seeds et licences des illustrations d’indice
+  plan-enrichissement.md      Plan de progression, backlog et suivi des lots
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel
-  generate-audio-assets.mjs   Génération des 23 boucles et des effets MP3
+  generate-audio-assets.mjs   Génération des 25 boucles et des effets MP3
   generate-content-report.mjs Rapport de contenu
   validate-content.mjs        Validation du registre narratif
 reports/                      Rapports générés par les outils de contenu/CI

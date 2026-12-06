@@ -24,6 +24,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
 
   useEffect(() => {
     if (!open) {
+      setConfirmReset(false)
       openerRef.current?.focus()
       openerRef.current = null
       return

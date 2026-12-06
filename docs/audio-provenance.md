@@ -10,14 +10,15 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 - Commande de régénération : `pnpm audio:generate`.
 - Les fichiers existants sont déterministes : les seeds et les textures
   produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 23 boucles sont dans `public/audio/music/`, les 7 effets dans
+- Les 25 boucles sont dans `public/audio/music/`, les 8 effets dans
   `public/audio/sfx/`.
 
 ## Boucles d'ambiance
 
 | Fichier | Zone | Seed | Texture | Durée |
 | --- | --- | ---: | --- | ---: |
-| `onboarding-voyage.mp3` | introduction et titre | 11 | surf | 26,07 s |
+| `title-theme.mp3` | écran titre | 251 | beacon | 24,00 s |
+| `onboarding-voyage.mp3` | introduction et carte | 11 | surf | 26,07 s |
 | `shoreline.mp3` | Plage du Naufrage | 23 | surf | 28,06 s |
 | `epave.mp3` | Ventre de l'Épave | 131 | hull | 28,06 s |
 | `woodland.mp3` | Forêt Maudite | 37 | leaves | 28,06 s |
@@ -25,6 +26,7 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 | `cavern.mp3` | Grotte des Murmures | 53 | cavern | 28,06 s |
 | `ruins.mp3` | Village Abandonné | 67 | ruins | 28,06 s |
 | `highlands.mp3` | Montagne du Crâne | 71 | wind | 28,06 s |
+| `montagne-climax.mp3` | Montagne, deux énigmes résolues | 263 | storm | 28,06 s |
 | `cove.mp3` | Crique des Lanternes | 83 | cove | 28,06 s |
 | `ancres.mp3` | Cimetière des Ancres | 139 | chains | 28,06 s |
 | `phare.mp3` | Phare des Veilleurs | 151 | beacon | 28,06 s |
@@ -47,6 +49,7 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 | --- | --- | ---: | ---: |
 | `ui-click.mp3` | clic d'interface | 149 | 0,18 s |
 | `item-discovery.mp3` | objet trouvé | 163 | 1,15 s |
+| `clue-reveal.mp3` | indice découvert | 269 | 1,05 s |
 | `zone-unlock.mp3` | zone ou énigme résolue | 179 | 1,45 s |
 | `scene-transition.mp3` | changement de scène | 191 | 0,72 s |
 | `journal-page.mp3` | ouverture du journal | 197 | 0,34 s |

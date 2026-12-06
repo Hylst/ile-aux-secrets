@@ -9,6 +9,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "L'arbre creux semble être une piste préparée pour un lecteur; l'auteur n'est pas identifié.",
     conclusion: "Le message existe; l'identité et les intentions de son auteur restent inconnues.",
     nextStep: "Chercher un arbre creux et comparer les marques qu'on y trouve.",
+    image: "./assets/images/clues/bouteille_message.webp",
+    imageAlt: "Une bouteille de verre scellée de cire rouge sur le sable, près d'une note enroulée",
   },
   {
     id: "initiales_dechiffrees",
@@ -40,6 +42,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Votre manière de lui parler modifie son attitude, sans garantir l'exactitude de ses souvenirs.",
     conclusion: "La confiance est un état de relation, pas une preuve du pacte.",
     nextStep: "Recouper son témoignage avec les inscriptions et le journal.",
+    image: "./assets/images/clues/ermite_rencontre.webp",
+    imageAlt: "Anselmo assis près des menhirs de la clairière, dans la brume",
   },
   {
     id: "ermite_rencontre",
@@ -49,6 +53,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Il paraît se souvenir de ses cartes, mais ne sait pas ce qu'Étienne est devenu.",
     conclusion: "C'est un témoignage direct d'Anselmo; aucune pièce indépendante ne le confirme encore.",
     nextStep: "Comparer ses paroles aux dates, aux cartes et aux traces du village.",
+    image: "./assets/images/clues/ermite_rencontre.webp",
+    imageAlt: "Anselmo assis près des menhirs de la clairière, dans la brume",
   },
   {
     id: "lanterne_allumee",
@@ -58,6 +64,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Elle a pu être entretenue ou conservée à l'abri, mais aucun indice ne date son dernier remplissage.",
     conclusion: "La lanterne ne prouve pas qu'une personne veille actuellement sur l'île.",
     nextStep: "L'utiliser dans la grotte et comparer ses marques aux autres objets.",
+    image: "./assets/images/clues/lanterne_boue.webp",
+    imageAlt: "Une lanterne de laiton à demi enfoncée dans la boue, entre des fougères",
   },
   {
     id: "lettre_marie",

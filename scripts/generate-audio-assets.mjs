@@ -14,6 +14,7 @@ fs.mkdirSync(musicDir, { recursive: true })
 fs.mkdirSync(sfxDir, { recursive: true })
 
 const musicTracks = [
+  { file: "title-theme.mp3", seconds: 24, seed: 251, texture: "beacon", chord: [146.83, 220, 293.66, 440], movement: 0.11 },
   { file: "onboarding-voyage.mp3", seconds: 26, seed: 11, texture: "surf", chord: [110, 164.81, 220, 329.63], movement: 0.12 },
   { file: "shoreline.mp3", seconds: 28, seed: 23, texture: "surf", chord: [98, 146.83, 196, 293.66], movement: 0.1 },
   { file: "woodland.mp3", seconds: 28, seed: 37, texture: "leaves", chord: [110, 164.81, 220, 277.18], movement: 0.13 },
@@ -21,6 +22,7 @@ const musicTracks = [
   { file: "cavern.mp3", seconds: 28, seed: 53, texture: "cavern", chord: [73.42, 110, 146.83, 220], movement: 0.07 },
   { file: "ruins.mp3", seconds: 28, seed: 67, texture: "ruins", chord: [82.41, 123.47, 164.81, 246.94], movement: 0.08 },
   { file: "highlands.mp3", seconds: 28, seed: 71, texture: "wind", chord: [87.31, 130.81, 174.61, 261.63], movement: 0.09 },
+  { file: "montagne-climax.mp3", seconds: 28, seed: 263, texture: "storm", chord: [65.41, 98, 130.81, 196], movement: 0.15 },
   { file: "cove.mp3", seconds: 28, seed: 83, texture: "cove", chord: [98, 146.83, 185, 246.94], movement: 0.12 },
   { file: "archives.mp3", seconds: 28, seed: 97, texture: "paper", chord: [82.41, 110, 164.81, 220], movement: 0.06 },
   { file: "observatory.mp3", seconds: 28, seed: 101, texture: "stars", chord: [110, 164.81, 220, 277.18], movement: 0.18 },
@@ -42,6 +44,7 @@ const musicTracks = [
 const soundEffects = [
   { file: "ui-click.mp3", kind: "click", seconds: 0.18, seed: 149 },
   { file: "item-discovery.mp3", kind: "discovery", seconds: 1.15, seed: 163 },
+  { file: "clue-reveal.mp3", kind: "clue", seconds: 1.05, seed: 269 },
   { file: "zone-unlock.mp3", kind: "unlock", seconds: 1.45, seed: 179 },
   { file: "scene-transition.mp3", kind: "transition", seconds: 0.72, seed: 191 },
   { file: "journal-page.mp3", kind: "page", seconds: 0.34, seed: 197 },
@@ -135,6 +138,8 @@ function createMusicRenderer(track) {
         texture = lowpass[side] * 0.04 + filteredAir * (0.018 + 0.022 * swell) + Math.sin(time * Math.PI * 2 * 0.63 + track.seed) * 0.003
       } else if (track.texture === "beacon") {
         texture = lowpass[side] * 0.055 + filteredAir * 0.018 + Math.sin(time * Math.PI * 2 * 0.11 + track.seed) * 0.005
+      } else if (track.texture === "storm") {
+        texture = lowpass[side] * (0.07 + 0.055 * swell) + filteredAir * 0.03 + Math.sin(time * Math.PI * 2 * 0.27 + track.seed) * 0.005
       } else if (track.texture === "basalt") {
         texture = lowpass[side] * 0.075 + filteredAir * 0.008 + Math.sin(time * Math.PI * 2 * 0.08 + track.seed) * 0.004
       } else if (track.texture === "fireflies") {
@@ -196,6 +201,7 @@ function createEffectRenderer(effect) {
   const duration = effect.seconds
   const notes = {
     discovery: [523.25, 659.25, 783.99, 1046.5].map((frequency, index) => ({ frequency, start: index * 0.13, length: 0.78, decay: 4.2, gain: 0.14 })),
+    clue: [493.88, 659.25, 987.77].map((frequency, index) => ({ frequency, start: index * 0.16, length: 0.92, decay: 5.1, gain: 0.11 })),
     unlock: [261.63, 329.63, 392, 523.25, 659.25].map((frequency, index) => ({ frequency, start: index * 0.12, length: 0.95, decay: 3.4, gain: 0.1 })),
     victory: [392, 493.88, 587.33, 783.99, 987.77].map((frequency, index) => ({ frequency, start: index * 0.19, length: 1.65, decay: 2.15, gain: 0.1 })),
   }[effect.kind] ?? []
@@ -216,7 +222,7 @@ function createEffectRenderer(effect) {
       const envelope = Math.exp(-time * 42)
       left = noiseLeft * envelope * 0.17 + Math.sin(time * Math.PI * 2 * 170) * envelope * 0.19
       right = noiseRight * envelope * 0.17 + Math.sin(time * Math.PI * 2 * 174) * envelope * 0.19
-    } else if (effect.kind === "discovery" || effect.kind === "unlock" || effect.kind === "victory") {
+    } else if (effect.kind === "discovery" || effect.kind === "clue" || effect.kind === "unlock" || effect.kind === "victory") {
       left = bell
       right = notesAt(time, rightNotes)
     } else if (effect.kind === "page") {

@@ -1,0 +1,408 @@
+# Plan d'enrichissement de L'Île aux Secrets
+
+Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
+enrichir les médias sans perdre la voix du jeu. La version de référence est la
+2.6.0 (6 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+dépendances et les critères d'acceptation.
+
+## 1. Objet
+
+Le jeu est aujourd'hui une aventure point-and-click complète en dix-neuf lieux,
+quatre actes et un épilogue, avec trois fins, deux énigmes facultatives, un
+journal d'enquête et des médias locaux. Le prochain palier ne consiste pas à
+ajouter des zones pour la carte, mais à faire vivre plus longtemps les questions
+déjà posées :
+
+- qui était le premier veilleur de 1782 ;
+- ce que Marie a réellement choisi en 1961 et après 1986 ;
+- ce qu'Émile a su, transmis ou refusé ;
+- ce que le joueur fait de la mémoire de l'île après la fin.
+
+Chaque lot doit ajouter du temps de jeu utile, pas de la remplissage. Un joueur
+qui connaît déjà la route principale doit trouver une raison de revenir : une
+piste oubliée, une voix, une contradiction, un lieu qui change selon ses
+preuves.
+
+## 2. État de référence 2.6.0
+
+| Élément | État |
+| --- | --- |
+| Lieux jouables | 19 scènes, 18 marqueurs de carte, l'épave intérieure étant une scène de la plage |
+| Actes | 5 chapitres, de l'arrivée aux conséquences |
+| Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour |
+| Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique) |
+| Journal | Lieux, objets, personnages, indices, événements, fins, objectifs |
+| Audio | 25 boucles, 8 effets, 6 narrations d'introduction |
+| Images | 59 WebP, dont 13 illustrations d'indice et 4 portraits |
+| Sauvegarde | Schéma 5, copie de secours, migrations 1 à 5 |
+| Tests | 86 tests Vitest, E2E local, garde-fous plateforme |
+| Production | Version 2.6.0 à déployer après validation |
+
+## 3. Principes éditoriaux
+
+1. **Le doute reste moteur.** Les documents sont datés, attribués ou incertains;
+   le jeu ne transforme pas une hypothèse en fait.
+2. **Le trésor est une mémoire.** Pas de montagne d'or, pas de pirates
+   caricaturaux. La valeur se mesure à ce qui est protégé, transmis ou rendu
+   public.
+3. **Chaque preuve a une source.** Une lettre, un registre, une inscription,
+   une voix, un objet. Le journal sépare observation, interprétation et
+   conclusion provisoire.
+4. **Les choix coûtent.** Protéger, transmettre, partir, revoir Émile : chaque
+   issue doit avoir un prix visible dans l'épilogue.
+5. **Aucun texte dans les images.** Le lettrage reste dans le HTML. Les images
+   générées sont vérifiées par OCR.
+6. **Tout est local.** Images, audio, polices et données restent dans le build.
+7. **Une nouveauté, un test.** Un contenu sans test de parcours ou de contenu
+   n'est pas terminé.
+
+## 4. North star
+
+À la fin de la 3.0, le joueur doit pouvoir raconter trois choses :
+
+- l'histoire de la famille Moreau, de 1782 à aujourd'hui ;
+- pourquoi l'île a été cachée, et par qui ;
+- ce que son propre personnage a choisi de faire de cette mémoire.
+
+Le temps de jeu visé pour un parcours complet passe d'environ 35 à 45 minutes à
+70 à 90 minutes, sans compter les rejouabilités et les fins alternatives.
+
+## 5. Lots
+
+### Lot 0. Consolidation 2.6.x (fait)
+
+Objectif : livrer une base stable et documentée avant d'ouvrir de nouveaux
+chantiers.
+
+- [x] Porte du sommet avec preuves nommées et hotspot non consommé.
+- [x] Calcul d'acte corrigé, carte initiale limitée à la plage et à la forêt.
+- [x] Noms des lieux secrets masqués avant la première visite.
+- [x] Son d'indice, thème de titre, thème de carte, climax du sommet.
+- [x] Trois illustrations d'indice et trois sons.
+- [x] E2E multi-viewports, sauvegarde, restauration de secours, OCR.
+
+### Lot 1. Acte V : la mémoire des veilleurs
+
+Objectif : ajouter un chapitre post-générique facultatif qui répond à la
+question laissée ouverte par les trois fins, sans effacer leur ambiguïté.
+
+Contenu :
+
+- Une nouvelle zone `epave_1782`, accessible depuis la plage après la première
+  fin, ou depuis la carte avec un fragment de carte trouvé dans les archives.
+- Trois scènes courtes dans l'épave : la cale, le carré du capitaine, la
+  chambre des cartes.
+- Un livre de bord de 1782 qui nomme le premier veilleur et explique la
+  formule « Ne faites confiance qu'au sang ».
+- Une énigme de compas et de marées pour retrouver la chambre des cartes.
+- Un nouveau lieu `chapelle_basse`, sous la chapelle des Mémoires, avec une
+  horloge de marées à régler.
+- Une fin supplémentaire, « La Passeuse » ou « Le Passeur », qui prolonge le
+  choix de transmission sans le contredire.
+- Deux illustrations d'indice, une illustration de lieu, deux boucles audio.
+- Trois entrées de journal et une fiche de personnage pour le premier veilleur.
+
+Critères d'acceptation :
+
+- La zone n'apparaît pas avant la première fin ou le fragment de carte.
+- Le joueur peut revenir à la carte sans perdre la progression.
+- La nouvelle fin est enregistrée dans l'historique et n'écrase pas les trois
+  fins existantes.
+- Les textes distinguent le livre de bord de 1782, les copies postérieures et
+  les ajouts non datés.
+- E2E : parcours depuis la fin du trésor, retour carte, nouvelle zone, fin.
+
+### Lot 2. Tableau des preuves et hypothèses
+
+Objectif : transformer le journal en outil d'enquête active, pas seulement en
+archive.
+
+Contenu :
+
+- Un onglet « Hypothèses » dans le journal, avec quatre questions :
+  - Étienne est-il le père d'Émile ?
+  - Marie a-t-elle pris un autre nom ?
+  - Le gardien est-il prisonnier ou volontaire ?
+  - Le trésor doit-il être transmis ou protégé ?
+- Pour chaque question, le joueur peut relier deux ou trois indices déjà
+  trouvés. Le jeu ne valide pas une réponse unique : il affiche les preuves
+  qui soutiennent chaque hypothèse et les contradictions.
+- Les hypothèses retenues modifient quelques phrases de l'épilogue et une
+  entrée du journal, sans bloquer les fins.
+- Un filtre « à relire » dans les indices, et une recherche par nom, lieu ou
+  mot-clé.
+- Un compteur « preuves reliées » dans le menu pause.
+
+Critères d'acceptation :
+
+- Aucune hypothèse ne peut être posée sans indice.
+- Les hypothèses restent consultables après la fin.
+- Le journal ne dépasse pas la largeur de l'écran en 320 px.
+- Les textes restent prudents : « compatible avec », « ne prouve pas »,
+  « reste incertain ».
+- Tests : relier, délier, recharger, rouvrir le journal, fin avec hypothèse.
+
+### Lot 3. Voix, radio et carnet sonore
+
+Objectif : donner un corps aux moments les plus forts aujourd'hui réduits au
+texte.
+
+Contenu :
+
+- Trois voix locales générées avec Piper `fr_FR-upmc-medium` :
+  - le message radio attribué à Étienne ;
+  - la voix de la lagune sous la porte noyée ;
+  - la voix de Marie sous la cloche de la chapelle.
+- Un lecteur « Écouter le message » dans les fiches d'indice concernées.
+- Un carnet sonore dans le journal, avec les transcriptions et la mention
+  explicite « voix attribuée, identité non confirmée ».
+- Un bouton pause/reprise, un volume respectant les réglages du jeu, aucune
+  lecture automatique avant un geste.
+- Une vignette d'onde sonore locale, sans texte.
+- Deux effets : amorce de radio, souffle de lagune.
+
+Critères d'acceptation :
+
+- Les trois voix sont des MP3 locaux, documentés dans
+  `docs/audio-provenance.md`.
+- Le bouton est utilisable au clavier et au doigt, avec un nom accessible.
+- La lecture s'arrête en quittant la fiche ou l'écran.
+- Les sous-titres restent visibles et complets.
+- E2E : lire, mettre en pause, quitter, revenir, couper le son.
+
+### Lot 4. Émile et le présent
+
+Objectif : sortir l'histoire de la seule île et donner un visage au présent.
+
+Contenu :
+
+- Une scène d'épilogue au village, déclenchée après une fin, où le joueur peut
+  rencontrer Émile ou seulement lire sa lettre.
+- Un portrait d'Émile âgé, une illustration de la maison de famille, une
+  illustration de la table de cuisine.
+- Deux lettres : une d'Émile à Marie, une de Marie à Émile, dont les dates se
+  répondent sans se confirmer.
+- Une boucle musicale intimiste pour la maison.
+- Un choix : montrer les registres à Émile, lui raconter une version apaisée,
+  ou repartir sans le voir.
+- Une entrée de journal « Ce que je choisis de raconter ».
+
+Critères d'acceptation :
+
+- Émile n'apparaît pas si le joueur n'a pas trouvé l'acte de naissance.
+- Les trois choix sont possibles et aucun ne bloque l'historique des fins.
+- Le texte ne tranche pas la paternité d'Étienne.
+- E2E : les trois choix, retour carte, journal, rechargement.
+
+### Lot 5. Les cartes corrigées
+
+Objectif : récompenser l'exploration et rendre la carte elle-même narrative.
+
+Contenu :
+
+- Trois fragments de cartes corrigées, cachés dans des lieux secondaires.
+- Une superposition de calques sur la carte : tracé d'origine, corrections
+  d'Étienne, corrections de Marie.
+- Une route alternative vers la chapelle basse, révélée par le troisième
+  fragment.
+- Un indice de journal par fragment, avec la main attribuée et les zones
+  encore incertaines.
+- Une animation de calque, respectant `prefers-reduced-motion`.
+
+Critères d'acceptation :
+
+- Chaque fragment a une source et une fiche.
+- La carte reste lisible en 320 px et au clavier.
+- Les calques peuvent être activés séparément.
+- Aucun fragment ne casse une route existante.
+- Tests : collecte, superposition, route alternative, désactivation.
+
+### Lot 6. Accessibilité, confort et finitions
+
+Objectif : rendre le jeu plus agréable sans ajouter de contenu narratif.
+
+Contenu :
+
+- Recherche dans le journal, filtre par type d'indice, tri par lieu.
+- Deux emplacements de sauvegarde locale, avec nom et date, sans backend.
+- Mode « texte seul » qui masque les animations de particules et de machine à
+  écrire, au-delà de `prefers-reduced-motion`.
+- Contrastes vérifiés sur les fiches d'indice et les états verrouillés.
+- Navigation clavier complète sur la carte, les calques et le carnet sonore.
+- Tests de 320 à 1920 px, zoom 200 %, lecteur d'écran.
+- Nettoyage des textes : aucune répétition, aucun tiret cadratin.
+
+Critères d'acceptation :
+
+- `check-a11y --games=ile-aux-secrets` à zéro commande sans nom.
+- Journal et carte utilisables avec le clavier seul.
+- Aucun débordement en 320 px et au zoom 200 %.
+- Les sauvegardes existantes restent lisibles.
+
+### Lot 7. Qualité, diffusion et maintenance
+
+Objectif : garder le jeu fiable et le documenter à chaque lot.
+
+Contenu :
+
+- E2E Playwright dans la CI : parcours principal, trois fins, deux énigmes,
+  sauvegarde, restauration de secours, 320, 390, 1440.
+- `check-ocr-names` et OCR ciblé des nouvelles illustrations.
+- Lighthouse mobile sur l'accueil du jeu et une scène longue.
+- Mise à jour de `README`, `CHANGELOG`, `FEATURES`, `STRUCTURE`, `todo`,
+  `docs/illustrations.md`, `docs/audio-provenance.md`, fiche de jeu, capture,
+  `continue.md` et documents de plateforme.
+- Un rapport de lot dans `docs/` avec les contrôles exécutés et les limites.
+
+Critères d'acceptation :
+
+- `pnpm ci:verify` et `pnpm build` verts.
+- E2E vert sur les trois viewports.
+- Aucun texte lisible dans les images.
+- Documentation à jour avant le commit de build.
+
+## 6. Tableau de suivi
+
+Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
+
+| ID | Lot | Tâche | Priorité | Statut | Dépend de | Critère d'acceptation |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.1 | 0 | Porte du sommet et preuves manquantes | Haute | fait | - | E2E porte incomplète |
+| 0.2 | 0 | Calcul d'acte et carte initiale | Haute | fait | - | Tests chapitre et carte |
+| 0.3 | 0 | Son d'indice et musiques de titre, carte, climax | Moyenne | fait | - | Fichiers et E2E |
+| 0.4 | 0 | Trois illustrations d'indice | Moyenne | fait | - | OCR sans texte |
+| 1.1 | 1 | Écrire le livre de bord de 1782 | Haute | à faire | 0.1 | Trois pages, trois sources |
+| 1.2 | 1 | Construire l'épave de 1782 | Haute | à faire | 1.1 | Trois scènes jouables |
+| 1.3 | 1 | Énigme du compas et des marées | Moyenne | à faire | 1.2 | Solution testée |
+| 1.4 | 1 | Chapelle basse et horloge de marées | Moyenne | à faire | 1.3 | Lieu accessible |
+| 1.5 | 1 | Nouvelle fin « La Passeuse » | Haute | à décider | 1.4 | Fin dans l'historique |
+| 1.6 | 1 | Deux images et deux musiques | Moyenne | à faire | 1.2 | Manifeste et OCR |
+| 2.1 | 2 | Onglet Hypothèses | Haute | à faire | 0.2 | Quatre questions |
+| 2.2 | 2 | Relier des indices | Haute | à faire | 2.1 | Sauvegarde et relecture |
+| 2.3 | 2 | Effets sur l'épilogue | Moyenne | à faire | 2.2 | Textes conditionnels |
+| 2.4 | 2 | Recherche et filtre du journal | Moyenne | à faire | 2.1 | 320 px clavier |
+| 3.1 | 3 | Voix radio d'Étienne | Haute | à faire | - | MP3 local et sous-titre |
+| 3.2 | 3 | Voix de la lagune | Moyenne | à faire | 3.1 | Lecture et pause |
+| 3.3 | 3 | Voix de Marie | Haute | à faire | 3.1 | Fiche et transcription |
+| 3.4 | 3 | Carnet sonore | Moyenne | à faire | 3.1 | Journal accessible |
+| 3.5 | 3 | Effets radio et lagune | Basse | à faire | 3.1 | Documentation audio |
+| 4.1 | 4 | Portrait d'Émile âgé | Haute | à faire | 0.4 | OCR sans texte |
+| 4.2 | 4 | Scène de la maison | Haute | à faire | 4.1 | Trois choix |
+| 4.3 | 4 | Deux lettres croisées | Moyenne | à faire | 4.2 | Dates cohérentes |
+| 4.4 | 4 | Musique intimiste | Moyenne | à faire | 4.2 | Boucle locale |
+| 5.1 | 5 | Trois fragments de cartes | Moyenne | à faire | 0.2 | Sources et fiches |
+| 5.2 | 5 | Calques de la carte | Haute | à faire | 5.1 | 320 px et clavier |
+| 5.3 | 5 | Route alternative | Moyenne | à faire | 5.2 | Pas de régression |
+| 6.1 | 6 | Recherche du journal | Haute | à faire | 2.1 | Clavier et 320 |
+| 6.2 | 6 | Deux emplacements de sauvegarde | Moyenne | à décider | - | Migration sûre |
+| 6.3 | 6 | Mode texte seul | Moyenne | à faire | - | Préférence persistée |
+| 6.4 | 6 | Audit a11y complet | Haute | à faire | 6.1 | Zéro commande sans nom |
+| 7.1 | 7 | E2E Playwright en CI | Haute | à faire | 1.5, 2.2 | Trois fins |
+| 7.2 | 7 | Lighthouse mobile | Moyenne | à faire | 7.1 | Seuils documentés |
+| 7.3 | 7 | Documentation de lot | Haute | à faire | chaque lot | Tous les .md à jour |
+
+## 7. Backlog narratif
+
+### 7.1 Le premier veilleur de 1782
+
+Le livre de bord de l'épave de 1782 doit rester un document de bord, pas un
+roman. Trois pages suffisent :
+
+- une page de route qui mentionne une île absente des cartes ;
+- une page de cargaison qui parle de cartes, de registres et de noms ;
+- une page de marge, ajoutée plus tard, qui explique la formule « Ne faites
+  confiance qu'au sang » comme une règle de transmission familiale, pas comme
+  une preuve de surnaturel.
+
+Le joueur peut relier ce document au médaillon de 1961 et à l'acte de naissance
+d'Émile. La chaîne reste incomplète : le premier veilleur n'est pas forcément
+l'ancêtre direct d'Étienne.
+
+### 7.2 Marie sous un autre nom
+
+La note anonyme de la Crique affirme que Marie a pris un autre nom. Le lot 3
+peut donner une voix à cette hypothèse, et le lot 2 permet de la relier à la
+lettre du phare et au registre des veilleurs. Aucune scène ne doit confirmer
+l'identité de la silhouette : le doute est le sujet.
+
+### 7.3 Émile et la maison
+
+Émile est le fils de Marie, né en 1962. Le jeu ne dit pas qui est le père. La
+scène de la maison doit pouvoir exister sans répondre à cette question. Les
+deux lettres croisées évoquent des gestes, des objets et des absences, pas une
+révélation généalogique.
+
+### 7.4 Les deux serments
+
+La chapelle des Mémoires propose de protéger ou de transmettre. La chapelle
+basse peut révéler que les deux serments ont existé en même temps, portés par
+des personnes différentes. Le joueur comprend que la transmission n'est jamais
+un choix binaire : chaque génération a protégé une partie et transmis une
+autre.
+
+### 7.5 Après la fin
+
+Le post-jeu doit rester facultatif. Le joueur qui a terminé peut revenir sur
+l'île, rouvrir le journal, voir Émile, ou préparer une version publique des
+archives. Aucune de ces actions ne doit transformer la fin obtenue en échec.
+
+## 8. Médias à produire
+
+| Type | Quantité | Détail | Contrainte |
+| --- | ---: | --- | --- |
+| Illustrations d'indice | 6 | livre de bord, compas, horloge de marées, lettre d'Émile, lettre de Marie, maison | 1024 x 1024, WebP 86, sans texte |
+| Illustrations de lieu | 3 | épave de 1782, chapelle basse, maison d'Émile | 1024 x 1024, cohérence painterly |
+| Portraits | 1 | Émile âgé | recadrage carré, même palette |
+| Musiques | 4 | épave 1782, chapelle basse, maison, variante de transmission | 28 s, seed et texture documentés |
+| Voix | 3 | Étienne radio, lagune, Marie | Piper fr_FR-upmc-medium, 128 kbit/s |
+| Effets | 4 | radio, lagune, papier ancien, horloge | seeds documentés |
+| Vignettes | 3 | ondes, calques, maison | WebP, sans texte |
+
+Chaque média est ajouté à `docs/illustrations.md` ou
+`docs/audio-provenance.md`, au manifeste et aux tests d'existence.
+
+## 9. Tests et qualité
+
+Pour chaque lot :
+
+1. `pnpm ci:verify`
+2. `pnpm build`
+3. E2E local 320, 390, 1024, 1440 et 1920 px
+4. Parcours complet de la nouvelle branche
+5. Test de sauvegarde et de rechargement
+6. OCR des nouvelles images
+7. `check-touch` et `check-a11y` sur la production
+8. Mise à jour de la fiche, de la capture et des documents de plateforme
+
+Les tests E2E doivent être rejoués sur la production, pas seulement sur le
+build local. Les tests sur appareil réel restent une action manuelle séparée.
+
+## 10. Risques
+
+| Risque | Impact | Réduction |
+| --- | --- | --- |
+| Ajouter des zones sans liens forts | Temps de jeu artificiel | Chaque zone doit répondre à une question du journal |
+| Trop expliquer le mystère | Perte de l'ambiguïté | Garder les attributions, dates et paternités incertaines |
+| Alourdir le journal | Lisibilité mobile | Recherche, filtres et fiches repliées |
+| Casser les sauvegardes | Perte de progression | Migrations défensives et tests de rechargement |
+| Voix inaudibles ou trop présentes | Rupture d'immersion | Volume par piste, sous-titres, bouton pause |
+| Médias générés avec du texte | Incohérence éditoriale | OCR, prompts négatifs, revue visuelle |
+
+## 11. Journal des décisions
+
+| Date | Décision | Raison |
+| --- | --- | --- |
+| 2026-12-06 | La porte du sommet nomme les preuves manquantes | Éviter la fin « Un Autre Jour » contredite par un passage qui s'ouvre |
+| 2026-12-06 | L'acte IV exige une preuve du cœur de l'île | Le journal du village ne doit pas sauter deux actes |
+| 2026-12-06 | La carte démarre avec la plage et la forêt | Le village et la clairière se rejoignent par les sentiers |
+| 2026-12-06 | Les lieux secrets non visités restent anonymes | Protéger la révélation de la chapelle et de l'observatoire |
+| 2026-12-06 | Le son d'indice est distinct du son d'objet | Donner un retour clair aux découvertes documentaires |
+| 2026-12-06 | Les musiques utilisent leur modificateur de volume | Respecter la hiérarchie prévue dans le catalogue audio |
+| 2026-12-06 | Le plan est un document vivant | Éviter un backlog oral et garder les critères d'acceptation |
+
+## 12. Prochaine action recommandée
+
+Commencer par le lot 2.1, l'onglet Hypothèses. Il ne demande aucun nouveau lieu,
+réutilise les indices existants et vérifie immédiatement si le journal peut
+supporter l'enquête active. Le lot 1.1, l'écriture du livre de bord de 1782,
+peut avancer en parallèle car il ne touche ni l'interface ni la sauvegarde.

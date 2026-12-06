@@ -5,7 +5,7 @@
 // Routage des vues + raccourcis clavier globaux + audio
 // =============================================
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useGame } from "@/lib/game-context"
 import { TitleScreen } from "./title-screen"
 import { IntroScreen } from "./intro-screen"
@@ -24,6 +24,8 @@ export function GameApp() {
   const { state, dispatch } = useGame()
   const [pauseOpen, setPauseOpen] = useState(false)
   const prevViewKey = useRef<string | null>(null)
+  const openPause = useCallback(() => setPauseOpen(true), [])
+  const closePause = useCallback(() => setPauseOpen(false), [])
 
   // Garde le service audio aligné sur les préférences du joueur
   useAudioSync()
@@ -59,12 +61,15 @@ export function GameApp() {
         return
       }
 
-      // J : journal (hors écran titre et intro)
+      // J : journal (hors écran titre, intro et dialogue bloquant)
+      const blockingDialogOpen = Boolean(state.dialogText) ||
+        Boolean(document.querySelector('[role="alertdialog"]'))
       if (
         (e.key === "j" || e.key === "J") &&
         state.view !== "title" &&
         state.view !== "intro" &&
-        !pauseOpen
+        !pauseOpen &&
+        !blockingDialogOpen
       ) {
         audioService.playClick()
         dispatch({ type: "TOGGLE_JOURNAL" })
@@ -85,7 +90,7 @@ export function GameApp() {
     }
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [dispatch, state.view, state.showJournal, pauseOpen])
+  }, [dispatch, state.view, state.showJournal, state.dialogText, pauseOpen])
 
   const viewKey = `${state.view}-${state.currentZoneId || "none"}`
 
@@ -143,8 +148,8 @@ export function GameApp() {
       <ViewTransition viewKey={viewKey}>
         {state.view === "title" && <TitleScreen />}
         {state.view === "intro" && <IntroScreen />}
-        {state.view === "map" && <TreasureMap onOpenPause={() => setPauseOpen(true)} />}
-        {state.view === "scene" && <SceneView onOpenPause={() => setPauseOpen(true)} />}
+        {state.view === "map" && <TreasureMap onOpenPause={openPause} />}
+        {state.view === "scene" && <SceneView onOpenPause={openPause} />}
         {state.view === "ending" && <EndingScreen />}
       </ViewTransition>
 
@@ -155,7 +160,7 @@ export function GameApp() {
       <JournalModal />
 
       {/* Menu pause */}
-      <PauseMenu open={pauseOpen} onClose={() => setPauseOpen(false)} />
+      <PauseMenu open={pauseOpen} onClose={closePause} />
     </main>
   )
 }

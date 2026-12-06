@@ -192,7 +192,7 @@ const defaultState: GameSaveState = {
   currentView: "title",
   discoveredZones: [],
   inventory: [],
-  unlockedZones: ["plage", "foret", "clairiere", "village"],
+  unlockedZones: ["plage", "foret"],
   interactedHotspots: [],
   volume: 0.7,
   sfxEnabled: true,

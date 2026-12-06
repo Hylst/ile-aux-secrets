@@ -1,8 +1,11 @@
 "use client"
 
-type SoundEffect = "click" | "discovery" | "unlock" | "transition" | "page" | "error" | "victory"
+import { gameMap } from "./game-data"
+
+type SoundEffect = "click" | "discovery" | "clue" | "unlock" | "transition" | "page" | "error" | "victory"
 
 const MUSIC_TRACKS: Record<string, string> = {
+  theme_titre: "./audio/music/title-theme.mp3",
   "onboarding-voyage": "./audio/music/onboarding-voyage.mp3",
   ambiance_plage: "./audio/music/shoreline.mp3",
   ambiance_epave: "./audio/music/epave.mp3",
@@ -11,6 +14,7 @@ const MUSIC_TRACKS: Record<string, string> = {
   ambiance_grotte: "./audio/music/cavern.mp3",
   ambiance_village: "./audio/music/ruins.mp3",
   ambiance_montagne: "./audio/music/highlands.mp3",
+  ambiance_montagne_climax: "./audio/music/montagne-climax.mp3",
   ambiance_crique: "./audio/music/cove.mp3",
   ambiance_ancres: "./audio/music/ancres.mp3",
   ambiance_phare: "./audio/music/phare.mp3",
@@ -31,6 +35,7 @@ const MUSIC_TRACKS: Record<string, string> = {
 const SOUND_EFFECTS: Record<SoundEffect, string> = {
   click: "./audio/sfx/ui-click.mp3",
   discovery: "./audio/sfx/item-discovery.mp3",
+  clue: "./audio/sfx/clue-reveal.mp3",
   unlock: "./audio/sfx/zone-unlock.mp3",
   transition: "./audio/sfx/scene-transition.mp3",
   page: "./audio/sfx/journal-page.mp3",
@@ -41,6 +46,7 @@ const SOUND_EFFECTS: Record<SoundEffect, string> = {
 const SOUND_EFFECT_GAINS: Record<SoundEffect, number> = {
   click: 0.32,
   discovery: 0.48,
+  clue: 0.4,
   unlock: 0.42,
   transition: 0.3,
   page: 0.28,
@@ -48,12 +54,16 @@ const SOUND_EFFECT_GAINS: Record<SoundEffect, number> = {
   victory: 0.46,
 }
 
+const MUSIC_BASE_GAIN = 0.45
+const MUSIC_REFERENCE_MODIFIER = 0.8
+
 class AudioService {
   private bgMusic: HTMLAudioElement | null = null
   private _volume = 0.7
   private _sfxEnabled = true
   private _musicEnabled = true
   private currentMusicSrc: string | null = null
+  private currentMusicModifier = MUSIC_REFERENCE_MODIFIER
   private requestedMusicSrc: string | null = null
   private isUnlocked = false
   private audioError: string | null = null
@@ -87,7 +97,10 @@ class AudioService {
 
   setVolume(volume: number) {
     this._volume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0.7
-    if (this.bgMusic) this.bgMusic.volume = this._volume * 0.45
+    if (this.bgMusic) {
+      const gain = MUSIC_BASE_GAIN * (this.currentMusicModifier / MUSIC_REFERENCE_MODIFIER)
+      this.bgMusic.volume = this._volume * gain
+    }
     this.sfxPlayers.forEach((player, effect) => {
       player.volume = this._volume * SOUND_EFFECT_GAINS[effect]
     })
@@ -171,6 +184,10 @@ class AudioService {
     this.playEffect("discovery")
   }
 
+  playClue() {
+    this.playEffect("clue")
+  }
+
   playUnlock() {
     this.playEffect("unlock")
   }
@@ -205,6 +222,8 @@ class AudioService {
     if (this.currentMusicSrc === src && this.bgMusic && !this.bgMusic.paused) return
     this.stopMusic(false)
 
+    const track = gameMap.audio_tracks.find((candidate) => candidate.id === src)
+    this.currentMusicModifier = track?.volume_modifier ?? MUSIC_REFERENCE_MODIFIER
     const player = this.createPlayer(musicPath, true)
     player.volume = 0
     player.addEventListener("error", () => {
@@ -219,7 +238,8 @@ class AudioService {
         return
       }
       this.audioError = null
-      this.fadeAudio(player, this._volume * 0.45, 1100)
+      const gain = MUSIC_BASE_GAIN * (this.currentMusicModifier / MUSIC_REFERENCE_MODIFIER)
+      this.fadeAudio(player, this._volume * gain, 1100)
     }).catch(() => {
       if (this.bgMusic !== player) return
       this.audioError = "Lecture audio bloquée par le navigateur"
@@ -232,6 +252,7 @@ class AudioService {
     const player = this.bgMusic
     this.bgMusic = null
     this.currentMusicSrc = null
+    this.currentMusicModifier = MUSIC_REFERENCE_MODIFIER
     if (clearRequested) this.requestedMusicSrc = null
     if (!player) return
 

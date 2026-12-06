@@ -125,7 +125,7 @@ export const initialState: GameState = {
   currentZoneId: null,
   inventory: [],
   discoveredZones: [],
-  unlockedZones: ["plage", "foret", "clairiere", "village"],
+  unlockedZones: ["plage", "foret"],
   interactedHotspots: [],
   dialogText: null,
   notificationText: null,

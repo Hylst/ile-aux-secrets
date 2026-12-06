@@ -136,6 +136,7 @@ export function validateContentRegistry(): ContentValidationIssue[] {
       if (choice.action === "goto_zone" || choice.action === "goto_scene") addUnknownReference(issues, path, choice.target, sceneIds, "Scène")
       if (choice.action === "ending") addUnknownReference(issues, path, choice.target, endingIds, "Fin")
     addUnknownReference(issues, path, choice.requires_item, itemIds, "Objet")
+    addUnknownReference(issues, path, choice.clueId, flagIds, "Indice")
     for (const itemId of choice.removes_items ?? []) addUnknownReference(issues, path, itemId, itemIds, "Objet")
     for (const flag of [...(choice.requires_flags ?? []), ...(choice.sets_flags ?? []), ...(choice.clears_flags ?? [])]) {
         addUnknownReference(issues, path, flag, flagIds, "Drapeau")
@@ -149,6 +150,7 @@ export function validateContentRegistry(): ContentValidationIssue[] {
         if (action.type === "scene" || action.type === "unlock_zone") addUnknownReference(issues, `scenes.${zone.id}.hotspots.${hotspot.id}`, action.target, sceneIds, "Scène")
         if (action.type === "ending") addUnknownReference(issues, `scenes.${zone.id}.hotspots.${hotspot.id}`, action.target, endingIds, "Fin")
         addUnknownReference(issues, `scenes.${zone.id}.hotspots.${hotspot.id}`, action.item, itemIds, "Objet")
+        addUnknownReference(issues, `scenes.${zone.id}.hotspots.${hotspot.id}`, action.clueId, flagIds, "Indice")
         for (const flag of [...(action.sets_flags ?? []), ...(action.clears_flags ?? [])]) addUnknownReference(issues, `scenes.${zone.id}.hotspots.${hotspot.id}`, flag, flagIds, "Drapeau")
       }
     }
