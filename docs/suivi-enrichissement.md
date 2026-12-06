@@ -16,7 +16,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
-| 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait localement | 101 tests, 5 viewports, E2E des hypothèses |
+| 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | à faire | dépend de la décision sur la fin de la Passeuse |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
@@ -25,7 +25,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 
 ## Vague 1 : lot 2 et recherche
 
-Statut : fait localement, production à vérifier après déploiement.
+Statut : fait, déployé en 2701, production vérifiée.
 
 ### Livré
 
@@ -46,6 +46,8 @@ Statut : fait localement, production à vérifier après déploiement.
 - E2E local 320, 390, 1024, 1440 et 1920 px : relier, délier, contradiction,
   rechargement, recherche, filtre, compteur pause, zéro débordement, zéro
   erreur console.
+- E2E de production : mêmes contrôles sur https://games.hylst.fr/ile-aux-secrets/, zéro erreur console, zéro requête échouée.
+- `check-prod` 342 contrôles HTTP et 88 pages, `check-touch` 13/13, `platform-smoke` 92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
 - Aucun nouveau média, donc aucun OCR à refaire pour cette vague.
 
 ### Limites

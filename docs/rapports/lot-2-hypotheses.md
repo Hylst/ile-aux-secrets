@@ -1,6 +1,6 @@
 # Rapport du lot 2 : hypothèses et recherche
 
-Date : 6 décembre 2026. Version : 2.7.0.
+Date : 6 décembre 2026. Version : 2.7.0. Déploiement 2701, build `7881bc2`.
 
 ## Périmètre livré
 
@@ -41,6 +41,9 @@ contredisent.
 | `pnpm content:report` | vert |
 | `pnpm build` | vert |
 | E2E local, 5 viewports | vert |
+| E2E production, 5 viewports | vert, zéro erreur console |
+| `check-prod`, `check-touch`, `platform-smoke`, `check-save-resilience` | verts |
+| `check-a11y --games=ile-aux-secrets` | 0 commande sans nom |
 | OCR | sans objet, aucun nouveau média |
 
 L'E2E local couvre 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et
@@ -48,6 +51,9 @@ L'E2E local couvre 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et
 un seul indice, verdict compatible avec deux indices, contradiction visible,
 sauvegarde et rechargement, recherche par nom, filtre Reliés, compteur du menu
 pause, délier puis relier, aucun débordement et aucune erreur console.
+
+La production sert le même hash que le build local (`651938d2aaa39464`)
+et le jeu y affiche la version 2.7.0.
 
 ## Limites
 

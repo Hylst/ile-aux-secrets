@@ -25,7 +25,7 @@
 - [x] 2.6.0 : plan d'enrichissement et fichier de suivi dans [`docs/plan-enrichissement.md`](./docs/plan-enrichissement.md), avec lots, dépendances, critères d'acceptation et backlog.
 - [x] 2.7.0, lot 2 : onglet Hypothèses avec quatre questions et deux lectures par question, deux ou trois indices découverts à relier, verdicts prudents, note de journal, effets d'épilogue, filtre À relire et recherche par nom, lieu ou mot-clé. Le menu pause affiche les preuves reliées.
 - [x] 2.7.0, sauvegarde : schéma 6, migration 5 vers 6 et nettoyage des liens inconnus, non découverts ou sans appui.
-- [x] 2.7.0, contrôles : 101 tests Vitest, typecheck, validation et rapport de contenu, build. E2E local 320, 390, 1024, 1440 et 1920 px : relier, délier, recharger, rechercher, filtrer, compteur pause, contradiction visible, zéro erreur console.
+- [x] 2.7.0, contrôles : 101 tests Vitest, typecheck, validation et rapport de contenu, build. E2E local et production 320, 390, 1024, 1440 et 1920 px : relier, délier, recharger, rechercher, filtrer, compteur pause, contradiction visible, zéro erreur console.
 - [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (101 tests, types, lint, validation/rapport éditorial et assets).
 - [x] Preview navigateur : à 562×392, panneau de détail consultable, puis interaction bouteille → retour carte → revisite de la plage vérifiée; le texte conditionnel apparaît et aucune erreur applicative n'est relevée en console.
 - [x] Build de production : `pnpm build` réussi.

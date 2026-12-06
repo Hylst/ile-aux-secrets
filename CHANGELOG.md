@@ -21,7 +21,7 @@ Toutes les modifications notables du projet sont consignées ici.
 ### Vérification
 - 101 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
 - E2E local en 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : relier, délier, contradiction, sauvegarde et rechargement, recherche, filtres, compteur du menu pause, zéro débordement, zéro erreur console.
-- La production est vérifiée après déploiement ; voir `continue.md` de la plateforme.
+- Production : déploiement 2701, build `7881bc2`, hash identique (`651938d2aaa39464`), E2E production en 320, 390, 1024, 1440 et 1920 px, `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke` 92 applications, `check-save-resilience` à 0.
 
 ## [2.6.0] - 2026-12-06
 
