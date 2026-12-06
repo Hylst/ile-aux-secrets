@@ -79,6 +79,7 @@ export function TitleScreen() {
       ? gameMap.zones.find((candidate) => candidate.id === state.currentZoneId)
       : undefined
     const canResumeZone = Boolean(
+      !state.gameCompleted &&
       zone &&
       state.unlockedZones.includes(zone.id) &&
       (!zone.requires_item || state.inventory.includes(zone.requires_item)),

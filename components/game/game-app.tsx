@@ -63,7 +63,8 @@ export function GameApp() {
       if (
         (e.key === "j" || e.key === "J") &&
         state.view !== "title" &&
-        state.view !== "intro"
+        state.view !== "intro" &&
+        !pauseOpen
       ) {
         audioService.playClick()
         dispatch({ type: "TOGGLE_JOURNAL" })
