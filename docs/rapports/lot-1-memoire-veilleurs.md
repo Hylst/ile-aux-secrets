@@ -1,6 +1,6 @@
 # Lot 1 : la mémoire des veilleurs
 
-Date : 6 décembre 2026. Version : 2.8.0. Statut : fait, déploiement 2711,
+Date : 6 décembre 2026. Version : 2.8.0. Statut : fait, déploiement 2713,
 production vérifiée. Rapport du lot 1 du plan d'enrichissement.
 
 ## Objectif
@@ -79,7 +79,7 @@ documentés dans `docs/illustrations.md`. Les boucles sont produites par
 - E2E local et production en 1440, 390 et 320 px : route masquée avant la fin,
   parcours complet, fin La Passeuse, historique 2/4, sauvegarde et rechargement,
   journal, zéro débordement, zéro erreur console.
-- Production : build `b783309`, déploiement 2711, hash `60b7abfeac91a788`,
+- Production : build `999cc7e`, déploiement 2713, hash `8e6152ffab5f0ad0`,
   `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke`
   92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
 - Revue visuelle des trois images : aucun mot lisible, aucun numéro sur le

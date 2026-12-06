@@ -17,7 +17,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
-| 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2711 | 110 tests, 5 viewports, E2E local et production |
+| 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
@@ -68,7 +68,7 @@ Statut : fait, déployé en 2701, production vérifiée.
 
 ## Vague 2 : lot 1, la mémoire des veilleurs
 
-Statut : fait, déployé en 2711, production vérifiée.
+Statut : fait, déployé en 2713, production vérifiée.
 
 ### Livré
 
@@ -100,7 +100,7 @@ Statut : fait, déployé en 2711, production vérifiée.
   erreur console.
 - Revue visuelle des trois images : livre fermé, horloge sans chiffres et
   chapelle basse sans mots lisibles.
-- Production : build `b783309`, déploiement 2711, hash `60b7abfeac91a788`,
+- Production : build `999cc7e`, déploiement 2713, hash `8e6152ffab5f0ad0`,
   `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke`
   92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
 

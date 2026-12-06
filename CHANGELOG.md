@@ -23,7 +23,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - 110 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
 - E2E local en 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : route masquée avant la fin, parcours complet de la cale à la chapelle basse, fin La Passeuse, historique 2/4, sauvegarde et rechargement, zéro débordement, zéro erreur console.
 - Médias locaux vérifiés : aucune image générée ne contient de mots lisibles ; les trois boucles sont déterministes et documentées dans `docs/audio-provenance.md`.
-- Production : build `b783309`, déploiement 2711, hash identique (`60b7abfeac91a788`), E2E production en 320, 390 et 1440 px, `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke` 92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
+- Production : build `999cc7e`, déploiement 2713, hash identique (`8e6152ffab5f0ad0`), E2E production en 320, 390 et 1440 px, `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke` 92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
 
 ## [2.7.0] - 2026-12-06
 
