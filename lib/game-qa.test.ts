@@ -715,6 +715,19 @@ describe("migrations et sauvegarde corrompue", () => {
     expect(result.state.volume).toBe(1)
   })
 
+  it("recalcule le chapitre au chargement au lieu de faire confiance au libellé sauvegardé", () => {
+    const saved = {
+      ...createFreshGameState(),
+      currentView: "scene" as const,
+      currentZone: "foret",
+      discoveredZones: ["foret"],
+      unlockedZones: ["plage", "foret"],
+      chapterId: "verite",
+    }
+    const loaded = gameReducer(initialState, { type: "LOAD_STATE", payload: { state: saved, status: "ready" } })
+    expect(loaded.chapterId).toBe("traces")
+  })
+
   it("répare les identifiants, le parcours et la fin d'une sauvegarde manipulée", () => {
     const legacy = JSON.stringify({
       schemaVersion: CURRENT_SCHEMA_VERSION,

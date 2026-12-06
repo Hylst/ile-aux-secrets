@@ -179,7 +179,12 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         gameStartTime: saved.gameStartTime,
         gameCompleted: saved.gameCompleted,
         completedEndingId: saved.completedEndingId,
-        chapterId: (saved.chapterId as ChapterId) || "arrivee",
+        chapterId: calculateChapter({
+          discoveredZones: saved.discoveredZones,
+          inventory: saved.inventory,
+          flags: saved.flags || [],
+          gameCompleted: saved.gameCompleted,
+        }),
         flags: saved.flags || [],
         cluesFound: saved.cluesFound || [],
         choiceHistory: saved.choiceHistory || [],

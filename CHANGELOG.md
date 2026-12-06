@@ -29,7 +29,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - `docs/plan-enrichissement.md` : plan de progression en plusieurs lots pour allonger l'histoire, les zones, les énigmes et les médias.
 
 ### Vérification
-- 86 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
+- 87 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
 - E2E locale : parcours complet onboarding vers Trésor de l'Île, fin secrète Explorateur accompli avec musique climax, tentative de porte incomplète, sauvegarde/reprise et restauration de secours.
 - Matrice 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : zéro débordement, zéro image cassée, zéro erreur console. Énigmes et écran de fin vérifiés en 320.
 - OCR local des trois nouvelles illustrations : aucun texte lisible.

@@ -35,7 +35,7 @@ preuves.
 | Audio | 25 boucles, 8 effets, 6 narrations d'introduction |
 | Images | 59 WebP, dont 13 illustrations d'indice et 4 portraits |
 | Sauvegarde | Schéma 5, copie de secours, migrations 1 à 5 |
-| Tests | 86 tests Vitest, E2E local, garde-fous plateforme |
+| Tests | 87 tests Vitest, E2E local, garde-fous plateforme |
 | Production | Version 2.6.0 à déployer après validation |
 
 ## 3. Principes éditoriaux
