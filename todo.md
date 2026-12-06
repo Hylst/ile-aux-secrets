@@ -11,7 +11,7 @@
 - [x] Interface responsive et interactions clavier/tactile avec annonces accessibles et mouvement réduit.
 - [x] Journal enrichi : profils de personnages, lore d’objets, indices structurés et liens internes; descriptions de revisite conditionnelles dans les 19 scènes, détails sensoriels facultatifs, avec priorité aux conditions les plus spécifiques.
 - [x] Dialogues de scène en portail accessible avec focus initial, restitution au déclencheur et fermeture clavier; onglets du journal visibles sur petit écran et choix accessibles après défilement vertical.
-- [x] Audio local : 20 ambiances, une par zone, et 7 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
+- [x] Audio local : 20 ambiances, dont une par zone et une pour le titre, et 7 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
 - [x] 2.3.0 : objectifs de chapitre évalués sur des signaux réels, notes d'indice et objets auto-collectés dans le journal, portraits d'Étienne, Marie et Anselmo, énigme des quatre lanternes à la Crique, sentier de gauche vers la clairière, marqueurs de carte de 48 px sans chevauchement et épilogue qui reprend le choix de la chapelle.
 - [x] 2.3.0 : QA locale en 1440 x 900, 1920 x 1080, 1024 x 768, 390 x 844 et 320 x 568 ; énigme des lanternes résolue, archives déverrouillées, journal des objets et portraits vérifiés, aucun chevauchement de marqueurs, aucune erreur console, aucun débordement horizontal.
 - [x] 2.4.0 : pelle, lanterne et corde trouvées par un point d’intérêt, énigmes des lanternes et des pierres avec boutons mélangés, fresque à quatre signes, fin secrète conditionnée aux deux puzzles, page d’état civil d’Émile, quatre portraits carrés et dix illustrations d’indice.

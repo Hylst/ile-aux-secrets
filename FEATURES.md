@@ -32,7 +32,7 @@
 
 ## Audio
 
-- 20 boucles musicales d’ambiance, une par zone, et 7 effets sonores personnalisés au format MP3.
+- 20 boucles musicales d’ambiance, dont une par zone et une pour le titre, et 7 effets sonores personnalisés au format MP3.
 - Les fichiers sont rangés dans `public/audio/music/` et `public/audio/sfx/`.
 - La lecture ne démarre qu’après une interaction utilisateur, pour respecter la politique d’autoplay des navigateurs.
 - Commandes de volume, activation de la musique et activation des effets sonores.

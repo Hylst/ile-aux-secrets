@@ -70,9 +70,10 @@ https://games.hylst.fr/ile-aux-secrets/.
   fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
   écouter/pause. Le thème de la chapelle accompagne la fin et s'efface en
   quittant l'écran de fin.
-- Vingt boucles d'ambiance MP3 locales, une par zone, et sept effets sonores.
-  Les nouvelles pistes couvrent l'épave, les ancres, le phare, le sanctuaire,
-  la cabane, la lagune, le jardin, la radio et l'observatoire de jour.
+- Vingt boucles d'ambiance MP3 locales, dont une par zone et une pour le titre,
+  et sept effets sonores. Les nouvelles pistes couvrent l'épave, les ancres, le
+  phare, le sanctuaire, la cabane, la lagune, le jardin, la radio et
+  l'observatoire de jour.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit

@@ -21,7 +21,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - Une page d'état civil aux Archives maritimes : Émile, fils de Marie, né en 1962, sans nom de père. Le journal des personnages gagne Émile et son portrait.
 - Dix illustrations d'indice : la photographie d'Émile et Marie, le registre des veilleurs, le disque de la constellation, la silhouette de Marie, l'acte de naissance, les quatre lanternes, la lettre scellée, le fragment de carte, la fresque et la révélation du sommet. Elles s'affichent dans les fiches d'indice du journal.
 - Trois portraits carrés recadrés pour Étienne, Anselmo et Émile, en plus de Marie.
-- Neuf ambiances MP3 supplémentaires : épave, ancres, phare, sanctuaire, cabane, lagune, jardin, radio et observatoire de jour. Chaque zone a désormais sa propre piste, soit vingt boucles locales.
+- Neuf ambiances MP3 supplémentaires : épave, ancres, phare, sanctuaire, cabane, lagune, jardin, radio et observatoire de jour. Les dix-neuf zones ont désormais chacune leur piste, avec le thème du titre, soit vingt boucles locales.
 - Une section « Pistes facultatives » dans l'onglet Objectifs du journal, avec quatre curiosités suivies.
 - Un document `docs/audio-provenance.md` et un document `docs/illustrations.md` qui répertorient les nouveaux médias, leurs prompts, leurs seeds et leur licence.
 
