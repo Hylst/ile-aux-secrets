@@ -1,7 +1,7 @@
 # Provenance des illustrations d'indice
 
-Les sept illustrations de `public/assets/images/clues/`, les trois fonds de
-scène réutilisés comme indices et les quatre portraits de
+Les sept illustrations de `public/assets/images/clues/`, les fonds de scène
+réutilisés comme indices et les quatre portraits de
 `public/assets/images/characters/` sont produits pour le jeu. Les images
 d'indice sont générées localement avec `wainsfw`, modèle `z-image-turbo-sdcpp`,
 en 1024 x 1024, 8 steps, format WebP qualité 86. Aucun texte, logo ou filigrane

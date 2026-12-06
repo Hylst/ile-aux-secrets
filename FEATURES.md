@@ -14,7 +14,7 @@
 - Scènes illustrées avec texte narratif, interactions, inventaire et journal.
 - Journal organisé en lieux, objets, personnages, indices, événements, fins et objectifs; les profils s’ouvrent avec les premières traces découvertes, affichent un portrait local quand il existe et renvoient uniquement vers des indices déjà trouvés.
 - Notes d’indice pour les découvertes sans fiche complète, contexte des objets trouvés et portraits d’Étienne, Marie, Anselmo et Émile.
-- Dix illustrations d’indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes, lettre, fragment de carte, fresque et révélation du sommet.
+- Sept nouvelles illustrations d’indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes et lettre. Des fonds de scène réutilisés complètent les fiches du fragment de carte, de la fresque et de la révélation du sommet.
 - Lore des objets, détails sensoriels consultables dans chacune des 19 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
 - Pelle, lanterne et corde se trouvent par un point d’intérêt visible, avec un dialogue et un retour en cas de nouvelle visite. Le coffre, le puits et la grotte redeviennent de vraies étapes d’exploration.
 - Puzzle de séquence à la Grotte des Murmures, proposé après l’observation de la fresque, avec quatre signes gravés, boutons mélangés, feedback non punitif et un drapeau distinct.

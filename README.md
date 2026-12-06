@@ -44,10 +44,11 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Le puzzle des pierres de la Grotte mélange ses boutons et suit les quatre
   signes de la fresque : spirale, lune, œil, soleil. La fin secrète de
   l'Explorateur accompli demande les deux énigmes facultatives.
-- Dix illustrations d'indice accompagnent le journal : photographie d'Émile et
-  Marie, registre des veilleurs, disque de la constellation, silhouette de
-  Marie, acte de naissance, quatre lanternes, lettre scellée, fragment de carte,
-  fresque et révélation du sommet. Une page d'état civil relie Émile à Marie.
+- Sept nouvelles illustrations d'indice accompagnent le journal : photographie
+  d'Émile et Marie, registre des veilleurs, disque de la constellation,
+  silhouette de Marie, acte de naissance, quatre lanternes et lettre scellée.
+  Des fonds de scène servent aussi pour le fragment de carte, la fresque et la
+  révélation du sommet. Une page d'état civil relie Émile à Marie.
 - La carte place dix-huit marqueurs de 48 px (l'épave intérieure reste une scène
   de la plage). Les paires Cabane/Archives, Observatoire/Observatoire de Nuit et
   Ancres/Crique ne se chevauchent plus, et `check-touch` refuse une superposition.

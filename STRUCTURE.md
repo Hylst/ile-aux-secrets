@@ -48,7 +48,7 @@ lib/
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo et Émile
-  assets/images/clues/        Dix illustrations d’indice du journal
+  assets/images/clues/        Sept nouvelles illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
   audio/music/                Vingt boucles d’ambiance MP3, une par zone
   audio/sfx/                  Effets sonores MP3

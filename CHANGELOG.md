@@ -19,7 +19,7 @@ Toutes les modifications notables du projet sont consignées ici.
 
 ### Ajouté
 - Une page d'état civil aux Archives maritimes : Émile, fils de Marie, né en 1962, sans nom de père. Le journal des personnages gagne Émile et son portrait.
-- Dix illustrations d'indice : la photographie d'Émile et Marie, le registre des veilleurs, le disque de la constellation, la silhouette de Marie, l'acte de naissance, les quatre lanternes, la lettre scellée, le fragment de carte, la fresque et la révélation du sommet. Elles s'affichent dans les fiches d'indice du journal.
+- Sept nouvelles illustrations d'indice : la photographie d'Émile et Marie, le registre des veilleurs, le disque de la constellation, la silhouette de Marie, l'acte de naissance, les quatre lanternes et la lettre scellée. Trois fonds de scène réutilisés complètent les fiches du fragment de carte, de la fresque et de la révélation du sommet.
 - Trois portraits carrés recadrés pour Étienne, Anselmo et Émile, en plus de Marie.
 - Neuf ambiances MP3 supplémentaires : épave, ancres, phare, sanctuaire, cabane, lagune, jardin, radio et observatoire de jour. Les dix-neuf zones ont désormais chacune leur piste, avec le thème du titre, soit vingt boucles locales.
 - Une section « Pistes facultatives » dans l'onglet Objectifs du journal, avec quatre curiosités suivies.
@@ -27,7 +27,7 @@ Toutes les modifications notables du projet sont consignées ici.
 
 ### Vérification
 - 75 tests Vitest, typecheck, validation et rapport de contenu, build de production.
-- QA locale 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : énigme visible après les marques, boutons mélangés à 48 px, dix images d'indice chargées, quatre portraits carrés, zéro débordement, zéro erreur console.
+- QA locale 320 x 568, 390 x 844, 1024 x 768, 1440 x 900 et 1920 x 1080 : énigme visible après les marques, boutons mélangés à 48 px, onze images d'indice chargées, quatre portraits carrés, zéro débordement, zéro erreur console.
 - `check-touch` local 13/13, dont le parcours de la pelle et de la lanterne, les marqueurs de carte et le desktop 1440 x 900.
 - Fin trésor et fin Explorateur accompli vérifiées en navigateur, avec et sans les deux puzzles.
 
