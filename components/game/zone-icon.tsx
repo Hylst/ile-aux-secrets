@@ -21,8 +21,8 @@ export function ZoneIcon({ zoneId, unlocked, discovered }: ZoneIconProps) {
   if (!unlocked) {
     return (
       <svg
-        width="12"
-        height="12"
+        width="16"
+        height="16"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -40,8 +40,8 @@ export function ZoneIcon({ zoneId, unlocked, discovered }: ZoneIconProps) {
   if (zoneId === "montagne") {
     return (
       <svg
-        width="18"
-        height="18"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -58,7 +58,7 @@ export function ZoneIcon({ zoneId, unlocked, discovered }: ZoneIconProps) {
   // Commun
   const color = discovered ? "text-primary/60" : "text-primary"
   const anim = discovered ? "" : "animate-float"
-  const size = 16
+  const size = 18
 
   // Icones thematiques
   const commonProps = {

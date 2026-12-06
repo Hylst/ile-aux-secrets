@@ -2,7 +2,22 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
-## [Non publié] — 2026-11-27
+## [2.2.0] - 2026-12-06
+
+### Modifié
+- Scène desktop en deux colonnes : illustration à gauche, récit et choix à droite. Le cadre garde le ratio natif des illustrations carrées et passe en 6/5 pour les illustrations larges.
+- Points d'intérêt en médaillons de 48 px avec icône, halo, états exploré et objet requis, libellés au survol et au focus. Les ancrages sont reprojetés depuis l'ancien cadre et couverts par des tests de géométrie.
+- Barre de scène sticky avec Carte, Journal, Audio et Pause. Le menu pause devient accessible au doigt et depuis la carte.
+- Inventaire en dock centré avec aperçu des objets, fiche d'objet et grille de 52 px. Le dock est masqué sur la carte pour laisser le pied de page respirer.
+- Choix en cartes avec icône, objet utilisé, verrou et raison. Le détail facultatif passe sous l'illustration sur desktop.
+- Carte : marqueurs compacts de 44 px, taches de brume réduites, titre et objectif agrandis.
+- Version 2.2.0.
+
+### Vérification
+- 58 tests Vitest, typecheck, build et `ci:verify`.
+- `check-touch` étendu au desktop 1440 x 900 : deux colonnes, quatre médaillons dans l'image, choix et détail au-dessus de l'inventaire, bouton pause.
+
+## [Non publié] - 2026-11-27
 
 ### Corrigé
 - Next.js/Turbopack utilise l’éviction complète du cache mémoire en développement afin d’éviter l’épuisement du heap et les chunks manquants après l’arrêt du serveur.
@@ -44,7 +59,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - Preview audio : interaction utilisateur, MP3 locaux chargés après le geste, transition vers la piste de plage et bascule musique/effets vérifiées.
 - La lecture audio sur appareil réel reste à vérifier manuellement.
 
-## [1.0.0] — 2026-04-17
+## [1.0.0] - 2026-04-17
 
 ### Ajouté
 - Écran titre avec Continuer et Nouvelle partie.

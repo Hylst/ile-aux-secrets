@@ -234,35 +234,92 @@
   50%       { transform: translateY(4px); }
 }
 
-/* Stable scene regions keep narrative updates from resizing the artwork.
-   The visual stays cinematic without pushing the choices under the fixed
-   inventory bar; the copy keeps a floor but grows with the text. */
-.scene-visual {
-  flex: 0 0 auto;
-  height: clamp(10rem, 32svh, 22rem);
+/* Scene : cadre source, lumière d'ambiance et grain discret. */
+.scene-stage {
+  isolation: isolate;
+}
+
+/* En mobile, la scène garde une fenêtre 4/3 pour laisser le récit respirer.
+   En desktop, les illustrations carrées restent carrées et les illustrations
+   larges passent en 6/5 : le sujet reste lisible sans bande vide. */
+.scene-stage-frame {
+  aspect-ratio: var(--scene-mobile-aspect, 4 / 3);
+}
+
+@media (min-width: 1024px) {
+  .scene-stage-frame {
+    aspect-ratio: var(--scene-desktop-aspect, 1);
+  }
+}
+
+/* Le cadre source couvre la fenêtre, centré sur l'axe concerné. */
+.scene-source-square {
+  left: 0;
+  top: -16.667%;
+  width: 100%;
+  height: 133.333%;
+}
+
+.scene-source-wide {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .scene-source-square {
+    top: 0;
+    height: 100%;
+  }
+
+  .scene-source-wide {
+    left: 50%;
+    width: var(--wide-source-width, 149.3%);
+    transform: translateX(-50%);
+  }
+}
+
+.scene-image {
+  animation: scene-kenburns 28s ease-in-out infinite alternate;
+  transform-origin: 50% 45%;
+  will-change: transform;
+}
+
+@keyframes scene-kenburns {
+  from { transform: scale(1.015); }
+  to   { transform: scale(1.075); }
+}
+
+.scene-grain {
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.scene-ambient {
+  background:
+    radial-gradient(80% 60% at 15% 0%, oklch(0.65 0.14 75 / 0.08), transparent 60%),
+    radial-gradient(70% 50% at 90% 10%, oklch(0.5 0.1 260 / 0.18), transparent 65%);
+}
+
+.scene-panel {
+  background:
+    radial-gradient(120% 80% at 100% 0%, oklch(0.65 0.14 75 / 0.08), transparent 55%),
+    linear-gradient(160deg, oklch(0.27 0.08 260), oklch(0.19 0.06 260));
+}
+
+.scene-detail-chevron {
+  transition: transform 0.2s ease;
+}
+
+.scene-detail[open] .scene-detail-chevron {
+  transform: rotate(180deg);
 }
 
 .scene-narrative-copy {
-  flex: 0 0 auto;
-  min-height: clamp(4.5rem, 10svh, 6rem);
-}
-
-@media (min-width: 768px) {
-  .scene-visual {
-    height: clamp(16rem, 40svh, 28rem);
-  }
-}
-
-@media (max-height: 650px) {
-  .scene-visual {
-    height: clamp(8.5rem, 27svh, 12rem);
-  }
-}
-
-@media (max-height: 420px) {
-  .scene-visual {
-    height: clamp(6rem, 30svh, 10rem);
-  }
+  min-height: 4.5rem;
 }
 
 /* =============================================
@@ -383,7 +440,8 @@
   .animate-wiggle,
   .animate-fog-pulse,
   .animate-bounce-subtle,
-  .animate-typewriter-cursor { animation: none; }
+  .animate-typewriter-cursor,
+  .scene-image { animation: none; }
 
   .animate-fade-in,
   .animate-slide-up,

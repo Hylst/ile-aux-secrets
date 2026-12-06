@@ -31,7 +31,11 @@ Le build statique est écrit dans `out/` (`output: 'export'`, `basePath`
   marqueurs de carte trop petits pour le doigt. Le menu pause défile dans la
   hauteur de l'écran. L'onboarding tient en 320 x 568 : les trois motivations
   deviennent une rangée compacte et le bouton du carnet reste visible.
-- Les commandes principales font au moins 44 px : hotspots de scène, barre de
+- Sur desktop, la scène passe en deux colonnes : illustration à gauche, récit et
+  choix à droite. Les points d'intérêt sont des médaillons de 48 px avec icône,
+  l'inventaire est un dock centré et la barre de scène donne accès à Carte,
+  Journal, Audio et Pause.
+- Les commandes principales font au moins 44 px : médaillons de scène, barre de
   scène, choix, journal, inventaire, réglages audio et pause.
 - La barre de scène (Carte, Journal, Audio) est sticky sous l'image ; elle ne
   recouvre plus les hotspots. L'inventaire reste replié pour ne pas masquer le

@@ -130,7 +130,7 @@ export function GameApp() {
     )
     : null
 
-  const showHud = state.view === "map" || state.view === "scene"
+  const showHud = state.view === "scene"
   const accessibleStatus = selectAccessibleGameStatus(state)
 
   return (
@@ -142,8 +142,8 @@ export function GameApp() {
       <ViewTransition viewKey={viewKey}>
         {state.view === "title" && <TitleScreen />}
         {state.view === "intro" && <IntroScreen />}
-        {state.view === "map" && <TreasureMap />}
-        {state.view === "scene" && <SceneView />}
+        {state.view === "map" && <TreasureMap onOpenPause={() => setPauseOpen(true)} />}
+        {state.view === "scene" && <SceneView onOpenPause={() => setPauseOpen(true)} />}
         {state.view === "ending" && <EndingScreen />}
       </ViewTransition>
 

@@ -15,7 +15,11 @@ import { AudioControls } from "./audio-controls"
 import { audioService } from "@/lib/audio-service"
 import { selectProgress } from "@/lib/game-state/selectors"
 
-export function TreasureMap() {
+interface TreasureMapProps {
+  onOpenPause?: () => void
+}
+
+export function TreasureMap({ onOpenPause }: TreasureMapProps) {
   const { state, dispatch, isZoneUnlocked, isZoneDiscovered } = useGame()
   const [hoveredZone, setHoveredZone] = useState<string | null>(null)
   const [showHelp, setShowHelp] = useState(false)
@@ -106,8 +110,8 @@ export function TreasureMap() {
         </button>
 
         <div className="flex min-w-0 flex-col items-center gap-0.5">
-          <h1 className="whitespace-nowrap font-serif text-xs font-bold tracking-wider text-primary sm:text-sm">{gameMap.name}</h1>
-          <p className="text-[10px] tracking-widest text-primary/40 uppercase">{totalProgress}% exploré</p>
+          <h1 className="whitespace-nowrap font-serif text-sm font-bold tracking-wider text-primary sm:text-base">{gameMap.name}</h1>
+          <p className="text-[10px] tracking-widest text-primary/40 uppercase sm:text-[11px]">{totalProgress}% exploré</p>
         </div>
 
         {/* Right controls */}
@@ -128,6 +132,17 @@ export function TreasureMap() {
           </button>
           {/* Audio */}
           <AudioControls />
+          {/* Pause */}
+          <button
+            onClick={() => { audioService.playClick(); onOpenPause?.() }}
+            className="flex h-11 w-11 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label="Ouvrir le menu pause"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
           {/* Help */}
           <button
             onClick={() => { audioService.playClick(); setShowHelp(!showHelp) }}
@@ -155,8 +170,8 @@ export function TreasureMap() {
           </svg>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[10px] font-bold uppercase tracking-widest text-primary/70">{activeObjective.label}</p>
-          <p className="line-clamp-2 text-[11px] text-accent-foreground/55">{activeObjective.detail}</p>
+          <p className="truncate text-[10px] font-bold uppercase tracking-widest text-primary/70 sm:text-[11px]">{activeObjective.label}</p>
+          <p className="line-clamp-2 text-[11px] text-accent-foreground/55 sm:text-xs">{activeObjective.detail}</p>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-3">
           <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="hidden items-center gap-2 sm:flex">
@@ -265,16 +280,16 @@ export function TreasureMap() {
 
           return (
             <div key={zone.id}>
-              {/* Fog overlay for locked zones */}
+              {/* Ink stain for locked zones, smaller than the old fog blob */}
               {!unlocked && (
                 <div
-                  className="absolute pointer-events-none zone-fog animate-fog-pulse"
+                  className="pointer-events-none absolute z-0 -translate-x-1/2 -translate-y-1/2 rounded-full animate-fog-pulse"
                   style={{
-                    left: `${zone.coords.x - hitW / 2}%`,
-                    top: `${zone.coords.y - hitH / 2}%`,
-                    width: `${hitW}%`,
-                    height: `${hitH}%`,
-                    borderRadius: "50%",
+                    left: `${zone.coords.x}%`,
+                    top: `${zone.coords.y}%`,
+                    width: 92,
+                    height: 92,
+                    background: "radial-gradient(circle, oklch(0.08 0.03 260 / 0.62), transparent 70%)",
                   }}
                   aria-hidden="true"
                 />
@@ -283,12 +298,12 @@ export function TreasureMap() {
               {/* Map unlock ring animation when just discovered */}
               {isLastVisited && discovered && (
                 <div
-                  className="absolute pointer-events-none animate-map-unlock"
+                  className="pointer-events-none absolute animate-map-unlock"
                   style={{
                     left: `${zone.coords.x}%`,
                     top: `${zone.coords.y}%`,
-                    width: `${hitW}%`,
-                    height: `${hitH}%`,
+                    width: 64,
+                    height: 64,
                     border: "2px solid oklch(0.65 0.14 75 / 0.6)",
                     borderRadius: "50%",
                   }}
@@ -296,22 +311,14 @@ export function TreasureMap() {
                 />
               )}
 
-              {/* Marker button */}
+              {/* Marker button : large zone hit area, compact visual medallion */}
               <button
                 onClick={() => handleZoneClick(zone.id)}
                 onMouseEnter={() => setHoveredZone(zone.id)}
                 onMouseLeave={() => setHoveredZone(null)}
                 onFocus={() => setHoveredZone(zone.id)}
                 onBlur={() => setHoveredZone(null)}
-                className={`absolute z-10 flex items-center justify-center rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                  unlocked
-                    ? discovered
-                      ? isLastVisited
-                        ? "border-2 border-primary bg-primary/30 ring-2 ring-primary/40 ring-offset-2 ring-offset-accent/50"
-                        : "border-2 border-primary/60 bg-primary/20 hover:bg-primary/30 hover:scale-110"
-                      : "animate-glow-pulse border-2 border-primary bg-primary/40 hover:bg-primary/55 hover:scale-110"
-                    : "border border-secondary-foreground/25 bg-accent/40 opacity-50 cursor-not-allowed"
-                }`}
+                className="group absolute z-10 flex items-center justify-center rounded-full focus-visible:outline-none"
                 style={{
                   left: `${zone.coords.x}%`,
                   top: `${zone.coords.y}%`,
@@ -322,7 +329,19 @@ export function TreasureMap() {
                 aria-label={`${zone.name}${!unlocked ? " (verrouillé)" : ""}${discovered ? " (visité)" : ""}${isLastVisited ? " (dernière visite)" : ""}`}
                 aria-pressed={discovered}
               >
-                <ZoneIcon zoneId={zone.id} unlocked={unlocked} discovered={discovered} />
+                <span
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 shadow-md transition-all duration-300 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-accent/50 ${
+                    unlocked
+                      ? discovered
+                        ? isLastVisited
+                          ? "border-primary bg-primary/35 ring-2 ring-primary/40 ring-offset-2 ring-offset-accent/50"
+                          : "border-primary/60 bg-accent/75 group-hover:bg-primary/25"
+                        : "animate-glow-pulse border-primary bg-accent/70 group-hover:bg-primary/35"
+                      : "border-secondary-foreground/25 bg-accent/55 opacity-60"
+                  }`}
+                >
+                  <ZoneIcon zoneId={zone.id} unlocked={unlocked} discovered={discovered} />
+                </span>
               </button>
 
               {(() => {
@@ -333,8 +352,8 @@ export function TreasureMap() {
                   <button
                     type="button"
                     onClick={() => { audioService.playClick(); setHintZoneId(isHintVisible ? null : zone.id) }}
-                    className="absolute z-20 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-full border border-primary/60 bg-accent/95 px-1 text-[9px] font-bold text-primary shadow-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    style={{ left: `${zone.coords.x + hitW / 2}%`, top: `${zone.coords.y - hitH / 2}%` }}
+                    className="absolute z-20 flex h-5 min-w-5 items-center justify-center rounded-full border border-primary/60 bg-accent/95 px-1 text-[9px] font-bold text-primary shadow-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    style={{ left: `calc(${zone.coords.x}% + 22px)`, top: `calc(${zone.coords.y}% - 22px)` }}
                     aria-label={`Indice niveau ${hint.level} sur ${hint.total} pour ${zone.name}`}
                     aria-expanded={isHintVisible}
                   >
@@ -346,7 +365,7 @@ export function TreasureMap() {
               {hintZoneId === zone.id && getZoneHint(zone.id) && (
                 <div
                   className="absolute z-30 w-52 -translate-x-1/2 -translate-y-full rounded-lg border border-primary/35 bg-accent/95 p-3 shadow-xl backdrop-blur-sm"
-                  style={{ left: `${zone.coords.x}%`, top: `${zone.coords.y - hitH / 2 - 2}%` }}
+                  style={{ left: `${zone.coords.x}%`, top: `calc(${zone.coords.y}% - 36px)`, transform: "translate(-50%, -100%)" }}
                   role="status"
                   aria-live="polite"
                 >
@@ -358,10 +377,10 @@ export function TreasureMap() {
               {/* Tooltip */}
               {isHovered && (
                 <div
-                  className="pointer-events-none absolute z-20 animate-fade-in whitespace-nowrap rounded-md border border-primary/35 bg-accent/95 px-3 py-2 shadow-xl backdrop-blur-sm"
+                  className="pointer-events-none absolute z-20 max-w-[14rem] animate-fade-in rounded-md border border-primary/35 bg-accent/95 px-3 py-2 text-center shadow-xl backdrop-blur-sm"
                   style={{
                     left: `${zone.coords.x}%`,
-                    top: `${zone.coords.y - hitH / 2 - 1}%`,
+                    top: `calc(${zone.coords.y}% - 32px)`,
                     transform: "translate(-50%, -100%)",
                   }}
                   role="tooltip"

@@ -270,7 +270,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.1.0",
+  version: "2.2.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -755,7 +755,7 @@ export const gameMap: GameMap = {
           {
             id: "fresque",
             name: "Fresque rupestre",
-            coords: { x: 15, y: 55, width: 18, height: 20 },
+            coords: { x: 11, y: 55, width: 16, height: 18 },
             on_click: {
               type: "dialog",
               text: "Une silhouette porte un médaillon au sommet. Les repères rouges suivent la plage, la forêt, la clairière, la grotte, le village, puis le crâne. Le trait indique un trajet; il ne dit pas ce qui attend au bout.",
@@ -870,7 +870,7 @@ export const gameMap: GameMap = {
           {
             id: "banc_deplace",
             name: "Banc sous l'auvent",
-            coords: { x: 16, y: 39, width: 12, height: 12 },
+            coords: { x: 12, y: 30, width: 10, height: 10 },
             on_click: {
               type: "dialog",
               text: "Un banc a été tiré sous l'auvent pour le protéger de la pluie. Sous un pied, une tache de peinture verte a marqué la pierre; elle ne permet pas d'identifier qui l'a déplacé.",

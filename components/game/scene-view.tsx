@@ -5,20 +5,27 @@
 // Multi-paragraphes, stagger hotspots, audio, journal
 // =============================================
 
-import { useState, useCallback, useEffect, useRef } from "react"
+import { useState, useCallback, useEffect, useRef, type CSSProperties } from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
+import { ChevronDown, ChevronRight, Compass, DoorOpen, Eye, KeyRound, Lock, Map as MapIcon, X } from "lucide-react"
 import { useGame } from "@/lib/game-context"
 import { chapterObjectives, gameMap, type Hotspot, type HotspotAction, type Choice } from "@/lib/game-data"
 import { selectProgress } from "@/lib/game-state/selectors"
 import { checkChoice } from "@/lib/narrative-engine"
 import { selectSceneNarrativeText } from "@/lib/scene-copy"
+import { getHotspotAnchor, getSceneAspectRatio, WIDE_SCENE_DESKTOP_ASPECT } from "@/lib/scene-geometry"
 import { TypewriterText } from "./typewriter-text"
-import { AudioControls } from "./audio-controls"
 import { audioService } from "@/lib/audio-service"
 import { StoneSequencePuzzle } from "./stone-sequence-puzzle"
+import { HotspotMarker } from "./hotspot-marker"
+import { SceneToolbar } from "./scene-toolbar"
 
-export function SceneView() {
+interface SceneViewProps {
+  onOpenPause?: () => void
+}
+
+export function SceneView({ onOpenPause }: SceneViewProps) {
   const { state, dispatch, getCurrentZone, hasItem, isHotspotInteracted } = useGame()
   const [showChoices, setShowChoices] = useState(false)
   const [hoveredHotspot, setHoveredHotspot] = useState<string | null>(null)
@@ -142,6 +149,8 @@ export function SceneView() {
 
   if (!zone) return null
   const scene = zone.scene
+  const sceneAspect = getSceneAspectRatio(scene.background)
+  const sceneWidthCap = sceneAspect === 1 ? "calc(100svh - 13rem)" : undefined
   const sceneNarrativeText = selectSceneNarrativeText(scene, {
     visitCount: state.visitCount[zone.id] ?? 0,
     flags: state.flags,
@@ -359,237 +368,247 @@ export function SceneView() {
   const onTypewriterComplete = useCallback(() => setShowChoices(true), [])
 
   return (
-    <div className="fixed inset-0 flex flex-col overflow-y-auto bg-accent pb-[calc(12rem+env(safe-area-inset-bottom))]">
-      {/* Background image */}
-      <div className="scene-visual relative shrink-0 overflow-hidden vignette animate-scene-enter">
-        <Image
-          src={scene.background}
-          alt={zone.name}
-          fill
-          className="object-cover"
-            loading="eager"
-            sizes="100vw"
-        />
+    <div className="fixed inset-0 flex flex-col overflow-y-auto bg-accent" data-scene-root>
+      <div className="scene-ambient pointer-events-none fixed inset-0" aria-hidden="true" />
+      <SceneToolbar
+        zoneName={zone.name}
+        chapterLabel={chapterLabels[state.chapterId]}
+        onOpenMap={() => dispatch({ type: "NAVIGATE_TO_MAP" })}
+        onOpenJournal={() => dispatch({ type: "TOGGLE_JOURNAL" })}
+        onOpenPause={() => onOpenPause?.()}
+      />
 
-        {/* Hotspot buttons with staggered reveal */}
-        {scene.hotspots?.map((hotspot, idx) => {
-          const interacted = isHotspotInteracted(hotspot.id)
-          const needsItem = hotspot.required_item && !hasItem(hotspot.required_item)
-          const isHovered = hoveredHotspot === hotspot.id
+      <div className="relative mx-auto grid w-full max-w-[1600px] gap-4 px-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-3 sm:px-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-6 lg:px-6 lg:pt-4">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <div
+            className="scene-stage scene-stage-frame relative mx-auto w-full overflow-hidden rounded-xl border border-primary/30 bg-black/40 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]"
+            style={{
+              maxWidth: sceneWidthCap,
+              "--scene-desktop-aspect": sceneAspect === 1 ? 1 : WIDE_SCENE_DESKTOP_ASPECT,
+              "--scene-mobile-aspect": sceneAspect === 1 ? 4 / 3 : sceneAspect,
+              "--wide-source-width": `${(sceneAspect / WIDE_SCENE_DESKTOP_ASPECT) * 100}%`,
+            } as CSSProperties}
+            data-scene-stage
+          >
+            <div
+              className={`absolute ${sceneAspect === 1 ? "scene-source-square" : "scene-source-wide"}`}
+              data-scene-source
+            >
+              <Image
+                src={scene.background}
+                alt={zone.name}
+                fill
+                className="scene-image object-cover"
+                loading="eager"
+                sizes="(min-width: 1024px) 60vw, 100vw"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent/80 via-accent/5 to-accent/25" aria-hidden="true" />
 
-          return (
-            <div key={hotspot.id}>
-              <button
-                onClick={() => handleHotspotClick(hotspot)}
-                onMouseEnter={() => setHoveredHotspot(hotspot.id)}
-                onMouseLeave={() => setHoveredHotspot(null)}
-                onFocus={() => setHoveredHotspot(hotspot.id)}
-                onBlur={() => setHoveredHotspot(null)}
-                className={`absolute z-10 flex items-center justify-center rounded-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                  interacted
-                    ? "border border-primary/10 bg-primary/5 opacity-40"
-                    : needsItem
-                    ? "border border-destructive/30 bg-destructive/10 hover:border-destructive/50 hover:bg-destructive/15"
-                    : "animate-glow-pulse border border-primary/40 bg-primary/15 hover:border-primary/60 hover:bg-primary/25"
-                }`}
-                style={{
-                  left: `${hotspot.coords.x + (hotspot.coords.width ?? 0) / 2}%`,
-                  top: `${hotspot.coords.y + (hotspot.coords.height ?? 0) / 2}%`,
-                  width: `${hotspot.coords.width}%`,
-                  height: `${hotspot.coords.height}%`,
-                  minWidth: 44,
-                  minHeight: 44,
-                  transform: "translate(-50%, -50%)",
-                  animationDelay: `${idx * 150}ms`,
-                }}
-                aria-label={`${hotspot.name}${interacted ? " (exploré)" : ""}${needsItem ? " (objet requis)" : ""}`}
-                aria-pressed={interacted}
-              >
-                {interacted && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-primary/40" aria-hidden="true">
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                )}
-                {needsItem && !interacted && (
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-destructive/60" aria-hidden="true">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                )}
-              </button>
-
-              {/* Tooltip */}
-              {isHovered && (() => {
-                const showBelow = hotspot.coords.y < 18
-                const topPct = showBelow
-                  ? hotspot.coords.y + (hotspot.coords.height ?? 0) + 2
-                  : hotspot.coords.y - 2
-                return (
-                  <div
-                    className="pointer-events-none absolute z-20 animate-fade-in whitespace-nowrap rounded-md border border-primary/35 bg-accent/95 px-2.5 py-1.5 backdrop-blur-sm shadow-md"
-                    style={{
-                      left: `${hotspot.coords.x + (hotspot.coords.width ?? 0) / 2}%`,
-                      top: `${topPct}%`,
-                      transform: showBelow ? "translate(-50%, 0)" : "translate(-50%, -100%)",
-                    }}
-                    role="tooltip"
-                  >
-                    <p className="text-[11px] font-bold text-primary">{hotspot.name}</p>
-                    {needsItem && <p className="text-[9px] text-destructive">Objet requis</p>}
-                    {interacted && <p className="text-[9px] text-primary/45">Déjà exploré</p>}
-                  </div>
-                )
-              })()}
+              {scene.hotspots?.map((hotspot) => (
+                <HotspotMarker
+                  key={hotspot.id}
+                  hotspot={hotspot}
+                  anchor={getHotspotAnchor(hotspot.coords, scene.background)}
+                  interacted={isHotspotInteracted(hotspot.id)}
+                  needsItem={Boolean(hotspot.required_item && !hasItem(hotspot.required_item))}
+                  hovered={hoveredHotspot === hotspot.id}
+                  onHover={setHoveredHotspot}
+                  onActivate={handleHotspotClick}
+                />
+              ))}
             </div>
-          )
-        })}
 
-        {/* Item notification */}
-        {newItemNotif && (
-          <div className="pointer-events-none absolute top-4 left-1/2 z-30 animate-scale-pop rounded-lg border-2 border-primary/65 bg-accent/95 px-5 py-3 backdrop-blur-sm shadow-[0_0_24px_rgba(180,140,60,0.35)]">
-            <div className="flex items-center gap-2.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0" aria-hidden="true">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-              <div>
-                <p className="text-[10px] tracking-widest text-primary/60 uppercase">Objet trouvé</p>
-                <p className="text-xs font-bold text-primary">{newItemNotif}</p>
+            <div className="scene-grain pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-2 rounded-lg border border-primary/15" aria-hidden="true" />
+
+            <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-2">
+              <span className="rounded-full border border-primary/30 bg-accent/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-primary/75 backdrop-blur-sm">
+                <span className="sm:hidden">Acte {state.chapterId === "arrivee" ? "I" : state.chapterId === "traces" ? "II" : state.chapterId === "coeur" ? "III" : state.chapterId === "verite" ? "IV" : "Épilogue"}</span>
+                <span className="hidden sm:inline">{chapterLabels[state.chapterId]}</span>
+              </span>
+              {activeHotspots > 0 && (
+                <span className="hidden rounded-full border border-primary/25 bg-accent/70 px-2.5 py-1 text-[10px] text-primary/65 backdrop-blur-sm sm:inline-flex">
+                  {activeHotspots} piste{activeHotspots > 1 ? "s" : ""}
+                </span>
+              )}
+            </div>
+
+            {newItemNotif && (
+              <div className="absolute left-1/2 top-4 z-30 w-[calc(100%-1.5rem)] max-w-xs -translate-x-1/2 animate-scale-pop rounded-lg border-2 border-primary/65 bg-accent/97 px-4 py-3 text-center shadow-[0_0_24px_rgba(180,140,60,0.35)]">
+                <p className="text-[10px] uppercase tracking-widest text-primary/60">Objet trouvé</p>
+                <p className="mt-0.5 text-sm font-bold text-primary">{newItemNotif}</p>
+              </div>
+            )}
+
+            <div className="absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3">
+              <p className="max-w-[72%] rounded-lg border border-primary/20 bg-accent/75 px-3 py-1.5 text-[10px] leading-relaxed text-primary/70 backdrop-blur-sm sm:text-[11px]">
+                {activeHotspots > 0
+                  ? "Touchez les médaillons dorés."
+                  : "Tous les médaillons explorés."}
+              </p>
+              <Compass size={30} strokeWidth={1} className="hidden text-primary/30 sm:block" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+
+        <section className="scene-panel relative min-w-0 overflow-hidden rounded-xl border border-primary/25 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:self-stretch" data-scene-panel>
+          <div className="border-b border-primary/15 p-4">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary/45">{chapterLabels[state.chapterId]}</span>
+              <span className="h-px flex-1 bg-primary/15" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-primary/55">
+                <Eye size={10} aria-hidden="true" />
+                {activeHotspots > 0 ? `${activeHotspots} piste${activeHotspots > 1 ? "s" : ""}` : "Scène explorée"}
+              </span>
+            </div>
+
+            <h1 className="mt-2 font-serif text-2xl font-bold leading-tight tracking-wide text-primary text-balance sm:text-3xl">{zone.name}</h1>
+            {zone.description && <p className="mt-1 line-clamp-1 text-sm italic leading-relaxed text-accent-foreground/55 sm:line-clamp-none">{zone.description}</p>}
+
+            <div className="mt-4 rounded-lg border border-primary/20 bg-primary/[0.06] p-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/35 bg-primary/10 text-primary" aria-hidden="true">
+                    <Compass size={15} strokeWidth={1.7} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-primary/50">Objectif du chapitre</p>
+                    <p className="mt-0.5 text-sm leading-snug text-accent-foreground/80">{chapterObjective.title}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-primary/70">{progress.percent}%</span>
+              </div>
+              <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-primary/15">
+                <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress.percent}%` }} aria-hidden="true" />
               </div>
             </div>
-          </div>
-        )}
-      </div>
 
-      {/* Narrative panel */}
-      <div className="relative z-20 border-t border-primary/20 bg-accent/95 backdrop-blur-sm">
-        {/* Scene toolbar: stays reachable while the narrative scrolls */}
-        <div className="sticky top-0 z-30 border-b border-primary/10 bg-accent/95 py-1.5 backdrop-blur-sm">
-          <div className="mx-auto flex min-h-11 w-full max-w-3xl items-center justify-end gap-2 px-4">
-            <button
-              onClick={() => { audioService.playClick(); dispatch({ type: "NAVIGATE_TO_MAP" }) }}
-              className="flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 bg-accent/60 px-3 text-xs tracking-wider text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary uppercase"
-              aria-label="Revenir à la carte"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-              </svg>
-              Carte
-            </button>
-            <button
-              onClick={() => { audioService.playClick(); dispatch({ type: "TOGGLE_JOURNAL" }) }}
-              className="flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 bg-accent/60 px-3 text-xs tracking-wider text-primary/70 backdrop-blur-sm transition-all duration-200 hover:border-primary/50 hover:bg-accent/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary uppercase"
-              aria-label="Journal de bord"
-              title="Journal (J)"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-              </svg>
-              Journal
-            </button>
-            <AudioControls variant="pill" />
-          </div>
-        </div>
-
-        {state.notificationText && (
-          <div className="border-b border-primary/10 bg-primary/10">
-            <div className="mx-auto flex w-full max-w-3xl items-start gap-3 px-4 py-1.5" role="status" aria-live="polite">
-              <p className="min-w-0 flex-1 text-xs leading-relaxed text-accent-foreground/80">{state.notificationText}</p>
-              <button
-                onClick={() => dispatch({ type: "HIDE_NOTIFICATION" })}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-primary/55 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label="Fermer la notification"
-              >
-                ×
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Zone header */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-primary/10 px-4 py-2.5">
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-primary/45">{chapterLabels[state.chapterId]}</span>
-          <span className="text-primary/20" aria-hidden="true">/</span>
-          <h2 className="font-serif text-sm font-bold tracking-wider text-primary">{zone.name}</h2>
-          {zone.description && (
-            <span className="hidden text-xs text-primary/40 sm:inline">· {zone.description}</span>
-          )}
-          {activeHotspots > 0 && <span className="ml-auto hidden text-[10px] text-primary/45 sm:inline">{activeHotspots} piste{activeHotspots > 1 ? "s" : ""} à observer</span>}
-        </div>
-        <div className="flex items-center gap-3 border-b border-primary/10 px-4 py-1.5" aria-label="Objectif du chapitre">
-          <span className="min-w-0 flex-1 truncate text-[10px] text-accent-foreground/55">{chapterObjective.title}</span>
-          <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="flex shrink-0 items-center gap-2">
-            <div className="h-1.5 w-12 overflow-hidden rounded-full bg-primary/15" aria-hidden="true">
-              <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress.percent}%` }} />
-            </div>
-            <span className="text-[10px] text-primary/65">{progress.percent}%</span>
-          </div>
-        </div>
-
-        {/* Narrative text : multi-paragraphe via typewriter */}
-        <div className="scene-narrative-copy mx-auto w-full max-w-3xl shrink-0 overflow-y-auto game-scroll px-4 py-3">
-          <TypewriterText
-            key={`${zone.id}-${choicesKey}`}
-            text={sceneNarrativeText}
-            speed={22}
-            onComplete={onTypewriterComplete}
-            className="text-sm leading-relaxed text-accent-foreground/88"
-          />
-        </div>
-
-        {zone.id === "grotte" && showChoices && <StoneSequencePuzzle />}
-
-        {/* Choices */}
-        {showChoices && scene.choices.length > 0 && (
-          <div
-            key={choicesKey}
-            className="mx-auto flex w-full max-w-3xl flex-col gap-1.5 border-t border-primary/10 px-4 py-3 pb-[env(safe-area-inset-bottom)]"
-          >
-            {scene.choices.map((choice, index) => {
-              const needsItem = choice.requires_item && !hasItem(choice.requires_item)
-              const missingFlags = (choice.requires_flags ?? []).filter((flag) => !state.flags.includes(flag))
-              const alreadyChosen = Boolean(choice.once && state.choiceHistory.includes(choice.id ?? choice.text))
-              const requiredItemName = needsItem ? gameMap.items.find((item) => item.id === choice.requires_item)?.name ?? choice.requires_item : null
-              const unavailableReason = requiredItemName
-                ? `Objet requis : ${requiredItemName}`
-                : missingFlags.length > 0
-                  ? choice.hint ?? "Il vous manque encore un indice requis."
-                  : alreadyChosen ? "Cette option a déjà été choisie." : null
-              const isUnavailable = Boolean(unavailableReason)
-              const hintId = `choice-hint-${zone.id}-${index}`
-              return (
+            {state.notificationText && (
+              <div className="mt-3 flex items-start gap-2 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2" role="status" aria-live="polite">
+                <p className="min-w-0 flex-1 text-xs leading-relaxed text-accent-foreground/80">{state.notificationText}</p>
                 <button
-                  key={choice.id ?? `${choice.action}-${choice.target ?? "map"}-${index}`}
-                  onClick={() => handleChoiceClick(choice)}
-                  className={`animate-choice-${Math.min(index, 4)} min-h-11 rounded-md border px-3 py-2.5 text-left text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    isUnavailable
-                      ? "border-accent-foreground/15 text-accent-foreground/45 cursor-not-allowed"
-                      : "border-primary/30 text-primary/80 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-[0.98]"
-                  }`}
-                  aria-disabled={isUnavailable}
-                  aria-describedby={unavailableReason ? hintId : undefined}
+                  onClick={() => dispatch({ type: "HIDE_NOTIFICATION" })}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-primary/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  aria-label="Fermer la notification"
                 >
-                  <span className="mr-2 text-primary/35" aria-hidden="true">›</span>
-                  {choice.text}
-                  {unavailableReason && (
-                    <span id={hintId} className="ml-6 mt-1 block text-xs text-accent-foreground/50">{unavailableReason}</span>
-                  )}
+                  <X size={14} aria-hidden="true" />
                 </button>
-              )
-            })}
+              </div>
+            )}
           </div>
-        )}
+
+          <div className="p-4 lg:flex-1">
+            <div className="scene-narrative-copy min-h-[4.5rem]">
+              <TypewriterText
+                key={`${zone.id}-${choicesKey}`}
+                text={sceneNarrativeText}
+                speed={20}
+                onComplete={onTypewriterComplete}
+                className="text-[15px] leading-7 text-accent-foreground/88"
+              />
+            </div>
+
+            {zone.id === "grotte" && showChoices && <StoneSequencePuzzle />}
+
+            {showChoices && scene.choices.length > 0 && (
+              <div className="mt-4 border-t border-primary/15 pt-3" data-scene-choices>
+                <div className="flex items-center gap-2">
+                  <span className="h-px flex-1 bg-primary/15" aria-hidden="true" />
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-primary/45">Que faites-vous ?</span>
+                  <span className="h-px flex-1 bg-primary/15" aria-hidden="true" />
+                </div>
+
+                <div key={choicesKey} className="mt-2.5 flex flex-col gap-1.5">
+                  {scene.choices.map((choice, index) => {
+                    const needsItem = Boolean(choice.requires_item && !hasItem(choice.requires_item))
+                    const missingFlags = (choice.requires_flags ?? []).filter((flag) => !state.flags.includes(flag))
+                    const alreadyChosen = Boolean(choice.once && state.choiceHistory.includes(choice.id ?? choice.text))
+                    const requiredItemName = choice.requires_item
+                      ? gameMap.items.find((item) => item.id === choice.requires_item)?.name ?? choice.requires_item
+                      : null
+                    const unavailableReason = needsItem
+                      ? `Objet requis : ${requiredItemName}`
+                      : missingFlags.length > 0
+                        ? choice.hint ?? "Il vous manque encore un indice requis."
+                        : alreadyChosen ? "Cette option a déjà été choisie." : null
+                    const isUnavailable = Boolean(unavailableReason)
+                    const hintId = `choice-hint-${zone.id}-${index}`
+                    const Icon = choice.action === "goto_map" ? MapIcon : choice.action === "ending" ? DoorOpen : Compass
+
+                    return (
+                      <button
+                        key={choice.id ?? `${choice.action}-${choice.target ?? "map"}-${index}`}
+                        type="button"
+                        data-choice
+                        onClick={() => handleChoiceClick(choice)}
+                        className={`animate-choice-${Math.min(index, 4)} group flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                          isUnavailable
+                            ? "border-accent-foreground/12 bg-accent/20 text-accent-foreground/45"
+                            : "border-primary/25 bg-accent/35 text-primary/85 hover:border-primary/60 hover:bg-primary/[0.08] active:scale-[0.99]"
+                        }`}
+                        aria-disabled={isUnavailable}
+                        aria-describedby={unavailableReason ? hintId : undefined}
+                      >
+                        <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${isUnavailable ? "border-accent-foreground/15 text-accent-foreground/35" : "border-primary/30 bg-primary/10 text-primary"}`} aria-hidden="true">
+                          {isUnavailable ? <Lock size={13} /> : <Icon size={14} strokeWidth={1.8} />}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block font-serif text-sm leading-snug ${isUnavailable ? "text-accent-foreground/45" : "text-primary/90"}`}>{choice.text}</span>
+                          {unavailableReason ? (
+                            <span id={hintId} className="mt-1 flex items-center gap-1 text-[11px] leading-relaxed text-destructive/75">
+                              <Lock size={9} aria-hidden="true" /> {unavailableReason}
+                            </span>
+                          ) : requiredItemName ? (
+                            <span className="mt-1 flex items-center gap-1 text-[10px] uppercase tracking-wider text-primary/45">
+                              <KeyRound size={9} aria-hidden="true" /> Utilise : {requiredItemName}
+                            </span>
+                          ) : null}
+                        </span>
+                        {!isUnavailable && (
+                          <ChevronRight size={16} className="mt-1.5 shrink-0 text-primary/35 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="hidden items-center justify-between gap-3 border-t border-primary/15 px-4 py-3 lg:flex" data-scene-panel-footer>
+            <p className="text-[10px] uppercase tracking-[0.16em] text-primary/35">Chaque indice reste noté</p>
+            <button
+              type="button"
+              onClick={() => {
+                audioService.playClick()
+                dispatch({ type: "TOGGLE_JOURNAL" })
+              }}
+              className="flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/20 px-3 text-[10px] uppercase tracking-[0.14em] text-primary/65 transition-colors hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Journal de bord
+              <ChevronRight size={12} aria-hidden="true" />
+            </button>
+          </div>
+        </section>
 
         {scene.detailText && (
-          <details className="mx-auto mb-3 mt-1 w-[calc(100%-2rem)] max-w-3xl rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-xs text-accent-foreground/65">
-            <summary className="flex min-h-11 cursor-pointer items-center font-serif tracking-wide text-primary/70 outline-none marker:text-primary/45 focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">
-              Prendre le temps d&apos;observer
+          <details
+            className="scene-detail group mx-auto w-full overflow-hidden rounded-xl border border-primary/20 bg-accent/70 lg:col-start-1 lg:row-start-2"
+            style={{ maxWidth: sceneWidthCap }}
+            data-scene-detail
+          >
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 transition-colors hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary" aria-hidden="true">
+                <Eye size={15} strokeWidth={1.7} />
+              </span>
+              <span className="min-w-0 flex-1 font-serif text-sm text-primary/80">Prendre le temps d&apos;observer</span>
+              <span className="hidden text-[9px] uppercase tracking-[0.16em] text-primary/35 sm:inline">Détail facultatif</span>
+              <ChevronDown size={15} className="scene-detail-chevron shrink-0 text-primary/45" aria-hidden="true" />
             </summary>
-            <p className="mt-2 border-l border-primary/25 pl-3 leading-relaxed text-pretty">{scene.detailText}</p>
+            <p className="border-t border-primary/15 px-4 py-3 text-sm leading-relaxed text-accent-foreground/65 text-pretty">{scene.detailText}</p>
           </details>
         )}
       </div>
-
       {pendingEndingAction && portalRoot && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-accent/75 p-4 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="ending-confirm-title" aria-describedby="ending-confirm-description">
           <div ref={endingDialogRef} tabIndex={-1} className="w-full max-w-md rounded-xl border border-primary/40 bg-accent/97 p-6 shadow-2xl">
