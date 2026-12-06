@@ -2175,7 +2175,7 @@ export const gameMap: GameMap = {
       unlocked: false,
       visited: false,
       journal_entry:
-        "Sous la coque, la marée basse a découvert une trappe. Une échelle descend vers une cale plus ancienne, où le sel a gardé des caisses, un livre de bord et un compas mural.",
+        "Sous la coque, la marée basse a découvert une trappe. Une échelle descend vers une cale plus ancienne, où le sel a gardé des caisses, des pages de livre de bord et, plus haut, un compas mural.",
       relatedClueIds: ["page_route_1782"],
       hints: [
         "La cale basse n'est accessible qu'après une première fin.",
@@ -2184,8 +2184,8 @@ export const gameMap: GameMap = {
       scene: {
         background: "./assets/images/scenes/epave_interieur.webp",
         music: "ambiance_epave_1782",
-        text: "Sous la coque, la marée basse a découvert une trappe. Une échelle descend dans une cale plus ancienne, où le sel a gardé des caisses, un livre de bord et un compas mural. L'air sent le cuir froid et le fer.",
-        detailText: "L'eau suinte entre les membrures et forme des flaques immobiles. Les caisses portent des marques de douane effacées; le livre de bord repose sur un lutrin de bois noirci, ouvert à la première page lisible. Plus haut, le compas du capitaine attend sous une vitre fendue.",
+        text: "Sous la coque, la marée basse a découvert une trappe. Une échelle descend dans une cale plus ancienne, où le sel a gardé des caisses, des pages de livre de bord et, plus haut, un compas mural. L'air sent le cuir froid et le fer.",
+        detailText: "L'eau suinte entre les membrures et forme des flaques immobiles. Les caisses portent des marques de douane effacées; une page de livre de bord repose sur un lutrin de bois noirci, ouverte à la première ligne lisible. Plus haut, le compas du capitaine attend sous une vitre fendue.",
         revisitDescriptions: [
           { requires_flags: ["page_route_1782"], text: "La page de route est lue; le compas du carré peut être réglé sur la marée indiquée. La cale reste froide, mais elle ne cache plus son point de départ." },
         ],
@@ -2477,7 +2477,7 @@ export const gameMap: GameMap = {
             coords: { x: 74, y: 36, width: 14, height: 18 },
             on_click: {
               type: "dialog",
-              text: "Une plaque demande de protéger le pacte. L'autre, gravée la même année par une autre main, demande de transmettre les noms. Aucune ne dit que l'autre a tort. Entre les deux, la cire d'un vieux cierge a coulé jusqu'au sol.",
+              text: "Une plaque demande de protéger le pacte. L'autre, gravée la même année 1782 par une autre main, demande de transmettre les noms. Aucune ne dit que l'autre a tort. Entre les deux, la cire d'un vieux cierge a coulé jusqu'au sol.",
               sets_flags: ["deux_serments"],
               clueId: "deux_serments",
               journalText: "Deux serments ont coexisté : protéger le pacte et transmettre les noms. La chapelle ne tranche pas entre eux.",
@@ -2671,7 +2671,7 @@ export const gameMap: GameMap = {
         background: "./assets/images/scenes/chapelle_basse_scene.webp",
         title: "La Passeuse",
         subtitle: "Fin supplémentaire : Ce qui reste à transmettre",
-        text: "Vous posez la main sur la dernière dalle. Derrière, ce n'est pas un trésor : une salle basse remplie de carnets, de cartes corrigées et de lettres sans destinataire. Sur le seuil, une lampe de laiton porte les initiales de trois générations; aucune ne prouve la suivante.\n\nLe livre de bord de 1782 dit seulement qu'Yves Le Goff a reçu la garde des archives. La note en marge ajoute que « le sang » n'est pas une pureté, mais le nom donné à ceux qui acceptent de porter ce qui reste. Vous comprenez que la transmission n'a jamais été un seul geste : chaque époque a protégé une part et confié l'autre.\n\nUne inscription au-dessus de la porte donne un nom à ce rôle : la Passeuse. Le mot ne dit rien de vous; il dit ce que vous faites. Vous n'emportez pas les registres. Vous laissez une page blanche dans le carnet, avec la date du jour et les questions encore ouvertes.\n\nDehors, la marée reprend la cale. La chapelle basse garde les noms; vous gardez la manière de les raconter.",
+        text: "Vous posez la main sur la dernière dalle. Derrière, ce n'est pas un trésor : une salle basse remplie de carnets, de cartes corrigées et de lettres sans destinataire. Sur le seuil, une lampe de laiton porte des initiales que rien ne permet d'attribuer avec certitude.\n\nLe livre de bord de 1782 dit seulement qu'Yves Le Goff a reçu la garde des archives. La note en marge ajoute que « le sang » n'est pas une pureté, mais le nom donné à ceux qui acceptent de porter ce qui reste. Vous comprenez que la transmission n'a jamais été un seul geste : chaque époque a protégé une part et confié l'autre.\n\nUne inscription au-dessus de la porte donne un nom à ce rôle : la Passeuse. Le mot ne dit rien de vous; il dit ce que vous faites. Vous n'emportez pas les registres. Vous laissez une page blanche dans le carnet, avec la date du jour et les questions encore ouvertes.\n\nDehors, la marée reprend la cale. La chapelle basse garde les noms; vous gardez la manière de les raconter.",
       },
     },
   ],
