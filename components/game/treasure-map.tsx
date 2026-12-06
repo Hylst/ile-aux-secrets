@@ -275,8 +275,6 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           const discovered = isZoneDiscovered(zone.id)
           const isHovered = hoveredZone === zone.id
           const isLastVisited = state.discoveredZones[state.discoveredZones.length - 1] === zone.id
-          const hitW = Math.max(zone.coords.width ?? 7, 7)
-          const hitH = Math.max(zone.coords.height ?? 7, 7)
 
           return (
             <div key={zone.id}>
@@ -318,12 +316,11 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
                 onMouseLeave={() => setHoveredZone(null)}
                 onFocus={() => setHoveredZone(zone.id)}
                 onBlur={() => setHoveredZone(null)}
-                className="group absolute z-10 flex items-center justify-center rounded-full focus-visible:outline-none"
+                data-map-marker={zone.id}
+                className="group absolute z-10 flex h-12 w-12 items-center justify-center rounded-full focus-visible:outline-none"
                 style={{
                   left: `${zone.coords.x}%`,
                   top: `${zone.coords.y}%`,
-                  width: `${hitW}%`,
-                  height: `${hitH}%`,
                   transform: "translate(-50%, -50%)",
                 }}
                 aria-label={`${zone.name}${!unlocked ? " (verrouillé)" : ""}${discovered ? " (visité)" : ""}${isLastVisited ? " (dernière visite)" : ""}`}

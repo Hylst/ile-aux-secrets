@@ -100,6 +100,42 @@ export const narrativeFlags: NarrativeFlag[] = [
     conclusion: "Elle ne prouve pas qu'Étienne ait accepté un pacte ni qu'il soit resté sur l'île.",
     nextStep: "Comparer cette phrase au message radio et aux archives avant de décider quoi transmettre.",
   },
+  {
+    id: "trace_crane",
+    label: "Le fragment de la carte",
+    description: "Un fragment trouvé dans le coffre indique un sentier vers le sommet en forme de crâne.",
+    observation: "Le tracé monte vers un sommet en forme de crâne; une phrase signée « Mon enfant, suis le crâne » accompagne le dessin.",
+    interpretation: "Le fragment confirme une direction, pas ce qui attend au sommet ni la date du message.",
+    conclusion: "La montagne est une piste sérieuse; son contenu reste inconnu.",
+    nextStep: "Comparer ce tracé à la fresque et au médaillon avant de monter.",
+  },
+  {
+    id: "veilleur_phare",
+    label: "La spirale du phare",
+    description: "Des pas frais et une spirale gravée dans la poussière du phare.",
+    observation: "Les traces s'arrêtent devant un mur aveugle, puis repartent vers le village; la poussière porte une spirale.",
+    interpretation: "Quelqu'un a attendu ici récemment; le motif rappelle celui du médaillon sans prouver l'identité du veilleur.",
+    conclusion: "Le phare est encore fréquenté; la personne qui l'entretient n'est pas identifiée.",
+    nextStep: "Comparer la spirale aux objets et aux récits du village.",
+  },
+  {
+    id: "sequence_pierres",
+    label: "La séquence des pierres",
+    description: "Quatre symboles de la grotte répondent dans l'ordre de la fresque.",
+    observation: "La spirale, la lune, l'œil et le soleil s'illuminent l'un après l'autre; un grondement répond sous la montagne.",
+    interpretation: "La grotte transmet un ordre, pas une promesse; le grondement ne dit pas ce qui attend au sommet.",
+    conclusion: "Le passage des pierres est déchiffré; la montagne reste une épreuve.",
+    nextStep: "Inscrire la séquence dans le journal et comparer les symboles aux autres lieux.",
+  },
+  {
+    id: "marie_veille",
+    label: "La silhouette de la crique",
+    description: "Une note anonyme évoque Marie et une silhouette disparaît dans la brume.",
+    observation: "La note affirme que Marie aurait pris un autre nom; une silhouette bouge de l'autre côté de l'eau sans se montrer.",
+    interpretation: "La note et la silhouette se répondent, mais aucune ne permet d'identifier la personne ni de dater son passage.",
+    conclusion: "Marie pourrait veiller sur l'île sous un autre nom; la preuve reste indirecte.",
+    nextStep: "Confronter cette note aux archives et aux témoignages du village.",
+  },
 ]
 
 const additionalFlagIds = [
@@ -122,7 +158,7 @@ export const terminalNarrativeFlagIds = [
   "signal_phare", "voix_confirmee", "triangle_veilleurs", "choix_compassion", "piste_archives", "marie_veille",
   "veilleur_recent", "verite_complete", "choix_final_connu", "route_crane", "piste_chapelle", "constellation_veilleurs",
   "lettre_observatoire", "choix_protection", "choix_revelation", "appel_chapelle", "voix_marie",
-  "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
+  "anselmo_confronte", "anselmo_prudent", "confiance_ermite", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

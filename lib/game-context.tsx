@@ -250,11 +250,26 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
       // Compteur de visites
       const newVisitCount = { ...state.visitCount, [zoneId]: (state.visitCount[zoneId] ?? 0) + 1 }
 
-      // Auto-collect items_found on first visit
+      // Auto-collect items_found on first visit, avec leur contexte de journal.
+      const newJournal = [...state.journalEntries]
       let newInventory = [...state.inventory]
       if (zone?.scene.items_found && isFirstVisit) {
         zone.scene.items_found.forEach((itemId) => {
-          if (!newInventory.includes(itemId)) newInventory.push(itemId)
+          if (newInventory.includes(itemId)) return
+          newInventory.push(itemId)
+          const item = gameMap.items.find((candidate) => candidate.id === itemId)
+          if (item?.lore) {
+            const collectedAt = now()
+            newJournal.push({
+              id: `item_${itemId}_${collectedAt}`,
+              itemId,
+              text: item.lore,
+              timestamp: collectedAt,
+              category: "objet",
+              status: "revele",
+              source: "objet",
+            })
+          }
         })
       }
 
@@ -271,7 +286,6 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
       })
 
       // Journal entry on first visit
-      const newJournal = [...state.journalEntries]
       if (isFirstVisit && zone?.journal_entry) {
         newJournal.push({
           id: `scene:${zoneId}`,
@@ -413,6 +427,9 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
           itemId: action.payload,
           text: item.lore,
           timestamp: now(),
+          category: "objet",
+          status: "revele",
+          source: "objet",
         })
       }
 
@@ -571,7 +588,7 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
           ? state.choiceHistory
           : [...state.choiceHistory, choiceId]
       const journalEntries = choice.journalText && !state.journalEntries.some((entry) => entry.id === `choice_${choiceId}`)
-? [...state.journalEntries, { id: `choice_${choiceId}`, text: choice.journalText, timestamp: now(), category: "evenement" as const, status: "revele" as const, source: "choix" }]
+? [...state.journalEntries, { id: `choice_${choiceId}`, clueId: choice.clueId, text: choice.journalText, timestamp: now(), category: "evenement" as const, status: "revele" as const, source: "choix" }]
       : state.journalEntries
       return {
         ...state,
@@ -613,7 +630,7 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         : state.cluesFound
       const journalId = `hotspot_${hotspotId}_${hotspotAction.clueId ?? hotspotAction.type}`
       const journalEntries = hotspotAction.journalText && !state.journalEntries.some((entry) => entry.id === journalId)
-? [...state.journalEntries, { id: journalId, text: hotspotAction.journalText, timestamp: now(), category: hotspotAction.clueId ? "indice" as const : "evenement" as const, status: "revele" as const, source: hotspotAction.clueId ? "indice" : "interaction" }]
+? [...state.journalEntries, { id: journalId, clueId: hotspotAction.clueId, text: hotspotAction.journalText, timestamp: now(), category: hotspotAction.clueId ? "indice" as const : "evenement" as const, status: "revele" as const, source: hotspotAction.clueId ? "indice" : "interaction" }]
       : state.journalEntries
       return {
         ...state,

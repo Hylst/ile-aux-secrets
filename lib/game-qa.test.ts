@@ -93,6 +93,22 @@ describe("registre et transitions narratives", () => {
     }
   })
 
+  it("offre le sentier de gauche vers la clairière sans boucle sur la forêt", () => {
+    const forest = gameMap.zones.find((zone) => zone.id === "foret")!
+    expect(forest.scene.choices.some((choice) => choice.target === "foret")).toBe(false)
+    const clearingPath = forest.scene.choices.find((choice) => choice.target === "clairiere")
+    expect(clearingPath).toBeDefined()
+    expect(clearingPath!.text).toContain("gauche")
+  })
+
+  it("ne résout pas les lanternes au simple examen des marques", () => {
+    const cove = gameMap.zones.find((zone) => zone.id === "crique_lanternes")!
+    const lanterns = cove.scene.hotspots!.find((hotspot) => hotspot.id === "lanternes_maree")!
+    expect(lanterns.on_click?.sets_flags ?? []).not.toContain("ordre_lanternes")
+    expect(lanterns.on_use?.sets_flags).toEqual(expect.arrayContaining(["ordre_lanternes", "marie_veille"]))
+    expect(lanterns.on_use?.clueId).toBe("marie_veille")
+  })
+
   it("récompense les détails facultatifs sans modifier la progression", () => {
     for (const [zoneId, hotspotId] of [["plage", "coquillage_poli"], ["village", "banc_deplace"]]) {
       const initial = state({ currentZoneId: zoneId, discoveredZones: [zoneId], visitCount: { [zoneId]: 1 } })
@@ -300,6 +316,14 @@ describe("reducer et parcours Actes I à III", () => {
     const unrelated = gameReducer(initial, { type: "NAVIGATE_TO_ZONE", payload: "montagne" })
     expect(unrelated.currentZoneId).toBe("plage")
     expect(unrelated.notificationText).toContain("inaccessible")
+  })
+
+  it("ajoute le contexte des objets auto-collectés au journal", () => {
+    const next = gameReducer(state(), { type: "NAVIGATE_TO_ZONE", payload: "plage" })
+    const entry = next.journalEntries.find((candidate) => candidate.itemId === "pelle")
+    expect(next.inventory).toContain("pelle")
+    expect(entry?.text.toLowerCase()).toContain("pelle")
+    expect(entry?.category).toBe("objet")
   })
 
   it("termine un parcours canonique avec les vrais objets, hotspots et destinations", () => {

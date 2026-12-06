@@ -13,10 +13,11 @@ components/game/
   game-app.tsx                Composition des vues du jeu
   intro-screen.tsx            Profil et introduction
   inventory-bar.tsx           Inventaire et détails des objets
-  journal-modal.tsx           Journal, personnages, indices liés, événements et objectifs
+  journal-modal.tsx           Journal, portraits, notes d'indice, événements et objectifs
+  lantern-sequence-puzzle.tsx Énigme des quatre lanternes de la Crique
   pause-menu.tsx              Pause et réglages
   scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
-  stone-sequence-puzzle.tsx   Puzzle de séquence
+  stone-sequence-puzzle.tsx   Puzzle de séquence de la Grotte
   title-screen.tsx            Accueil et reprise
   treasure-map.tsx            Carte, zones, objectifs et indices
   typewriter-text.tsx         Affichage progressif du texte
@@ -31,15 +32,19 @@ lib/
   audio-service.ts            Lecture des MP3 locaux et effets
   content-contracts.ts        Types/contrats éditoriaux
   content-registry.ts         Registre et validation du contenu
+  ending-copy.ts              Badges, épilogues et justifications de fin testables
   game-context.tsx            Provider, reducer et accès UI à l’état
   game-data.ts                Source de contenu canonique, profils et manifeste audio local
   game-identifiers.ts         Identifiants historiques et alias
   game-types.ts               Types partagés
   narrative-engine.ts         Règles et analyses narratives déterministes
+  objectives.ts               Évaluation des signaux d’objectif de chapitre
   portable-data.ts            Enveloppe portable et sérialisation canonique
   save-repository.ts          Contrat et adaptateur de persistance locale
   storage-service.ts          Lecture, migration et écriture des sauvegardes
+  ending-copy.test.ts         Tests des textes de fin
   game-qa.test.ts             Tests des parcours et propriétés du jeu
+  objectives.test.ts          Tests des objectifs de chapitre
 public/
   assets/images/              Illustrations WebP et manifeste local
   audio/music/                Boucles d’ambiance MP3

@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useGame } from "@/lib/game-context"
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type NarrativeFlag } from "@/lib/game-data"
+import { isObjectiveSignalMet } from "@/lib/objectives"
 import { audioService } from "@/lib/audio-service"
 import Image from "next/image"
 
@@ -93,8 +94,11 @@ export function JournalModal() {
   const itemEntries = state.journalEntries.filter((e) => e.category === "objet" || (!e.category && e.itemId))
   const eventEntries = state.journalEntries.filter((e) => e.category === "evenement")
   const endingEntries = state.journalEntries.filter((e) => e.category === "fin")
-  const discoveredClues = narrativeFlags.filter((flag) => state.flags.includes(flag.id))
-  const revealedCharacters = journalCharacters.filter((character) => character.clueIds.some((id) => state.flags.includes(id)))
+  const knownClueIds = [...new Set([...state.flags, ...state.cluesFound])]
+  const discoveredClues = narrativeFlags.filter((flag) => knownClueIds.includes(flag.id))
+  const revealedCharacters = journalCharacters.filter((character) => character.clueIds.some((id) => knownClueIds.includes(id)))
+  const clueNotes = state.journalEntries.filter((entry) => entry.category === "indice")
+  const visibleClueNotes = clueNotes.filter((entry) => !entry.clueId || !discoveredClues.some((clue) => clue.id === entry.clueId))
 
   return (
     <div
@@ -160,7 +164,7 @@ export function JournalModal() {
                     : t === "personnages"
                       ? `Personnages (${revealedCharacters.length})`
                       : t === "indices"
-                      ? `Indices (${discoveredClues.length})`
+                      ? `Indices (${discoveredClues.length + visibleClueNotes.length})`
                     : t === "evenements"
                       ? `Événements (${eventEntries.length})`
                       : t === "fins"
@@ -192,7 +196,7 @@ export function JournalModal() {
                         zoneName={zone?.name ?? entry.zoneId ?? "Zone inconnue"}
                         text={entry.text}
                         timestamp={entry.timestamp}
-                        relatedClues={getRelatedClues(zone?.relatedClueIds, state.flags)}
+                        relatedClues={getRelatedClues(zone?.relatedClueIds, knownClueIds)}
                         onSelectClue={handleSelectClue}
                       />
                     )
@@ -218,7 +222,7 @@ export function JournalModal() {
                         itemLore={item?.lore}
                         text={entry.text}
                         timestamp={entry.timestamp}
-                        relatedClues={getRelatedClues(item?.relatedClueIds, state.flags)}
+                        relatedClues={getRelatedClues(item?.relatedClueIds, knownClueIds)}
                         onSelectClue={handleSelectClue}
                       />
                     )
@@ -235,19 +239,32 @@ export function JournalModal() {
               <div className="flex flex-col gap-4">
                 {revealedCharacters.map((character) => (
                   <article key={character.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
-                    <h3 className="font-serif text-sm font-semibold text-primary">{character.name}</h3>
-                    <dl className="mt-3 grid gap-3 text-xs leading-relaxed">
-                      <div>
-                        <dt className="font-semibold text-primary/65">Ce que les traces permettent de dire</dt>
-                        <dd className="mt-1 text-accent-foreground/65">{character.known}</dd>
+                    <div className="flex items-start gap-4">
+                      {character.portrait ? (
+                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-primary/25 sm:h-20 sm:w-20">
+                          <Image src={character.portrait} alt="" fill sizes="80px" className="object-cover" />
+                        </div>
+                      ) : (
+                        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 font-serif text-lg text-primary/60 sm:h-20 sm:w-20" aria-hidden="true">
+                          {character.name.slice(0, 1)}
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-serif text-sm font-semibold text-primary">{character.name}</h3>
+                        <dl className="mt-2 grid gap-3 text-xs leading-relaxed">
+                          <div>
+                            <dt className="font-semibold text-primary/65">Ce que les traces permettent de dire</dt>
+                            <dd className="mt-1 text-accent-foreground/65">{character.known}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-semibold text-primary/65">Ce qui reste incertain</dt>
+                            <dd className="mt-1 text-accent-foreground/65">{character.unknowns}</dd>
+                          </div>
+                        </dl>
                       </div>
-                      <div>
-                        <dt className="font-semibold text-primary/65">Ce qui reste incertain</dt>
-                        <dd className="mt-1 text-accent-foreground/65">{character.unknowns}</dd>
-                      </div>
-                    </dl>
+                    </div>
                     <div className="mt-3">
-                      <RelatedClueLinks clues={getRelatedClues(character.clueIds, state.flags)} onSelectClue={handleSelectClue} />
+                      <RelatedClueLinks clues={getRelatedClues(character.clueIds, knownClueIds)} onSelectClue={handleSelectClue} />
                     </div>
                   </article>
                 ))}
@@ -256,7 +273,7 @@ export function JournalModal() {
           )}
 
           {tab === "indices" && (
-            discoveredClues.length === 0 ? (
+            discoveredClues.length === 0 && visibleClueNotes.length === 0 ? (
               <EmptyState message="Les indices apparaîtront ici lorsque l'île vous livrera ses premiers secrets." />
             ) : (
               <div className="flex flex-col gap-4">
@@ -277,6 +294,17 @@ export function JournalModal() {
                     </dl>
                   </article>
                 ))}
+                {visibleClueNotes.length > 0 && (
+                  <section className="flex flex-col gap-3" aria-label="Notes d'indice">
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Notes d'indice</h3>
+                    {visibleClueNotes.map((note) => (
+                      <article key={note.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
+                        <p className="text-sm leading-relaxed text-accent-foreground/70">{note.text}</p>
+                        <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/40">Source : {note.source ?? "observation"}</p>
+                      </article>
+                    ))}
+                  </section>
+                )}
               </div>
             )
           )}
@@ -302,18 +330,7 @@ export function JournalModal() {
 
           {tab === "objectifs" && (() => {
             const objective = chapterObjectives[state.chapterId]
-            const done = objective.steps.map((step) => {
-              if (step.includes("bouteille")) return state.flags.includes("message_bouteille_lu")
-              if (step.includes("fragment")) return state.cluesFound.includes("trace_crane")
-              if (step.includes("forêt")) return state.discoveredZones.includes("foret")
-              if (step.includes("arbre")) return state.flags.includes("initiales_dechiffrees")
-              if (step.includes("ermite")) return state.flags.includes("confiance_ermite")
-              if (step.includes("fresque")) return state.flags.includes("fresque_observee")
-              if (step.includes("montagne")) return state.discoveredZones.includes("montagne")
-              if (step.includes("village")) return state.discoveredZones.includes("village")
-              if (step.includes("choix")) return state.gameCompleted
-              return false
-            })
+            const done = objective.steps.map((_, index) => isObjectiveSignalMet(objective.signals[index], state))
             return (
               <section aria-live="polite" className="flex flex-col gap-4">
                 <div>

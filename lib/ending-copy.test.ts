@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest"
+import { formatEndingLabel, getEndingRationale, getPersonalizedEndingText } from "./ending-copy"
+
+const base = {
+  endingId: "tresor_trouve",
+  motivation: "verite",
+  flags: [] as string[],
+}
+
+describe("textes de fin", () => {
+  it("nomme les trois fins", () => {
+    expect(formatEndingLabel("tresor_trouve")).toBe("Trésor découvert")
+    expect(formatEndingLabel("depart_sans_tresor")).toBe("Départ sans trésor")
+    expect(formatEndingLabel("explorateur_complet")).toBe("Explorateur accompli")
+    expect(formatEndingLabel("fin_inconnue")).toBe("fin inconnue")
+  })
+
+  it("ajoute un épilogue quand le pacte est protégé", () => {
+    const text = getPersonalizedEndingText("Fin.", { ...base, flags: ["choix_protection"] })
+    expect(text).toContain("protéger le pacte")
+  })
+
+  it("ajoute un épilogue quand la vérité est préparée", () => {
+    const text = getPersonalizedEndingText("Fin.", { ...base, flags: ["choix_revelation"] })
+    expect(text).toContain("préparer la transmission")
+  })
+
+  it("relie la fin aux choix d'Anselmo et à la trace de Marie", () => {
+    const text = getPersonalizedEndingText("Fin.", { ...base, flags: ["anselmo_prudent", "trace_marie"] })
+    expect(text).toContain("prudence envers Anselmo")
+    expect(text).toContain("trace bleue de Marie")
+  })
+
+  it("explique la fin trésor avec la transmission choisie", () => {
+    const rationale = getEndingRationale({ ...base, flags: ["choix_protection"] })
+    expect(rationale).toContain("preuves de la fresque")
+    expect(rationale).toContain("protéger le pacte")
+  })
+})

@@ -150,6 +150,8 @@ export interface JournalEntry {
   id: string
   zoneId?: string
   itemId?: string
+  /** Indice éditorial à l'origine de la note, pour éviter les doublons. */
+  clueId?: string
   text: string
   timestamp: number
   category?: JournalCategory

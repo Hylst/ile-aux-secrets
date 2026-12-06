@@ -10,12 +10,7 @@ import { useGame } from "@/lib/game-context"
 import { gameMap } from "@/lib/game-data"
 import { TypewriterText } from "./typewriter-text"
 import { audioService } from "@/lib/audio-service"
-
-const ENDING_BADGES: Record<string, { emoji: string; label: string; color: string }> = {
-  explorateur_complet: { emoji: "★", label: "Explorateur Accompli", color: "text-primary" },
-  tresor_trouve:        { emoji: "◆", label: "Trésor Découvert",    color: "text-primary" },
-  depart_sans_tresor:   { emoji: "◈", label: "Premier Pas",         color: "text-accent-foreground/50" },
-}
+import { ENDING_BADGES, formatEndingLabel, getEndingRationale, getPersonalizedEndingText } from "@/lib/ending-copy"
 
 export function EndingScreen() {
   const { state, dispatch, getEnding, getPlaytimeSeconds } = useGame()
@@ -203,51 +198,6 @@ export function EndingScreen() {
       )}
     </div>
   )
-}
-
-function formatEndingLabel(endingId: string) {
-  return {
-    explorateur_complet: "Explorateur accompli",
-    tresor_trouve: "Trésor découvert",
-    depart_sans_tresor: "Départ sans trésor",
-  }[endingId] ?? endingId.replaceAll("_", " ")
-}
-
-function getEndingRationale(state: { endingId: string | null; flags: string[] }) {
-  if (state.endingId === "explorateur_complet") return "Vous avez réuni les preuves principales et recoupé les traces de l'île, sans prétendre dissiper tous ses silences."
-  if (state.endingId === "tresor_trouve") return "Les preuves de la fresque et des initiales ont convergé. Vous avez pu ouvrir le passage parce que votre parcours reliait les indices plutôt que de suivre une seule piste."
-  if (state.flags.includes("choix_compassion")) return "Vous avez privilégié la transmission et la retenue. Le jeu reconnaît ce choix comme une résolution, pas comme un échec de progression."
-  return "Vous avez choisi de repartir avant que les preuves ne convergent. Cette issue reste une trace de votre parcours et laisse d'autres routes à découvrir."
-}
-
-function getPersonalizedEndingText(text: string, state: { endingId: string | null; motivation: string | null; flags: string[] }) {
-  const secretText = state.flags.includes("secret_montagne")
-    ? " L'inscription sous la mousse vous revient : certains secrets se mesurent à ce que vous choisissez de ne pas prendre."
-    : ""
-  if (state.endingId === "depart_sans_tresor" && state.flags.includes("choix_compassion")) {
-    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${secretText}`
-  }
-  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}`
-  if (state.endingId !== "tresor_trouve" && state.endingId !== "explorateur_complet") return text
-
-  const motivation = state.motivation ?? "aventure"
-  const motivationText = {
-    verite: "Vous n'êtes pas venu pour posséder le secret, mais pour le comprendre. La vérité a désormais un visage, des noms et une responsabilité.",
-    heritage: "Vous êtes venu chercher une part de votre famille. Vous repartez avec davantage : une histoire à porter, et la liberté de choisir ce qu'elle deviendra.",
-    aventure: "Vous êtes venu pour l'horizon et l'inconnu. L'île vous a offert une aventure, mais aussi une question qui continuera de vous suivre bien après le large.",
-  }[motivation] ?? "Vous repartez avec la certitude que cette île ne se résume pas à ce qu'elle cache, mais à ce qu'elle vous demande de préserver."
-
-  const relationText = state.flags.includes("anselmo_confronte")
-    ? " La confrontation avec Anselmo vous a appris que la vérité ne se gagne pas sans friction."
-    : state.flags.includes("anselmo_prudent")
-      ? " La prudence envers Anselmo vous a rappelé que certaines alliances se construisent sans bruit."
-      : ""
-
-  const marieText = state.flags.includes("trace_marie")
-    ? " La trace bleue de Marie vous rappelle que cette histoire appartient aussi au présent : ce que vous avez compris devra être transmis, pas seulement gardé."
-    : ""
-
-  return `${text}\n\n${motivationText}${relationText}${marieText}${secretText}`
 }
 
 function StatBlock({ label, value, small = false }: { label: string; value: string; small?: boolean }) {

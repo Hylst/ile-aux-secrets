@@ -18,6 +18,7 @@ import { getHotspotAnchor, getSceneAspectRatio, WIDE_SCENE_DESKTOP_ASPECT } from
 import { TypewriterText } from "./typewriter-text"
 import { audioService } from "@/lib/audio-service"
 import { StoneSequencePuzzle } from "./stone-sequence-puzzle"
+import { LanternSequencePuzzle } from "./lantern-sequence-puzzle"
 import { HotspotMarker } from "./hotspot-marker"
 import { SceneToolbar } from "./scene-toolbar"
 
@@ -254,6 +255,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
         inscriptions: "Ces mots sont désormais gravés dans votre mémoire.",
         cristaux: "Les cristaux vibrent encore doucement; leur cause reste inconnue.",
         fresque: "La fresque vous a montré son chemin. Suivez-le.",
+        lanternes_maree: "Les marques de la jetée indiquent toujours le même ordre : basse, montante, haute, descendante.",
         taverne: "Vous avez déjà lu la note sur le comptoir.",
         journal_comptoir: "Le journal est dans votre poche.",
         entree_secrete: "La fissure ne révèle rien de plus; le passage reste à votre choix.",
@@ -508,7 +510,8 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
               />
             </div>
 
-            {zone.id === "grotte" && showChoices && <StoneSequencePuzzle />}
+            {zone.id === "grotte" && showChoices && state.flags.includes("fresque_observee") && <StoneSequencePuzzle />}
+            {zone.id === "crique_lanternes" && showChoices && <LanternSequencePuzzle />}
 
             {showChoices && scene.choices.length > 0 && (
               <div className="mt-4 border-t border-primary/15 pt-3" data-scene-choices>

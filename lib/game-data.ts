@@ -35,6 +35,8 @@ export interface JournalCharacter {
   known: string
   unknowns: string
   clueIds: string[]
+  /** Portrait local affiché dans la fiche du personnage, quand il existe. */
+  portrait?: string
 }
 
 export const journalCharacters: JournalCharacter[] = [
@@ -44,6 +46,7 @@ export const journalCharacters: JournalCharacter[] = [
     known: "La carte, le carnet et plusieurs témoignages relient son nom aux traces de l'île; chaque source doit être évaluée selon son auteur et sa date.",
     unknowns: "Les documents ne fixent ni la date de tous ces écrits ni sa situation actuelle.",
     clueIds: ["initiales_dechiffrees", "ermite_rencontre", "lettre_marie", "pacte_etienne"],
+    portrait: "./assets/images/characters/emile_jeune_portrait.webp",
   },
   {
     id: "marie",
@@ -51,6 +54,7 @@ export const journalCharacters: JournalCharacter[] = [
     known: "Son nom apparaît sur une lettre signée et au dos d'une photographie; une autre note lui attribue un rôle auprès du gardien.",
     unknowns: "Le lien exact avec Émile et sa situation après les traces retrouvées restent inconnus.",
     clueIds: ["lettre_marie", "trace_marie", "confession_marie"],
+    portrait: "./assets/images/characters/marie_portrait.webp",
   },
   {
     id: "anselmo",
@@ -58,6 +62,7 @@ export const journalCharacters: JournalCharacter[] = [
     known: "Il dit avoir connu Étienne et se souvenir de ses cartes. La relation évolue selon la manière dont vous l'abordez.",
     unknowns: "Ses souvenirs ne sont pas confirmés par une source indépendante.",
     clueIds: ["ermite_rencontre", "confiance_ermite"],
+    portrait: "./assets/images/characters/ermite_portrait.webp",
   },
   {
     id: "emile",
@@ -270,7 +275,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.2.0",
+  version: "2.3.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -578,9 +583,10 @@ export const gameMap: GameMap = {
         },
         choices: [
           {
-            text: "Retourner dans la forêt",
+            text: "Prendre le sentier de gauche vers la clairière",
             action: "goto_zone",
-            target: "foret",
+            target: "clairiere",
+            journalText: "Le sentier de gauche débouche sur la clairière aux menhirs.",
           },
           {
             text: "Prendre le sentier de droite, vers les profondeurs",
@@ -1004,7 +1010,7 @@ export const gameMap: GameMap = {
       id: "ancres",
       name: "Cimetière des Ancres",
       description: "Une crique secrète où les navires viennent finir leur voyage",
-      coords: { x: 78, y: 72, width: 8, height: 8 },
+      coords: { x: 74, y: 76, width: 8, height: 8 },
       unlocked: false,
       visited: false,
       requires_item: "corde",
@@ -1075,7 +1081,7 @@ export const gameMap: GameMap = {
       id: "observatoire",
       name: "Observatoire des Marées",
       description: "Un observatoire oublié au-dessus des nuages",
-      coords: { x: 35, y: 18, width: 8, height: 8 },
+      coords: { x: 33, y: 17, width: 8, height: 8 },
       unlocked: false,
       visited: false,
       requires_item: "boussole",
@@ -1084,7 +1090,7 @@ export const gameMap: GameMap = {
       hints: [
         "La boussole réagit à un ancien mécanisme au nord.",
         "Suivez l'aiguille quand elle cesse de pointer vers la montagne.",
-        "La constellation du Serpent indique une entrée secondaire.",
+        "La constellation du Serpent indique un chemin plus sûr vers le sommet.",
       ],
       scene: {
         background: "./assets/images/scenes/observatoire_scene.webp",
@@ -1104,7 +1110,7 @@ export const gameMap: GameMap = {
               text: "Les trois anneaux s'alignent et libèrent une trappe. Une phrase, dans une écriture proche de celle du journal, y est gravée : « Le trésor n'est pas ce qui dort sous la montagne. C'est la personne qui saura y renoncer. » L'attribution reste à vérifier.",
               sets_flags: ["constellation_lue"],
               clueId: "constellation_lue",
-              journalText: "Le disque astronomique désigne la constellation du Serpent. La montagne n'est pas une destination : c'est une épreuve.",
+              journalText: "Le disque astronomique désigne la constellation du Serpent. Le sommet est une épreuve, pas un trésor à prendre.",
             },
           },
         ],
@@ -1118,12 +1124,12 @@ export const gameMap: GameMap = {
           objective: "Lire les signes qui orientent la montagne",
           revealLevel: "clue",
           entryContext: "La boussole vous a conduit vers le disque de laiton au-dessus de la canopée.",
-          expectedEvolution: "L'alignement révèle un texte attribué à Étienne et un passage secondaire, sans certifier l'auteur.",
+          expectedEvolution: "L'alignement révèle un texte attribué à Étienne et confirme le chemin du sommet, sans certifier l'auteur.",
           exitHint: "Alignez les trois anneaux puis choisissez votre prochaine destination.",
           character: "Étienne, attribution par comparaison d'écriture",
         },
         choices: [
-          { text: "Inscrire la constellation dans le journal", action: "goto_map", requires_flags: ["constellation_lue"], journalText: "La constellation du Serpent révèle un passage secondaire.", once: true },
+          { text: "Inscrire la constellation dans le journal", action: "goto_map", requires_flags: ["constellation_lue"], journalText: "La constellation du Serpent confirme le chemin du sommet.", once: true },
           { text: "Descendre vers la montagne", action: "goto_zone", target: "montagne", requires_flags: ["constellation_lue"], hint: "Le disque doit être aligné avant de suivre ce chemin." },
         ],
       },
@@ -1314,7 +1320,7 @@ export const gameMap: GameMap = {
       hints: [
         "La carte cachée mène aux arches à l'est, mais il faudra descendre prudemment.",
         "La corde permet d'atteindre la porte noyée sans se laisser emporter par la marée.",
-        "Écoutez l'écho : il répond seulement après que le pacte a été compris.",
+        "Lisez l'inscription sous la porte : elle rappelle que le gardien peut refuser d'ouvrir.",
       ],
       scene: {
         background: "./assets/images/scenes/lagune_echo_scene.webp",
@@ -1476,7 +1482,7 @@ export const gameMap: GameMap = {
       hints: [
         "Le journal permet de comprendre les fréquences gravées sur la console.",
         "La piste des lucioles mène à une tour basse près du phare.",
-        "Réglez la radio sur la date gravée dans le jardin.",
+        "Le journal permet de comprendre les fréquences de la console; la date du jardin aide à interpréter le message.",
       ],
       scene: {
         background: "./assets/images/scenes/station_radio_scene.webp",
@@ -1563,7 +1569,7 @@ export const gameMap: GameMap = {
       id: "crique_lanternes",
       name: "Crique des Lanternes",
       description: "Une crique cachée où les veilleurs communiquaient avec le large",
-      coords: { x: 82, y: 67, width: 8, height: 8 },
+      coords: { x: 86, y: 70, width: 8, height: 8 },
       unlocked: false,
       visited: false,
       requires_item: "boussole",
@@ -1588,7 +1594,16 @@ export const gameMap: GameMap = {
             coords: { x: 34, y: 34, width: 32, height: 28 },
             on_click: {
               type: "dialog",
-              text: "Vous suivez les marques de la jetée, marée basse, montante, haute, puis allumez les lanternes. La lumière bleue révèle sous le bois une note sans signature : « Marie n'a pas disparu. Elle a choisi un autre nom pour pouvoir veiller. » Une silhouette bouge de l'autre côté de l'eau, puis s'efface dans la brume.",
+              text: "Les marques de la jetée suivent le cycle des marées : basse, montante, haute, descendante. Quatre lanternes attendent sur leurs crochets; la bleue est froide au toucher.",
+              journalText: "Les marques de la jetée donnent l'ordre des quatre lanternes : basse, montante, haute, descendante.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "Les marques n'ont pas bougé. Les quatre lanternes attendent toujours d'être allumées dans l'ordre du cycle.",
+            },
+            on_use: {
+              type: "dialog",
+              text: "Vous allumez les quatre lanternes dans l'ordre du cycle. La lumière bleue révèle sous le bois une note sans signature : « Marie n'a pas disparu. Elle a choisi un autre nom pour pouvoir veiller. » Une silhouette bouge de l'autre côté de l'eau, puis s'efface dans la brume.",
               sets_flags: ["ordre_lanternes", "marie_veille"],
               clueId: "marie_veille",
               journalText: "Une note anonyme affirme que Marie aurait pris un autre nom. La silhouette ne permet pas de l'identifier; l'inscription reste à confronter à d'autres traces.",
@@ -1643,7 +1658,7 @@ export const gameMap: GameMap = {
       id: "archives_maritimes",
       name: "Archives Maritimes",
       description: "Une chambre d'archives où le pacte des veilleurs est conservé",
-      coords: { x: 63, y: 42, width: 8, height: 8 },
+      coords: { x: 68, y: 46, width: 8, height: 8 },
       unlocked: false,
       visited: false,
       requires_item: "journal_pirate",
@@ -1723,7 +1738,7 @@ export const gameMap: GameMap = {
       id: "observatoire_nuit",
       name: "Observatoire de Nuit",
       description: "Une coupole oubliée où les étoiles révèlent les noms des veilleurs",
-      coords: { x: 38, y: 22, width: 8, height: 8 },
+      coords: { x: 40, y: 22, width: 8, height: 8 },
       unlocked: true,
       visited: false,
       journal_entry:

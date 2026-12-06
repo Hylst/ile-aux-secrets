@@ -1,6 +1,6 @@
 # L'Île aux secrets
 
-Aventure point-and-click en dix-huit lieux et quatre actes. Une carte déchirée,
+Aventure point-and-click en dix-neuf lieux et quatre actes. Une carte déchirée,
 un carnet, une île absente des cartes : on explore, on collecte, on résout les
 énigmes du vieux pirate.
 
@@ -12,8 +12,9 @@ pnpm dev
 pnpm build
 ```
 
-Le build statique est écrit dans `out/` (`output: 'export'`, `basePath`
-`/ile-aux-secrets`). Il est servi sur https://games.hylst.fr/ile-aux-secrets/.
+Version du jeu : 2.3.0. Le build statique est écrit dans `out/`
+(`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
+https://games.hylst.fr/ile-aux-secrets/.
 
 ## Comportement actuel
 
@@ -27,6 +28,20 @@ Le build statique est écrit dans `out/` (`output: 'export'`, `basePath`
   plus l'interaction : le joueur peut revenir et retenter la fin.
 - Progression identique sur la carte, dans la scène et dans les annonces
   accessibles (zones visitées et objets sur le total réel).
+- Depuis la 2.3.0, l'onglet Objectifs du journal évalue chaque étape sur un
+  signal réel (scène, drapeau, indice ou objet) : atteindre la clairière, parler
+  à Anselmo ou lire le disque des marées ne restent plus cochés en attente.
+- Le journal affiche les notes d'indice qui n'ont pas encore de fiche complète,
+  le contexte des objets ramassés automatiquement (pelle, lanterne, corde) et
+  trois portraits locaux : Étienne, Marie et Anselmo.
+- La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
+  l'ordre des marées. Les marques de la jetée donnent l'ordre, la mauvaise
+  séquence ne punit pas et la récompense ouvre les archives maritimes.
+- La carte place dix-huit marqueurs de 48 px (l'épave intérieure reste une scène
+  de la plage). Les paires Cabane/Archives, Observatoire/Observatoire de Nuit et
+  Ancres/Crique ne se chevauchent plus, et `check-touch` refuse une superposition.
+- La fin reprend le choix de la chapelle : protéger le pacte ou préparer sa
+  transmission change l'épilogue et la justification de la fin.
 - Sur mobile (moins de 640 px), une rangée de destinations défilante double les
   marqueurs de carte trop petits pour le doigt. Le menu pause défile dans la
   hauteur de l'écran. L'onboarding tient en 320 x 568 : les trois motivations

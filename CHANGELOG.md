@@ -2,6 +2,29 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.3.0] - 2026-12-06
+
+### Corrigé
+- Objectifs de chapitre : chaque étape est évaluée sur un signal réel (scène, drapeau, indice ou objet) au lieu d'une correspondance de texte fragile. Atteindre la clairière, parler à Anselmo, lire le disque des marées et les trois étapes de l'épilogue se cochent désormais au bon moment.
+- Journal : les notes d'indice sans fiche complète sont visibles, les indices stockés dans `cluesFound` sont reconnus et les objets ramassés automatiquement (pelle, lanterne, corde) ajoutent leur contexte au journal.
+- Forêt Maudite : le choix « Retourner dans la forêt » qui rechargeait la même scène devient « Prendre le sentier de gauche vers la clairière ».
+- Carte : les marqueurs passent à une cible fixe de 48 px et les paires Cabane/Archives, Observatoire/Observatoire de Nuit et Ancres/Crique sont espacées. Le clic sur la Cabane ne tombe plus sur les Archives.
+- Textes d'aide alignés sur les mécaniques : le disque des marées ne promet plus une entrée secondaire, la lagune ne demande plus un pacte préalable et la radio renvoie au journal plutôt qu'à une date obligatoire.
+- Fin : le choix de la chapelle (protéger le pacte ou préparer sa transmission) est repris dans l'épilogue et dans la justification de la fin.
+
+### Ajouté
+- Énigme des quatre lanternes à la Crique des Lanternes : ordre des marées, retour non punitif, récompense `ordre_lanternes` et ouverture des archives. Le simple examen des marques ne résout plus l'énigme.
+- Le puzzle des pierres de la Grotte ne s'affiche qu'après l'observation de la fresque et pose un drapeau distinct, `sequence_pierres`.
+- Quatre fiches d'indice enrichies : le fragment de la carte, la spirale du phare, la séquence des pierres et la silhouette de la crique.
+- Portraits locaux dans le journal : Étienne, Marie (nouvelle illustration) et Anselmo.
+- `check-touch` vérifie aussi que les dix-huit marqueurs de la carte ne se chevauchent pas et font au moins 44 px.
+
+### Vérification
+- 73 tests Vitest, typecheck, validation et rapport de contenu, build de production.
+- QA locale 1440 x 900 : énigme des lanternes résolue, choix des archives déverrouillé, journal des objets auto-collectés, trois portraits chargés, aucun chevauchement de marqueurs, aucune erreur console.
+- QA locale 1920 x 1080, 1024 x 768, 390 x 844 et 320 x 568 : aucun débordement horizontal.
+- Version 2.3.0.
+
 ## [2.2.0] - 2026-12-06
 
 ### Modifié

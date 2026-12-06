@@ -35,6 +35,16 @@
       ]
     },
     {
+      "path": "characters/marie_portrait.webp",
+      "role": "character-portrait",
+      "alt": "Marie, portrait peint à l'époque du village, foulard bleu et lumière de fin de jour",
+      "palette": [
+        "#2f4a5a",
+        "#b98a5f",
+        "#6d7f6a"
+      ]
+    },
+    {
       "path": "items/boussole.webp",
       "role": "unclassified",
       "alt": "items/boussole"

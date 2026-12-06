@@ -5,16 +5,18 @@
 - Exploration de l’île découpée en chapitres, zones et scènes.
 - Hotspots et choix conditionnés par les objets ou la progression.
 - Flags, indices, confiance et historique des choix pour matérialiser les conséquences.
-- Objectifs de chapitre et pistes de reprise pour guider le joueur sans bloquer l’exploration facultative.
+- Objectifs de chapitre évalués sur des signaux réels (scène, drapeau, indice ou objet) et pistes de reprise pour guider le joueur sans bloquer l’exploration facultative.
 - Plusieurs conclusions calculées à partir des preuves, des objets et des décisions ; résumé, archive et rejouabilité après la fin.
 
 ## Exploration et énigmes
 
-- Carte interactive avec zones accessibles, zones verrouillées et indices progressifs.
+- Carte interactive avec zones accessibles, zones verrouillées et indices progressifs; dix-huit marqueurs de 48 px qui ne se chevauchent pas, l’épave intérieure restant une scène de la plage.
 - Scènes illustrées avec texte narratif, interactions, inventaire et journal.
-- Journal organisé en lieux, objets, personnages, indices, événements, fins et objectifs; les profils s’ouvrent avec les premières traces découvertes et renvoient uniquement vers des indices déjà trouvés.
+- Journal organisé en lieux, objets, personnages, indices, événements, fins et objectifs; les profils s’ouvrent avec les premières traces découvertes, affichent un portrait local quand il existe et renvoient uniquement vers des indices déjà trouvés.
+- Notes d’indice pour les découvertes sans fiche complète, contexte des objets ramassés automatiquement et portraits d’Étienne, Marie et Anselmo.
 - Lore des objets, détails sensoriels consultables dans chacune des 19 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
-- Puzzle de séquence à la Grotte des Murmures, jouable au clavier et au tactile, avec feedback non punitif et progression d’indices.
+- Puzzle de séquence à la Grotte des Murmures, proposé après l’observation de la fresque, jouable au clavier et au tactile, avec feedback non punitif et un drapeau distinct.
+- Énigme des quatre lanternes à la Crique des Lanternes : ordre des marées gravé sur la jetée, retour non punitif et ouverture des archives maritimes.
 - Des lieux secondaires et des preuves optionnelles enrichissent les branches sans constituer des prérequis obligatoires aux chemins principaux.
 
 ## Sauvegarde et fonctionnement hors ligne

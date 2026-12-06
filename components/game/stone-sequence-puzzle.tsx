@@ -15,7 +15,7 @@ const SOLUTION = ["spirale", "lune", "oeil", "soleil"]
 
 export function StoneSequencePuzzle() {
   const { state, dispatch } = useGame()
-  const solved = state.flags.includes("fresque_observee")
+  const solved = state.flags.includes("sequence_pierres")
   const [sequence, setSequence] = useState<string[]>([])
   const [message, setMessage] = useState("La fresque indique un chemin en quatre signes.")
   const [attempts, setAttempts] = useState(0)
@@ -45,16 +45,19 @@ export function StoneSequencePuzzle() {
     setSequence(next)
     if (next.length === SOLUTION.length) {
       audioService.playUnlock()
-      dispatch({ type: "SET_FLAG", payload: "fresque_observee" })
-      dispatch({ type: "ADD_CLUE", payload: "sequence_pierres" })
+      dispatch({ type: "SET_FLAG", payload: "sequence_pierres" })
       dispatch({ type: "SHOW_NOTIFICATION", payload: "Le passage des cinq signes est déchiffré." })
       dispatch({
         type: "ADD_JOURNAL_ENTRY",
         payload: {
-          id: `puzzle_fresque_${Date.now()}`,
+          id: `puzzle_sequence_pierres_${Date.now()}`,
           zoneId: "grotte",
+          clueId: "sequence_pierres",
           text: "J'ai suivi la séquence de la fresque : spirale, lune, œil, soleil. Les pierres ont répondu. L'île ne cherche pas un conquérant, mais quelqu'un capable de comprendre son langage.",
           timestamp: Date.now(),
+          category: "indice",
+          status: "revele",
+          source: "indice",
         },
       })
       setMessage("Les quatre pierres s'illuminent. Un grondement répond sous la montagne.")
