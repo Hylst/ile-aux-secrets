@@ -123,7 +123,11 @@ describe("content inventory report", () => {
       },
       chapters: Object.entries(chapterObjectives).map(([id, objective]) => {
         const chapterScenes = scenes.filter((scene) => scene.chapterCandidates.includes(id)).map((scene) => scene.id)
-        const resolvedSignals = objective.signals.filter((signal) => scenes.some((scene) => scene.id === signal || scene.effects.includes(signal)))
+        const resolvedSignals = objective.signals.filter((signal) =>
+          scenes.some((scene) => scene.id === signal || scene.effects.includes(signal)) ||
+          gameMap.endings.some((ending) => ending.id === signal) ||
+          gameMap.items.some((item) => item.id === signal)
+        )
         return {
           id,
           title: objective.title,

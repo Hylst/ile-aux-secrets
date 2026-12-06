@@ -1597,10 +1597,6 @@ export const gameMap: GameMap = {
               text: "Les marques de la jetée suivent le cycle des marées : basse, montante, haute, descendante. Quatre lanternes attendent sur leurs crochets; la bleue est froide au toucher.",
               journalText: "Les marques de la jetée donnent l'ordre des quatre lanternes : basse, montante, haute, descendante.",
             },
-            on_repeat_click: {
-              type: "dialog",
-              text: "Les marques n'ont pas bougé. Les quatre lanternes attendent toujours d'être allumées dans l'ordre du cycle.",
-            },
             on_use: {
               type: "dialog",
               text: "Vous allumez les quatre lanternes dans l'ordre du cycle. La lumière bleue révèle sous le bois une note sans signature : « Marie n'a pas disparu. Elle a choisi un autre nom pour pouvoir veiller. » Une silhouette bouge de l'autre côté de l'eau, puis s'efface dans la brume.",
