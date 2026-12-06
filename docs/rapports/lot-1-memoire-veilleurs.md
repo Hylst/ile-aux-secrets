@@ -1,7 +1,7 @@
 # Lot 1 : la mémoire des veilleurs
 
-Date : 6 décembre 2026. Version : 2.8.0. Statut : fait localement, production à
-déployer et à vérifier. Rapport du lot 1 du plan d'enrichissement.
+Date : 6 décembre 2026. Version : 2.8.0. Statut : fait, déploiement 2711,
+production vérifiée. Rapport du lot 1 du plan d'enrichissement.
 
 ## Objectif
 
@@ -76,9 +76,12 @@ documentés dans `docs/illustrations.md`. Les boucles sont produites par
 - 110 tests Vitest, 8 fichiers, dont `lib/lot1-memoire.test.ts`.
 - Typecheck, `content:validate`, `content:report`, `ci:verify` et build verts.
 - 23 scènes, 9 objets, 62 images WebP et 28 boucles.
-- E2E local en 1440, 390 et 320 px : route masquée avant la fin, parcours
-  complet, fin La Passeuse, historique 2/4, sauvegarde et rechargement, journal,
-  zéro débordement, zéro erreur console.
+- E2E local et production en 1440, 390 et 320 px : route masquée avant la fin,
+  parcours complet, fin La Passeuse, historique 2/4, sauvegarde et rechargement,
+  journal, zéro débordement, zéro erreur console.
+- Production : build `b783309`, déploiement 2711, hash `60b7abfeac91a788`,
+  `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke`
+  92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
 - Revue visuelle des trois images : aucun mot lisible, aucun numéro sur le
   cadran, livre fermé.
 - Aucun test sur iPhone ou Android réel.
@@ -95,7 +98,6 @@ documentés dans `docs/illustrations.md`. Les boucles sont produites par
 
 ## Limites
 
-- La production de 2.8.0 reste à déployer et à vérifier.
 - Les trois boucles n'ont pas été écoutées sur appareil réel.
 - Le parcours de la chapelle des Mémoires doit être fait avant la dernière
   porte, même si la chapelle basse est déjà accessible par la cale.

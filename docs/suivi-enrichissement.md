@@ -17,7 +17,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
-| 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait localement | 110 tests, 5 viewports, E2E du parcours post-fin |
+| 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2711 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
@@ -68,7 +68,7 @@ Statut : fait, déployé en 2701, production vérifiée.
 
 ## Vague 2 : lot 1, la mémoire des veilleurs
 
-Statut : fait localement en 2.8.0, production à vérifier après déploiement.
+Statut : fait, déployé en 2711, production vérifiée.
 
 ### Livré
 
@@ -94,11 +94,15 @@ Statut : fait localement en 2.8.0, production à vérifier après déploiement.
 - 110 tests Vitest, 8 fichiers.
 - Typecheck, validation de contenu, rapport de contenu et `ci:verify` verts.
 - Build de production vert, 23 scènes, 9 objets, 62 images WebP et 28 boucles.
-- E2E local 1440, 390 et 320 px : route masquée avant la première fin, parcours
-  complet de la plage à la chapelle basse, fin La Passeuse, historique 2/4,
-  sauvegarde et rechargement, journal, zéro débordement, zéro erreur console.
+- E2E local et production 1440, 390 et 320 px : route masquée avant la première
+  fin, parcours complet de la plage à la chapelle basse, fin La Passeuse,
+  historique 2/4, sauvegarde et rechargement, journal, zéro débordement, zéro
+  erreur console.
 - Revue visuelle des trois images : livre fermé, horloge sans chiffres et
   chapelle basse sans mots lisibles.
+- Production : build `b783309`, déploiement 2711, hash `60b7abfeac91a788`,
+  `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke`
+  92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
 
 ### Limites
 
