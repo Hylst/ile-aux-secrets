@@ -47,7 +47,7 @@ Statut : fait, déployé en 2701, production vérifiée.
   rechargement, recherche, filtre, compteur pause, zéro débordement, zéro
   erreur console.
 - E2E de production : mêmes contrôles sur https://games.hylst.fr/ile-aux-secrets/, zéro erreur console, zéro requête échouée.
-- `check-prod` 342 contrôles HTTP et 88 pages, `check-touch` 13/13, `platform-smoke` 92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
+- `check-prod` 342 contrôles HTTP et 88 pages, `check-touch` 13/13, `platform-smoke` 92 applications, `check-save-resilience` à 0 sur son périmètre (Piaf, Sans Escale, Defense Orbitale), non étendu à ce jeu, et `check-a11y` à 0 sur l'écran de démarrage.
 - Aucun nouveau média, donc aucun OCR à refaire pour cette vague.
 
 ### Limites
@@ -94,7 +94,7 @@ Statut : fait, déployé en 2713, production vérifiée.
 - 110 tests Vitest, 8 fichiers.
 - Typecheck, validation de contenu, rapport de contenu et `ci:verify` verts.
 - Build de production vert, 23 scènes, 9 objets, 62 images WebP et 28 boucles.
-- E2E local et production 1440, 390 et 320 px : route masquée avant la première
+- E2E local et production 320, 390, 1024, 1440 et 1920 px : route masquée avant la première
   fin, parcours complet de la plage à la chapelle basse, fin La Passeuse,
   historique 2/4, sauvegarde et rechargement, journal, zéro débordement, zéro
   erreur console.
@@ -102,12 +102,14 @@ Statut : fait, déployé en 2713, production vérifiée.
   chapelle basse sans mots lisibles.
 - Production : build `999cc7e`, déploiement 2713, hash `8e6152ffab5f0ad0`,
   `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke`
-  92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
+  92 applications, `check-save-resilience` couvre le jeu (2 clés, 0 exception, 0 erreur
+  console) et `check-a11y` est à 0 sur l'écran de démarrage (scènes internes non
+  couvertes).
 
 ### Limites
 
 - Pas de test sur iPhone ou Android réel.
-- La production de 2.8.0 reste à déployer et à vérifier.
+- Les scènes de la cale, du carré et de la chambre des cartes réutilisent le fond de l'épave intérieure ; aucun fond propre n'a été produit pour ces trois scènes.
 - Le parcours « fragment de carte trouvé dans les archives » du plan n'est pas
   implémenté : la cale se rejoint uniquement depuis la plage après une fin.
 - Les trois nouvelles boucles n'ont pas été écoutées sur appareil réel.

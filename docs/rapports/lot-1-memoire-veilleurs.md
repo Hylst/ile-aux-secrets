@@ -76,12 +76,14 @@ documentés dans `docs/illustrations.md`. Les boucles sont produites par
 - 110 tests Vitest, 8 fichiers, dont `lib/lot1-memoire.test.ts`.
 - Typecheck, `content:validate`, `content:report`, `ci:verify` et build verts.
 - 23 scènes, 9 objets, 62 images WebP et 28 boucles.
-- E2E local et production en 1440, 390 et 320 px : route masquée avant la fin,
+- E2E local et production en 320, 390, 1024, 1440 et 1920 px : route masquée avant la fin,
   parcours complet, fin La Passeuse, historique 2/4, sauvegarde et rechargement,
   journal, zéro débordement, zéro erreur console.
 - Production : build `999cc7e`, déploiement 2713, hash `8e6152ffab5f0ad0`,
   `check-prod` 342 contrôles et 88 pages, `check-touch` 13/13, `platform-smoke`
-  92 applications, `check-save-resilience` à 0 et `check-a11y` à 0.
+  92 applications, `check-save-resilience` couvre le jeu (2 clés, 0 exception, 0 erreur
+  console) et `check-a11y` est à 0 sur l'écran de démarrage (scènes internes non
+  couvertes).
 - Revue visuelle des trois images : aucun mot lisible, aucun numéro sur le
   cadran, livre fermé.
 - Aucun test sur iPhone ou Android réel.
@@ -104,5 +106,4 @@ documentés dans `docs/illustrations.md`. Les boucles sont produites par
 
 ## Prochaine action
 
-Déployer le build 2.8.0, vérifier la production, puis commencer la vague 3 par la
-voix radio d'Étienne et le carnet sonore.
+Commencer la vague 3 par la voix radio d'Étienne et le carnet sonore.

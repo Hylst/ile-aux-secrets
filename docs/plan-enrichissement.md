@@ -103,7 +103,7 @@ Contenu :
   horloge de marées à régler.
 - Une fin supplémentaire, « La Passeuse » ou « Le Passeur », qui prolonge le
   choix de transmission sans le contredire.
-- Deux illustrations d'indice, une illustration de lieu, deux boucles audio.
+- Deux illustrations d'indice, une illustration de lieu, trois boucles audio.
 - Trois entrées de journal et une fiche de personnage pour le premier veilleur.
 
 Critères d'acceptation :
@@ -417,6 +417,5 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 ## 12. Prochaine action recommandée
 
 Les lots 1 et 2 sont livrés. La vague 3 peut commencer par le lot 3.1, la voix
-radio d'Étienne, puis le carnet sonore. La voix de Marie dépend encore du lot 4
-et de la maison d'Émile. Avant la vague 3, vérifier que la nouvelle fin et les
-médias de 2.8.0 sont bien servis en production.
+radio d'Étienne, puis le carnet sonore. La voix de Marie dépend du lot 1 (livré) pour la chapelle basse ;
+elle peut être produite avec la voix radio d'Étienne. La production de 2.8.0 a été vérifiée le 07/12/2026, y compris en 1024 et 1920 px.

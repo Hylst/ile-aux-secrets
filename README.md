@@ -89,13 +89,13 @@ https://games.hylst.fr/ile-aux-secrets/.
   texte, et les notifications s'affichent dans le flux.
 - Narration locale des quatre slides d'introduction (voix Piper
   fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
-  écouter/pause. Les trois musiques d'épilogue accompagnent les fins et
+  écouter/pause. Les quatre musiques d'épilogue accompagnent les fins et
   s'effacent en quittant l'écran.
-- Vingt-cinq boucles d'ambiance MP3 locales : une par zone, un thème de titre,
+- Vingt-huit boucles d'ambiance MP3 locales : une par zone, un thème de titre,
   le thème du voyage pour l'introduction et la carte, une version climax du
-  sommet et trois musiques de fin. Huit effets sonores, dont un son d'indice
-  distinct. Les trois musiques de fin distinguent le trésor, l'Explorateur
-  accompli et le départ sans trésor.
+  sommet, la cale de 1782, la chapelle basse et quatre musiques de fin. Huit effets sonores, dont un son d'indice
+  distinct. Les quatre musiques de fin distinguent le trésor, l'Explorateur
+  accompli, le départ sans trésor et La Passeuse.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit

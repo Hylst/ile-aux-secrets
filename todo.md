@@ -43,8 +43,8 @@
 
 ## Vérifications exécutées
 
-- [x] `pnpm ci:verify` : réussi après les dernières corrections (87 tests, types, lint, contenu et assets).
-- [x] `pnpm build` : réussi avec Next.js 16 et manifeste de 59 assets WebP.
+- [x] `pnpm ci:verify` : réussi après les dernières corrections (110 tests, types, lint, contenu et assets).
+- [x] `pnpm build` : réussi avec Next.js 16 et manifeste de 62 assets WebP.
 - [x] E2E 2.6.0 : parcours complet vers le trésor, fin secrète avec `montagne-climax.mp3`, porte incomplète sans fin, reprise après rechargement, restauration de secours, énigmes et fin en 320 px, aucune erreur console.
 
 Limite connue : le preview confirme le chargement des pistes locales et les commutateurs ; l’audibilité et le comportement sur un appareil réel restent à confirmer manuellement.
