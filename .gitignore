@@ -2,6 +2,8 @@ node_modules/
 .next/
 out/
 reports/
+playwright-report/
+test-results/
 .DS_Store
 *.log
 .env*

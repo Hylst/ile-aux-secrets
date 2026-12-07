@@ -1,6 +1,6 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 6 décembre 2026 (version 2.8.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 7 décembre 2026 (version 2.8.1). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
 
@@ -29,6 +29,9 @@
 - [x] 2.8.0, lot 1 : cale de 1782 sous l'épave après la première fin, trois pages du livre de bord, compas des marées, chambre des cartes, chapelle basse avec horloge et deux serments, et fin supplémentaire « La Passeuse » enregistrée dans l'historique sans effacer les trois fins existantes.
 - [x] 2.8.0, médias : livre de bord, horloge des marées et chapelle basse en WebP locaux, trois boucles (cale, chapelle basse, épilogue de La Passeuse). Aucun texte lisible ajouté.
 - [x] 2.8.0, contrôles : 110 tests Vitest, typecheck, validation et rapport de contenu, build. E2E local 320, 390, 1024, 1440 et 1920 px : route masquée avant la fin, parcours complet, rechargement, historique 2/4, zéro débordement, zéro erreur console.
+- [x] 2.8.1, fiabilité : suite Playwright dans `e2e/`, CI GitHub, dix tests dont parcours complet, quatre fins, deux énigmes et cinq viewports ; matrice de sauvegarde des schémas 1 à 6 et fin en cours ; `check-touch` étendu à la cale, au compas, à l'horloge et aux serments ; `check-a11y` démarre le jeu et audite onboarding, carte, carnet et scène.
+- [x] 2.8.1, contrôles : 118 tests Vitest, typecheck, `ci:verify` et build. E2E 10/10, `check-touch` 13/13, `check-a11y` 0 commande sans nom sur quatre états, Lighthouse titre 1,00, carte 0,91 et scène 0,94 en performance.
+- [x] 2.8.1, limites documentées : accessibilité Lighthouse à 0,91 sur la carte et 0,96 sur la scène ; contrastes, cibles d'indice de 20 px et libellé d'inventaire inscrits pour la vague 6 ; aucun appareil réel testé, protocole dans `docs/qa-appareils.md`.
 - [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (110 tests, types, lint, validation/rapport éditorial et assets).
 - [x] Preview navigateur : à 562×392, panneau de détail consultable, puis interaction bouteille → retour carte → revisite de la plage vérifiée; le texte conditionnel apparaît et aucune erreur applicative n'est relevée en console.
 - [x] Build de production : `pnpm build` réussi.

@@ -252,7 +252,7 @@ Objectif : garder le jeu fiable et le documenter à chaque lot.
 Contenu :
 
 - E2E Playwright dans la CI : parcours principal, quatre fins, deux énigmes,
-  sauvegarde, restauration de secours, 320, 390, 1440.
+  sauvegarde, restauration de secours, 320, 390, 1024, 1440, 1920.
 - `check-ocr-names` et OCR ciblé des nouvelles illustrations.
 - Lighthouse mobile sur l'accueil du jeu et une scène longue.
 - Mise à jour de `README`, `CHANGELOG`, `FEATURES`, `STRUCTURE`, `todo`,
@@ -303,8 +303,8 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 6.2 | 6 | Deux emplacements de sauvegarde | Moyenne | à décider | - | Migration sûre |
 | 6.3 | 6 | Mode texte seul | Moyenne | à faire | - | Préférence persistée |
 | 6.4 | 6 | Audit a11y complet | Haute | à faire | 6.1 | Zéro commande sans nom |
-| 7.1 | 7 | E2E Playwright en CI | Haute | à faire | 1.5, 2.2 | Trois fins |
-| 7.2 | 7 | Lighthouse mobile | Moyenne | à faire | 7.1 | Seuils documentés |
+| 7.1 | 7 | E2E Playwright en CI | Haute | fait en 2.8.1 | 1.5, 2.2 | Quatre fins et cinq viewports |
+| 7.2 | 7 | Lighthouse mobile | Moyenne | fait en 2.8.1 | 7.1 | Seuils documentés, a11y à corriger en 6.4 |
 | 7.3 | 7 | Documentation de lot | Haute | à faire | chaque lot | Tous les .md à jour |
 
 ## 7. Backlog narratif
@@ -416,6 +416,9 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 
 ## 12. Prochaine action recommandée
 
-Les lots 1 et 2 sont livrés. La vague 3 peut commencer par le lot 3.1, la voix
-radio d'Étienne, puis le carnet sonore. La voix de Marie dépend du lot 1 (livré) pour la chapelle basse ;
-elle peut être produite avec la voix radio d'Étienne. La production de 2.8.0 a été vérifiée le 07/12/2026, y compris en 1024 et 1920 px.
+Les lots 1 et 2 sont livrés. La vague 0 de fiabilisation est faite localement en
+2.8.1 ; après son déploiement, la vague 3 peut commencer par le lot 3.1, la voix
+radio d'Étienne, puis le carnet sonore. La voix de Marie dépend du lot 1 (livré)
+pour la chapelle basse ; elle peut être produite avec la voix radio d'Étienne.
+Les contrastes et les cibles d'indice relevés par Lighthouse restent dans le lot
+6.4, pas dans la vague 3.

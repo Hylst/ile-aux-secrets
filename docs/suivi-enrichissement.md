@@ -1,6 +1,6 @@
 # Suivi d'exécution du plan d'enrichissement
 
-Mis à jour le 6 décembre 2026. La spécification reste
+Mis à jour le 7 décembre 2026. La spécification reste
 [`plan-enrichissement.md`](./plan-enrichissement.md). Ce fichier consigne
 l'exécution réelle, les preuves et les écarts, vague par vague.
 
@@ -16,12 +16,54 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
+| 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait localement, déploiement à venir | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
+
+## Vague 0 : fiabilisation
+
+Statut : faite localement, déploiement 2.8.1 à venir.
+
+### Livré
+
+- Suite Playwright dans `e2e/` : parcours complet, quatre fins, deux énigmes,
+  cinq viewports et contrôle des requêtes.
+- CI GitHub et serveur statique local avec route de semis pour Lighthouse.
+- Matrice de sauvegarde des schémas 1 à 6, fin en cours et secours ancien.
+- `check-touch` étendu à la cale, au compas, à l'horloge et aux serments.
+- `check-a11y` démarre le jeu et audite onboarding, carte, carnet et scène.
+- Budgets Lighthouse, protocole iPhone et Android, plan et rapport de vague.
+
+### Preuves
+
+- 118 tests Vitest, 9 fichiers.
+- `pnpm test:e2e` : 10 tests, 10 réussis.
+- `node deploy/check-touch.mjs` : 13 contrôles, 0 échec.
+- `node deploy/check-a11y.mjs --games=ile-aux-secrets` : 4 états, 0 commande
+  sans nom.
+- Lighthouse mobile : titre 1,00, carte 0,91 et scène 0,94 en performance ;
+  accessibilité 1,00, 0,91 et 0,96 ; CLS sous 0,01 ; bonnes pratiques et SEO à
+  1,00.
+
+### Limites
+
+- L'accessibilité Lighthouse n'atteint pas 1,00 sur la carte et la scène. Les
+  contrastes, les boutons d'indice de 20 px et le libellé de l'inventaire sont
+  inscrits pour la vague 6.
+- Aucun appareil réel n'a été testé. Le protocole est prêt.
+- La CI E2E ne couvre que Chromium.
+
+### Écarts au plan
+
+- Le parcours complet des anciens scripts sautait la clairière et le village par
+  la carte, alors que ces zones ne sont pas encore révélées. Le test suit
+  désormais les choix de scène.
+- L'écran de fin ne peut pas être mesuré par Lighthouse comme une page froide :
+  la sauvegarde le ramène sur la carte. Il reste couvert par les E2E.
 
 ## Vague 1 : lot 2 et recherche
 

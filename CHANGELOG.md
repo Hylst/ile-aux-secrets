@@ -2,6 +2,29 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.8.1] - 2026-12-07
+
+### Ajouté
+- Suite Playwright dans `e2e/` : parcours complet vers L'Explorateur Accompli avec les deux énigmes, cale de 1782 vers La Passeuse, route masquée avant la première fin, fins de l'Explorateur et du Départ, cinq viewports sans débordement.
+- CI GitHub `.github/workflows/e2e.yml` : Chromium, build et suite E2E à chaque push et pull request.
+- `lib/storage-matrix.test.ts` : schémas 1 à 6, fin en cours ramenée sur la carte, sauvegarde de secours écrite avec l'ancien schéma.
+- Section 13 de `deploy/check-touch.mjs` étendue à la cale, au compas, à l'horloge, aux deux plaques et à la dernière porte, joués au doigt jusqu'à La Passeuse.
+- Démarrage réel de L'Île aux secrets dans `deploy/check-a11y.mjs`, avec audit de l'onboarding, de la carte, du carnet et d'une scène.
+- `scripts/serve-out.mjs` et sa route locale `__seed`, `scripts/run-e2e-prod.mjs`.
+- `docs/qa-performance.md`, `docs/qa-appareils.md`, `docs/plan-vague-0.md` et `docs/rapports/vague-0-fiabilisation.md`.
+
+### Modifié
+- La version du jeu passe à 2.8.1, sans changement de gameplay.
+- La suite Vitest utilise `vitest.config.mts` et ne ramasse plus les fichiers Playwright.
+- Les budgets sont écrits : performance mobile 0,85 minimum, accessibilité 0,90 minimum en 2.8.1 avec cible 1,00 en vague 6, CLS sous 0,10, build sous 20 Mo.
+
+### Vérification
+- 118 tests Vitest, typecheck, `content:validate`, `content:report`, `ci:verify` et build de production.
+- `pnpm test:e2e` : 10 tests, 10 réussis, en local.
+- `node deploy/check-touch.mjs` : 13 contrôles, 0 échec, 0 avertissement.
+- `node deploy/check-a11y.mjs --games=ile-aux-secrets` : 4 états, 0 commande sans nom.
+- Lighthouse mobile sur le titre, la carte et la scène : performance 0,91 à 1,00, CLS sous 0,01, bonnes pratiques et SEO à 1,00. Accessibilité 0,91 sur la carte et 0,96 sur la scène, écarts de contraste, de cible d'indice et de libellé d'inventaire inscrits pour la vague 6.
+
 ## [2.8.0] - 2026-12-06
 
 ### Ajouté

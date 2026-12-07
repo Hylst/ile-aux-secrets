@@ -10,9 +10,12 @@ cartes : on explore, on collecte, on résout les énigmes du vieux pirate.
 pnpm install
 pnpm dev
 pnpm build
+pnpm test
+pnpm test:e2e
+pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.8.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.8.1. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -100,6 +103,34 @@ https://games.hylst.fr/ile-aux-secrets/.
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
   (Hylst), assistance IA, graphismes générés par IA.
+
+## Fiabilité depuis la 2.8.1
+
+La 2.8.1 ne change pas le gameplay. Elle transforme les preuves manuelles en
+garde-fous rejouables.
+
+- Suite Playwright dans `e2e/` : parcours complet vers l'Explorateur accompli
+  avec les deux énigmes, cale de 1782 vers La Passeuse, route masquée avant la
+  première fin, fins de l'Explorateur et du Départ, et cinq viewports sans
+  débordement. `pnpm test:e2e` sert le build local, `pnpm test:e2e:prod` rejoue
+  contre la production.
+- CI GitHub `.github/workflows/e2e.yml` : installation de Chromium, build et
+  suite à chaque push et pull request.
+- `lib/storage-matrix.test.ts` couvre les schémas 1 à 6, la fin en cours et la
+  sauvegarde de secours ancienne. 118 tests Vitest au total.
+- `deploy/check-touch.mjs` rejoue la cale, le compas, l'horloge et les deux
+  serments au doigt jusqu'à La Passeuse, avec des cibles à 44 px.
+- `deploy/check-a11y.mjs` démarre le jeu et audite l'onboarding, la carte, le
+  carnet et une scène : 0 commande sans nom sur ces quatre états.
+- Lighthouse mobile sur le titre, la carte et la scène : performance 0,91 à
+  1,00, CLS sous 0,01, bonnes pratiques et SEO à 1,00. L'accessibilité mesure
+  0,91 sur la carte et 0,96 sur la scène ; les contrastes, les cibles d'indice de
+  20 px et le libellé de l'inventaire sont inscrits pour la vague 6. Aucun
+  document ne doit annoncer 1,00 avant cette vague.
+- Protocole iPhone Safari et Android Chrome dans
+  [`docs/qa-appareils.md`](./docs/qa-appareils.md), budgets et mesures dans
+  [`docs/qa-performance.md`](./docs/qa-performance.md). Aucun appareil réel n'a
+  encore été testé.
 
 ## Suivi et enrichissement
 
