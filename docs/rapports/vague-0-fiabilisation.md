@@ -1,7 +1,7 @@
 # Vague 0, fiabilisation 2.8.1
 
 Date : 07/12/2026
-Statut : en cours
+Statut : terminé, production 2720 vérifiée
 Périmètre : tests, outils et documentation. Aucun changement de gameplay.
 
 ## Journal d'exécution
@@ -150,3 +150,39 @@ Limites :
   carte. Il est couvert par les E2E, pas par Lighthouse.
 - Aucun iPhone ni Android réel n'a été testé. Le protocole existe, la mention
   « vérifié sur appareil réel » reste interdite.
+
+### Tâche 6, livraison et production
+
+Livré :
+
+- Source `74a81ad` (2.8.1), build copié et commité `8bd125f`, déploiement
+  Coolify 2720.
+- Sitemap du portail au 07/12 pour L'Île aux secrets, déploiement 2723.
+- Documentation de plateforme en 2.18.446.
+
+Preuves de production :
+
+- `https://games.hylst.fr/ile-aux-secrets/` répond 200, hash `d2fec06bea6990ba`,
+  identique au fichier de plateforme, version 2.8.1 dans le chunk servi.
+- `pnpm test:e2e:prod` : 10 tests, 10 réussis.
+- `node deploy/check-touch.mjs` : 13 contrôles, 0 échec.
+- `node deploy/check-a11y.mjs --games=ile-aux-secrets` : 4 états, 0 commande
+  sans nom.
+- `node deploy/check-prod.mjs` : 342 contrôles HTTP, 88 pages, 0 échec.
+- `platform-smoke.mjs` : 92 applications, 0 échec critique.
+- `check-assets`, `check-counts`, `check-lastmod --strict`, `check-docs`,
+  `check-save-resilience` et `check-ocr-names` : 0 échec.
+- CI GitHub du dépôt source : exécution `47741107330`, E2E vert en 2 min 47.
+- `check-assets` et `check-counts` confirment 88 cartes, 88 builds et 3 badges
+  `Nouveau`.
+
+Limites restantes, écrites pour ne pas les oublier :
+
+- Accessibilité Lighthouse à 0,91 sur la carte et 0,96 sur la scène. Les
+  contrastes, les boutons d'indice de 20 px et le libellé de l'inventaire
+  passent en vague 6, avec la cible 1,00.
+- Aucun iPhone ni Android réel. Le protocole `docs/qa-appareils.md` est prêt.
+- La CI E2E ne couvre que Chromium.
+- Le badge « En chantier » de la carte de L'Île aux secrets reste à trancher.
+- Les trois badges `Nouveau` du 01/12 expirent le 08/12.
+- La resoumission du sitemap dans Search Console reste manuelle.

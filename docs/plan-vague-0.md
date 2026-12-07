@@ -1,7 +1,7 @@
 # Plan de la vague 0, fiabilisation 2.8.1
 
 Date d'ouverture : 07/12/2026
-Statut : en cours
+Statut : terminé le 07/12/2026
 Portée : outillage, tests et documentation. Aucun changement de gameplay.
 
 ## Objectif

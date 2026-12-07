@@ -16,7 +16,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
-| 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait localement, déploiement à venir | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
+| 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait, production 2720 | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
@@ -26,7 +26,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 
 ## Vague 0 : fiabilisation
 
-Statut : faite localement, déploiement 2.8.1 à venir.
+Statut : faite, production 2720 vérifiée.
 
 ### Livré
 
