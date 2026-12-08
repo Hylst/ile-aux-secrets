@@ -25,12 +25,12 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.10.1 | Défilement en haut à chaque scène | 2.10.1 | fait, production 2744 | test 320 px du seuil et de la cuisine |
 | 2.10.2 | Crédits des voix générées par IA | 2.10.2 | fait, production 2748 | écran titre, menu pause, fiche publique |
 | 2.10.3 | Canon, crédits et objectifs post-jeu | 2.10.3 | fait, production 2751 | bible, matrices, 5e question gatée, hook, 147 tests, 40 E2E |
-| 2.11.0 | Lot 5, cartes corrigées | 2.11.0 | fait, à déployer | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E |
+| 2.11.0 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2753 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
 | 4 | Lot 4, Émile et le présent | 2.10.1 | fait, production 2744 | deux scènes, deux lettres, trois issues |
-| 5 | Lot 5, cartes corrigées | 2.11.0 | fait, à déployer | dépend du lot 1 pour la route alternative |
+| 5 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2753 | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
 
 ## Vague 0 : fiabilisation
@@ -312,7 +312,7 @@ déploiement 2748, hash `8a95619834e31c49`.
 
 ## Vague 2.11.0 : les cartes corrigées
 
-Statut : fait, à déployer.
+Statut : fait, production 2753 vérifiée.
 
 ### Livré
 
