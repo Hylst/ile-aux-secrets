@@ -35,6 +35,10 @@ pratiques et le CLS le sont.
 | Carte, sauvegarde avancée | 0,76 | 1,00 | 1,00 | 0,92 | 0,000 | 6,5 s | 30 ms |
 | Scène du village | 0,75 | 1,00 | 1,00 | 0,92 | 0,001 | 7,1 s | 40 ms |
 
+Mesure de production du titre, déploiement 2759 : performance 0,97,
+accessibilité 1,00, bonnes pratiques 1,00, SEO 1,00, CLS 0,000, LCP 2,6 s,
+TBT 30 ms.
+
 Le SEO local à 0,92 vient du serveur de test, qui ne sert pas les fichiers de
 production attendus par Lighthouse. Les trois écarts de contraste de la 2.8.0
 sont corrigés : 11 nœuds sur la carte et 2 sur la scène au départ, puis un audit

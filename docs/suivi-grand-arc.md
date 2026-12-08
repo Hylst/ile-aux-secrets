@@ -21,7 +21,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | B. Émile et la maison | 2.10.1 | fait, production 2744 (2.10.0 en 2742) | 2 scènes, 2 lettres, 3 issues, 5 E2E | aucun appareil réel |
 | B2. Canon et crédits | 2.10.3 | fait, production 2751 | bible, matrices, objectifs post-jeu, 5e question gatée, crédit | aucun nouveau média |
 | C. Cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E | aucun appareil réel |
-| D. Confort et accessibilité | 2.12.0 | fait, à déployer | 2 emplacements, texte seul, a11y 1,00, 165 tests, 51 E2E | aucun appareil réel |
+| D. Confort et accessibilité | 2.12.0 | fait, production 2759 | 2 emplacements, texte seul, a11y 1,00, 165 tests, 51 E2E | aucun appareil réel |
 | E. Registre des absents | 2.13.0 | à faire | - | décision sur la radiation |
 | F. Maison des marées | 2.14.0 | à faire | - | dépend de B |
 | G. Procès des cartes | 2.15.0 | à faire | - | décision sur la cinquième fin |
@@ -49,8 +49,10 @@ date et durée, un mode texte seul persisté hors partie, les contrastes mesuré
 de la carte, de la scène, du journal, des fiches, des hypothèses, des objectifs
 et du carnet sonore, la navigation clavier des calques et du carnet sonore, et
 les tests 320 à 1920 px avec zoom 200 %. 165 tests Vitest, 51 E2E, Lighthouse
-local à 1,00 en accessibilité sur le titre, la carte et la scène. Schéma 6
-inchangé.
+local à 1,00 en accessibilité sur le titre, la carte et la scène. Production
+2759, build `860b1a7`, hash `654b531e0fed0804` ; Lighthouse production sur le
+titre à 1,00 en accessibilité, bonnes pratiques et SEO, performance 0,97. Schéma
+6 inchangé.
 
 ## Journal des décisions
 

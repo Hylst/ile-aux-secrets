@@ -56,11 +56,22 @@ mesures et des tests reproductibles, sans ajouter de contenu narratif.
   il coupe les particules et la frappe, conformément au lot 6.
 - Le schéma 6 reste valable : aucune migration de partie n'est nécessaire.
 
+## Déploiement
+
+- Source : commit `700a3cd`, CI GitHub verte `48134611760`.
+- Build plateforme : commit `860b1a7`, déploiement Coolify 2759.
+- Production : HTTP 200, hash `654b531e0fed0804`, version 2.12.0 servie.
+- 51 E2E de production verts, dont le mode texte seul, le clavier, les deux
+  emplacements et le zoom 200 %.
+- Lighthouse production sur le titre : performance 0,97, accessibilité 1,00,
+  bonnes pratiques 1,00, SEO 1,00, CLS 0,000, LCP 2,6 s.
+- `check-touch` 13/13, `check-a11y` 0 commande sans nom, `check-prod` 342
+  contrôles et 88 pages, `check-save-resilience` 2 clés, `platform-smoke` 92
+  applications, `check-ocr-names` 207 images, garde-fous de dépôt à 0.
+
 ## Limites
 
 - Aucun iPhone ni Android réel n'a été testé. Le zoom 200 % est simulé par le
   zoom CSS dans Chromium, en complément des cinq viewports.
-- Lighthouse n'a pas été remesuré sur la production avant le déploiement ; la
-  mesure de production du titre est à reporter après la mise en ligne.
-- Les performances locales du serveur de test ne valent pas mesure de
-  production.
+- Les mesures locales de performance ne valent pas mesure de production ; seule
+  la mesure de production du titre est reportée.
