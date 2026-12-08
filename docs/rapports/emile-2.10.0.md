@@ -96,4 +96,5 @@ médias, ni les choix.
 
 ## Production
 
-- Version 2.10.0, déploiement à vérifier.
+- Version 2.10.0, déployée en 2742, hash `ab027402544e04e6`.
+- Correctif 2.10.1 déployé en 2744, hash `714f186a11762a6b`.

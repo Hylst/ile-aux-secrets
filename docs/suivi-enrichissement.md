@@ -22,11 +22,11 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.9.0 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | 3 voix, 2 effets, 6 E2E, transcription Whisper |
 | 2.9.1 | Bandeau du carnet sonore | 2.9.1 | fait, production 2740 | titre sous la vignette, 320 px |
 | 2.10.0 | Étape B, maison d'Émile | 2.10.0 | fait, production 2742 | 2 scènes, 2 lettres, 3 issues, 5 E2E |
-| 2.10.1 | Défilement en haut à chaque scène | 2.10.1 | fait, déploiement à vérifier | test 320 px du seuil et de la cuisine |
+| 2.10.1 | Défilement en haut à chaque scène | 2.10.1 | fait, production 2744 | test 320 px du seuil et de la cuisine |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
-| 4 | Lot 4, Émile et le présent | 2.10.1 | fait, déploiement à vérifier | deux scènes, deux lettres, trois issues |
+| 4 | Lot 4, Émile et le présent | 2.10.1 | fait, production 2744 | deux scènes, deux lettres, trois issues |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
 

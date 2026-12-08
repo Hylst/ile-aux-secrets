@@ -9,7 +9,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - Le test E2E 320 px de la maison d'Émile vérifie le défilement dès l'entrée dans le seuil et dans la cuisine.
 
 ### Vérification
-- Build et 38 E2E locaux. Déploiement à vérifier.
+- Build et 38 E2E locaux. Déploiement 2744, hash `714f186a11762a6b`.
 
 ## [2.10.0] - 2026-12-08
 
@@ -23,7 +23,7 @@ Toutes les modifications notables du projet sont consignées ici.
 ### Vérification
 - 135 tests Vitest, 38 E2E Playwright en local et en production, dont cinq dédiés à la maison.
 - Tesseract français sans mot lisible sur les cinq images ; le seuil renvoie seulement des marques de ponctuation.
-- Déploiement à vérifier.
+- Déploiement 2742, hash `ab027402544e04e6`.
 
 ## [2.9.1] - 2026-12-08
 
