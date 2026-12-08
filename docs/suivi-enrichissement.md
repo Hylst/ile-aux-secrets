@@ -23,7 +23,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.9.1 | Bandeau du carnet sonore | 2.9.1 | fait, production 2740 | titre sous la vignette, 320 px |
 | 2.10.0 | Étape B, maison d'Émile | 2.10.0 | fait, production 2742 | 2 scènes, 2 lettres, 3 issues, 5 E2E |
 | 2.10.1 | Défilement en haut à chaque scène | 2.10.1 | fait, production 2744 | test 320 px du seuil et de la cuisine |
-| 2.10.2 | Crédits des voix générées par IA | 2.10.2 | en cours, déploiement à venir | écran titre, menu pause, fiche publique |
+| 2.10.2 | Crédits des voix générées par IA | 2.10.2 | fait, production 2748 | écran titre, menu pause, fiche publique |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
@@ -300,3 +300,10 @@ précédente : après un choix en bas de page, le seuil s'ouvrait à 344 px du h
 `SceneView` remonte désormais son conteneur à zéro à chaque changement de zone.
 Le test vérifie le seuil et la cuisine dès l'entrée, avant le clic sur le texte
 qui sert à passer la machine à écrire.
+
+### Correctif 2.10.2
+
+Les crédits de l'écran titre et du menu pause nomment désormais les voix générées
+par IA avec les graphismes et la narration, comme la fiche publique. Aucun
+changement de gameplay, de média ni de sauvegarde. 135 tests Vitest, 38 E2E,
+déploiement 2748, hash `8a95619834e31c49`.

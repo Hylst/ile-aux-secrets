@@ -212,7 +212,8 @@ la cuisine.
   maison ne s'ouvre plus au milieu de son contenu en 320 px.
 - La 2.10.2 précise les crédits de l'écran titre et du menu pause : les voix
   générées par IA y sont nommées avec les graphismes et la narration. Aucun
-  changement de gameplay, de média ni de sauvegarde.
+  changement de gameplay, de média ni de sauvegarde. Déploiement 2748, hash
+  `8a95619834e31c49`.
 
 ## Suivi et enrichissement
 

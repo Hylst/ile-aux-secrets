@@ -9,7 +9,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - Aucun changement de gameplay, de média, de sauvegarde ou de parcours.
 
 ### Vérification
-- 135 tests Vitest, 38 E2E Playwright et build de production verts.
+- 135 tests Vitest, 38 E2E Playwright et build de production verts. Déploiement 2748, hash `8a95619834e31c49`.
 
 ## [2.10.1] - 2026-12-08
 
