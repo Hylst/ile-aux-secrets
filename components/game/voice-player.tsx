@@ -134,7 +134,7 @@ export function VoicePlayer({ clip, active = true, variant = "clue" }: VoicePlay
       {variant === "notebook" && (
         <div className="mb-2">
           <h3 className="font-serif text-sm font-semibold text-primary">{clip.title}</h3>
-          <p className="mt-1 text-[11px] text-accent-foreground/55">{clip.subtitle}</p>
+          <p className="mt-1 text-[11px] text-accent-foreground/75">{clip.subtitle}</p>
         </div>
       )}
 
@@ -167,8 +167,8 @@ export function VoicePlayer({ clip, active = true, variant = "clue" }: VoicePlay
           aria-pressed={playing}
           className={`flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
             playing
-              ? "border-primary bg-primary/20 text-primary"
-              : "border-primary/35 bg-primary/5 text-primary/80 hover:border-primary/65 hover:text-primary"
+              ? "border-primary bg-primary/20 text-primary-readable"
+              : "border-primary/35 bg-primary/5 text-primary-readable hover:border-primary/65 hover:text-primary"
           }`}
         >
           {playing ? (
@@ -196,17 +196,17 @@ export function VoicePlayer({ clip, active = true, variant = "clue" }: VoicePlay
           >
             <div className="h-full rounded-full bg-primary/70 transition-[width] duration-200" style={{ width: `${progress}%` }} />
           </div>
-          <span className="shrink-0 font-mono text-[10px] text-accent-foreground/45">
+          <span className="shrink-0 font-mono text-[10px] text-accent-foreground/75">
             {formatTime(currentTime)} / {duration > 0 ? formatTime(duration) : clip.duration}
           </span>
         </div>
       </div>
 
       <blockquote className="mt-3 border-l-2 border-primary/30 pl-3">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Transcription</p>
-        <p className="mt-1 text-sm leading-relaxed text-accent-foreground/70 text-pretty">{clip.transcript}</p>
-        <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/45">Voix attribuée, identité non confirmée</p>
-        <p className="mt-1 text-[11px] leading-relaxed text-accent-foreground/50">{clip.attribution}</p>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">Transcription</p>
+        <p className="mt-1 text-sm leading-relaxed text-accent-foreground/80 text-pretty">{clip.transcript}</p>
+        <p className="mt-2 text-[10px] uppercase tracking-wider text-primary-readable">Voix attribuée, identité non confirmée</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-accent-foreground/75">{clip.attribution}</p>
       </blockquote>
 
       {error && (

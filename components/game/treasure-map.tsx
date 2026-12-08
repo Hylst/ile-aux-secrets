@@ -165,7 +165,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
 
         <div className="flex min-w-0 flex-col items-center gap-0.5">
           <h1 className="whitespace-nowrap font-serif text-sm font-bold tracking-wider text-primary sm:text-base">{gameMap.name}</h1>
-          <p className="text-[10px] tracking-widest text-primary/40 uppercase sm:text-[11px]">{totalProgress}% exploré</p>
+          <p className="text-[10px] tracking-widest text-primary-readable uppercase sm:text-[11px]">{totalProgress}% exploré</p>
         </div>
 
         {/* Right controls */}
@@ -227,7 +227,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           </svg>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[10px] font-bold uppercase tracking-widest text-primary/70 sm:text-[11px]">{activeObjective.label}</p>
+          <p className="truncate text-[10px] font-bold uppercase tracking-widest text-primary-readable sm:text-[11px]">{activeObjective.label}</p>
           <p className="line-clamp-2 text-[11px] text-accent-foreground/55 sm:text-xs">{activeObjective.detail}</p>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-3">
@@ -235,10 +235,10 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
             <div className="h-1.5 w-12 overflow-hidden rounded-full bg-primary/15" aria-hidden="true">
               <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress.percent}%` }} />
             </div>
-            <span className="text-[10px] text-primary/65">{progress.percent}%</span>
+            <span className="text-[10px] text-primary-readable">{progress.percent}%</span>
           </div>
           {state.chapterId === "verite" && evidenceFlags.length > 0 && (
-            <details className="shrink-0 text-[10px] text-primary/65">
+            <details className="shrink-0 text-[10px] text-primary-readable">
               <summary className="flex min-h-11 cursor-pointer list-none items-center rounded border border-primary/20 px-2 py-1 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">
                 Preuves ({evidenceFlags.length})
               </summary>
@@ -287,8 +287,8 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
               className={`min-h-11 shrink-0 rounded-full border px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 unlocked
                   ? discovered
-                    ? "border-primary/60 bg-primary/20 text-primary"
-                    : "border-primary/40 bg-primary/10 text-primary/85"
+                    ? "border-primary/60 bg-primary/20 text-primary-readable"
+                    : "border-primary/40 bg-primary/10 text-primary-readable"
                   : "border-accent-foreground/15 text-accent-foreground/40"
               }`}
             >
@@ -498,7 +498,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
                   role="status"
                   aria-live="polite"
                 >
-                  <p className="mb-1 text-[9px] font-bold uppercase tracking-widest text-primary/55">Indice {getZoneHint(zone.id)?.level}/{getZoneHint(zone.id)?.total}</p>
+                  <p className="mb-1 text-[9px] font-bold uppercase tracking-widest text-primary-readable">Indice {getZoneHint(zone.id)?.level}/{getZoneHint(zone.id)?.total}</p>
                   <p className="text-[11px] leading-relaxed text-accent-foreground/80">{getZoneHint(zone.id)?.text}</p>
                 </div>
               )}
@@ -662,13 +662,13 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           />
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-[10px] tracking-wider text-primary/45 uppercase">
+          <span className="text-[10px] tracking-wider text-primary-readable uppercase">
             {discoveredMapZoneCount}/{mapZones.length} zones
           </span>
-          <span className="text-[10px] tracking-widest text-primary/35 uppercase">
+          <span className="text-[10px] tracking-widest text-primary-readable uppercase">
             {totalProgress}%
           </span>
-          <span className="text-[10px] tracking-wider text-primary/45 uppercase">
+          <span className="text-[10px] tracking-wider text-primary-readable uppercase">
             {state.inventory.length}/{gameMap.items.length} objets
           </span>
         </div>

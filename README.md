@@ -15,16 +15,18 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.11.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.12.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
 ## Comportement actuel
 
 - Sauvegarde locale versionnée (schéma 6, migrations 1 à 6, identifiants
-  validés). Une sauvegarde de secours est écrite à chaque passage, restaurée si
-  la principale est illisible, et supprimée avec la partie lors d'une
-  réinitialisation depuis le menu pause.
+  validés), en deux emplacements. L'ancienne clé reste l'emplacement 1 ;
+  l'emplacement 2 a sa propre clé, sa méta et son secours. Une sauvegarde de
+  secours est écrite à chaque passage, restaurée si la principale est illisible,
+  et supprimée avec la partie lors d'une réinitialisation depuis le menu pause.
+  La réinitialisation ne supprime que l'emplacement actif.
 - Reprise directe dans la scène en cours après rechargement ; une fin ou une
   introduction ne sont jamais persistées comme vue courante.
 - L'entrée secrète de la montagne demande une confirmation. Annuler ne consomme
@@ -52,6 +54,8 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.9.0, trois voix locales donnent un corps au message radio attribué à Étienne, à l'écho du gardien sous la porte noyée et à la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions, la mention « Voix attribuée, identité non confirmée », un lecteur avec pause et reprise, et deux effets d'amorce. Aucune lecture ne démarre sans un geste.
 - Depuis la 2.10.0, après une première fin, une lampe brûle dans la maison de famille derrière la taverne. Le joueur peut lire la lettre de Marie à Émile sur le seuil, entrer si l'acte de naissance a été trouvé, lire la lettre d'Émile à Marie, puis poser les registres sur la table ou raconter une version apaisée. Sans l'acte, ou avant d'entrer, il peut repartir sans le voir. Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987; elles se répondent sans nommer le père d'Émile.
 - Depuis la 2.11.0, trois fragments de cartes corrigées se trouvent aux archives maritimes, à l'observatoire de nuit et au phare. La carte ouvre un panneau Calques qui superpose le tracé d'origine, les corrections attribuées à Étienne et celles attribuées à Marie, avec une animation désactivée si le mouvement est réduit. Le troisième calque ouvre une faille vers la chapelle basse après une première fin, sans remplacer la route de la chambre des cartes.
+- Depuis la 2.12.0, l'écran titre liste deux emplacements de sauvegarde avec le nom, la date et la durée de chaque partie. Reprendre charge l'emplacement choisi ; Commencer ouvre une nouvelle partie dans un emplacement vide. Le menu pause indique l'emplacement actif et la réinitialisation ne touche pas l'autre.
+- Depuis la 2.12.0, un mode texte seul persiste entre les sessions. Il masque les particules, affiche immédiatement le texte narratif et se règle depuis l'écran titre ou le menu pause. Les contrastes de la carte, de la scène, du journal et du carnet sonore atteignent le seuil de 4,5, mesuré par axe-core et Lighthouse.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la

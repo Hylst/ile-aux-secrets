@@ -42,10 +42,13 @@ import {
   loadGameState,
   loadGameStateWithStatus,
   createFreshGameState,
-  saveGameState,
+  saveGameStateToSlot,
   resetGameState,
+  setActiveSaveSlot,
+  getActiveSaveSlot,
   type GameSaveState,
   type JournalEntry,
+  type SaveSlot,
 } from "./storage-service"
 
 // ─── Types ────────────────────────────────────────────────────────
@@ -89,6 +92,7 @@ export interface GameState {
   motivation: "verite" | "heritage" | "aventure" | null
   endingHistory: string[]
   hypotheses: HypothesisLinks
+  activeSlot: SaveSlot
   // UI state
   showJournal: boolean
   introSlideIndex: number
@@ -96,7 +100,8 @@ export interface GameState {
 
 /** Commandes autorisées pour faire évoluer l'état du jeu. */
 export type GameAction =
-  | { type: typeof GAME_ACTION_TYPES.LOAD_STATE; payload: { state: GameSaveState; status: OfflineStatus; message?: string } }
+  | { type: typeof GAME_ACTION_TYPES.LOAD_STATE; payload: { state: GameSaveState; status: OfflineStatus; message?: string; activeSlot?: SaveSlot } }
+  | { type: typeof GAME_ACTION_TYPES.SET_ACTIVE_SLOT; payload: SaveSlot }
   | { type: typeof GAME_ACTION_TYPES.NAVIGATE_TO_MAP }
   | { type: typeof GAME_ACTION_TYPES.NAVIGATE_TO_ZONE; payload: string }
   | { type: typeof GAME_ACTION_TYPES.NAVIGATE_TO_SCENE; payload: string }
@@ -113,7 +118,7 @@ export type GameAction =
   | { type: typeof GAME_ACTION_TYPES.SET_VOLUME; payload: number }
   | { type: typeof GAME_ACTION_TYPES.TOGGLE_MUSIC }
   | { type: typeof GAME_ACTION_TYPES.TOGGLE_SFX }
-  | { type: typeof GAME_ACTION_TYPES.RESET_GAME }
+  | { type: typeof GAME_ACTION_TYPES.RESET_GAME; payload?: SaveSlot }
   | { type: typeof GAME_ACTION_TYPES.TOGGLE_JOURNAL }
   | { type: typeof GAME_ACTION_TYPES.CLOSE_JOURNAL }
   | { type: typeof GAME_ACTION_TYPES.ADD_JOURNAL_ENTRY; payload: JournalEntry }
@@ -162,6 +167,7 @@ export const initialState: GameState = {
   motivation: null,
   endingHistory: [],
   hypotheses: {},
+  activeSlot: 1,
   showJournal: false,
   introSlideIndex: 0,
 }
@@ -204,6 +210,7 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         motivation: saved.motivation || null,
         endingHistory: saved.endingHistory || [],
         hypotheses: saved.hypotheses || {},
+        activeSlot: action.payload.activeSlot ?? state.activeSlot,
         isLoaded: true,
         offlineStatus: action.payload.status,
         recoveryMessage: action.payload.message ?? null,
@@ -740,11 +747,15 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
     case "SET_NARRATIVE_EVENT":
       return { ...state, lastNarrativeEvent: action.payload }
 
+    case "SET_ACTIVE_SLOT":
+      return { ...state, activeSlot: action.payload }
+
     case "RESET_GAME": {
       const endingHistory = state.endingHistory
       return {
         ...initialState,
         endingHistory,
+        activeSlot: action.payload ?? state.activeSlot,
         isLoaded: true,
         offlineStatus: "ready",
         recoveryMessage: null,
@@ -783,9 +794,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return nextState
   }, initialState)
   const dispatch = useCallback((action: GameAction) => {
-    if (action.type === "RESET_GAME") resetGameState()
+    if (action.type === GAME_ACTION_TYPES.SET_ACTIVE_SLOT) setActiveSaveSlot(action.payload)
+    if (action.type === GAME_ACTION_TYPES.RESET_GAME) {
+      const slot = action.payload ?? state.activeSlot
+      setActiveSaveSlot(slot)
+      resetGameState(undefined, slot)
+    }
     reducerDispatch(action)
-  }, [])
+  }, [state.activeSlot])
 
   // Charger l'état sauvegardé au montage. Le délai de secours garantit que
   // le jeu reste lançable même si le stockage du navigateur est indisponible.
@@ -798,14 +814,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
     }
 
     const fallbackTimer = window.setTimeout(() => {
-      finishHydration({ state: createFreshGameState(), status: "error", message: "La restauration a expiré. Vous pouvez démarrer une nouvelle partie." })
+      finishHydration({ state: createFreshGameState(), status: "error", message: "La restauration a expiré. Vous pouvez démarrer une nouvelle partie.", activeSlot: getActiveSaveSlot() })
     }, 1500)
 
     try {
       finishHydration(loadGameStateWithStatus())
     } catch (error) {
       console.warn("Hydratation impossible, démarrage avec une nouvelle partie:", error)
-      finishHydration({ state: loadGameState(), status: "error", message: "La sauvegarde est indisponible. Vous pouvez démarrer une nouvelle partie." })
+      finishHydration({ state: loadGameState(), status: "error", message: "La sauvegarde est indisponible. Vous pouvez démarrer une nouvelle partie.", activeSlot: getActiveSaveSlot() })
     } finally {
       window.clearTimeout(fallbackTimer)
     }
@@ -817,7 +833,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Ne jamais écraser une sauvegarde avant la fin de l'hydratation.
     if (!state.isLoaded || !hydrationFinished.current) return
-    saveGameState({
+    saveGameStateToSlot({
       currentZone: state.currentZoneId,
       // Ne jamais persister "ending" ou "intro" : le joueur reprend depuis la carte
       currentView: (state.view === "ending" || state.view === "intro") ? "map" : state.view,
@@ -844,9 +860,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       motivation: state.motivation,
       endingHistory: state.endingHistory,
       hypotheses: state.hypotheses,
-    })
+    }, state.activeSlot)
   }, [
     state.isLoaded,
+    state.activeSlot,
     state.currentZoneId,
     state.view,
     state.discoveredZones,

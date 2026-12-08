@@ -26,12 +26,13 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.10.2 | Crédits des voix générées par IA | 2.10.2 | fait, production 2748 | écran titre, menu pause, fiche publique |
 | 2.10.3 | Canon, crédits et objectifs post-jeu | 2.10.3 | fait, production 2751 | bible, matrices, 5e question gatée, hook, 147 tests, 40 E2E |
 | 2.11.0 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E |
+| 2.12.0 | Lots 6 et 7, confort et accessibilité | 2.12.0 | fait, à déployer | 165 tests, 51 E2E, a11y 1,00, deux emplacements |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
 | 4 | Lot 4, Émile et le présent | 2.10.1 | fait, production 2744 | deux scènes, deux lettres, trois issues |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2754 | dépend du lot 1 pour la route alternative |
-| 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
+| 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | fait, à déployer | dépend des vagues 1 à 5 |
 
 ## Vague 0 : fiabilisation
 
@@ -368,3 +369,39 @@ Statut : fait, production 2754 vérifiée.
   sont documentaires.
 - La descente reste réservée au post-jeu pour ne pas court-circuiter la cale de
   1782 avant la première fin.
+
+## Vague 6 : confort et accessibilité
+
+Statut : fait, à déployer.
+
+### Livré
+
+- Deux emplacements de sauvegarde locale, avec nom, date et durée. L'ancienne
+  clé reste l'emplacement 1 ; l'emplacement 2 a sa propre clé, sa méta et son
+  secours. L'écran titre liste les deux parties et le menu pause indique
+  l'emplacement actif.
+- Mode texte seul persisté hors sauvegarde : particules masquées, machine à
+  écrire coupée, écran titre affiché immédiatement. Réglable depuis l'écran
+  titre et le menu pause.
+- Contrastes de la carte, de la scène, du journal, des fiches d'indice, des
+  hypothèses, des objectifs et du carnet sonore. Une couleur `primary-readable`
+  remplace les faibles opacités sur les textes dorés de petite taille.
+- Navigation clavier vérifiée sur les calques, les marqueurs et le carnet
+  sonore, avec retour du focus et fermeture par Échap.
+- Tests de 320 à 1920 px, écran titre à deux emplacements en 320 px et zoom
+  200 % sans débordement horizontal.
+
+### Preuves
+
+- 165 tests Vitest, 18 fichiers.
+- 51 E2E Playwright, dont le mode texte seul, le clavier, les deux emplacements,
+  le zoom 200 % et un audit axe-core onglet par onglet.
+- Lighthouse local sur le build final : accessibilité 1,00 sur le titre, la
+  carte et la scène ; bonnes pratiques 1,00 ; CLS 0,000 à 0,001.
+- `pnpm typecheck`, `pnpm content:validate`, `pnpm ci:verify` et `pnpm build`.
+
+### Limites
+
+- Aucun appareil réel. Le zoom 200 % est simulé par le zoom CSS dans Chromium.
+- La mesure Lighthouse de production reste à faire après le déploiement.
+- Les performances locales ne sont pas comparables à la production.

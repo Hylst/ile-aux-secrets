@@ -2,6 +2,23 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.12.0] - 2026-12-08
+
+### Ajouté
+- Deux emplacements de sauvegarde locale, avec nom, date et durée. L'ancienne sauvegarde reste l'emplacement 1 ; l'emplacement 2 a sa propre clé et son propre secours. L'écran titre liste les deux parties, le menu pause indique l'emplacement actif et la réinitialisation ne supprime que celui-ci.
+- Mode texte seul, persisté dans une préférence globale séparée de la partie : particules masquées, machine à écrire coupée, écran titre affiché immédiatement. Réglable depuis l'écran titre et le menu pause.
+- Tests permanents de navigation clavier sur les calques, la carte et le carnet sonore, et audit de contraste axe-core onglet par onglet.
+
+### Corrigé
+- Contrastes de la carte, de la scène, du journal, des fiches d'indice, des hypothèses, des objectifs et du carnet sonore. Les textes dorés de petite taille passent par la couleur `primary-readable` ; les choix de scène ont un fond opaque et les états indisponibles restent lisibles.
+- L'écran titre tient en 320 px avec les deux emplacements et ses textes passent à 12 px pour rester lisibles et conserver les bonnes pratiques Lighthouse à 1,00.
+- La métadonnée d'un emplacement est recalculée depuis la sauvegarde réelle si une ancienne méta est orpheline, pour ne jamais afficher un nom qui contredit la partie chargée.
+
+### Vérification
+- 165 tests Vitest, 51 E2E Playwright, typecheck, validation de contenu, `ci:verify` et build verts.
+- Lighthouse local sur le build final : accessibilité 1,00 sur le titre, la carte et la scène ; bonnes pratiques 1,00 ; CLS 0,000 à 0,001.
+- Schéma 6 inchangé, aucune migration de partie nécessaire.
+
 ## [2.11.0] - 2026-12-08
 
 ### Ajouté

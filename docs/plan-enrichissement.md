@@ -38,7 +38,7 @@ preuves.
 | Images | 78 WebP de jeu, dont 24 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
 | Tests | 155 tests Vitest, 45 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.11.0, déployée et vérifiée en 2754 (2.10.3 en 2751) |
+| Production | Version 2.11.0 en 2754 ; 2.12.0 prête à déployer |
 
 ## 3. Principes éditoriaux
 
@@ -276,6 +276,16 @@ Critères d'acceptation :
 - Aucun débordement en 320 px et au zoom 200 %.
 - Les sauvegardes existantes restent lisibles.
 
+Réalisé en 2.12.0 : deux emplacements locaux avec nom, date et durée, sans
+migration de schéma ; l'ancienne clé reste l'emplacement 1. Mode texte seul
+persisté hors sauvegarde, qui coupe les particules et la machine à écrire.
+Contrastes mesurés par axe-core sur la carte, les lieux verrouillés, la scène,
+les fiches d'indice, le carnet sonore et tous les onglets du journal. Navigation
+clavier vérifiée sur les calques, les marqueurs et le carnet sonore. Cinq
+viewports, écran titre à deux emplacements en 320 px et zoom 200 % sans
+débordement. Lighthouse local : accessibilité 1,00 et bonnes pratiques 1,00 sur
+le titre, la carte et la scène.
+
 ### Lot 7. Qualité, diffusion et maintenance
 
 Objectif : garder le jeu fiable et le documenter à chaque lot.
@@ -331,9 +341,9 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 5.2 | 5 | Calques de la carte | Haute | fait en 2.11.0 | 5.1 | 320 px et clavier |
 | 5.3 | 5 | Route alternative | Moyenne | fait en 2.11.0 | 5.2 | Pas de régression |
 | 6.1 | 6 | Recherche du journal | Haute | fait | 2.1 | Clavier et 320 |
-| 6.2 | 6 | Deux emplacements de sauvegarde | Moyenne | à décider | - | Migration sûre |
-| 6.3 | 6 | Mode texte seul | Moyenne | à faire | - | Préférence persistée |
-| 6.4 | 6 | Audit a11y complet | Haute | à faire | 6.1 | Zéro commande sans nom |
+| 6.2 | 6 | Deux emplacements de sauvegarde | Moyenne | fait en 2.12.0 | - | Migration sûre |
+| 6.3 | 6 | Mode texte seul | Moyenne | fait en 2.12.0 | - | Préférence persistée |
+| 6.4 | 6 | Audit a11y complet | Haute | fait en 2.12.0 | 6.1 | Lighthouse 1,00 et axe-core |
 | 7.1 | 7 | E2E Playwright en CI | Haute | fait en 2.8.1 | 1.5, 2.2 | Quatre fins et cinq viewports |
 | 7.2 | 7 | Lighthouse mobile | Moyenne | fait en 2.8.1 | 7.1 | Seuils documentés, a11y à corriger en 6.4 |
 | 7.3 | 7 | Documentation de lot | Haute | à faire | chaque lot | Tous les .md à jour |

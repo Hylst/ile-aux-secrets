@@ -7,8 +7,14 @@ import { gameMap } from "./game-data"
 import { narrativeFlagIds } from "./flags"
 import { LEGACY_ITEM_ID_ALIASES } from "./game-identifiers"
 import { sanitizeHypothesisLinks, type HypothesisLinks } from "./hypotheses"
-import { getBrowserSaveRepository, type SaveRepository } from "./save-repository"
+import {
+  getBrowserSaveRepository,
+  type SaveRepository,
+  type SaveSlot,
+  type SaveSlotMetadata,
+} from "./save-repository"
 export const CURRENT_SCHEMA_VERSION = 6
+export type { SaveSlot, SaveSlotMetadata }
 
 // Migrations explicites : chaque version transforme uniquement le contrat précédent.
 function migrateV1ToV2(state: Record<string, unknown>): Record<string, unknown> {
@@ -231,67 +237,188 @@ export interface SaveLoadResult {
   state: GameSaveState
   status: SaveLoadStatus
   message?: string
+  activeSlot: SaveSlot
+}
+
+export interface SaveSlotSummary {
+  slot: SaveSlot
+  active: boolean
+  metadata: SaveSlotMetadata | null
 }
 
 export function createFreshGameState(): GameSaveState {
   return { ...defaultState, gameStartTime: Date.now(), schemaVersion: CURRENT_SCHEMA_VERSION }
 }
 
-export function loadGameStateWithStatus(repository = getBrowserSaveRepository()): SaveLoadResult {
+function readSlotRaw(slot: SaveSlot, repository: SaveRepository): string | null {
+  return slot === 1 ? repository.readPrimary() : repository.readSlot?.(slot) ?? null
+}
+
+function readSlotBackup(slot: SaveSlot, repository: SaveRepository): string | null {
+  return slot === 1 ? repository.readBackup() : repository.readSlotBackup?.(slot) ?? null
+}
+
+function writeSlotRaw(slot: SaveSlot, repository: SaveRepository, serialized: string): void {
+  if (slot === 1) repository.writePrimary(serialized)
+  else repository.writeSlot?.(slot, serialized)
+}
+
+function writeSlotBackup(slot: SaveSlot, repository: SaveRepository, serialized: string): void {
+  if (slot === 1) repository.writeBackup(serialized)
+  else repository.writeSlotBackup?.(slot, serialized)
+}
+
+function removeSlotRaw(slot: SaveSlot, repository: SaveRepository): void {
+  if (slot === 1) {
+    repository.removePrimary()
+    repository.removeBackup?.()
+  } else {
+    repository.removeSlot?.(slot)
+  }
+}
+
+export function getActiveSaveSlot(repository = getBrowserSaveRepository()): SaveSlot {
+  if (!repository) return 1
+  try {
+    return repository.readActiveSlot?.() === "2" ? 2 : 1
+  } catch {
+    return 1
+  }
+}
+
+export function setActiveSaveSlot(slot: SaveSlot, repository = getBrowserSaveRepository()): void {
+  if (!repository) return
+  try {
+    repository.writeActiveSlot?.(slot)
+  } catch {
+    // Le choix reste actif pour la session même si le stockage refuse.
+  }
+}
+
+function metadataFromState(state: GameSaveState): SaveSlotMetadata {
+  return {
+    name: state.playerName.trim() || "Partie sans nom",
+    savedAt: Date.now(),
+    playtimeSeconds: Math.max(0, Math.floor((Date.now() - state.gameStartTime) / 1000)),
+    gameCompleted: state.gameCompleted,
+  }
+}
+
+function parseMetadata(raw: string | null | undefined): SaveSlotMetadata | null {
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw) as Partial<SaveSlotMetadata>
+    if (typeof parsed?.name !== "string" || typeof parsed?.savedAt !== "number") return null
+    return {
+      name: parsed.name,
+      savedAt: parsed.savedAt,
+      playtimeSeconds: typeof parsed.playtimeSeconds === "number" ? Math.max(0, Math.floor(parsed.playtimeSeconds)) : 0,
+      gameCompleted: parsed.gameCompleted === true,
+    }
+  } catch {
+    return null
+  }
+}
+
+function readSlotMetadata(slot: SaveSlot, repository: SaveRepository): SaveSlotMetadata | null {
+  const saved = readSlotRaw(slot, repository)
+  if (!saved) return null
+  const stored = parseMetadata(repository.readSlotMetadata?.(slot))
+  try {
+    const derived = metadataFromState(migrateSave(JSON.parse(saved)))
+    // Le nom et la fin viennent toujours de la sauvegarde réelle : une méta
+    // laissée par un ancien passage ne doit pas masquer la partie chargée.
+    return stored
+      ? { ...stored, name: derived.name, playtimeSeconds: derived.playtimeSeconds, gameCompleted: derived.gameCompleted }
+      : derived
+  } catch {
+    return stored
+  }
+}
+
+export function listSaveSlots(repository = getBrowserSaveRepository()): SaveSlotSummary[] {
+  const active = getActiveSaveSlot(repository)
+  return ([1, 2] as SaveSlot[]).map((slot) => ({
+    slot,
+    active: slot === active,
+    metadata: repository ? readSlotMetadata(slot, repository) : null,
+  }))
+}
+
+export function loadGameStateWithStatus(
+  repository = getBrowserSaveRepository(),
+  slot = getActiveSaveSlot(repository),
+): SaveLoadResult {
   const cleanState = { ...defaultState, schemaVersion: CURRENT_SCHEMA_VERSION }
-  if (!repository) return { state: cleanState, status: "ready" }
+  if (!repository) return { state: cleanState, status: "ready", activeSlot: slot }
+  setActiveSaveSlot(slot, repository)
 
   try {
-    const saved = repository.readPrimary()
-    if (!saved) return { state: cleanState, status: "ready" }
-    return { state: migrateSave(JSON.parse(saved)), status: "ready" }
+    const saved = readSlotRaw(slot, repository)
+    if (!saved) return { state: cleanState, status: "ready", activeSlot: slot }
+    return { state: migrateSave(JSON.parse(saved)), status: "ready", activeSlot: slot }
   } catch (error) {
     console.warn("Sauvegarde principale illisible, tentative de récupération:", error)
     try {
-      const backup = repository.readBackup()
+      const backup = readSlotBackup(slot, repository)
       if (backup) {
         const recovered = migrateSave(JSON.parse(backup))
-        repository.writePrimary(JSON.stringify(recovered))
+        writeSlotRaw(slot, repository, JSON.stringify(recovered))
         return {
           state: recovered,
           status: "recovering",
           message: "La sauvegarde principale était illisible. La dernière sauvegarde de secours a été restaurée.",
+          activeSlot: slot,
         }
       }
     } catch (backupError) {
       console.warn("Sauvegarde de secours également illisible:", backupError)
     }
-    try { repository.removePrimary() } catch { /* stockage indisponible */ }
+    try { removeSlotRaw(slot, repository) } catch { /* stockage indisponible */ }
     return {
       state: cleanState,
       status: "recovering",
       message: "Les sauvegardes étaient illisibles. Une nouvelle partie prête à démarrer a été créée.",
+      activeSlot: slot,
     }
   }
 }
 
-export function loadGameState(repository?: SaveRepository): GameSaveState {
-  return loadGameStateWithStatus(repository).state
+export function loadGameState(repository?: SaveRepository, slot?: SaveSlot): GameSaveState {
+  return loadGameStateWithStatus(repository, slot).state
 }
 
-export function saveGameState(state: GameSaveState, repository = getBrowserSaveRepository()): void {
+export function saveGameStateToSlot(
+  state: GameSaveState,
+  slot: SaveSlot,
+  repository = getBrowserSaveRepository(),
+): void {
   if (!repository) return
   try {
     const normalized = migrateSave(state)
     const serialized = JSON.stringify(normalized)
-    const previous = repository.readPrimary()
-    if (previous) repository.writeBackup(previous)
-    repository.writePrimary(serialized)
+    const previous = readSlotRaw(slot, repository)
+    if (previous) writeSlotBackup(slot, repository, previous)
+    writeSlotRaw(slot, repository, serialized)
+    repository.writeSlotMetadata?.(slot, JSON.stringify(metadataFromState(normalized)))
+    repository.writeActiveSlot?.(slot)
   } catch (e) {
     console.warn("Erreur de sauvegarde:", e)
   }
 }
 
-export function resetGameState(repository = getBrowserSaveRepository()): void {
+export function saveGameState(state: GameSaveState, repository = getBrowserSaveRepository()): void {
+  saveGameStateToSlot(state, getActiveSaveSlot(repository), repository)
+}
+
+export function resetGameState(
+  repository = getBrowserSaveRepository(),
+  slot = getActiveSaveSlot(repository),
+): void {
   if (!repository) return
   try {
-    repository.removePrimary()
-    repository.removeBackup?.()
+    removeSlotRaw(slot, repository)
+    repository.removeSlotMetadata?.(slot)
   } catch (e) {
     console.warn("Erreur de réinitialisation:", e)
   }
@@ -300,7 +427,7 @@ export function resetGameState(repository = getBrowserSaveRepository()): void {
 export function hasSavedGame(repository = getBrowserSaveRepository()): boolean {
   if (!repository) return false
   try {
-    return repository.readPrimary() !== null
+    return readSlotRaw(getActiveSaveSlot(repository), repository) !== null
   } catch {
     return false
   }
@@ -309,7 +436,7 @@ export function hasSavedGame(repository = getBrowserSaveRepository()): boolean {
 export function hasCompletedGame(repository = getBrowserSaveRepository()): boolean {
   if (!repository) return false
   try {
-    const saved = repository.readPrimary()
+    const saved = readSlotRaw(getActiveSaveSlot(repository), repository)
     if (saved) {
       const parsed = JSON.parse(saved)
       return parsed.gameCompleted === true

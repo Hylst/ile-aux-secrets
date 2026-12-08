@@ -177,7 +177,7 @@ export function JournalModal() {
                 Journal de bord
               </h2>
               {state.playerName && (
-                <p className="mt-0.5 truncate text-[10px] tracking-widest text-primary/45 uppercase">
+                <p className="mt-0.5 truncate text-[10px] tracking-widest text-primary-readable uppercase">
                   Carnet de {state.playerName}
                 </p>
               )}
@@ -209,7 +209,7 @@ export function JournalModal() {
               className={`min-h-11 shrink-0 text-xs tracking-widest uppercase transition-all duration-200 focus-visible:outline-none ${
                 tab === t
                   ? "border-b-2 border-primary text-primary font-medium"
-                  : "text-accent-foreground/40 hover:text-accent-foreground/70"
+                  : "text-accent-foreground/75 hover:text-accent-foreground/90"
               }`}
             >
               {t === "lieux"
@@ -314,12 +314,12 @@ export function JournalModal() {
                         <h3 className="font-serif text-sm font-semibold text-primary">{character.name}</h3>
                         <dl className="mt-2 grid gap-3 text-xs leading-relaxed">
                           <div>
-                            <dt className="font-semibold text-primary/65">Ce que les traces permettent de dire</dt>
-                            <dd className="mt-1 text-accent-foreground/65">{copy.known}</dd>
+                            <dt className="font-semibold text-primary-readable">Ce que les traces permettent de dire</dt>
+                            <dd className="mt-1 text-accent-foreground/80">{copy.known}</dd>
                           </div>
                           <div>
-                            <dt className="font-semibold text-primary/65">Ce qui reste incertain</dt>
-                            <dd className="mt-1 text-accent-foreground/65">{copy.unknowns}</dd>
+                            <dt className="font-semibold text-primary-readable">Ce qui reste incertain</dt>
+                            <dd className="mt-1 text-accent-foreground/80">{copy.unknowns}</dd>
                           </div>
                         </dl>
                       </div>
@@ -337,7 +337,7 @@ export function JournalModal() {
           {tab === "indices" && (
             <>
               <div className="mb-4 flex flex-col gap-2">
-                <label htmlFor="journal-clue-search" className="text-[10px] font-bold uppercase tracking-widest text-primary/50">
+                <label htmlFor="journal-clue-search" className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">
                   Rechercher dans les indices
                 </label>
                 <input
@@ -346,7 +346,7 @@ export function JournalModal() {
                   value={clueQuery}
                   onChange={(event) => setClueQuery(event.target.value)}
                   placeholder="Nom, lieu ou mot-clé"
-                  className="min-h-11 w-full rounded-md border border-primary/20 bg-accent/40 px-3 py-2 text-sm text-accent-foreground/80 placeholder:text-accent-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="min-h-11 w-full rounded-md border border-primary/20 bg-accent/40 px-3 py-2 text-sm text-accent-foreground/80 placeholder:text-accent-foreground/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 />
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les indices">
                   {([
@@ -361,8 +361,8 @@ export function JournalModal() {
                       onClick={() => { audioService.playClick(); setClueFilter(filter) }}
                       className={`min-h-11 rounded-full border px-3 py-1 text-[10px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                         clueFilter === filter
-                          ? "border-primary/45 bg-primary/10 text-primary"
-                          : "border-primary/15 text-accent-foreground/50 hover:border-primary/30 hover:text-primary/70"
+                          ? "border-primary/45 bg-primary/10 text-primary-readable"
+                          : "border-primary/15 text-accent-foreground/75 hover:border-primary/30 hover:text-primary-readable"
                       }`}
                     >
                       {label}
@@ -386,7 +386,7 @@ export function JournalModal() {
                       className={`rounded-lg border p-4 ${selectedClueId === clue.id ? "border-primary/45 bg-primary/10" : "border-primary/15 bg-primary/5"}`}
                     >
                       <h3 className="font-serif text-sm font-semibold text-primary">{clue.label}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-accent-foreground/65">{clue.description}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-accent-foreground/80">{clue.description}</p>
                       {clue.image && (
                         <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-lg border border-primary/15 bg-accent/40">
                           <Image
@@ -400,23 +400,23 @@ export function JournalModal() {
                       )}
                       <ClueVoice clue={clue} active={tab === "indices" && visible} />
                       <dl className="mt-3 grid gap-2 text-xs leading-relaxed">
-                        <div><dt className="font-semibold text-primary/65">Observation</dt><dd className="text-accent-foreground/65">{clue.observation}</dd></div>
-                        <div><dt className="font-semibold text-primary/65">Interprétation</dt><dd className="text-accent-foreground/65">{clue.interpretation}</dd></div>
-                        <div><dt className="font-semibold text-primary/65">Conclusion provisoire</dt><dd className="text-accent-foreground/65">{clue.conclusion}</dd></div>
-                        <div><dt className="font-semibold text-primary/65">Piste suivante</dt><dd className="text-accent-foreground/65">{clue.nextStep}</dd></div>
+                        <div><dt className="font-semibold text-primary-readable">Observation</dt><dd className="text-accent-foreground/80">{clue.observation}</dd></div>
+                        <div><dt className="font-semibold text-primary-readable">Interprétation</dt><dd className="text-accent-foreground/80">{clue.interpretation}</dd></div>
+                        <div><dt className="font-semibold text-primary-readable">Conclusion provisoire</dt><dd className="text-accent-foreground/80">{clue.conclusion}</dd></div>
+                        <div><dt className="font-semibold text-primary-readable">Piste suivante</dt><dd className="text-accent-foreground/80">{clue.nextStep}</dd></div>
                       </dl>
                       {linkedIds.has(clue.id) && (
-                        <p className="mt-3 text-[10px] uppercase tracking-wider text-primary/45">Relié à une hypothèse du carnet</p>
+                        <p className="mt-3 text-[10px] uppercase tracking-wider text-primary-readable">Relié à une hypothèse du carnet</p>
                       )}
                     </article>
                   ))}
                   {clueFilter === "tous" && !clueQuery.trim() && visibleClueNotes.length > 0 && (
                     <section className="flex flex-col gap-3" aria-label="Notes d'indice">
-                      <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Notes d'indice</h3>
+                      <h3 className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">Notes d'indice</h3>
                       {visibleClueNotes.map((note) => (
                         <article key={note.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
-                          <p className="text-sm leading-relaxed text-accent-foreground/70">{note.text}</p>
-                          <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/40">Source : {note.source ?? "observation"}</p>
+                          <p className="text-sm leading-relaxed text-accent-foreground/80">{note.text}</p>
+                          <p className="mt-2 text-[10px] uppercase tracking-wider text-primary-readable">Source : {note.source ?? "observation"}</p>
                         </article>
                       ))}
                     </section>
@@ -443,10 +443,10 @@ export function JournalModal() {
                     <div className="absolute inset-0 bg-gradient-to-t from-accent/45 via-transparent to-transparent" />
                   </div>
                   <h3 id="carnet-sonore-title" className="mt-3 font-serif text-base font-semibold text-primary">Carnet sonore</h3>
-                  <p className="mt-0.5 text-[11px] text-accent-foreground/60">Les prises restent locales, avec leur transcription.</p>
+                  <p className="mt-0.5 text-[11px] text-accent-foreground/80">Les prises restent locales, avec leur transcription.</p>
                 </div>
 
-                <p className="rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/55">
+                <p className="rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/80">
                   Voix attribuée, identité non confirmée. Chaque prise est une reconstitution locale ; le texte et les circonstances l&apos;attribuent, sans prouver qui parle. Aucune lecture ne démarre sans un geste.
                 </p>
 
@@ -469,11 +469,11 @@ export function JournalModal() {
                 {(tab === "evenements" ? eventEntries : endingEntries).map((entry) => (
                   <article key={entry.id} className="rounded-lg border border-primary/15 bg-primary/5 p-4">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">{entry.status === "resolu" ? "Résolu" : "Révélé"}</p>
-                      <time className="text-xs text-accent-foreground/30" dateTime={new Date(entry.timestamp).toISOString()}>{new Date(entry.timestamp).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">{entry.status === "resolu" ? "Résolu" : "Révélé"}</p>
+                      <time className="text-xs text-accent-foreground/65" dateTime={new Date(entry.timestamp).toISOString()}>{new Date(entry.timestamp).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</time>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-accent-foreground/70">{entry.text}</p>
-                    {entry.source && <p className="mt-2 text-[10px] uppercase tracking-wider text-primary/40">Source : {entry.source}</p>}
+                    <p className="mt-2 text-sm leading-relaxed text-accent-foreground/80">{entry.text}</p>
+                    {entry.source && <p className="mt-2 text-[10px] uppercase tracking-wider text-primary-readable">Source : {entry.source}</p>}
                   </article>
                 ))}
               </div>
@@ -486,34 +486,34 @@ export function JournalModal() {
             return (
               <section aria-live="polite" className="flex flex-col gap-4">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Chapitre actuel</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">Chapitre actuel</p>
                   <h3 className="mt-1 font-serif text-lg font-semibold text-primary">{objective.title}</h3>
                 </div>
                 <ol className="flex flex-col gap-3">
                   {objective.steps.map((step, index) => (
                     <li key={step} className={`flex items-center gap-3 rounded-lg border p-3 ${done[index] ? "border-primary/25 bg-primary/10" : "border-primary/10 bg-primary/[0.03]"}`}>
-                      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${done[index] ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary/50"}`} aria-hidden="true">{done[index] ? "✓" : index + 1}</span>
-                      <span className={`text-sm ${done[index] ? "text-primary" : "text-accent-foreground/65"}`}>{step}</span>
+                      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${done[index] ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary-readable"}`} aria-hidden="true">{done[index] ? "✓" : index + 1}</span>
+                      <span className={`text-sm ${done[index] ? "text-primary-readable" : "text-accent-foreground/80"}`}>{step}</span>
                     </li>
                   ))}
                 </ol>
                 <div className="mt-1 border-t border-primary/15 pt-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Pistes facultatives</p>
-                      <p className="mt-1 text-xs text-accent-foreground/55">Les curiosités qui ne sont pas nécessaires pour atteindre le sommet.</p>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">Pistes facultatives</p>
+                      <p className="mt-1 text-xs text-accent-foreground/80">Les curiosités qui ne sont pas nécessaires pour atteindre le sommet.</p>
                     </div>
-                    <span className="shrink-0 text-xs font-bold text-primary/70">{optionalDone}/{optionalObjectives.length}</span>
+                    <span className="shrink-0 text-xs font-bold text-primary-readable">{optionalDone}/{optionalObjectives.length}</span>
                   </div>
                   <ul className="mt-3 flex flex-col gap-2">
                     {optionalObjectives.map((optional) => (
                       <li key={optional.id} className={`flex items-center gap-3 rounded-lg border p-2.5 ${optional.done ? "border-primary/25 bg-primary/10" : "border-primary/10 bg-primary/[0.03]"}`}>
-                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${optional.done ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary/50"}`} aria-hidden="true">{optional.done ? "✓" : "·"}</span>
-                        <span className={`text-xs ${optional.done ? "text-primary" : "text-accent-foreground/60"}`}>{optional.label}</span>
+                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${optional.done ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary-readable"}`} aria-hidden="true">{optional.done ? "✓" : "·"}</span>
+                        <span className={`text-xs ${optional.done ? "text-primary-readable" : "text-accent-foreground/80"}`}>{optional.label}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/55">
+                  <p className="mt-3 rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/80">
                     {bothPuzzlesDone
                       ? "Les deux énigmes se répondent : l'issue de l'Explorateur accompli vous attend au sommet."
                       : "Les deux énigmes de la Grotte et de la Crique ouvrent une issue réservée aux explorateurs accomplis."}
@@ -522,8 +522,8 @@ export function JournalModal() {
 
                 {state.gameCompleted && (
                   <div className="mt-2 border-t border-primary/15 pt-4">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Après la première traversée</p>
-                    <p className="mt-1 text-xs leading-relaxed text-accent-foreground/55">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">Après la première traversée</p>
+                    <p className="mt-1 text-xs leading-relaxed text-accent-foreground/80">
                       Ces pistes restent ouvertes après la fin. Elles ne changent pas votre historique de fins.
                     </p>
                     <div className="mt-3 flex flex-col gap-4">
@@ -535,8 +535,8 @@ export function JournalModal() {
                             <ol className="mt-2 flex flex-col gap-2">
                               {objective.steps.map((step, index) => (
                                 <li key={step} data-objective-done={done[index] ? "true" : "false"} className={`flex items-center gap-3 rounded-lg border p-2.5 ${done[index] ? "border-primary/25 bg-primary/10" : "border-primary/10 bg-primary/[0.03]"}`}>
-                                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${done[index] ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary/50"}`} aria-hidden="true">{done[index] ? "✓" : "·"}</span>
-                                  <span className={`text-xs ${done[index] ? "text-primary" : "text-accent-foreground/60"}`}>{step}</span>
+                                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${done[index] ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary-readable"}`} aria-hidden="true">{done[index] ? "✓" : "·"}</span>
+                                  <span className={`text-xs ${done[index] ? "text-primary-readable" : "text-accent-foreground/80"}`}>{step}</span>
                                 </li>
                               ))}
                             </ol>
@@ -552,7 +552,7 @@ export function JournalModal() {
         </div>
 
         {/* Footer stats */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 px-5 py-3 text-[10px] text-accent-foreground/35 sm:text-xs">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 px-5 py-3 text-[10px] text-accent-foreground/70 sm:text-xs">
           <span>{discoveredMapZoneCount} / {mapZoneCount} zones</span>
           <span>{state.inventory.length} / {gameMap.items.length} objets</span>
           <span>{linkedIds.size} indices reliés</span>
@@ -576,9 +576,9 @@ function JournalZoneEntry({ zoneName, text, timestamp, relatedClues, onSelectClu
     <article className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <h3 className="font-serif text-sm font-semibold text-primary">{zoneName}</h3>
-        <time className="text-xs text-accent-foreground/30" dateTime={date.toISOString()}>{label}</time>
+        <time className="text-xs text-accent-foreground/65" dateTime={date.toISOString()}>{label}</time>
       </div>
-      <p className="text-sm leading-relaxed text-accent-foreground/70 text-pretty">{text}</p>
+      <p className="text-sm leading-relaxed text-accent-foreground/80 text-pretty">{text}</p>
       <RelatedClueLinks clues={relatedClues} onSelectClue={onSelectClue} />
       <div className="mt-1 h-px bg-primary/10" />
     </article>
@@ -606,13 +606,13 @@ function JournalItemEntry({ itemName, itemIcon, itemLore, text, timestamp, relat
       <div className="flex flex-col gap-1 flex-1">
         <div className="flex items-center justify-between">
           <h3 className="font-serif text-sm font-semibold text-primary">{itemName}</h3>
-          <time className="text-xs text-accent-foreground/30" dateTime={date.toISOString()}>{label}</time>
+          <time className="text-xs text-accent-foreground/65" dateTime={date.toISOString()}>{label}</time>
         </div>
-        <p className="text-sm leading-relaxed text-accent-foreground/70 text-pretty italic">{text}</p>
+        <p className="text-sm leading-relaxed text-accent-foreground/80 text-pretty italic">{text}</p>
         {itemLore && itemLore.trim() !== text.trim() && (
           <details className="mt-1 rounded-md border border-primary/15 bg-primary/[0.03] px-3 py-2 text-xs">
-            <summary className="flex min-h-11 cursor-pointer items-center text-primary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">Contexte et interprétation</summary>
-            <p className="mt-2 leading-relaxed text-accent-foreground/65">{itemLore}</p>
+            <summary className="flex min-h-11 cursor-pointer items-center text-primary-readable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">Contexte et interprétation</summary>
+            <p className="mt-2 leading-relaxed text-accent-foreground/80">{itemLore}</p>
           </details>
         )}
         <RelatedClueLinks clues={relatedClues} onSelectClue={onSelectClue} />
@@ -631,13 +631,13 @@ function RelatedClueLinks({ clues, onSelectClue }: { clues: NarrativeFlag[]; onS
   if (clues.length === 0) return null
   return (
     <nav className="flex flex-wrap items-center gap-2" aria-label="Indices découverts associés">
-      <span className="text-[10px] uppercase tracking-wider text-primary/45">Indices liés</span>
+      <span className="text-[10px] uppercase tracking-wider text-primary-readable">Indices liés</span>
       {clues.map((clue) => (
         <button
           key={clue.id}
           type="button"
           onClick={() => onSelectClue(clue.id)}
-          className="flex min-h-11 items-center rounded-full border border-primary/20 px-2 py-1 text-[10px] text-primary/70 transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0"
+          className="flex min-h-11 items-center rounded-full border border-primary/20 px-2 py-1 text-[10px] text-primary-readable transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0"
         >
           Voir : {clue.label}
         </button>
@@ -670,7 +670,7 @@ function EmptyState({ message }: { message: string }) {
         <line x1="16" y1="13" x2="8" y2="13" />
         <line x1="16" y1="17" x2="8" y2="17" />
       </svg>
-      <p className="text-sm text-accent-foreground/40 max-w-xs text-pretty">{message}</p>
+      <p className="text-sm text-accent-foreground/80 max-w-xs text-pretty">{message}</p>
     </div>
   )
 }

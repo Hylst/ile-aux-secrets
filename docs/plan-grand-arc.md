@@ -247,9 +247,9 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | C.1 | Trois fragments de cartes | 2.11.0 | Moyenne | fait | B.1 | Sources et fiches |
 | C.2 | Calques de la carte | 2.11.0 | Haute | fait | C.1 | 320 px et clavier |
 | C.3 | Route alternative | 2.11.0 | Moyenne | fait | C.2 | Pas de régression |
-| D.1 | Contrastes et cibles | 2.12.0 | Haute | à faire | 2.8.2 | Lighthouse 1,00 |
-| D.2 | Deux sauvegardes | 2.12.0 | Moyenne | à décider | D.1 | Migration sûre |
-| D.3 | Mode texte seul | 2.12.0 | Moyenne | à faire | D.1 | Préférence persistée |
+| D.1 | Contrastes et cibles | 2.12.0 | Haute | fait | 2.8.2 | Lighthouse 1,00 |
+| D.2 | Deux sauvegardes | 2.12.0 | Moyenne | fait | D.1 | Migration sûre |
+| D.3 | Mode texte seul | 2.12.0 | Moyenne | fait | D.1 | Préférence persistée |
 | E.1 | Greffe maritime | 2.13.0 | Haute | à faire | B.1 | Quatre scènes |
 | E.2 | Huit indices administratifs | 2.13.0 | Haute | à faire | E.1 | Sources datées |
 | E.3 | Choix de la radiation | 2.13.0 | Moyenne | à faire | E.2 | Trois issues |

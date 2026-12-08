@@ -26,9 +26,9 @@ const stanceLabels = {
 } as const
 
 const stanceClasses = {
-  soutient: "border-primary/35 bg-primary/10 text-primary/80",
+  soutient: "border-primary/35 bg-primary/10 text-primary-readable",
   contredit: "border-destructive/35 bg-destructive/10 text-destructive-foreground/80",
-  nuance: "border-primary/20 bg-primary/[0.04] text-accent-foreground/60",
+  nuance: "border-primary/20 bg-primary/[0.04] text-accent-foreground/80",
 } as const
 
 export function HypothesisSection({ discoveredClues }: { discoveredClues: NarrativeFlag[] }) {
@@ -40,13 +40,13 @@ export function HypothesisSection({ discoveredClues }: { discoveredClues: Narrat
   return (
     <section className="flex flex-col gap-4" aria-label="Hypothèses d'enquête">
       <div className="rounded-lg border border-primary/20 bg-primary/[0.04] p-4">
-        <p className="text-sm leading-relaxed text-accent-foreground/70">
+        <p className="text-sm leading-relaxed text-accent-foreground/80">
           Le carnet ne tranche pas. Chaque question accepte plusieurs lectures; reliez deux ou trois indices découverts pour voir ce qui les soutient, les nuance ou les contredit.
         </p>
-        <p className="mt-2 text-[11px] leading-relaxed text-primary/55">
+        <p className="mt-2 text-[11px] leading-relaxed text-primary-readable">
           Aucune hypothèse ne peut être retenue sans indice. Elle reste une lecture provisoire, même après la fin.
         </p>
-        <p className="mt-2 text-[10px] uppercase tracking-widest text-primary/40">
+        <p className="mt-2 text-[10px] uppercase tracking-widest text-primary-readable">
           {retainedCount} hypothèse(s) retenue(s) sur {visibleQuestions.length}
         </p>
       </div>
@@ -119,10 +119,10 @@ function HypothesisCard({
   return (
     <article className="rounded-lg border border-primary/20 bg-primary/5 p-4">
       <h3 className="font-serif text-sm font-semibold text-primary">{question.question}</h3>
-      <p className="mt-1 text-xs leading-relaxed text-accent-foreground/60">{question.intro}</p>
+      <p className="mt-1 text-xs leading-relaxed text-accent-foreground/80">{question.intro}</p>
 
       {saved && (
-        <p className="mt-3 rounded-md border border-primary/25 bg-primary/10 px-3 py-2 text-[11px] leading-relaxed text-primary/75">
+        <p className="mt-3 rounded-md border border-primary/25 bg-primary/10 px-3 py-2 text-[11px] leading-relaxed text-primary-readable">
           Hypothèse retenue : {question.options.find((candidate) => candidate.id === saved.optionId)?.label ?? saved.optionId}. {saved.clueIds.length} indice(s) relié(s).
         </p>
       )}
@@ -149,10 +149,10 @@ function HypothesisCard({
                   {selected && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm text-primary/85">{candidate.label}</span>
-                  <span className="mt-0.5 block text-[11px] leading-relaxed text-accent-foreground/55">{candidate.summary}</span>
+                  <span className="block text-sm text-primary-readable">{candidate.label}</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-accent-foreground/80">{candidate.summary}</span>
                   {!supported && (
-                    <span className="mt-1 block text-[10px] uppercase tracking-wider text-accent-foreground/35">
+                    <span className="mt-1 block text-[10px] uppercase tracking-wider text-accent-foreground/70">
                       Aucun indice découvert ne soutient encore cette lecture
                     </span>
                   )}
@@ -166,10 +166,10 @@ function HypothesisCard({
 
       {option && (
         <div className="mt-3 border-t border-primary/15 pt-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Indices à relier</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-accent-foreground/50">Deux ou trois indices découverts. Un indice contradictoire reste visible.</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">Indices à relier</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-accent-foreground/80">Deux ou trois indices découverts. Un indice contradictoire reste visible.</p>
           {candidateClues.length === 0 ? (
-            <p className="mt-2 rounded-md border border-primary/15 bg-accent/30 px-3 py-2 text-xs text-accent-foreground/50">
+            <p className="mt-2 rounded-md border border-primary/15 bg-accent/30 px-3 py-2 text-xs text-accent-foreground/80">
               Aucun indice découvert ne correspond encore à cette lecture. Continuez l'exploration.
             </p>
           ) : (
@@ -191,12 +191,12 @@ function HypothesisCard({
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-semibold text-primary/80">{clue.label}</span>
+                          <span className="text-xs font-semibold text-primary-readable">{clue.label}</span>
                           <span className={`rounded-full border px-1.5 py-0.5 text-[9px] uppercase tracking-wider ${stanceClasses[evidence.stance]}`}>
                             {stanceLabels[evidence.stance]}
                           </span>
                         </span>
-                        <span className="mt-0.5 block text-[11px] leading-relaxed text-accent-foreground/60">{evidence.note}</span>
+                        <span className="mt-0.5 block text-[11px] leading-relaxed text-accent-foreground/80">{evidence.note}</span>
                       </span>
                     </label>
                   </li>
@@ -206,8 +206,8 @@ function HypothesisCard({
           )}
 
           <div className="mt-3 rounded-md border border-primary/15 bg-accent/30 px-3 py-2" aria-live="polite">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-primary/45">{hypothesisStatusLabels[evaluation.status]}</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-accent-foreground/65">{evaluation.verdict}</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-primary-readable">{hypothesisStatusLabels[evaluation.status]}</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-accent-foreground/80">{evaluation.verdict}</p>
           </div>
 
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -223,7 +223,7 @@ function HypothesisCard({
               <button
                 type="button"
                 onClick={onClear}
-                className="min-h-11 flex-1 rounded-md border border-primary/20 px-3 py-2 text-xs text-primary/65 transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="min-h-11 flex-1 rounded-md border border-primary/20 px-3 py-2 text-xs text-primary-readable transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Délier l'hypothèse
               </button>
@@ -241,16 +241,16 @@ function OptionEvidence({ option, discoveredIds }: { option: HypothesisOption; d
   if (discoveredEvidence.length === 0) return null
   return (
     <details className="mt-2 rounded-md border border-primary/10 bg-accent/20 px-3 py-1.5">
-      <summary className="flex min-h-11 cursor-pointer items-center text-[10px] uppercase tracking-wider text-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">
+      <summary className="flex min-h-11 cursor-pointer items-center text-[10px] uppercase tracking-wider text-primary-readable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-0">
         Voir les preuves possibles ({discoveredEvidence.length}{missing > 0 ? `, ${missing} encore à trouver` : ""})
       </summary>
       <ul className="mt-2 flex flex-col gap-2 pb-1">
         {discoveredEvidence.map((evidence) => {
           const clue = narrativeFlags.find((entry) => entry.id === evidence.clueId)
           return (
-            <li key={evidence.clueId} className="text-[11px] leading-relaxed text-accent-foreground/60">
+            <li key={evidence.clueId} className="text-[11px] leading-relaxed text-accent-foreground/80">
               <span className={`mr-1 rounded-full border px-1.5 py-0.5 text-[9px] uppercase tracking-wider ${stanceClasses[evidence.stance]}`}>{stanceLabels[evidence.stance]}</span>
-              <span className="font-semibold text-primary/70">{clue?.label ?? evidence.clueId}</span> : {evidence.note}
+              <span className="font-semibold text-primary-readable">{clue?.label ?? evidence.clueId}</span> : {evidence.note}
             </li>
           )
         })}

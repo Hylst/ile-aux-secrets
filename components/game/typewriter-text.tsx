@@ -6,6 +6,7 @@
 // =============================================
 
 import { useEffect, useId, useState, useRef } from "react"
+import { useTextOnlyMode } from "@/hooks/use-text-only"
 
 interface TypewriterTextProps {
   text: string
@@ -27,7 +28,9 @@ export function TypewriterText({
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const onCompleteRef = useRef(onComplete)
   onCompleteRef.current = onComplete
+  const textOnlyMode = useTextOnlyMode()
   const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const skipAnimation = prefersReducedMotion || textOnlyMode
 
   useEffect(() => {
     setDisplayedText("")
@@ -45,7 +48,7 @@ export function TypewriterText({
       }
     }
 
-    if (prefersReducedMotion) {
+    if (skipAnimation) {
       setDisplayedText(text)
       setIsComplete(true)
       onCompleteRef.current?.()
@@ -57,7 +60,7 @@ export function TypewriterText({
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
     }
-  }, [text, speed, prefersReducedMotion])
+  }, [text, speed, skipAnimation])
 
   const skip = () => {
     if (!isComplete) {

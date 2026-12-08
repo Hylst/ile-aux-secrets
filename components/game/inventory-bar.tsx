@@ -140,7 +140,7 @@ export function InventoryBar() {
             audioService.playClick()
             setIsExpanded(!isExpanded)
           }}
-          className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2 text-xs text-primary/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2 text-xs text-primary-readable transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-expanded={isExpanded}
         >
           <div className="flex min-w-0 items-center gap-2.5">
@@ -166,7 +166,7 @@ export function InventoryBar() {
                 )
               })}
               {state.inventory.length > previewItems.length && (
-                <span className="text-[9px] text-primary/40">+{state.inventory.length - previewItems.length}</span>
+                <span className="text-[9px] text-primary-readable">+{state.inventory.length - previewItems.length}</span>
               )}
             </span>
           </div>
@@ -176,9 +176,9 @@ export function InventoryBar() {
               <div className="h-0.5 w-16 overflow-hidden rounded-full bg-primary/10">
                 <div className="h-full bg-primary/40 transition-all duration-500" style={{ width: `${progress}%` }} />
               </div>
-              <span className="text-[9px] text-primary/35">{progress}%</span>
+              <span className="text-[9px] text-primary-readable">{progress}%</span>
             </div>
-            <span className="font-mono text-[10px] text-primary/40">
+            <span className="font-mono text-[10px] text-primary-readable">
               {state.inventory.length}/{gameMap.items.length}
             </span>
             <ChevronDown

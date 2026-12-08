@@ -38,6 +38,39 @@ test.describe('audit interface, clavier et retours', () => {
     expectNoProblems(problems)
   })
 
+  test('le mode texte seul se règle au pause, persiste et coupe la machine à écrire', async ({ page }) => {
+    const problems = collectProblems(page)
+    await seedSave(page, freshSave())
+    await page.goto('./', { waitUntil: 'networkidle' })
+    await page.keyboard.press('Escape')
+    const dialog = page.getByRole('dialog', { name: 'Menu pause' })
+    await expect(dialog).toBeVisible()
+
+    const toggle = dialog.getByRole('checkbox', { name: 'Texte seul' })
+    await expect(toggle).not.toBeChecked()
+    await toggle.check()
+    await expect(toggle).toBeChecked()
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('ile_aux_secrets_v2_prefs') ?? '{}').textOnlyMode)).toBe(true)
+
+    await page.keyboard.press('Escape')
+    await page.reload({ waitUntil: 'networkidle' })
+
+    await page.keyboard.press('Escape')
+    const reopened = page.getByRole('dialog', { name: 'Menu pause' })
+    await expect(reopened.getByRole('checkbox', { name: 'Texte seul' })).toBeChecked()
+    await reopened.getByRole('button', { name: 'Écran titre' }).click()
+    await expect(page.getByRole('button', { name: 'Mode texte seul activé' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.particle')).toHaveCount(0)
+
+    await page.getByRole('button', { name: "Continuer l'aventure" }).click()
+    await expect(page.locator('[data-map-marker]')).toHaveCount(18)
+    await page.locator('[data-map-marker="plage"]').click()
+    await expect(page.getByText('Que faites-vous ?')).toBeVisible()
+    await expect(page.locator('.animate-typewriter-cursor')).toHaveCount(0)
+    await expect(page.getByText('Cliquer pour passer', { exact: true })).toHaveCount(0)
+    expectNoProblems(problems)
+  })
+
   test("l'inventaire se ferme avec Echap et rend le focus", async ({ page }) => {
     const problems = collectProblems(page)
     await seedSave(page, baseSave({

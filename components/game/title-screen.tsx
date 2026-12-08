@@ -9,6 +9,8 @@ import { useEffect, useState, useRef } from "react"
 import { useGame } from "@/lib/game-context"
 import { gameConfig, gameMap } from "@/lib/game-data"
 import { audioService } from "@/lib/audio-service"
+import { setTextOnlyMode, useTextOnlyMode } from "@/hooks/use-text-only"
+import { listSaveSlots, loadGameStateWithStatus, type SaveSlot, type SaveSlotSummary } from "@/lib/storage-service"
 import { selectResumeState } from "@/lib/game-state/selectors"
 
 // Particule dorée flottante
@@ -39,6 +41,12 @@ export function TitleScreen() {
   const confirmRef = useRef<HTMLDivElement>(null)
   const confirmOpenerRef = useRef<HTMLElement | null>(null)
   const particles = useParticles(22)
+  const textOnlyMode = useTextOnlyMode()
+  const [saveSlots, setSaveSlots] = useState<SaveSlotSummary[]>([])
+
+  useEffect(() => {
+    setSaveSlots(listSaveSlots())
+  }, [state.view, state.isLoaded, state.activeSlot])
 
   useEffect(() => {
     if (!showConfirm) {
@@ -80,12 +88,16 @@ export function TitleScreen() {
   }, [showConfirm])
 
   useEffect(() => {
+    if (textOnlyMode) {
+      setPhase(4)
+      return
+    }
     const t1 = setTimeout(() => setPhase(1), 200)
     const t2 = setTimeout(() => setPhase(2), 600)
     const t3 = setTimeout(() => setPhase(3), 1100)
     const t4 = setTimeout(() => setPhase(4), 1500)
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
-  }, [])
+  }, [textOnlyMode])
 
   useEffect(() => {
     audioService.playMusic("theme_titre")
@@ -98,11 +110,20 @@ export function TitleScreen() {
     else startNewGame()
   }
 
-  const startNewGame = () => {
+  const startNewGame = (slot: SaveSlot = state.activeSlot) => {
     audioService.playSceneTransition()
-    dispatch({ type: "RESET_GAME" })
+    dispatch({ type: "RESET_GAME", payload: slot })
     setTimeout(() => dispatch({ type: "NAVIGATE_TO_INTRO" }), 50)
   }
+
+  const handleLoadSlot = (slot: SaveSlot) => {
+    audioService.playClick()
+    const result = loadGameStateWithStatus(undefined, slot)
+    dispatch({ type: "LOAD_STATE", payload: result })
+  }
+
+  const slotDate = (savedAt: number) =>
+    new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(savedAt))
 
   const handleContinue = () => {
     audioService.playClick()
@@ -123,7 +144,9 @@ export function TitleScreen() {
   }
 
   const vis = (n: number) =>
-    `transition-all duration-700 ${phase >= n ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`
+    textOnlyMode || phase >= n
+      ? "opacity-100 translate-y-0"
+      : `transition-all duration-700 opacity-0 translate-y-6`
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center overflow-y-auto">
@@ -136,6 +159,7 @@ export function TitleScreen() {
       <div className="vignette absolute inset-0" />
 
       {/* Particules */}
+      {!textOnlyMode && (
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {particles.map((p) => (
           <div
@@ -154,6 +178,7 @@ export function TitleScreen() {
           />
         ))}
       </div>
+      )}
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {resumeState.available ? resumeState.label : "Aucune sauvegarde disponible"}
@@ -211,14 +236,63 @@ export function TitleScreen() {
               Nouvelle partie
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => {
+              audioService.playClick()
+              setTextOnlyMode(!textOnlyMode)
+            }}
+            aria-pressed={textOnlyMode}
+            className="min-h-11 w-full rounded-lg border border-primary/20 bg-transparent px-4 py-2 text-xs tracking-wider text-primary-readable transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {textOnlyMode ? "Mode texte seul activé" : "Mode texte seul"}
+          </button>
+
+          <div className="mt-1 w-full rounded-lg border border-primary/15 bg-accent/40 p-2 text-left">
+            <p className="px-1 text-xs uppercase tracking-widest text-primary-readable">Parties sauvegardées</p>
+            {saveSlots.map((entry) => (
+              <div key={entry.slot} className="mt-1 flex min-h-11 items-center justify-between gap-2 rounded-md px-1">
+                <div className="min-w-0">
+                  <p className="text-xs text-primary-readable">
+                    Emplacement {entry.slot}{entry.active ? " · actif" : ""}
+                  </p>
+                  <p className="truncate text-xs text-accent-foreground/70">
+                    {entry.metadata
+                      ? `${entry.metadata.name} · ${slotDate(entry.metadata.savedAt)}`
+                      : "Vide"}
+                  </p>
+                </div>
+                {entry.metadata ? (
+                  <button
+                    type="button"
+                    onClick={() => handleLoadSlot(entry.slot)}
+                    aria-label={`Reprendre l'emplacement ${entry.slot}`}
+                    className="min-h-11 shrink-0 rounded-md border border-primary/30 px-3 text-[10px] uppercase tracking-wider text-primary-readable transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    Reprendre
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => startNewGame(entry.slot)}
+                    aria-label={`Commencer dans l'emplacement ${entry.slot}`}
+                    className="min-h-11 shrink-0 rounded-md border border-primary/30 px-3 text-[10px] uppercase tracking-wider text-primary-readable transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    Commencer
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Version et crédits */}
         <div className="mt-4 flex flex-col items-center gap-1">
-          <p className="text-[10px] tracking-widest text-accent-foreground/25 uppercase">
+          <p className="text-xs tracking-widest text-accent-foreground/55 uppercase">
             v{gameConfig.version}
           </p>
-          <p className="max-w-xs text-[10px] leading-relaxed text-accent-foreground/40">
+          <p className="max-w-xs text-xs leading-relaxed text-accent-foreground/65">
             Un jeu de Geoffroy Streit (Hylst). Graphismes, voix et narration générés par IA, orchestrés / guidés par Geoffroy alias Hylst.
           </p>
         </div>

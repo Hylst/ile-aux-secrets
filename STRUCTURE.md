@@ -7,6 +7,8 @@ app/
   globals.css                 Styles globaux et thème
   layout.tsx                  Layout racine et métadonnées
   page.tsx                    Point d’entrée de l’application
+hooks/
+  use-text-only.ts            Lecture et persistance du mode texte seul
 components/game/
   audio-controls.tsx          Contrôles audio et activation après geste
   ending-screen.tsx           Résumé, fin et options post-jeu
@@ -44,17 +46,24 @@ lib/
   narrative-engine.ts         Règles et analyses narratives déterministes
   objectives.ts               Évaluation des signaux d’objectif de chapitre
   portable-data.ts            Enveloppe portable et sérialisation canonique
-  save-repository.ts          Contrat et adaptateur de persistance locale
-  storage-service.ts          Lecture, migration et écriture des sauvegardes
+  preferences.ts              Préférences globales de confort hors sauvegarde
+  save-repository.ts          Contrat et adaptateur des deux emplacements locaux
+  storage-service.ts          Lecture, migration, métadonnées et écriture des sauvegardes
   treasure-gate.ts            Preuves requises avant d'ouvrir la porte du sommet
   ending-copy.test.ts         Tests des textes de fin
   hypotheses.test.ts          Tests des hypothèses, de la recherche, de la sauvegarde et des épilogues
   lot1-memoire.test.ts        Tests de la cale de 1782, du compas, de la chapelle basse et de La Passeuse
   lot4-emile.test.ts          Tests de la maison d'Émile, des deux lettres croisées et des trois issues
   lot5-cartes.test.ts         Tests des cartes corrigées, des calques et de la route alternative
+  preferences.test.ts         Tests du mode texte seul et de sa persistance
+  save-slots.test.ts          Tests des deux emplacements, de la reprise et du secours isolé
   game-qa.test.ts             Tests des parcours et propriétés du jeu
   objectives.test.ts          Tests des objectifs de chapitre
   treasure-gate.test.ts       Tests de la porte du sommet
+e2e/
+  clavier.spec.ts             Calques, carte et carnet sonore au clavier
+  contraste.spec.ts           Audit axe-core des cartes, scènes, fiches et onglets
+  save-slots.spec.ts          Deux emplacements, reprise et réinitialisation isolée
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé

@@ -1,10 +1,11 @@
 # Performance et accessibilité mesurées
 
-Date : 07/12/2026
-Build mesuré : production 2.8.0, `https://games.hylst.fr/ile-aux-secrets/`
-Note : ces mesures restent la référence 2.8.1. La 2.8.2 n'a pas été remesurée
-avant son déploiement ; la mesure est à refaire sur la production après
-livraison.
+Date : 07/12/2026, complétée le 08/12/2026 pour le build 2.12.0.
+Build mesuré : production 2.8.0 pour le tableau de référence, build final
+2.12.0 en local pour la clôture du lot 6.
+Note : le tableau de référence reste la production 2.8.0. La 2.12.0 est mesurée
+sur le serveur de test local, sans compression ; la mesure de production du
+titre reste à reporter après le déploiement.
 Outil : Lighthouse 12.8.2, profil mobile par défaut (412 x 823, throttling 4G,
 CPU x4), Chrome headless.
 
@@ -20,6 +21,25 @@ La quatrième page prévue, l'écran de fin, n'est pas une page froide : la
 sauvegarde ramène une vue `ending` sur la carte, et l'écran de fin n'existe
 qu'après une interaction. Il n'est donc pas mesuré par Lighthouse. Il reste
 couvert par les tests E2E et par `check-touch`, qui rejouent les quatre fins.
+
+## Mesure locale du build 2.12.0
+
+Outil : Lighthouse 12.8.2, profil mobile par défaut, serveur local
+`scripts/serve-out.mjs` sans compression. Les performances ne sont donc pas
+comparables aux chiffres de production ci-dessus ; l'accessibilité, les bonnes
+pratiques et le CLS le sont.
+
+| Page | Performance | Accessibilité | Bonnes pratiques | SEO | CLS | LCP | TBT |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Titre | 0,76 | 1,00 | 1,00 | 0,92 | 0,000 | 6,8 s | 40 ms |
+| Carte, sauvegarde avancée | 0,76 | 1,00 | 1,00 | 0,92 | 0,000 | 6,5 s | 30 ms |
+| Scène du village | 0,75 | 1,00 | 1,00 | 0,92 | 0,001 | 7,1 s | 40 ms |
+
+Le SEO local à 0,92 vient du serveur de test, qui ne sert pas les fichiers de
+production attendus par Lighthouse. Les trois écarts de contraste de la 2.8.0
+sont corrigés : 11 nœuds sur la carte et 2 sur la scène au départ, puis un audit
+axe-core permanent sur la carte, les lieux verrouillés, la scène, les fiches
+d'indice, le carnet sonore et tous les onglets du journal.
 
 ## Budgets
 
@@ -52,11 +72,11 @@ que les noms accessibles des commandes.
 3. Bouton d'inventaire : le texte visible `8/9` et `89 %` n'est pas repris dans
    le nom accessible `Inventaire : 8 objets`.
 
-Décision : ces trois points ne sont pas corrigés en 2.8.1. Ils demandent une
-retouche visuelle et un contrôle des couleurs sur toutes les scènes ; ils sont
-inscrits dans la vague 6, avec la cible d'accessibilité 1,00. Le plancher de
-2.8.1 est donc 0,90, pas 1,00. Aucun document ne doit annoncer 1,00 avant la
-vague 6.
+Décision : ces trois points sont corrigés en 2.12.0. Le contraste passe par une
+couleur `primary-readable` sur les textes dorés de petite taille, les cibles
+d'indice atteignent 44 px et le nom accessible de l'inventaire reprend son
+compteur. Lighthouse local donne 1,00 en accessibilité sur le titre, la carte et
+la scène. La mesure de production reste à reporter après le déploiement.
 
 ## Reproduction
 

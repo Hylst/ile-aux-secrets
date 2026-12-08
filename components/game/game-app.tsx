@@ -18,6 +18,7 @@ import { ViewTransition } from "./view-transition"
 import { PauseMenu } from "./pause-menu"
 import { JournalModal } from "./journal-modal"
 import { audioService } from "@/lib/audio-service"
+import { useTextOnlyAttribute } from "@/hooks/use-text-only"
 import { selectAccessibleGameStatus } from "@/lib/game-state/selectors"
 
 export function GameApp() {
@@ -29,6 +30,8 @@ export function GameApp() {
 
   // Garde le service audio aligné sur les préférences du joueur
   useAudioSync()
+  // Expose le mode texte seul à la racine pour les styles globaux.
+  useTextOnlyAttribute()
 
   // Dernier filet de sécurité : l'interface ne reste jamais bloquée sur loading.
   useEffect(() => {

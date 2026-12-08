@@ -13,6 +13,9 @@
 - Depuis la 2.9.0, trois voix locales accompagnent le message radio attribué à Étienne, l'écho du gardien sous la porte noyée et la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions et la mention « Voix attribuée, identité non confirmée » ; chaque fiche d'indice concernée propose un lecteur avec pause et reprise. Aucune lecture ne démarre sans un geste.
 - Depuis la 2.10.0, la maison de famille s'ouvre dans le village après une première fin. Le seuil propose la lettre de Marie à Émile, puis la cuisine d'Émile si l'acte de naissance a été trouvé. Les deux lettres de 1963 et 1987 se répondent sans nommer le père; les trois issues (registres, version apaisée, départ sans le voir) écrivent une entrée « Ce que je choisis de raconter » sans effacer l'historique des fins. Depuis la 2.10.1, changer de scène replace le défilement en haut, y compris en 320 px.
 - Depuis la 2.11.0, trois fragments de cartes corrigées se trouvent aux archives maritimes, à l'observatoire de nuit et au phare. La carte propose trois calques superposables (tracé d'origine, corrections attribuées à Étienne, corrections attribuées à Marie). Le calque de Marie révèle une faille vers la chapelle basse après une première fin, sans retirer la route de la chambre des cartes. L'objectif post-jeu « Les cartes corrigées » suit les trois découvertes.
+- Depuis la 2.12.0, l'écran titre liste deux emplacements de sauvegarde avec le nom, la date et la durée de chaque partie. Reprendre charge l'emplacement choisi, Commencer ouvre une partie dans un emplacement vide, et le menu pause indique l'emplacement actif. La réinitialisation ne supprime que cet emplacement.
+- Depuis la 2.12.0, un mode texte seul persiste dans une préférence globale : particules masquées, machine à écrire coupée, écran titre affiché immédiatement. Il se règle depuis l'écran titre et le menu pause.
+- Depuis la 2.12.0, les contrastes de la carte, de la scène, du journal, des fiches d'indice, des hypothèses, des objectifs et du carnet sonore atteignent le seuil de 4,5, avec un audit axe-core permanent et un test de zoom 200 %. La navigation clavier des calques, de la carte et du carnet sonore est couverte par un E2E.
 - La carte ne donne plus le nom des lieux secrets non visités ; ils restent des médaillons verrouillés et deviennent identifiables après la première visite.
 
 ## Exploration et énigmes
@@ -36,10 +39,11 @@
 
 ## Sauvegarde et fonctionnement hors ligne
 
-- Sauvegarde automatique dans le stockage local du navigateur, avec migration versionnée et copie de secours.
+- Sauvegarde automatique dans le stockage local du navigateur, avec migration versionnée et copie de secours. Deux emplacements coexistent : l'ancienne clé reste l'emplacement 1, l'emplacement 2 a sa propre clé, sa méta et son secours. Chacun porte un nom, une date et une durée.
 - Contrat interne d’enveloppe portable séparant versions/identifiants du contenu et état joueur, avec sérialisation canonique; aucun écran d’import/export ni stockage distant n’est activé.
 - Schéma versionné, migrations compatibles et normalisation défensive des données chargées.
 - Contenu, illustrations, musique et effets servis comme fichiers du projet ; aucun backend de jeu ou fetch distant n’est requis.
+- Préférence de confort « mode texte seul » stockée hors sauvegarde : elle suit le joueur d'un emplacement à l'autre et survit à une réinitialisation.
 
 ## Audio
 

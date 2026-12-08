@@ -478,12 +478,12 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
             <div className="pointer-events-none absolute inset-2 rounded-lg border border-primary/15" aria-hidden="true" />
 
             <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-2">
-              <span className="rounded-full border border-primary/30 bg-accent/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-primary/75 backdrop-blur-sm">
+              <span className="rounded-full border border-primary/30 bg-accent/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-primary-readable backdrop-blur-sm">
                 <span className="sm:hidden">Acte {state.chapterId === "arrivee" ? "I" : state.chapterId === "traces" ? "II" : state.chapterId === "coeur" ? "III" : state.chapterId === "verite" ? "IV" : "Épilogue"}</span>
                 <span className="hidden sm:inline">{chapterLabels[state.chapterId]}</span>
               </span>
               {activeHotspots > 0 && (
-                <span className="hidden rounded-full border border-primary/25 bg-accent/70 px-2.5 py-1 text-[10px] text-primary/65 backdrop-blur-sm sm:inline-flex">
+                <span className="hidden rounded-full border border-primary/25 bg-accent/70 px-2.5 py-1 text-[10px] text-primary-readable backdrop-blur-sm sm:inline-flex">
                   {activeHotspots} piste{activeHotspots > 1 ? "s" : ""}
                 </span>
               )}
@@ -491,13 +491,13 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
 
             {newItemNotif && (
               <div className="absolute left-1/2 top-4 z-30 w-[calc(100%-1.5rem)] max-w-xs -translate-x-1/2 animate-scale-pop rounded-lg border-2 border-primary/65 bg-accent/97 px-4 py-3 text-center shadow-[0_0_24px_rgba(180,140,60,0.35)]">
-                <p className="text-[10px] uppercase tracking-widest text-primary/60">Objet trouvé</p>
+                <p className="text-[10px] uppercase tracking-widest text-primary-readable">Objet trouvé</p>
                 <p className="mt-0.5 text-sm font-bold text-primary">{newItemNotif}</p>
               </div>
             )}
 
             <div className="absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3">
-              <p className="max-w-[72%] rounded-lg border border-primary/20 bg-accent/75 px-3 py-1.5 text-[10px] leading-relaxed text-primary/70 backdrop-blur-sm sm:text-[11px]">
+              <p className="max-w-[72%] rounded-lg border border-primary/20 bg-accent/75 px-3 py-1.5 text-[10px] leading-relaxed text-primary-readable backdrop-blur-sm sm:text-[11px]">
                 {activeHotspots > 0
                   ? "Touchez les médaillons dorés."
                   : "Tous les médaillons explorés."}
@@ -510,9 +510,9 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
         <section className="scene-panel relative min-w-0 overflow-hidden rounded-xl border border-primary/25 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:self-stretch" data-scene-panel>
           <div className="border-b border-primary/15 p-4">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary/45">{chapterLabels[state.chapterId]}</span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary-readable">{chapterLabels[state.chapterId]}</span>
               <span className="h-px flex-1 bg-primary/15" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-primary/55">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-primary-readable">
                 <Eye size={10} aria-hidden="true" />
                 {activeHotspots > 0 ? `${activeHotspots} piste${activeHotspots > 1 ? "s" : ""}` : "Scène explorée"}
               </span>
@@ -528,11 +528,11 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                     <Compass size={15} strokeWidth={1.7} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-primary/50">Objectif du chapitre</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-primary-readable">Objectif du chapitre</p>
                     <p className="mt-0.5 text-sm leading-snug text-accent-foreground/80">{chapterObjective.title}</p>
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-primary/70">{progress.percent}%</span>
+                <span className="shrink-0 font-mono text-[11px] text-primary-readable">{progress.percent}%</span>
               </div>
               <div role="progressbar" aria-label="Progression de l'aventure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-primary/15">
                 <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress.percent}%` }} aria-hidden="true" />
@@ -571,7 +571,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
               <div className="mt-4 border-t border-primary/15 pt-3" data-scene-choices>
                 <div className="flex items-center gap-2">
                   <span className="h-px flex-1 bg-primary/15" aria-hidden="true" />
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-primary/45">Que faites-vous ?</span>
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-primary-readable">Que faites-vous ?</span>
                   <span className="h-px flex-1 bg-primary/15" aria-hidden="true" />
                 </div>
 
@@ -622,23 +622,23 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                         onClick={() => handleChoiceClick(choice)}
                         className={`animate-choice-${Math.min(index, 4)} group flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                           isUnavailable
-                            ? "border-accent-foreground/12 bg-accent/20 text-accent-foreground/45"
-                            : "border-primary/25 bg-accent/35 text-primary/85 hover:border-primary/60 hover:bg-primary/[0.08] active:scale-[0.99]"
+                            ? "border-accent-foreground/20 bg-accent/70 text-accent-foreground/70"
+                            : "border-primary/25 bg-accent text-primary-readable hover:border-primary/60 hover:bg-primary/[0.12] active:scale-[0.99]"
                         }`}
                         aria-disabled={isUnavailable}
                         aria-describedby={unavailableReason ? hintId : undefined}
                       >
-                        <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${isUnavailable ? "border-accent-foreground/15 text-accent-foreground/35" : "border-primary/30 bg-primary/10 text-primary"}`} aria-hidden="true">
+                        <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${isUnavailable ? "border-accent-foreground/20 text-accent-foreground/60" : "border-primary/30 bg-primary/10 text-primary"}`} aria-hidden="true">
                           {isUnavailable ? <Lock size={13} /> : <Icon size={14} strokeWidth={1.8} />}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className={`block font-serif text-sm leading-snug ${isUnavailable ? "text-accent-foreground/45" : "text-primary/90"}`}>{choice.text}</span>
+                          <span className={`block font-serif text-sm leading-snug ${isUnavailable ? "text-accent-foreground/70" : "text-primary-readable"}`}>{choice.text}</span>
                           {unavailableReason ? (
-                            <span id={hintId} className="mt-1 flex items-center gap-1 text-[11px] leading-relaxed text-destructive/75">
+                            <span id={hintId} className="mt-1 flex items-center gap-1 text-[11px] leading-relaxed text-destructive-foreground/85">
                               <Lock size={9} aria-hidden="true" /> {unavailableReason}
                             </span>
                           ) : usedItemName ? (
-                            <span className="mt-1 flex items-center gap-1 text-[10px] uppercase tracking-wider text-primary/45">
+                            <span className="mt-1 flex items-center gap-1 text-[10px] uppercase tracking-wider text-primary-readable">
                               <KeyRound size={9} aria-hidden="true" /> Nécessite : {usedItemName}
                             </span>
                           ) : null}
@@ -655,14 +655,14 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
           </div>
 
           <div className="hidden items-center justify-between gap-3 border-t border-primary/15 px-4 py-3 lg:flex" data-scene-panel-footer>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-primary/35">Chaque indice reste noté</p>
+            <p className="text-[10px] uppercase tracking-[0.16em] text-primary-readable">Chaque indice reste noté</p>
             <button
               type="button"
               onClick={() => {
                 audioService.playClick()
                 dispatch({ type: "TOGGLE_JOURNAL" })
               }}
-              className="flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/20 px-3 text-[10px] uppercase tracking-[0.14em] text-primary/65 transition-colors hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/20 px-3 text-[10px] uppercase tracking-[0.14em] text-primary-readable transition-colors hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Journal de bord
               <ChevronRight size={12} aria-hidden="true" />
@@ -680,8 +680,8 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary" aria-hidden="true">
                 <Eye size={15} strokeWidth={1.7} />
               </span>
-              <span className="min-w-0 flex-1 font-serif text-sm text-primary/80">Prendre le temps d&apos;observer</span>
-              <span className="hidden text-[9px] uppercase tracking-[0.16em] text-primary/35 sm:inline">Détail facultatif</span>
+              <span className="min-w-0 flex-1 font-serif text-sm text-primary-readable">Prendre le temps d&apos;observer</span>
+              <span className="hidden text-[9px] uppercase tracking-[0.16em] text-primary-readable sm:inline">Détail facultatif</span>
               <ChevronDown size={15} className="scene-detail-chevron shrink-0 text-primary/45" aria-hidden="true" />
             </summary>
             <p className="border-t border-primary/15 px-4 py-3 text-sm leading-relaxed text-accent-foreground/65 text-pretty">{scene.detailText}</p>
@@ -691,11 +691,11 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
       {pendingEndingAction && portalRoot && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-accent/75 p-4 backdrop-blur-sm" role="alertdialog" aria-modal="true" aria-labelledby="ending-confirm-title" aria-describedby="ending-confirm-description">
           <div ref={endingDialogRef} tabIndex={-1} className="w-full max-w-md rounded-xl border border-primary/40 bg-accent/97 p-6 shadow-2xl">
-            <p className="text-[10px] uppercase tracking-widest text-primary/50">Décision irréversible</p>
+            <p className="text-[10px] uppercase tracking-widest text-primary-readable">Décision irréversible</p>
             <h3 id="ending-confirm-title" className="mt-2 font-serif text-lg font-bold text-primary">Confirmer cette décision ?</h3>
             <p id="ending-confirm-description" className="mt-3 text-sm leading-relaxed text-accent-foreground/75">Cette décision déclenchera la fin de cette traversée. Vous pourrez rejouer ensuite, mais ce choix ne pourra pas être annulé dans cette partie.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <button onClick={() => setPendingEndingAction(null)} className="min-h-11 rounded-md border border-primary/20 px-4 py-2.5 text-xs tracking-widest text-primary/60 uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Revenir</button>
+              <button onClick={() => setPendingEndingAction(null)} className="min-h-11 rounded-md border border-primary/20 px-4 py-2.5 text-xs tracking-widest text-primary-readable uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Revenir</button>
               <button onClick={confirmPendingEnding} className="min-h-11 rounded-md border border-primary/50 bg-primary/15 px-4 py-2.5 text-xs font-bold tracking-widest text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Confirmer</button>
             </div>
           </div>
@@ -729,11 +729,11 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
               {dialogText}
             </p>
             {dialogText && dialogText.length > 260 && state.journalEntries.some((entry) => entry.text === state.dialogText) && (
-              <p className="mt-3 text-[10px] uppercase tracking-widest text-primary/45">Détail long, à consulter dans le journal pour le retrouver</p>
+              <p className="mt-3 text-[10px] uppercase tracking-widest text-primary-readable">Détail long, à consulter dans le journal pour le retrouver</p>
             )}
             <button
               onClick={() => { audioService.playClick(); dispatch({ type: "HIDE_DIALOG" }) }}
-              className="mt-5 min-h-11 w-full rounded-md border border-primary/30 px-4 py-2 text-xs tracking-widest text-primary/65 transition-all duration-200 hover:border-primary hover:text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="mt-5 min-h-11 w-full rounded-md border border-primary/30 px-4 py-2 text-xs tracking-widest text-primary-readable transition-all duration-200 hover:border-primary hover:text-primary uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Continuer
             </button>

@@ -10,6 +10,7 @@ import { useGame } from "@/lib/game-context"
 import { gameMap } from "@/lib/game-data"
 import { countLinkedClues } from "@/lib/hypotheses"
 import { audioService } from "@/lib/audio-service"
+import { setTextOnlyMode, useTextOnlyMode } from "@/hooks/use-text-only"
 import { AudioControls } from "./audio-controls"
 
 interface PauseMenuProps {
@@ -22,6 +23,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const textOnlyMode = useTextOnlyMode()
 
   useEffect(() => {
     if (!open) {
@@ -144,7 +146,8 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
             />
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 pt-3 font-mono text-[10px] text-primary/50">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-primary/15 pt-3 font-mono text-[10px] text-primary-readable">
+            <span>Emplacement {state.activeSlot} actif</span>
             <span>{state.journalEntries.length} entrées de journal</span>
             <span>{countLinkedClues(state.hypotheses)} preuves reliées</span>
             <span>{state.totalMoves} déplacements</span>
@@ -158,6 +161,23 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
             <p className="mt-1 text-xs text-primary/55">Musique et effets sonores</p>
           </div>
           <AudioControls variant="pill" />
+        </section>
+
+        {/* Confort */}
+        <section className="mt-3 flex items-center justify-between gap-3 rounded-md border border-primary/20 bg-black/20 p-3">
+          <div className="min-w-0">
+            <h3 className="font-serif text-[10px] font-bold uppercase tracking-[0.15em] text-primary/70">Confort</h3>
+            <p className="mt-1 text-xs text-primary/55">Masquer les particules et la machine à écrire</p>
+          </div>
+          <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-xs text-primary-readable">
+            <input
+              type="checkbox"
+              checked={textOnlyMode}
+              onChange={(event) => setTextOnlyMode(event.target.checked)}
+              className="h-5 w-5 accent-primary"
+            />
+            Texte seul
+          </label>
         </section>
 
         {/* Raccourcis */}
@@ -216,7 +236,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
             </button>
           ) : (
             <div className="rounded-md border border-destructive/35 bg-destructive/10 p-3" role="alert">
-              <p className="text-xs leading-relaxed text-destructive-foreground">Votre progression sera définitivement supprimée.</p>
+              <p className="text-xs leading-relaxed text-destructive-foreground">La progression de l&apos;emplacement {state.activeSlot} sera définitivement supprimée. L&apos;autre emplacement reste intact.</p>
               <div className="mt-2 flex gap-2">
                 <button type="button" onClick={() => setConfirmReset(false)} className="min-h-11 flex-1 rounded border border-primary/25 py-1.5 text-xs text-primary">Annuler</button>
                 <button type="button" onClick={() => act(() => { setConfirmReset(false); onClose(); dispatch({ type: "RESET_GAME" }) })} className="min-h-11 flex-1 rounded border border-destructive/50 bg-destructive/20 py-1.5 text-xs text-destructive-foreground">Confirmer</button>
