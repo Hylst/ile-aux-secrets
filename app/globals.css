@@ -222,6 +222,12 @@
   50%       { opacity: 0.38; }
 }
 
+/* Calque de carte : le tracé se révèle de son point de départ à son extrémité */
+@keyframes layer-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
 /* Intro slide */
 @keyframes intro-slide {
   from { opacity: 0; transform: translateX(30px); }
@@ -343,6 +349,7 @@
 .animate-item-collect    { animation: item-collect 0.8s ease-out forwards; }
 .animate-map-unlock      { animation: map-unlock 0.7s ease-out forwards; }
 .animate-fog-pulse       { animation: fog-pulse 4s ease-in-out infinite; }
+.animate-layer-draw      { animation: layer-draw 1.2s ease-out both; }
 .animate-intro-slide     { animation: intro-slide 0.6s ease-out forwards; }
 .animate-bounce-subtle   { animation: bounce-subtle 1.5s ease-in-out infinite; }
 .animate-ink-reveal      { animation: ink-reveal 1s ease-out forwards; }
@@ -441,7 +448,10 @@
   .animate-fog-pulse,
   .animate-bounce-subtle,
   .animate-typewriter-cursor,
+  .animate-layer-draw,
   .scene-image { animation: none; }
+
+  .animate-layer-draw { stroke-dashoffset: 0; }
 
   .animate-fade-in,
   .animate-slide-up,

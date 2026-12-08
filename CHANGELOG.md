@@ -2,6 +2,23 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.11.0] - 2026-12-08
+
+### Ajouté
+- Trois fragments de cartes corrigées, chacun avec sa fiche d'indice, sa source et son illustration : le calque du portulan aux archives maritimes, les corrections attribuées à Étienne à l'observatoire de nuit, les corrections attribuées à Marie au phare.
+- Panneau Calques sur la carte : trois couches superposables, activables séparément, avec une animation de tracé qui se désactive sous `prefers-reduced-motion`.
+- Route alternative vers la chapelle basse depuis la chapelle des Mémoires, révélée par le calque de Marie. Elle demande une première fin et ne remplace pas la route de la chambre des cartes.
+- Objectif post-jeu « Les cartes corrigées », avec les trois fragments comme signaux réels.
+- Trois illustrations WebP 1024 x 1024, générées avec Agnes Image 2.1 Flash, sans texte lisible.
+
+### Corrigé
+- Un choix peut désormais rester masqué sur une route de post-jeu tant que ses drapeaux de révélation manquent (`hideUntilFlags`).
+- La carte garde dix-huit marqueurs et les routes existantes : les fragments ajoutent des calques, pas des zones.
+
+### Vérification
+- 155 tests Vitest, 45 E2E Playwright, typecheck, validation de contenu et build verts.
+- Sauvegarde schéma 6, aucun champ obligatoire ajouté. Les fragments sont des drapeaux et des indices.
+
 ## [2.10.3] - 2026-12-08
 
 ### Ajouté

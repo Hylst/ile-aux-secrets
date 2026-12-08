@@ -58,6 +58,10 @@ le réseau utilisé.
 - L'inventaire se replie et ne recouvre ni les choix ni le détail.
 - Le journal s'ouvre, ses onglets se touchent, la recherche et les filtres
   fonctionnent, puis il se ferme.
+- Le bouton Calques ouvre un panneau nommé, les trois cases se touchent, et la
+  fermeture par Échap rend le focus au bouton.
+- Le calque de Marie ouvre la faille après une première fin ; la route de la
+  chambre des cartes reste disponible.
 
 ### C. Audio et sauvegarde
 

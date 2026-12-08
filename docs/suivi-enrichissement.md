@@ -25,11 +25,12 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.10.1 | Défilement en haut à chaque scène | 2.10.1 | fait, production 2744 | test 320 px du seuil et de la cuisine |
 | 2.10.2 | Crédits des voix générées par IA | 2.10.2 | fait, production 2748 | écran titre, menu pause, fiche publique |
 | 2.10.3 | Canon, crédits et objectifs post-jeu | 2.10.3 | fait, production 2751 | bible, matrices, 5e question gatée, hook, 147 tests, 40 E2E |
+| 2.11.0 | Lot 5, cartes corrigées | 2.11.0 | fait, à déployer | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
 | 4 | Lot 4, Émile et le présent | 2.10.1 | fait, production 2744 | deux scènes, deux lettres, trois issues |
-| 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
+| 5 | Lot 5, cartes corrigées | 2.11.0 | fait, à déployer | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
 
 ## Vague 0 : fiabilisation
@@ -308,3 +309,62 @@ Les crédits de l'écran titre et du menu pause nomment désormais les voix gén
 par IA avec les graphismes et la narration, comme la fiche publique. Aucun
 changement de gameplay, de média ni de sauvegarde. 135 tests Vitest, 38 E2E,
 déploiement 2748, hash `8a95619834e31c49`.
+
+## Vague 2.11.0 : les cartes corrigées
+
+Statut : fait, à déployer.
+
+### Livré
+
+- Trois fragments de cartes corrigées, chacun avec une fiche d'indice et une
+  illustration : le calque du portulan aux archives maritimes, les corrections
+  attribuées à Étienne à l'observatoire de nuit, celles attribuées à Marie au
+  phare.
+- Panneau Calques sur la carte : trois couches vectorielles superposables
+  (tracé d'origine, corrections d'Étienne, corrections de Marie), activables
+  séparément à la souris, au doigt et au clavier. Le panneau se ferme avec Échap
+  et rend le focus au bouton.
+- Animation de tracé désactivée sous `prefers-reduced-motion`.
+- Route alternative vers la chapelle basse depuis la chapelle des Mémoires,
+  révélée par le calque de Marie. Elle exige une première fin et laisse la route
+  historique de la chambre des cartes intacte.
+- Objectif post-jeu « Les cartes corrigées », avec les trois fragments comme
+  signaux réels.
+- Champ `hideUntilFlags` sur les choix : une route de post-jeu peut rester
+  invisible tant que son fragment manque, sans modifier la porte d'Émile qui
+  reste visible et désactivée sans acte de naissance.
+- Trois illustrations WebP 1024 x 1024 générées avec Agnes Image 2.1 Flash,
+  converties en WebP 86 et contrôlées par Tesseract.
+
+### Preuves
+
+- 155 tests Vitest, dont 8 tests dédiés aux cartes corrigées.
+- 45 E2E Playwright locaux, dont 5 dédiés : collecte et journal, trois calques
+  au clavier, mouvement réduit, route alternative, route masquée avant la
+  première fin, panneau en 320 px.
+- Typecheck, validation de contenu, rapport de contenu, build et `ci:verify`
+  verts.
+- Tesseract français ne relève aucun mot sur les trois nouvelles images.
+- Aucun nouveau marqueur de carte, aucun nouvel objet, schéma 6 inchangé.
+
+### Limites
+
+- Aucun iPhone ou Android réel. Le panneau est vérifié en 320 px et au clavier,
+  pas sur un appareil physique.
+- Les calques ne sont pas persistés : ils reviennent tous activés à la
+  réouverture de la carte. C'est volontaire pour ne pas ajouter de champ de
+  sauvegarde.
+- Le tracé vectoriel suit les pourcentages des marqueurs, pas la projection
+  exacte de l'image : il reste aligné sur les marqueurs, pas sur le dessin de la
+  côte.
+- La route alternative ne contourne pas l'horloge ni le livre de bord : elle
+  change seulement l'accès à la chapelle basse.
+
+### Décisions
+
+- Les fragments sont des indices et des drapeaux, pas des objets : la carte les
+  collecte par `cluesFound` et l'inventaire reste à neuf objets.
+- Le calque de Marie est le seul à ouvrir une route ; les deux autres calques
+  sont documentaires.
+- La descente reste réservée au post-jeu pour ne pas court-circuiter la cale de
+  1782 avant la première fin.

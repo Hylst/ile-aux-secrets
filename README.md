@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.10.3. Le build statique est écrit dans `out/`
+Version du jeu : 2.11.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -51,6 +51,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.8.2, la cale, le carré du capitaine et la chambre des cartes ont leurs propres fonds peints et leurs propres boucles d'ambiance. Les pages de 1782 et les deux serments ont des illustrations dédiées. Les réglages audio se ferment avec Échap, le journal se parcourt aux flèches, l'inventaire rend le focus à l'objet ouvert et le texte narratif achevé n'est plus un faux bouton.
 - Depuis la 2.9.0, trois voix locales donnent un corps au message radio attribué à Étienne, à l'écho du gardien sous la porte noyée et à la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions, la mention « Voix attribuée, identité non confirmée », un lecteur avec pause et reprise, et deux effets d'amorce. Aucune lecture ne démarre sans un geste.
 - Depuis la 2.10.0, après une première fin, une lampe brûle dans la maison de famille derrière la taverne. Le joueur peut lire la lettre de Marie à Émile sur le seuil, entrer si l'acte de naissance a été trouvé, lire la lettre d'Émile à Marie, puis poser les registres sur la table ou raconter une version apaisée. Sans l'acte, ou avant d'entrer, il peut repartir sans le voir. Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987; elles se répondent sans nommer le père d'Émile.
+- Depuis la 2.11.0, trois fragments de cartes corrigées se trouvent aux archives maritimes, à l'observatoire de nuit et au phare. La carte ouvre un panneau Calques qui superpose le tracé d'origine, les corrections attribuées à Étienne et celles attribuées à Marie, avec une animation désactivée si le mouvement est réduit. Le troisième calque ouvre une faille vers la chapelle basse après une première fin, sans remplacer la route de la chambre des cartes.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -60,17 +61,17 @@ https://games.hylst.fr/ile-aux-secrets/.
   l'Explorateur accompli demande les deux énigmes facultatives. Le journal
   rappelle que ces deux énigmes ouvrent une issue réservée aux explorateurs
   accomplis.
-- Vingt et une illustrations d'indice accompagnent le journal : photographie d'Émile et
+- Vingt-quatre illustrations d'indice accompagnent le journal : photographie d'Émile et
   Marie, registre des veilleurs, disque de la constellation, silhouette de
   Marie, acte de naissance, quatre lanternes, lettre scellée, foulard bleu aux
   trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée,
   lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782,
   page de route, page de cargaison, note en marge, deux serments, horloge des
-  marées et les deux lettres croisées de 1963 et 1987. Des fonds de scène servent
-  aussi pour le fragment de carte, la fresque, la révélation du sommet, le message
-  radio, la voix de la lagune, les trois cercles du jardin, le carnet de
-  l'observatoire et la cloche de la chapelle. Une page d'état civil relie Émile à
-  Marie.
+  marées, les deux lettres croisées de 1963 et 1987 et les trois fragments de
+  cartes corrigées. Des fonds de scène servent aussi pour le fragment de carte,
+  la fresque, la révélation du sommet, le message radio, la voix de la lagune,
+  les trois cercles du jardin, le carnet de l'observatoire et la cloche de la
+  chapelle. Une page d'état civil relie Émile à Marie.
 - La carte place dix-huit marqueurs de 48 px (l'épave intérieure reste une scène
   de la plage). Les paires Cabane/Archives, Observatoire/Observatoire de Nuit et
   Ancres/Crique ne se chevauchent plus, et `check-touch` refuse une superposition.
@@ -228,6 +229,14 @@ la cuisine.
   doute dans [`docs/canon.md`](./docs/canon.md), avec la matrice des indices,
   des routes, des fins et des objectifs dans
   [`docs/matrice-contenus.md`](./docs/matrice-contenus.md).
+- La 2.11.0 ajoute trois fragments de cartes corrigées et leurs calques sur la
+  carte. Le tracé d'origine vient des archives maritimes, les corrections
+  attribuées à Étienne de l'observatoire de nuit, celles attribuées à Marie du
+  phare. Le panneau Calques se ferme avec Échap, se parcourt au clavier et
+  désactive l'animation de tracé si le joueur préfère réduire les mouvements.
+  La faille de Marie ne s'ouvre qu'après une première fin et ne retire pas la
+  route historique de la chambre des cartes. 155 tests Vitest et 45 E2E
+  Playwright.
 
 ## Suivi et enrichissement
 

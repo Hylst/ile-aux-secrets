@@ -2,7 +2,7 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.10.3 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.11.0 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
@@ -25,7 +25,7 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.10.3
+## 2. État de référence 2.11.0
 
 | Élément | État |
 | --- | --- |
@@ -33,12 +33,12 @@ preuves.
 | Actes | 5 chapitres, de l'arrivée aux conséquences |
 | Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
 | Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
-| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs |
+| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs ; 38 indices et un objectif post-jeu pour les trois cartes corrigées |
 | Audio | 31 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
-| Images | 75 WebP, dont 21 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
+| Images | 78 WebP de jeu, dont 24 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 147 tests Vitest, 40 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.10.3, déployée et vérifiée en 2751 (2.10.2 en 2748, 2.10.1 en 2744, 2.10.0 en 2742) |
+| Tests | 155 tests Vitest, 45 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.11.0, à déployer après validation (2.10.3 en 2751) |
 
 ## 3. Principes éditoriaux
 
@@ -221,6 +221,9 @@ Critères d'acceptation :
 
 ### Lot 5. Les cartes corrigées
 
+Statut : fait en 2.11.0, voir le rapport
+[`rapports/cartes-2.11.0.md`](./rapports/cartes-2.11.0.md).
+
 Objectif : récompenser l'exploration et rendre la carte elle-même narrative.
 
 Contenu :
@@ -241,6 +244,15 @@ Critères d'acceptation :
 - Les calques peuvent être activés séparément.
 - Aucun fragment ne casse une route existante.
 - Tests : collecte, superposition, route alternative, désactivation.
+
+Réalisé en 2.11.0 : le calque du portulan est lu aux archives maritimes, les
+corrections attribuées à Étienne à l'observatoire de nuit, celles attribuées à
+Marie au phare. La carte ouvre un panneau Calques avec trois cases à cocher,
+un tracé vectoriel par couche et une animation désactivée sous
+`prefers-reduced-motion`. Le calque de Marie ajoute une faille depuis la
+chapelle des Mémoires vers la chapelle basse, réservée à une première fin; la
+route de la chambre des cartes reste intacte. Un objectif post-jeu
+« Les cartes corrigées » suit les trois fragments. Aucun marqueur ajouté.
 
 ### Lot 6. Accessibilité, confort et finitions
 
@@ -315,9 +327,9 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 4.2 | 4 | Scène de la maison | Haute | fait en 2.10.0 | 4.1 | Trois choix |
 | 4.3 | 4 | Deux lettres croisées | Moyenne | fait en 2.10.0 | 4.2 | Dates cohérentes |
 | 4.4 | 4 | Musique intimiste | Moyenne | fait en 2.10.0 | 4.2 | Boucle locale |
-| 5.1 | 5 | Trois fragments de cartes | Moyenne | à faire | 0.2 | Sources et fiches |
-| 5.2 | 5 | Calques de la carte | Haute | à faire | 5.1 | 320 px et clavier |
-| 5.3 | 5 | Route alternative | Moyenne | à faire | 5.2 | Pas de régression |
+| 5.1 | 5 | Trois fragments de cartes | Moyenne | fait en 2.11.0 | 0.2 | Sources et fiches |
+| 5.2 | 5 | Calques de la carte | Haute | fait en 2.11.0 | 5.1 | 320 px et clavier |
+| 5.3 | 5 | Route alternative | Moyenne | fait en 2.11.0 | 5.2 | Pas de régression |
 | 6.1 | 6 | Recherche du journal | Haute | fait | 2.1 | Clavier et 320 |
 | 6.2 | 6 | Deux emplacements de sauvegarde | Moyenne | à décider | - | Migration sûre |
 | 6.3 | 6 | Mode texte seul | Moyenne | à faire | - | Préférence persistée |
@@ -438,12 +450,19 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 | 2026-12-08 | La maison d'Émile est un post-jeu en deux scènes, le seuil et la cuisine | Séparer la lettre de Marie, lisible sans acte, de la rencontre, qui exige l'acte de naissance |
 | 2026-12-08 | Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987 | Faire répondre les dates sans confirmer ce qui s'est passé entre les deux ni nommer le père |
 | 2026-12-08 | Les trois issues écrivent « Ce que je choisis de raconter » dans les événements | Garder la trace du choix sans transformer l'historique des fins en échec |
+| 2026-12-08 | Les trois fragments sont des indices et des drapeaux, pas des objets d'inventaire | La carte les collecte déjà par `cluesFound`; éviter trois icônes et garder les neuf objets pour les étapes suivantes |
+| 2026-12-08 | Le tracé d'origine vient des archives, les corrections d'Étienne de l'observatoire de nuit, celles de Marie du phare | Trois lieux secondaires distincts, cohérents avec les mains et les traces déjà posées |
+| 2026-12-08 | La descente de Marie ne s'ouvre qu'après une première fin | La chapelle basse reste un post-jeu; la route alternative ne remplace pas la chambre des cartes |
+| 2026-12-08 | Le choix de la faille porte `hideUntilFlags` | Une route de post-jeu peut rester invisible tant que son fragment manque, sans changer le comportement de la porte d'Émile |
+| 2026-12-08 | Les calques sont des tracés SVG, pas des images raster | La carte reste nette à 320 px, sans nouveau poids d'image et sans dépendre du cadrage |
+| 2026-12-08 | Les trois illustrations viennent d'Agnes Image 2.1 Flash | Qualité painterly proche des lots précédents, génération sans texte et contrôle Tesseract |
 
 ## 12. Prochaine action recommandée
 
-Les lots 1 à 4 sont livrés. La vague 0 de fiabilisation, les finitions 2.8.2
-et les voix 2.9.x sont livrées ; la prochaine étape est le lot 5, les cartes
-corrigées, puis l'accessibilité du lot 6. Les contrastes et les cibles d'indice
-relevés par Lighthouse restent dans le lot 6.4. La vision de programme après le
-lot 7 est décrite dans [`plan-grand-arc.md`](./plan-grand-arc.md), avec son
-fichier de suivi [`suivi-grand-arc.md`](./suivi-grand-arc.md).
+Les lots 1 à 5 sont livrés. La vague 0 de fiabilisation, les finitions 2.8.2,
+les voix 2.9.x, la maison d'Émile 2.10.x et les cartes corrigées 2.11.0 sont
+livrées ; la prochaine étape est l'accessibilité et le confort du lot 6. Les
+contrastes et les cibles d'indice relevés par Lighthouse restent dans le lot
+6.4. La vision de programme après le lot 7 est décrite dans
+[`plan-grand-arc.md`](./plan-grand-arc.md), avec son fichier de suivi
+[`suivi-grand-arc.md`](./suivi-grand-arc.md).

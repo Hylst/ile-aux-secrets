@@ -158,6 +158,8 @@ export interface Choice {
   requires_completed_game?: boolean
   /** Masque le choix tant que ses préconditions ne sont pas remplies. */
   hideUntilAvailable?: boolean
+  /** Drapeaux qui doivent être présents pour que le choix soit visible, même sur une route de post-jeu. */
+  hideUntilFlags?: string[]
 }
 
 export type SceneTone = "mystere" | "tension" | "decouverte" | "revelation" | "repos"
@@ -330,7 +332,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.10.3",
+  version: "2.11.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -1130,6 +1132,18 @@ export const gameMap: GameMap = {
               clueId: "veilleur_phare",
             },
           },
+          {
+            id: "calque_marie",
+            name: "Calque corrigé de Marie",
+            coords: { x: 14, y: 20, width: 18, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Derrière la rampe, un calque plié porte des corrections à l'encre bleue. Une ligne pointillée descend de la chapelle des Mémoires vers une porte sous la falaise. La main ressemble à celle de la lettre de 1963; la lettre ne signe pas le calque et ne dit pas qui a dessiné la descente.",
+              sets_flags: ["fragment_corrections_marie"],
+              clueId: "fragment_corrections_marie",
+              journalText: "Un calque plié trouvé au phare ajoute une descente sous la chapelle des Mémoires. L'écriture ressemble à celle de la lettre de 1963; l'attribution reste une ressemblance.",
+            },
+          },
         ],
         metadata: {
           schemaVersion: 2,
@@ -1877,6 +1891,18 @@ export const gameMap: GameMap = {
               journalText: "Une page d'état civil présente Émile comme le fils de Marie, né en 1962. Le père n'est pas nommé; le lien avec Étienne reste une hypothèse.",
             },
           },
+          {
+            id: "calque_portulan",
+            name: "Calque du portulan",
+            coords: { x: 14, y: 22, width: 16, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Sous une pile de cartes, un calque sur papier huilé reprend le trait de côte avant les corrections. Une route longe l'ouest, passe par le sanctuaire et rejoint la chapelle des Mémoires puis le village. Une date au crayon, 1782, a été ajoutée après coup; aucune signature ne l'accompagne.",
+              sets_flags: ["fragment_trace_origine"],
+              clueId: "fragment_trace_origine",
+              journalText: "Un calque du portulan trouvé aux archives reprend le tracé côtier d'origine. La date de 1782 est annotée au crayon; la main du copiste reste inconnue.",
+            },
+          },
         ],
         metadata: {
           schemaVersion: 2,
@@ -1958,6 +1984,18 @@ export const gameMap: GameMap = {
               sets_flags: ["lettre_observatoire"],
               clueId: "lettre_observatoire",
               journalText: "Un passage non daté, dans une écriture proche de celle du journal, présente la disparition comme un choix de protection partagé par Marie et Étienne. L'attribution reste à vérifier."
+            },
+          },
+          {
+            id: "calque_etienne",
+            name: "Calque corrigé d'Étienne",
+            coords: { x: 14, y: 16, width: 18, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Sous le télescope, un calque de travail porte des corrections à l'encre rouge. Le raccourci du village est barré; une ligne nouvelle rejoint l'observatoire et le sentier du crâne. L'écriture ressemble à celle du journal d'Étienne, mais le calque n'est pas signé et ne porte aucune date.",
+              sets_flags: ["fragment_corrections_etienne"],
+              clueId: "fragment_corrections_etienne",
+              journalText: "Un calque corrigé à l'encre rouge a été trouvé à l'observatoire de nuit. L'écriture ressemble à celle d'Étienne; le raccourci du village est barré et la route de l'observatoire rouverte.",
             },
           },
         ],
@@ -2077,6 +2115,20 @@ export const gameMap: GameMap = {
             sets_flags: ["choix_revelation"],
             consequenceText: "Vous remontez avec les noms et les preuves. Le village devra entendre toute l'histoire.",
             journalText: "J'ai choisi de préparer une transmission publique de l'histoire des veilleurs.",
+          },
+          {
+            id: "route_calque_marie",
+            text: "Descendre par la faille du calque de Marie",
+            action: "goto_zone",
+            target: "chapelle_basse",
+            requires_flags: ["fragment_corrections_marie"],
+            requires_completed_game: true,
+            hideUntilAvailable: true,
+            hideUntilFlags: ["fragment_corrections_marie"],
+            hint: "Le calque de Marie indique une descente sous la chapelle; elle ne s'ouvre qu'après une première traversée.",
+            sets_flags: ["route_chapelle_basse"],
+            consequenceText: "Vous suivez la ligne bleue jusqu'à une faille derrière la dernière bougie. L'escalier descend sous la chapelle.",
+            journalText: "J'ai suivi le calque attribué à Marie : une faille derrière la chapelle des Mémoires descend vers la chapelle basse, sans passer par la chambre des cartes.",
           },
           { text: "Retourner à l'observatoire", action: "goto_zone", target: "observatoire_nuit" },
           { text: "Revenir à la carte", action: "goto_map" },

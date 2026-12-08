@@ -43,6 +43,20 @@ export const postGameObjectives: PostGameObjective[] = [
     steps: ["Relier le livre de bord, les deux serments et l'horloge des marées"],
     signals: ["la_passeuse"],
   },
+  {
+    id: "cartes_corrigees",
+    title: "Les cartes corrigées",
+    steps: [
+      "Retrouver le tracé d'origine aux archives",
+      "Lire les corrections d'Étienne à l'observatoire",
+      "Suivre la descente de Marie au phare",
+    ],
+    signals: [
+      "fragment_trace_origine",
+      "fragment_corrections_etienne",
+      "fragment_corrections_marie",
+    ],
+  },
 ]
 
 export const chapterIds = Object.keys(chapterObjectives) as ChapterId[]

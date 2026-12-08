@@ -389,6 +389,39 @@ export const narrativeFlags: NarrativeFlag[] = [
     image: "./assets/images/characters/emile_age_portrait.webp",
     imageAlt: "Portrait d'Émile âgé dans la cuisine de la maison de famille",
   },
+  {
+    id: "fragment_trace_origine",
+    label: "Le calque du portulan",
+    description: "Un calque du trait de côte copié avant les corrections de la famille.",
+    observation: "Trouvé aux archives maritimes, le calque porte un trait de côte à l'encre brune et une route qui longe l'ouest jusqu'à la chapelle des Mémoires puis au village. Une date au crayon, 1782, a été ajoutée après coup.",
+    interpretation: "Le tracé semble être une copie de service, prise avant que l'île ne disparaisse des cartes. La main du copiste n'est pas identifiée et la date au crayon ne prouve pas la date du dessin.",
+    conclusion: "Le tracé d'origine est daté par une annotation, pas par une signature. Il montre la route côtière et la chapelle comme un point de passage déjà connu.",
+    nextStep: "Comparer ce tracé aux corrections trouvées à l'observatoire et au phare.",
+    image: "./assets/images/clues/fragment_trace_origine.webp",
+    imageAlt: "Un fragment de carte ancienne posé sur une table sombre, avec un trait de côte à l'encre brune",
+  },
+  {
+    id: "fragment_corrections_etienne",
+    label: "Le calque corrigé d'Étienne",
+    description: "Une copie de travail où une main attribuée à Étienne barre une route et en rouvre une autre.",
+    observation: "Trouvé à l'observatoire de nuit, le calque porte des corrections à l'encre rouge. Le raccourci du village est barré; une ligne nouvelle rejoint l'observatoire et le sentier du crâne. L'écriture ressemble à celle du journal d'Étienne, sans signature.",
+    interpretation: "La correction ferme une route et en rouvre une autre. L'attribution à Étienne repose sur la comparaison des écritures; aucune date ne fixe le moment de la correction.",
+    conclusion: "Étienne a préparé une route de travail différente du tracé d'origine. Le calque ne dit pas pourquoi il a barré le raccourci du village.",
+    nextStep: "Chercher la troisième correction, celle qui touche la chapelle, au phare des veilleurs.",
+    image: "./assets/images/clues/fragment_corrections_etienne.webp",
+    imageAlt: "Un fragment de carte avec des corrections à l'encre rouge, un compas de laiton et un trait de côte",
+  },
+  {
+    id: "fragment_corrections_marie",
+    label: "Le calque corrigé de Marie",
+    description: "Une copie pliée où une main attribuée à Marie ajoute une descente sous la chapelle.",
+    observation: "Trouvé au phare des veilleurs, le calque porte des corrections à l'encre bleue. Une ligne pointillée descend de la chapelle des Mémoires vers une porte sous la falaise. La main ressemble à celle de la lettre de 1963, mais la lettre ne signe pas le calque.",
+    interpretation: "La correction ajoute un passage que le tracé d'origine ne montre pas. L'attribution à Marie reste une ressemblance; rien ne prouve qu'elle a dessiné la descente ni qu'elle l'a empruntée.",
+    conclusion: "La route alternative vers la chapelle basse est lisible. Elle ne remplace pas le passage de la chambre des cartes et ne dit pas ce qui attend derrière la dernière dalle.",
+    nextStep: "Retourner à la chapelle des Mémoires et chercher la faille décrite par le calque.",
+    image: "./assets/images/clues/fragment_corrections_marie.webp",
+    imageAlt: "Un fragment de carte plié avec une ligne bleue pointillée vers une porte sous une falaise",
+  },
 ]
 
 const additionalFlagIds = [
@@ -401,7 +434,7 @@ const additionalFlagIds = [
   "serment_chapelle", "choix_protection", "choix_transmission", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
   "marques_jetee_lues", "acte_naissance_emile", "compas_marees_resolu", "horloge_marees_lue", "horloge_marees_reglee",
-  "emile_sans_voir", "emile_registres", "emile_version_apaisee", "piste_maison_emile",
+  "emile_sans_voir", "emile_registres", "emile_version_apaisee", "piste_maison_emile", "route_chapelle_basse",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -416,6 +449,7 @@ export const terminalNarrativeFlagIds = [
   "anselmo_confronte", "anselmo_prudent", "confiance_ermite", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
   "marques_jetee_lues", "acte_naissance_emile", "piste_maison_emile",
   "lettre_marie_emile", "lettre_emile_marie", "emile_rencontre", "emile_sans_voir", "emile_registres", "emile_version_apaisee",
+  "fragment_trace_origine", "fragment_corrections_etienne", "fragment_corrections_marie", "route_chapelle_basse",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

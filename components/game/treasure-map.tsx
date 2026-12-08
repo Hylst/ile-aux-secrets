@@ -10,6 +10,7 @@ import Image from "next/image"
 import { useGame } from "@/lib/game-context"
 import { gameMap } from "@/lib/game-data"
 import { narrativeFlags } from "@/lib/flags"
+import { getUnlockedMapLayers, type MapLayerId } from "@/lib/map-layers"
 import { ZoneIcon } from "./zone-icon"
 import { AudioControls } from "./audio-controls"
 import { audioService } from "@/lib/audio-service"
@@ -23,9 +24,13 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
   const { state, dispatch, isZoneUnlocked, isZoneDiscovered } = useGame()
   const [hoveredZone, setHoveredZone] = useState<string | null>(null)
   const [showHelp, setShowHelp] = useState(false)
+  const [showLayers, setShowLayers] = useState(false)
+  const [activeLayerIds, setActiveLayerIds] = useState<MapLayerId[]>([])
   const [hintZoneId, setHintZoneId] = useState<string | null>(null)
   const helpButtonRef = useRef<HTMLButtonElement>(null)
   const helpPanelRef = useRef<HTMLDivElement>(null)
+  const layersButtonRef = useRef<HTMLButtonElement>(null)
+  const layersPanelRef = useRef<HTMLDivElement>(null)
 
   const mapZones = gameMap.zones.filter((z) => z.coords.width && z.coords.width > 0)
   const discoveredMapZoneCount = state.discoveredZones.filter((zoneId) =>
@@ -33,6 +38,8 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
   ).length
   const progress = selectProgress(state)
   const totalProgress = progress.percent
+  const unlockedLayers = getUnlockedMapLayers(state.cluesFound)
+  const unlockedLayerKey = unlockedLayers.map((layer) => layer.id).join(",")
 
   const chapterObjectives: Record<string, { label: string; detail: string }> = {
     arrivee: {
@@ -88,6 +95,42 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
     window.addEventListener("keydown", handleKeyDown, true)
     return () => window.removeEventListener("keydown", handleKeyDown, true)
   }, [showHelp])
+
+  // Chaque nouveau fragment active son calque, sans retirer ceux déjà ouverts.
+  useEffect(() => {
+    const unlockedIds = getUnlockedMapLayers(state.cluesFound).map((layer) => layer.id)
+    setActiveLayerIds((current) => {
+      const next = current.filter((id) => unlockedIds.includes(id))
+      for (const id of unlockedIds) if (!next.includes(id)) next.push(id)
+      return next
+    })
+    // La clé suffit : elle ne change que lorsqu'un calque est débloqué.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unlockedLayerKey])
+
+  useEffect(() => {
+    if (!showLayers) return
+    layersPanelRef.current?.querySelector<HTMLInputElement>("input")?.focus()
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault()
+        e.stopPropagation()
+        setShowLayers(false)
+        layersButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown, true)
+    return () => window.removeEventListener("keydown", handleKeyDown, true)
+  }, [showLayers])
+
+  const toggleLayer = (layerId: MapLayerId) => {
+    audioService.playClick()
+    setActiveLayerIds((current) =>
+      current.includes(layerId)
+        ? current.filter((id) => id !== layerId)
+        : [...current, layerId],
+    )
+  }
 
   const handleZoneClick = (zoneId: string) => {
     if (isZoneUnlocked(zoneId)) {
@@ -157,7 +200,7 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           {/* Help */}
           <button
             ref={helpButtonRef}
-            onClick={() => { audioService.playClick(); setShowHelp(!showHelp) }}
+            onClick={() => { audioService.playClick(); setShowLayers(false); setShowHelp(!showHelp) }}
             className="flex h-11 w-11 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Aide"
             aria-expanded={showHelp}
@@ -293,6 +336,67 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           className="object-cover"
           priority
         />
+
+        {/* Calques superposés : tracé d'origine et corrections retrouvées */}
+        {unlockedLayers.length > 0 && (
+          <svg
+            className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            data-map-overlays
+          >
+            {unlockedLayers.filter((layer) => activeLayerIds.includes(layer.id)).map((layer) => (
+              <g
+                key={layer.id}
+                data-map-layer={layer.id}
+                className="animate-layer-draw"
+                style={{ color: layer.color }}
+              >
+                <path
+                  d={layer.path}
+                  fill="none"
+                  stroke="oklch(0.97 0.02 85 / 0.6)"
+                  strokeWidth={layer.strokeWidth + 3}
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d={layer.path}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={layer.strokeWidth}
+                  strokeDasharray={layer.dashArray}
+                  strokeLinecap="round"
+                  pathLength={1}
+                  vectorEffect="non-scaling-stroke"
+                />
+                {(layer.secondaryPaths ?? []).map((path, index) => (
+                  <g key={`${layer.id}-secondary-${index}`}>
+                    <path
+                      d={path}
+                      fill="none"
+                      stroke="oklch(0.97 0.02 85 / 0.6)"
+                      strokeWidth={layer.strokeWidth + 3}
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    <path
+                      d={path}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={layer.strokeWidth}
+                      strokeDasharray={layer.dashArray}
+                      strokeLinecap="round"
+                      pathLength={1}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+        )}
 
         {/* Zone markers */}
         {mapZones.map((zone) => {
@@ -445,6 +549,103 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
             <span className="text-accent-foreground/50">Verrouillé</span>
           </div>
         </div>
+
+        {/* Calques de la carte */}
+        <button
+          ref={layersButtonRef}
+          type="button"
+          data-map-layers-button
+          onClick={() => {
+            audioService.playClick()
+            setShowHelp(false)
+            setShowLayers((open) => !open)
+          }}
+          className="absolute bottom-3 left-2 z-20 flex min-h-11 items-center gap-2 rounded-md border border-primary/30 bg-accent/90 px-3 text-xs font-medium text-primary/80 shadow-lg backdrop-blur-sm transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:bottom-4 sm:left-3"
+          aria-label="Calques de la carte"
+          aria-expanded={showLayers}
+          aria-controls={showLayers ? "map-layers-panel" : undefined}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg>
+          <span>Calques</span>
+          {unlockedLayers.length > 0 && (
+            <span className="rounded-full bg-primary/20 px-1.5 text-[10px] leading-4 text-primary">{unlockedLayers.length}</span>
+          )}
+        </button>
+
+        {showLayers && (
+          <div
+            ref={layersPanelRef}
+            id="map-layers-panel"
+            data-map-layers-panel
+            role="dialog"
+            aria-label="Calques de la carte"
+            className="absolute bottom-16 left-2 right-2 z-30 max-h-[65%] animate-fade-in overflow-y-auto rounded-lg border border-primary/30 bg-accent/95 p-3 shadow-xl backdrop-blur-sm sm:left-auto sm:right-3 sm:w-96"
+          >
+            <div className="mb-2 flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="font-serif text-sm font-bold text-primary">Calques de la carte</h2>
+                <p className="text-[10px] leading-relaxed text-accent-foreground/55">
+                  Superposez le tracé d'origine et les corrections retrouvées.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  audioService.playClick()
+                  setShowLayers(false)
+                  layersButtonRef.current?.focus()
+                }}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-primary/55 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="Fermer les calques"
+              >
+                ×
+              </button>
+            </div>
+
+            {unlockedLayers.length === 0 ? (
+              <p className="text-xs leading-relaxed text-accent-foreground/65">
+                Aucun calque retrouvé. Les fragments de cartes corrigées se cachent dans les lieux secondaires de l'île.
+              </p>
+            ) : (
+              <fieldset className="space-y-2">
+                <legend className="sr-only">Calques disponibles</legend>
+                {unlockedLayers.map((layer) => {
+                  const active = activeLayerIds.includes(layer.id)
+                  return (
+                    <label
+                      key={layer.id}
+                      className="flex cursor-pointer items-start gap-2.5 rounded-md border border-primary/15 p-2 transition-colors hover:bg-primary/5"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={active}
+                        onChange={() => toggleLayer(layer.id)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                      />
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-1.5">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: layer.color }}
+                            aria-hidden="true"
+                          />
+                          <span className="text-xs font-medium text-primary/85">{layer.label}</span>
+                        </span>
+                        <span className="mt-0.5 block text-[10px] leading-relaxed text-accent-foreground/55">
+                          {layer.description}
+                        </span>
+                      </span>
+                    </label>
+                  )
+                })}
+              </fieldset>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Progress footer */}

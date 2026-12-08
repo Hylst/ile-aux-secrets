@@ -1,6 +1,6 @@
 # Matrice des contenus
 
-Version de référence : 2.10.3, 8 décembre 2026. Ce fichier relie chaque indice,
+Version de référence : 2.11.0, 8 décembre 2026. Ce fichier relie chaque indice,
 chaque hypothèse, chaque route et chaque fin. Il sert aux contrôles de contenu et
 aux étapes suivantes du grand arc.
 
@@ -43,6 +43,9 @@ aux étapes suivantes du grand arc.
 | `lettre_marie_emile` | Seuil | 3 mars 1963, boîte à ouvrir à 25 ans, aucun père nommé | La présence ou la mort de Marie | Paternité, autre nom, raconter |
 | `lettre_emile_marie` | Cuisine | 3 mars 1987, Émile a attendu et trouvé la boîte | Si Marie est venue, le père | Paternité, autre nom, raconter |
 | `emile_rencontre` | Cuisine | Émile vit dans la maison et refuse de nommer son père | Son lien exact avec le narrateur | Paternité, autre nom, raconter |
+| `fragment_trace_origine` | Archives maritimes | Le tracé côtier d'origine, annoté 1782 au crayon | La main du copiste, la date réelle du dessin | Aucune |
+| `fragment_corrections_etienne` | Observatoire de nuit | Le raccourci du village est barré et la route de l'observatoire rouverte | La signature, la date de la correction | Aucune |
+| `fragment_corrections_marie` | Phare | Une descente sous la chapelle des Mémoires rejoint la chapelle basse | L'attribution de la main, la date, l'usage réel de la descente | Aucune |
 
 ## 2. Hypothèses
 
@@ -74,6 +77,7 @@ condition de fin.
 | Cale vers carré | Page de route lue | Page de cargaison | Aucune fin |
 | Carré vers chambre des cartes | Date et nom du veilleur | Note en marge, carte | Aucune fin |
 | Chambre vers chapelle basse | Note en marge et compas | Horloge, serments | Aucune fin |
+| Chapelle des Mémoires vers chapelle basse | Première fin et calque de Marie | Faille alternative vers l'horloge | Ne remplace pas la route de la chambre des cartes |
 | Chapelle basse vers la Passeuse | Serment, horloge, deux serments | Quatrième fin | Ne remplace pas les trois autres |
 | Village vers seuil de la maison | Première fin | Lettre de 1963, fenêtre | N'ouvre pas la cuisine |
 | Seuil vers cuisine | Acte de naissance | Émile, lettre de 1987, trois issues | Ne change pas l'historique des fins |
@@ -120,6 +124,9 @@ issues de la maison ajoutent des drapeaux (`emile_registres`,
 | Post-jeu récit | Raconter une version apaisée | `emile_version_apaisee` |
 | Post-jeu récit | Repartir sans le voir | `emile_sans_voir` |
 | Post-jeu Passeuse | Relier 1782, serments et horloge | fin `la_passeuse` |
+| Post-jeu cartes | Retrouver le tracé d'origine | `fragment_trace_origine` |
+| Post-jeu cartes | Lire les corrections d'Étienne | `fragment_corrections_etienne` |
+| Post-jeu cartes | Suivre la descente de Marie | `fragment_corrections_marie` |
 
 Les sentinelles `partie_terminee` et `fin_inscrite` ne cochent que l'épilogue.
 Elles ne cochent jamais les objectifs post-jeu. Une fin est reconnue par son
@@ -129,6 +136,9 @@ identifiant dans `endingHistory`, pas par le seul drapeau `gameCompleted`.
 
 - Schéma courant : 6.
 - La 2.10.3 n'ajoute aucun champ obligatoire.
+- La 2.11.0 n'ajoute aucun champ obligatoire. Les trois fragments sont des
+  drapeaux et des indices (`cluesFound`); `route_chapelle_basse` note seulement
+  la descente empruntée.
 - `playerName` est lu par le récit, le journal, la maison et l'épilogue.
 - `endingHistory` porte les fins réellement atteintes.
 - `hypotheses` est nettoyé à la lecture : une hypothèse sans preuve connue est

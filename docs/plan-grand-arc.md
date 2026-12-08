@@ -4,7 +4,7 @@ Document de programme, distinct du plan détaillé des lots 0 à 7. Il fixe la
 direction narrative et les paliers de contenu après la 2.8.2. Le suivi
 d'exécution vit dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 
-Version de référence : 2.10.3, 8 décembre 2026.
+Version de référence : 2.11.0, 8 décembre 2026.
 
 ## 1. Point de départ
 
@@ -244,9 +244,9 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | B.1 | Maison d'Émile | 2.10.0 | Haute | fait | A.4 | Trois choix |
 | B.2 | Deux lettres croisées | 2.10.0 | Moyenne | fait | B.1 | Dates cohérentes |
 | B.3 | Portrait d'Émile âgé | 2.10.0 | Haute | fait | B.1 | OCR sans texte |
-| C.1 | Trois fragments de cartes | 2.11.0 | Moyenne | à faire | B.1 | Sources et fiches |
-| C.2 | Calques de la carte | 2.11.0 | Haute | à faire | C.1 | 320 px et clavier |
-| C.3 | Route alternative | 2.11.0 | Moyenne | à faire | C.2 | Pas de régression |
+| C.1 | Trois fragments de cartes | 2.11.0 | Moyenne | fait | B.1 | Sources et fiches |
+| C.2 | Calques de la carte | 2.11.0 | Haute | fait | C.1 | 320 px et clavier |
+| C.3 | Route alternative | 2.11.0 | Moyenne | fait | C.2 | Pas de régression |
 | D.1 | Contrastes et cibles | 2.12.0 | Haute | à faire | 2.8.2 | Lighthouse 1,00 |
 | D.2 | Deux sauvegardes | 2.12.0 | Moyenne | à décider | D.1 | Migration sûre |
 | D.3 | Mode texte seul | 2.12.0 | Moyenne | à faire | D.1 | Préférence persistée |

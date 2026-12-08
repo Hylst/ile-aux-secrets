@@ -130,6 +130,21 @@
       "alt": "clues/foulard marie"
     },
     {
+      "path": "clues/fragment_corrections_etienne.webp",
+      "role": "unclassified",
+      "alt": "clues/fragment corrections etienne"
+    },
+    {
+      "path": "clues/fragment_corrections_marie.webp",
+      "role": "unclassified",
+      "alt": "clues/fragment corrections marie"
+    },
+    {
+      "path": "clues/fragment_trace_origine.webp",
+      "role": "unclassified",
+      "alt": "clues/fragment trace origine"
+    },
+    {
       "path": "clues/horloge_marees.webp",
       "role": "clue-illustration",
       "alt": "An antique brass tide clock with a blank dial set into wet stone above shallow water",

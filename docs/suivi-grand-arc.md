@@ -20,7 +20,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | A. Voix et carnet sonore | 2.9.1 | fait, production 2740 | 3 MP3, 2 effets, 6 E2E, transcriptions | aucun appareil réel |
 | B. Émile et la maison | 2.10.1 | fait, production 2744 (2.10.0 en 2742) | 2 scènes, 2 lettres, 3 issues, 5 E2E | aucun appareil réel |
 | B2. Canon et crédits | 2.10.3 | fait, production 2751 | bible, matrices, objectifs post-jeu, 5e question gatée, crédit | aucun nouveau média |
-| C. Cartes corrigées | 2.11.0 | à faire | - | dépend de B2 |
+| C. Cartes corrigées | 2.11.0 | fait, à déployer | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E | aucun appareil réel |
 | D. Confort et accessibilité | 2.12.0 | à faire | - | dépend de C |
 | E. Registre des absents | 2.13.0 | à faire | - | décision sur la radiation |
 | F. Maison des marées | 2.14.0 | à faire | - | dépend de B |
@@ -30,14 +30,19 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 
 ## Prochaine étape
 
-Étape C, lot 5 : les cartes corrigées. Trois fragments, des calques
-superposables et une route alternative vers la chapelle basse viennent après la
-consolidation 2.10.3. La décision sur la paternité d'Étienne reste ouverte, comme
-prévu.
+Étape D, lot 6 : le confort et l'accessibilité. Les contrastes de la carte, de la
+scène et des états verrouillés, la navigation clavier complète et le mode texte
+seul viennent après les cartes corrigées. La décision sur la paternité d'Étienne
+reste ouverte, comme prévu.
 
 La 2.10.3 a été validée par 147 tests Vitest, 40 E2E, le typecheck, la
 validation de contenu et le build. Elle ne change ni média, ni schéma de
 sauvegarde. Production 2751, hash `be40a40a35a4ab49`.
+
+La 2.11.0 a été validée par 155 tests Vitest, 45 E2E, le typecheck, la
+validation de contenu et le build. Elle ajoute trois indices, trois illustrations
+et trois calques, sans nouveau marqueur ni changement de schéma. Le déploiement
+reste à vérifier.
 
 ## Journal des décisions
 
@@ -57,3 +62,7 @@ sauvegarde. Production 2751, hash `be40a40a35a4ab49`.
 | 2026-12-08 | La maison d'Émile est annoncée avant la première fin, sans être ouvrable | Le joueur doit savoir qu'elle existe, sans casser le post-jeu ni la condition de l'acte de naissance |
 | 2026-12-08 | Les objectifs post-jeu ne dépendent plus du seul `gameCompleted` | Une fin ne prouve pas que la maison, les lettres ou les trois issues ont été vécues |
 | 2026-12-08 | La cinquième fin sera décidée à l'étape G, après le registre des absents et le procès des cartes | Elle ne doit exister que si elle apporte un geste distinct des quatre fins actuelles |
+| 2026-12-08 | Les fragments de cartes sont des indices et des drapeaux, pas des objets | La carte les collecte par `cluesFound`, l'inventaire reste à neuf objets et les étapes suivantes gardent leur marge |
+| 2026-12-08 | Le calque de Marie ouvre la route alternative vers la chapelle basse, après une première fin | Le tracé d'origine et les corrections d'Étienne restent documentaires; la route de la chambre des cartes n'est pas remplacée |
+| 2026-12-08 | Le choix de la faille porte `hideUntilFlags` | Une route de post-jeu peut rester invisible tant que son fragment manque, sans changer la porte d'Émile |
+| 2026-12-08 | Les calques sont des tracés SVG | La carte reste nette en 320 px, sans nouveau poids d'image et sans recadrage |

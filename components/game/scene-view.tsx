@@ -12,7 +12,7 @@ import { ChevronDown, ChevronRight, Compass, DoorOpen, Eye, KeyRound, Lock, Map 
 import { useGame } from "@/lib/game-context"
 import { chapterObjectives, gameMap, type Hotspot, type HotspotAction, type Choice } from "@/lib/game-data"
 import { selectProgress } from "@/lib/game-state/selectors"
-import { checkChoice } from "@/lib/narrative-engine"
+import { checkChoice, isChoiceVisible } from "@/lib/narrative-engine"
 import { selectSceneNarrativeText } from "@/lib/scene-copy"
 import { personalizeText } from "@/lib/personalization"
 import { getHotspotAnchor, getSceneAspectRatio, WIDE_SCENE_DESKTOP_ASPECT } from "@/lib/scene-geometry"
@@ -576,16 +576,14 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                 </div>
 
                 <div key={choicesKey} className="mt-2.5 flex flex-col gap-1.5">
-                  {scene.choices.filter((choice) => !choice.hideUntilAvailable || (choice.requires_completed_game
-                    ? state.gameCompleted
-                    : checkChoice(choice, {
-                        inventory: state.inventory,
-                        flags: state.flags,
-                        discoveredZones: state.discoveredZones,
-                        choiceHistory: state.choiceHistory,
-                        currentZoneId: zone.id,
-                        gameCompleted: state.gameCompleted,
-                      }, gameMap).allowed)).map((choice, index) => {
+                  {scene.choices.filter((choice) => isChoiceVisible(choice, {
+                    inventory: state.inventory,
+                    flags: state.flags,
+                    discoveredZones: state.discoveredZones,
+                    choiceHistory: state.choiceHistory,
+                    currentZoneId: zone.id,
+                    gameCompleted: state.gameCompleted,
+                  }, gameMap)).map((choice, index) => {
                     const targetZone = choice.action === "goto_zone" && choice.target
                       ? gameMap.zones.find((zone) => zone.id === choice.target)
                       : undefined

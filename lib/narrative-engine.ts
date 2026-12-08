@@ -24,6 +24,19 @@ export interface TransitionIssue {
   message: string
 }
 
+/**
+ * Un choix masqué n'apparaît que lorsque sa route est ouverte.
+ * Les routes de post-jeu restent visibles après la première fin pour montrer
+ * leurs préconditions, sauf si `hideUntilFlags` demande de les cacher encore.
+ */
+export function isChoiceVisible(choice: Choice, snapshot: NarrativeSnapshot, map: GameMap): boolean {
+  if (!choice.hideUntilAvailable) return true
+  if (choice.requires_completed_game && snapshot.gameCompleted !== true) return false
+  if ((choice.hideUntilFlags ?? []).some((flag) => !snapshot.flags.includes(flag))) return false
+  if (choice.requires_completed_game) return true
+  return checkChoice(choice, snapshot, map).allowed
+}
+
 export function checkChoice(choice: Choice, snapshot: NarrativeSnapshot, map: GameMap): TransitionCheck {
   const choiceId = choice.id ?? choice.text
   if (choice.once && snapshot.choiceHistory.includes(choiceId)) {

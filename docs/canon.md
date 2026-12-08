@@ -1,6 +1,6 @@
 # Canon de L'Île aux Secrets
 
-Version de référence : 2.10.3, 8 décembre 2026.
+Version de référence : 2.11.0, 8 décembre 2026.
 
 Ce document fixe ce que le jeu tient pour établi, ce qu'il laisse ouvert et ce
 qu'aucune scène ne doit trancher. Il sert de juge pour les étapes suivantes du
@@ -150,12 +150,23 @@ et une présence; le timbre et le contenu évoquent Étienne, sans l'authentifie
 | Lettre de Marie à Émile | Seuil | 3 mars 1963, boîte de cartes à ouvrir à 25 ans | Le père, la présence ou la mort de Marie |
 | Lettre d'Émile à Marie | Cuisine | 3 mars 1987, Émile a attendu et trouvé la boîte | Si Marie est venue, le père |
 | Rencontre avec Émile | Cuisine | Émile vit dans la maison et refuse de nommer son père | Son lien exact avec le narrateur |
+| Calque du portulan | Archives maritimes | Le tracé côtier d'origine, annoté 1782 au crayon | La main du copiste, la date réelle du dessin |
+| Calque corrigé d'Étienne | Observatoire de nuit | Le raccourci du village est barré et la route de l'observatoire rouverte | La signature, la date de la correction |
+| Calque corrigé de Marie | Phare | Une descente sous la chapelle des Mémoires rejoint la chapelle basse | L'attribution de la main, la date, l'usage réel de la descente |
 | Page de route de 1782 | Cale | L'île a été retirée des cartes par décision | Le nom du navire |
 | Page de cargaison de 1782 | Carré | Yves Le Goff est le premier veilleur | Sa parenté avec les Moreau |
 | Note en marge | Chambre des cartes | « Le sang » désigne la transmission | L'identité de la main qui écrit |
 | Horloge des marées | Chapelle basse | Le mécanisme reproduit une marée de 1782 | Une prédiction ou un pouvoir |
 | Deux serments | Chapelle basse | Protéger et transmettre ont coexisté | Lequel est le plus juste |
 | Révélation du sommet | Montagne | Le trésor est une salle d'archives | Le sort d'Étienne |
+
+Les trois calques de la 2.11.0 se superposent sans se corriger mutuellement. Le
+tracé d'origine est une copie de service non signée; les corrections d'Étienne et
+de Marie sont attribuées par ressemblance d'écriture. Le calque de Marie ajoute
+une descente sous la chapelle des Mémoires, mais ne prouve ni qu'elle l'a
+empruntée ni ce qu'elle cherchait. La route alternative ne remplace pas le
+passage de la chambre des cartes : elle ne s'ouvre qu'après une première fin et
+laisse la route historique intacte.
 
 ## 6. Les quatre fins
 
@@ -173,8 +184,9 @@ absents et le procès des cartes, et seulement si elle apporte un geste distinct
 
 ## 7. Questions réservées aux étapes suivantes
 
-- Étape C : d'où viennent les trois fragments de cartes corrigées, et qui a
-  ajouté le passage vers la chapelle basse ?
+- Étape C, traitée en 2.11.0 : les trois fragments viennent des archives
+  maritimes, de l'observatoire de nuit et du phare. La descente sous la chapelle
+  basse est attribuée à Marie par ressemblance d'écriture, sans preuve.
 - Étape E : qui a signé la radiation de 1986, et que cachait le registre des
   absents ?
 - Étape F : quelle maison des marées relie le compas, l'horloge et les cycles de

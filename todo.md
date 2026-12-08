@@ -1,8 +1,9 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 8 décembre 2026 (version 2.10.3). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 8 décembre 2026 (version 2.11.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
+- [x] 2.11.0, cartes corrigées : trois fragments avec fiche et source, panneau Calques superposables, animation respectant `prefers-reduced-motion`, route alternative vers la chapelle basse après une première fin, objectif post-jeu « Les cartes corrigées », trois illustrations Agnes Image 2.1 Flash sans texte. Aucun nouveau marqueur, schéma 6 inchangé. 155 tests Vitest, 45 E2E.
 
 - [x] Restauration défensive : alias legacy, filtrage des références inconnues, reprise sûre de vue, cohérence des fins et bouton Continuer fondé sur la progression réelle ; tests reducer/sélecteur. Le preview confirme les libellés Commencer/Continuer et la reprise sur carte.
 - [x] Progression narrative par chapitres, choix, flags, indices, journal et conséquences.

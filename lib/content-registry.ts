@@ -173,7 +173,7 @@ export function validateContentRegistry(): ContentValidationIssue[] {
     addUnknownReference(issues, path, choice.requires_item, itemIds, "Objet")
     addUnknownReference(issues, path, choice.clueId, flagIds, "Indice")
     for (const itemId of choice.removes_items ?? []) addUnknownReference(issues, path, itemId, itemIds, "Objet")
-    for (const flag of [...(choice.requires_flags ?? []), ...(choice.sets_flags ?? []), ...(choice.clears_flags ?? [])]) {
+    for (const flag of [...(choice.requires_flags ?? []), ...(choice.sets_flags ?? []), ...(choice.clears_flags ?? []), ...(choice.hideUntilFlags ?? [])]) {
         addUnknownReference(issues, path, flag, flagIds, "Drapeau")
       }
     })

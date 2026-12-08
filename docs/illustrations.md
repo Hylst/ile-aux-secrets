@@ -1,6 +1,6 @@
 # Provenance des illustrations d'indice
 
-Les vingt et une illustrations de `public/assets/images/clues/`, les fonds de
+Les vingt-quatre illustrations de `public/assets/images/clues/`, les fonds de
 scène réutilisés comme indices, les quatre portraits de personnages et le
 portrait d'Émile âgé de `public/assets/images/characters/` sont produits pour le
 jeu. Les images d'indice sont générées localement avec `wainsfw`, modèle
@@ -86,6 +86,25 @@ Les prompts excluent les visages sur les images de maison et de lettres, et
 toutes les images excluent le lettrage lisible, les mots, les logos et les
 filigranes. Tesseract en français ne relève aucun mot sur les cinq images ; le
 seuil renvoie seulement des marques de ponctuation sur un détail de pierre.
+
+## Cartes corrigées 2.11.0
+
+Les trois fragments ont été produits le 8 décembre 2026 avec Agnes Image 2.1
+Flash, en 1024 x 1024, puis convertis en WebP qualité 86. Les prompts complets
+sont consignés dans
+[`rapports/cartes-2.11.0.md`](./rapports/cartes-2.11.0.md). Le fournisseur ne
+renvoie pas de seed reproductible ; la provenance, le modèle et la date servent
+de trace.
+
+| Fichier | Sujet | Provenance |
+| --- | --- | --- |
+| `clues/fragment_trace_origine.webp` | calque du trait de côte à l'encre brune, compas de laiton et bougie sur bois sombre | Agnes Image 2.1 Flash, 8 décembre 2026 |
+| `clues/fragment_corrections_etienne.webp` | carte ancienne, croix et route rouges vers une tour, compas et bougie | Agnes Image 2.1 Flash, 8 décembre 2026 |
+| `clues/fragment_corrections_marie.webp` | carte pliée, ligne bleue pointillée d'une chapelle vers une porte sous la falaise, ruban bleu | Agnes Image 2.1 Flash, 8 décembre 2026 |
+
+Les trois prompts excluent tout texte, lettres, étiquettes, logos et filigranes.
+Tesseract en français sur les PNG sources ne relève aucun mot. Les images sont
+ensuite converties sans ajout de texte.
 
 ## Vignette du carnet sonore
 

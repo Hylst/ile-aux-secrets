@@ -20,7 +20,7 @@ components/game/
   scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
   stone-sequence-puzzle.tsx   Puzzle de séquence de la Grotte
   title-screen.tsx            Accueil et reprise
-  treasure-map.tsx            Carte, zones, objectifs et indices
+  treasure-map.tsx            Carte, zones, calques, objectifs et indices
   typewriter-text.tsx         Affichage progressif du texte
   view-transition.tsx         Transitions entre vues
   zone-icon.tsx               Marqueurs de zones
@@ -40,6 +40,7 @@ lib/
   game-types.ts               Types partagés
   hypotheses.ts               Questions ouvertes, preuves et nettoyage des hypothèses
   journal-search.ts           Recherche sans accents et filtres des indices
+  map-layers.ts               Calques vectoriels de la carte et conditions de déblocage
   narrative-engine.ts         Règles et analyses narratives déterministes
   objectives.ts               Évaluation des signaux d’objectif de chapitre
   portable-data.ts            Enveloppe portable et sérialisation canonique
@@ -50,13 +51,14 @@ lib/
   hypotheses.test.ts          Tests des hypothèses, de la recherche, de la sauvegarde et des épilogues
   lot1-memoire.test.ts        Tests de la cale de 1782, du compas, de la chapelle basse et de La Passeuse
   lot4-emile.test.ts          Tests de la maison d'Émile, des deux lettres croisées et des trois issues
+  lot5-cartes.test.ts         Tests des cartes corrigées, des calques et de la route alternative
   game-qa.test.ts             Tests des parcours et propriétés du jeu
   objectives.test.ts          Tests des objectifs de chapitre
   treasure-gate.test.ts       Tests de la porte du sommet
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé
-  assets/images/clues/        Vingt et une illustrations d’indice du journal
+  assets/images/clues/        Vingt-quatre illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
   audio/music/                Trente et une boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile et quatre fins
   audio/sfx/                  Dix effets sonores MP3
@@ -67,6 +69,7 @@ docs/
   rapports/lot-1-memoire-veilleurs.md Rapport du lot 1, contrôles et limites
   rapports/lot-2-hypotheses.md Rapport du lot 2, contrôles et limites
   rapports/emile-2.10.0.md   Rapport du lot 4, maison d'Émile, contrôles et limites
+  rapports/cartes-2.11.0.md  Rapport du lot 5, cartes corrigées, calques et route alternative
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel
