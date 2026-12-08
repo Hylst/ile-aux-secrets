@@ -25,7 +25,7 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.8.0
+## 2. État de référence 2.9.0
 
 | Élément | État |
 | --- | --- |
