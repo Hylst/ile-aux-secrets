@@ -1,6 +1,6 @@
 # Matrice des contenus
 
-Version de référence : 2.14.0, 8 décembre 2026. Ce fichier relie chaque indice,
+Version de référence : 2.15.0, 9 décembre 2026. Ce fichier relie chaque indice,
 chaque hypothèse, chaque route et chaque fin. Il sert aux contrôles de contenu et
 aux étapes suivantes du grand arc.
 
@@ -58,6 +58,12 @@ aux étapes suivantes du grand arc.
 | `regle_cartographe` | Atelier | Une règle de laiton marquée É.L. a servi aux cartes | Le propriétaire d'origine | Aucune |
 | `refus_musee_emile` | Atelier | Émile n'a pas envoyé sa réponse au musée; il refuse un départ sans accès familial | La valeur du musée | Aucune |
 | `cartes_preparees` | Atelier | Une caisse de cartes et de copies attend une destination | La destination choisie | Aucune |
+| `inventaire_fonds_moreau` | Archives publiques | Les cartes B-14 sont classées comme fonds cartographique dès 1897, sans nommer les Moreau | La propriété réelle à l'origine | Aucune |
+| `registre_communications` | Archives publiques | Les cartes sont prêtées au musée en 1986 et rendues en 1988; une demande familiale est refusée en 2004 | Le motif du refus de 2004 | Aucune |
+| `copie_marie_1961` | Archives publiques | Une copie de 1961 attribuée à Marie diffère du portulan et demande de ne pas communiquer sans la famille | La main exacte, l'usage de la copie | Aucune |
+| `demande_musee_1986` | Bureau de la conservatrice | Le musée demande les cartes comme documents d'intérêt public; la sortie est autorisée deux ans | Ce que le musée en a fait | Aucune |
+| `refus_famille_2004` | Bureau de la conservatrice | La communication est refusée à Émile pour état matériel, sans copie envoyée; la signature est illisible | L'auteur du refus | Aucune |
+| `acte_notoriete` | Salle d'audience | Les héritiers Moreau possèdent les cartes, les copies numériques restent soumises à autorisation | La valeur morale de chaque accès | Aucune |
 
 ## 2. Hypothèses
 
@@ -100,6 +106,12 @@ condition de fin.
 | Cuisine vers atelier | Lettre d'Émile à Marie lue | Carnet, règle, lettres, caisse | Ne change aucune fin |
 | Atelier vers jardin | Atelier ouvert | Repères de marée, barrière | Ne change aucune fin |
 | Atelier vers transmission | Carnet et réponse d'Émile lus | Cartes publiées, au musée ou gardées | Ne modifie pas l'historique des fins |
+| Capitainerie vers archives publiques | Première fin et radiation choisie | Procès des cartes, carton B-14 | Ne modifie pas la radiation |
+| Archives vers bureau | Trois pièces du carton lues | Hélène Vautier, demande de 1986, refus de 2004 | Ne tranche pas la propriété |
+| Bureau vers audience | Conservatrice rencontrée | Acte de notoriété, public du fond | Ne désigne pas un camp supérieur |
+| Audience vers cour | Acte lu et cachets ordonnés | Trois verdicts, feuille blanche | Ne modifie pas les quatre fins d'origine |
+| Cour vers verdict | Acte et cachets | Copies publiées, protégées ou rendues | Ne change pas l'historique des fins |
+| Cour vers Dernier Veilleur | Deux énigmes, acte et conservatrice | Cinquième fin, salle de lecture ouverte | N'efface pas les quatre autres fins |
 
 Le seuil de la maison est annoncé avant la première fin par la maison fermée du
 village et par le détail de la scène. La route vers le seuil reste masquée tant
@@ -113,10 +125,14 @@ que la partie n'est pas terminée.
 | `explorateur_complet` | médaillon, carte, lanterne, journal, boussole | les six lieux ci-dessus et l'intérieur de l'épave | `sequence_pierres`, `ordre_lanternes` | Que peut-on savoir ? |
 | `depart_sans_tresor` | Aucun | montagne | Aucun | Que refuse-t-on de posséder ? |
 | `la_passeuse` | livre de bord de 1782 | cale, carré, chambre des cartes, chapelle basse | `serment_chapelle`, `horloge_marees_reglee`, `deux_serments` | Que reste-t-il à transmettre ? |
+| `le_dernier_veilleur` | Aucun objet requis | cour de la capitainerie | `enigme_dates_resolue`, `enigme_cachets_resolue`, `acte_notoriete`, `conservatrice_rencontree` | Que devient une mémoire qui n'appartient à personne ? |
 
 Une fin est enregistrée dans `endingHistory` et `completedEndingId`. Les trois
 issues de la maison ajoutent des drapeaux (`emile_registres`,
-`emile_version_apaisee`, `emile_sans_voir`) sans modifier ces deux champs.
+`emile_version_apaisee`, `emile_sans_voir`) sans modifier ces deux champs. Les
+trois verdicts du procès partagent `verdict_choisi` et ajoutent
+`verdict_publie`, `verdict_protege` ou `verdict_famille`; ils restent des
+décisions de scène et ne modifient pas l'historique des fins.
 
 ## 5. Objectifs
 
@@ -152,6 +168,9 @@ issues de la maison ajoutent des drapeaux (`emile_registres`,
 | Post-jeu marées | Monter à l'atelier | scène `atelier_emile` |
 | Post-jeu marées | Lire le carnet de marées | `carnet_marees_emile` |
 | Post-jeu marées | Décider de la transmission | `transmission_choisie` |
+| Post-jeu procès | Entrer dans les archives publiques | scène `archives_publiques` |
+| Post-jeu procès | Entendre la conservatrice | `conservatrice_rencontree` |
+| Post-jeu procès | Trancher sur les copies | `verdict_choisi` |
 
 Les sentinelles `partie_terminee` et `fin_inscrite` ne cochent que l'épilogue.
 Elles ne cochent jamais les objectifs post-jeu. Une fin est reconnue par son
@@ -174,6 +193,10 @@ identifiant dans `endingHistory`, pas par le seul drapeau `gameCompleted`.
   décision; `transmission_publiee`, `transmission_musee` ou
   `transmission_famille` en garde la variante. La règle de cartographe est le
   dixième objet de l'inventaire.
+- La 2.15.0 n'ajoute aucun champ obligatoire. Les six indices du procès sont des
+  fiches et des drapeaux; `verdict_choisi` note la décision et les trois variantes
+  `verdict_publie`, `verdict_protege`, `verdict_famille` la précisent. La cinquième
+  fin s'ajoute à `endingHistory` sans en retirer aucune.
 - `playerName` est lu par le récit, le journal, la maison et l'épilogue.
 - `endingHistory` porte les fins réellement atteintes.
 - `hypotheses` est nettoyé à la lecture : une hypothèse sans preuve connue est

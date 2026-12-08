@@ -29,6 +29,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.12.0 | Lots 6 et 7, confort et accessibilité | 2.12.0 | fait, production 2759 | 165 tests, 51 E2E, a11y 1,00, deux emplacements |
 | 2.13.0 | Le registre des absents | 2.13.0 | fait, production 2761 | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E |
 | 2.14.0 | La maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E |
+| 2.15.0 | Le procès des cartes | 2.15.0 | contenu et tests verts, déploiement en cours | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
@@ -469,3 +470,36 @@ Statut : fait, production 2762 vérifiée.
 - Aucun appareil réel.
 - La boucle n'a pas été écoutée sur appareil réel.
 - La règle attribuée à Marie reste une mémoire familiale, pas une preuve.
+
+
+## Vague 2.15.0 : le procès des cartes
+
+Statut : contenu et tests verts, déploiement en cours.
+
+### Livré
+
+- Quatre scènes après la décision sur la radiation : archives publiques,
+  bureau de la conservatrice, salle d'audience, cour de la capitainerie, sans
+  nouveau marqueur de carte.
+- Six indices documentaires et Hélène Vautier, conservatrice dont l'argument
+  sur la conservation ne fait pas une ennemie morale.
+- Deux énigmes testables hors rendu : ordre des dates du carton B-14 et ordre
+  des cachets du transfert.
+- Trois verdicts exclusifs par un identifiant de choix partagé, et la cinquième
+  fin « Le Dernier Veilleur ».
+- Objectif post-jeu « Le procès des cartes », deux illustrations d'indice, une
+  vue de lieu et deux boucles AudioGen.
+
+### Preuves
+
+- 193 tests Vitest, 61 E2E Playwright, typecheck, validation de contenu et build.
+- Trois images Agnes Image 2.1 Flash converties en WebP 86; Tesseract en
+  français ne relève aucun mot lisible.
+- Boucles seeds 2151 et 2152, 30 secondes, -18,3 et -17,8 LUFS.
+- Les quatre fins d'origine restent enregistrées; la cinquième s'ajoute.
+
+### Limites
+
+- Aucun appareil réel.
+- Les deux boucles n'ont pas été écoutées sur appareil réel.
+- Le sort d'Étienne et la paternité d'Émile ne sont pas tranchés.

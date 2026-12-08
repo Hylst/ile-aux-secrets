@@ -104,12 +104,12 @@ describe("registre des absents, 2.13.0", () => {
       steps: ["Ouvrir le greffe maritime", "Lire la radiation de 1986", "Décider ce que devient la radiation"],
       signals: ["greffe_maritime", "registre_radiation_lu", "radiation_choisie"],
     })
-    expect(gameMap.endings.map((ending) => ending.id).sort()).toEqual([
+    expect(gameMap.endings.map((ending) => ending.id)).toEqual(expect.arrayContaining([
       "depart_sans_tresor",
       "explorateur_complet",
       "la_passeuse",
       "tresor_trouve",
-    ])
+    ]))
   })
 
   it("ajoute Jeanne Vasseur au journal sans portrait inventé", () => {

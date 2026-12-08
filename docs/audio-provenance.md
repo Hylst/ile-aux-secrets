@@ -14,7 +14,7 @@ enregistrement tiers n'est utilisé.
   Les six boucles AudioGen ne sont pas reproduites par ce script.
 - Les fichiers synthétiques existants sont déterministes : les seeds et les
   textures produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 34 boucles sont dans `public/audio/music/`, les 10 effets dans
+- Les 36 boucles sont dans `public/audio/music/`, les 10 effets dans
   `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
   64 kbit/s. Les six boucles AudioGen ont été normalisées entre -18 et
   -18,7 LUFS.
@@ -160,3 +160,19 @@ Small-SFX, 28 secondes, 8 steps, Q8_0, seed 1962, sur une RTX 5070 8 Go. Elle a
 Le prompt et la seed sont dans
 `docs/audio-provenance/maison-atelier.wav.provenance.json`. Aucune parole n'est
 demandée.
+
+
+## Boucles du procès des cartes 2.15.0
+
+Deux boucles ont été générées le 8 décembre 2026 avec Stable Audio 3 Medium,
+30 secondes, 8 steps, Q8_0, sur une RTX 5070 8 Go. Elles ont été normalisées à
+-18,3 LUFS (archives) et -17,8 LUFS (audience), puis encodées en MP3 64 kbit/s,
+22 050 Hz, stéréo. Les prompts et seeds sont dans
+`docs/audio-provenance/archives-publiques.wav.provenance.json` et
+`docs/audio-provenance/audience.wav.provenance.json`. Aucune parole ni voix
+n'est demandée.
+
+| Fichier | Zone | Prompt | Seed | Loudness |
+| --- | --- | --- | ---: | ---: |
+| `archives-publiques.mp3` | Archives publiques et bureau de la conservatrice | papier, poussière, drone chaud, horloge lointaine, bourdonnement de laiton | 2151 | -18,3 LUFS |
+| `audience.mp3` | Salle d'audience et cour de la capitainerie | cordes basses tenues, pulsation de bois, vent du port par les hautes fenêtres | 2152 | -17,8 LUFS |

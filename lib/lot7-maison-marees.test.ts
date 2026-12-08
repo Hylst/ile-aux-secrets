@@ -90,9 +90,9 @@ describe("la maison des marées, 2.14.0", () => {
   })
 
   it("conserve les quatre fins existantes", () => {
-    expect(gameMap.endings.map((ending) => ending.id).sort()).toEqual([
+    expect(gameMap.endings.map((ending) => ending.id)).toEqual(expect.arrayContaining([
       "depart_sans_tresor", "explorateur_complet", "la_passeuse", "tresor_trouve",
-    ])
+    ]))
   })
 
   it("garde les nouveaux textes sans tiret cadratin ni demi-cadratin", () => {

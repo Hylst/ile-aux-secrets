@@ -21,6 +21,7 @@ import { audioService } from "@/lib/audio-service"
 import { formatMissingEvidence, getTreasureGateMissing } from "@/lib/treasure-gate"
 import { StoneSequencePuzzle } from "./stone-sequence-puzzle"
 import { LanternSequencePuzzle } from "./lantern-sequence-puzzle"
+import { DocumentPuzzle } from "./document-puzzle"
 import { HotspotMarker } from "./hotspot-marker"
 import { SceneToolbar } from "./scene-toolbar"
 
@@ -566,6 +567,8 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
 
             {zone.id === "grotte" && showChoices && state.flags.includes("fresque_observee") && <StoneSequencePuzzle />}
             {zone.id === "crique_lanternes" && showChoices && (state.flags.includes("marques_jetee_lues") || state.flags.includes("ordre_lanternes")) && <LanternSequencePuzzle />}
+            {zone.id === "archives_publiques" && showChoices && (state.flags.includes("enigme_dates_resolue") || ["inventaire_fonds_moreau", "registre_communications", "copie_marie_1961"].every((flag) => state.flags.includes(flag))) && <DocumentPuzzle mode="dates" />}
+            {zone.id === "salle_audience" && showChoices && (state.flags.includes("enigme_cachets_resolue") || state.flags.includes("acte_notoriete")) && <DocumentPuzzle mode="cachets" />}
 
             {showChoices && scene.choices.length > 0 && (
               <div className="mt-4 border-t border-primary/15 pt-3" data-scene-choices>

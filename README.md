@@ -1,6 +1,6 @@
 # L'Île aux secrets
 
-Aventure point-and-click en dix-huit marqueurs de carte et trente et une scènes,
+Aventure point-and-click en dix-huit marqueurs de carte et trente-cinq scènes,
 quatre actes et un épilogue. Une carte déchirée, un carnet, une île absente des
 cartes : on explore, on collecte, on résout les énigmes du vieux pirate.
 
@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.14.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.15.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -58,6 +58,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.12.0, un mode texte seul persiste entre les sessions. Il masque les particules, affiche immédiatement le texte narratif et se règle depuis l'écran titre ou le menu pause. Les contrastes de la carte, de la scène, du journal et du carnet sonore atteignent le seuil de 4,5, mesuré par axe-core et Lighthouse.
 - Depuis la 2.13.0, une porte du fond des archives mène au greffe maritime, à la salle des douanes, au quai des lettres et à la maison de la capitainerie. Huit indices documentaires éclairent la radiation d'Étienne en 1986 : Jeanne Vasseur l'a signée sur un ordre téléphonique, une note de service a préparé le retrait, une caisse de cartes a quitté l'île et un registre des absences prouve qu'une radiation pouvait être suivie d'un retour. Trois gestes finaux sont possibles : publier la radiation, la laisser aux archives ou la remettre à Émile. Aucune fin existante n'est modifiée et le sort d'Étienne reste ouvert.
 - Depuis la 2.14.0, l'atelier de cartographie et le jardin des marées prolongent la maison d'Émile. Le carnet de marées, la règle de laiton et les lettres du musée révèlent un travail précis qu'Émile n'a pas transmis. Trois gestes finaux sont possibles : publier les cartes, les confier au musée local ou les garder dans la famille. La règle devient le dixième objet de l'inventaire.
+- Depuis la 2.15.0, une convocation aux archives publiques ouvre le procès des cartes après la décision sur la radiation. Le carton B-14 se reconstitue par deux énigmes documentaires : l'ordre de trois dates et celui de trois cachets. Hélène Vautier défend la conservation sans devenir une ennemie, et la cour de la capitainerie propose trois verdicts exclusifs (publier, protéger, rendre à la famille) ou un quatrième geste, tenir la salle de lecture ouverte. Cette cinquième fin, « Le Dernier Veilleur », s'ajoute aux quatre autres sans les effacer.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -67,7 +68,7 @@ https://games.hylst.fr/ile-aux-secrets/.
   l'Explorateur accompli demande les deux énigmes facultatives. Le journal
   rappelle que ces deux énigmes ouvrent une issue réservée aux explorateurs
   accomplis.
-- Vingt-sept illustrations d'indice accompagnent le journal : photographie d'Émile et
+- Vingt-neuf illustrations d'indice accompagnent le journal : photographie d'Émile et
   Marie, registre des veilleurs, disque de la constellation, silhouette de
   Marie, acte de naissance, quatre lanternes, lettre scellée, foulard bleu aux
   trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée,
@@ -75,7 +76,7 @@ https://games.hylst.fr/ile-aux-secrets/.
   page de route, page de cargaison, note en marge, deux serments, horloge des
   marées, les deux lettres croisées de 1963 et 1987, les trois fragments de
   cartes corrigées et les deux pièces du registre des absents (radiation et
-  photographie du quai). Des fonds de scène servent aussi pour le fragment de carte,
+  photographie du quai, inventaire du fonds Moreau et refus de 2004). Des fonds de scène servent aussi pour le fragment de carte,
   la fresque, la révélation du sommet, le message radio, la voix de la lagune,
   les trois cercles du jardin, le carnet de l'observatoire et la cloche de la
   chapelle. Une page d'état civil relie Émile à Marie.

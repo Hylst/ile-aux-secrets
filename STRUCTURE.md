@@ -21,6 +21,7 @@ components/game/
   pause-menu.tsx              Pause et réglages
   scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
   stone-sequence-puzzle.tsx   Puzzle de séquence de la Grotte
+  document-puzzle.tsx         Énigmes documentaires du procès des cartes (dates et cachets)
   title-screen.tsx            Accueil et reprise
   treasure-map.tsx            Carte, zones, calques, objectifs et indices
   typewriter-text.tsx         Affichage progressif du texte
@@ -69,9 +70,9 @@ e2e/
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé
-  assets/images/clues/        Vingt-sept illustrations d’indice du journal
+  assets/images/clues/        Vingt-neuf illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
-  audio/music/                Trente-quatre boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile, atelier, greffe, quai et quatre fins
+  audio/music/                Trente-six boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile, atelier, greffe, quai, archives publiques, audience et quatre fins
   audio/sfx/                  Dix effets sonores MP3
 docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio

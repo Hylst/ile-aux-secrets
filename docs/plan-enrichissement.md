@@ -25,20 +25,20 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.14.0
+## 2. État de référence 2.15.0
 
 | Élément | État |
 | --- | --- |
-| Lieux jouables | 31 scènes, 18 marqueurs de carte, l'épave intérieure, la cale de 1782, la maison d'Émile, l'atelier, le jardin et les quatre scènes du registre des absents étant hors carte |
+| Lieux jouables | 35 scènes, 18 marqueurs de carte, l'épave intérieure, la cale de 1782, la maison d'Émile, l'atelier, le jardin, les quatre scènes du registre des absents et les quatre scènes du procès des cartes étant hors carte |
 | Actes | 5 chapitres, de l'arrivée aux conséquences |
-| Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
-| Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
-| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs ; 50 indices et six objectifs post-jeu (maison, récit, Passeuse, cartes corrigées, registre des absents, maison des marées) |
-| Audio | 34 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
-| Images | 86 WebP de jeu, dont 27 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
+| Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse, Le Dernier Veilleur |
+| Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse, dates du carton B-14, ordre des cachets |
+| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs ; 56 indices et sept objectifs post-jeu (maison, récit, Passeuse, cartes corrigées, registre des absents, maison des marées, procès des cartes) |
+| Audio | 36 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
+| Images | 89 WebP de jeu, dont 29 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 184 tests Vitest, 58 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.12.0, déployée et vérifiée en 2759 |
+| Tests | 193 tests Vitest, 61 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.14.0 vérifiée en 2762, version 2.15.0 prête au déploiement |
 
 ## 3. Principes éditoriaux
 
@@ -292,7 +292,7 @@ Objectif : garder le jeu fiable et le documenter à chaque lot.
 
 Contenu :
 
-- E2E Playwright dans la CI : parcours principal, quatre fins, deux énigmes,
+- E2E Playwright dans la CI : parcours principal, cinq fins, quatre énigmes,
   sauvegarde, restauration de secours, 320, 390, 1024, 1440, 1920.
 - `check-ocr-names` et OCR ciblé des nouvelles illustrations.
 - Lighthouse mobile sur l'accueil du jeu et une scène longue.

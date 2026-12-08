@@ -538,6 +538,64 @@ export const narrativeFlags: NarrativeFlag[] = [
     conclusion: "La caisse est un choix en attente, pas une décision déjà prise.",
     nextStep: "Décider ce que deviennent les cartes.",
   },
+  {
+    id: "inventaire_fonds_moreau",
+    label: "L'inventaire de 1897",
+    description: "Un inventaire ancien classe les cartes B-14 comme fonds cartographique.",
+    observation: "Le cachet porte 1897. Une main ancienne a coté les cartes B-14 et noté « communication sur autorisation ». La famille Moreau n'y est pas nommée.",
+    interpretation: "Les cartes étaient déjà traitées comme un fonds public avant la famille. L'inventaire ne dit pas comment elles sont arrivées là.",
+    conclusion: "La propriété familiale est plus récente que le classement. Elle n'en devient pas fausse pour autant.",
+    nextStep: "Comparer avec la copie de 1961 et le registre de 1986.",
+    image: "./assets/images/clues/inventaire_fonds.webp",
+    imageAlt: "Un inventaire relié de cuir pâle, ouvert sur une page cotée B-14, avec un cachet ancien",
+  },
+  {
+    id: "registre_communications",
+    label: "Le registre des communications",
+    description: "Les cartes ont circulé entre le musée et les archives avant le procès.",
+    observation: "Une communication au musée est notée en 1986, un retour en 1988. Une demande de la famille est refusée en 2004, sans motif inscrit.",
+    interpretation: "Le registre prouve le trajet matériel des cartes, pas les intentions des personnes qui les ont demandées.",
+    conclusion: "Les copies ont circulé hors de l'île. La famille a été tenue à distance d'un fonds dont elle était pourtant héritière.",
+    nextStep: "Lire la copie de 1961 et la lettre du musée.",
+  },
+  {
+    id: "copie_marie_1961",
+    label: "La copie de 1961",
+    description: "Une copie manuscrite des cartes, attribuée à Marie par son écriture.",
+    observation: "La copie date de 1961 et diffère du portulan sur une anse. La marge porte « ne pas communiquer sans la famille ».",
+    interpretation: "Marie a copié les cartes avant la communication au musée, en demandant qu'on ne les transmette pas sans la famille.",
+    conclusion: "La famille a préparé sa propre copie, plus tôt que le musée. L'écart sur l'anse peut être une erreur ou une correction.",
+    nextStep: "Comparer l'anse avec le calque du portulan et les cartes corrigées.",
+  },
+  {
+    id: "demande_musee_1986",
+    label: "La demande du musée",
+    description: "En 1986, le musée décrit les cartes comme documents d'intérêt public.",
+    observation: "La demande est signée par un conservateur décédé depuis. La capitainerie autorise la sortie pour deux ans.",
+    interpretation: "Le musée a utilisé la voie administrative du port, pas une saisie. La famille n'a pas été consultée sur la durée.",
+    conclusion: "Le transfert de 1986 est légal pour l'époque. Il n'établit pas que la famille ait consenti à la communication.",
+    nextStep: "Lire le refus de 2004 et l'acte de notoriété.",
+  },
+  {
+    id: "refus_famille_2004",
+    label: "Le refus de 2004",
+    description: "La communication est refusée à Émile pour « état matériel ».",
+    observation: "La lettre est adressée à Émile. Une note interne reconnaît qu'aucune copie ne lui a été envoyée. La signature est illisible.",
+    interpretation: "Le refus protège peut-être les documents; il a aussi privé Émile de leur lecture. Les deux lectures tiennent ensemble.",
+    conclusion: "Le service d'archives a agi de façon administrative, sans hostilité démontrée. La famille a subi ce refus sans recours apparent.",
+    nextStep: "Chercher dans l'acte de notoriété ce que la famille peut encore demander.",
+    image: "./assets/images/clues/refus_2004.webp",
+    imageAlt: "Une lettre administrative froissée sur un bureau sombre, avec un cachet illisible et une enveloppe ouverte",
+  },
+  {
+    id: "acte_notoriete",
+    label: "L'acte de notoriété",
+    description: "Les héritiers Moreau sont propriétaires des cartes, pas des copies.",
+    observation: "L'acte de 2004 attribue les cartes aux héritiers, Émile compris. Les copies numériques restent soumises à autorisation. La famille peut demander une copie à ses frais.",
+    interpretation: "La propriété matérielle et l'accès numérique sont séparés. La famille possède ce qu'elle ne peut pas toujours lire.",
+    conclusion: "Le désaccord du procès porte sur l'accès, pas sur la propriété. Émile n'a jamais demandé la copie payante.",
+    nextStep: "Décider ce que deviennent les copies.",
+  },
 ]
 
 const additionalFlagIds = [
@@ -557,6 +615,8 @@ const additionalFlagIds = [
   "radiation_emile", "radiation_choisie",
   "lettre_musee_lue", "reponse_emile_lue", "transmission_choisie", "transmission_publiee",
   "transmission_musee", "transmission_famille",
+  "conservatrice_rencontree", "enigme_dates_resolue", "enigme_cachets_resolue",
+  "verdict_choisi", "verdict_publie", "verdict_protege", "verdict_famille",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -577,6 +637,8 @@ export const terminalNarrativeFlagIds = [
   "radiation_publique", "radiation_archivee", "radiation_emile",
   "lettre_musee_lue", "reponse_emile_lue", "transmission_publiee", "transmission_musee", "transmission_famille",
   "cartes_preparees",
+  "verdict_publie", "verdict_protege", "verdict_famille",
+  "demande_musee_1986", "refus_famille_2004",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

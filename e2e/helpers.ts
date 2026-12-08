@@ -134,7 +134,7 @@ export async function choose(page: Page, text: string): Promise<void> {
 /** Fait defiler le texte de fin jusqu'au bloc des fins decouvertes. */
 export async function finishEnding(page: Page): Promise<void> {
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    if (await page.getByText(/\/4 fins/).count()) return
+    if (await page.getByText(/\/5 fins/).count()) return
     const pass = page.locator('p[role="button"]')
     if (!await pass.count()) return
     await pass.first().click()

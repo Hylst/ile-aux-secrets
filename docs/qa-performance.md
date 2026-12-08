@@ -20,7 +20,7 @@ CPU x4), Chrome headless.
 La quatrième page prévue, l'écran de fin, n'est pas une page froide : la
 sauvegarde ramène une vue `ending` sur la carte, et l'écran de fin n'existe
 qu'après une interaction. Il n'est donc pas mesuré par Lighthouse. Il reste
-couvert par les tests E2E et par `check-touch`, qui rejouent les quatre fins.
+couvert par les tests E2E et par `check-touch`, qui rejouent les cinq fins.
 
 ## Mesure locale du build 2.12.0
 

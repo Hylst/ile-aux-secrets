@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.15.0] - 2026-12-09
+
+### Ajouté
+- Quatre scènes après la décision sur la radiation : les archives publiques, le bureau de la conservatrice, la salle d'audience et la cour de la capitainerie. Elles restent des scènes intérieures, sans nouveau marqueur de carte.
+- Six indices sur la propriété des cartes, les copies et les demandes de communication : inventaire du fonds Moreau, registre des communications, copie manuscrite de 1961, demande du musée en 1986, refus opposé à Émile en 2004 et acte de notoriété.
+- Hélène Vautier, conservatrice, défend la stabilisation et la numérisation du fonds sans être présentée comme une ennemie. Son argument sur la conservation et l'accès familial reste vérifiable.
+- Deux énigmes documentaires testables hors rendu : l'ordre des trois dates du carton B-14 (1897, 1961, 1986) et l'ordre des trois cachets du transfert (port, musée, archives).
+- Trois verdicts exclusifs et sauvegardés : publier les copies, protéger les originaux ou rendre les copies à la famille. Un quatrième geste ouvre la cinquième fin, « Le Dernier Veilleur », qui ajoute un rôle public à la transmission privée de La Passeuse.
+- Objectif post-jeu « Le procès des cartes », deux illustrations d'indice, une vue de lieu et deux boucles AudioGen (`archives-publiques.mp3`, `audience.mp3`).
+
+### Vérification
+- 193 tests Vitest, 61 E2E Playwright, typecheck, validation de contenu et build verts.
+- Les quatre fins existantes restent enregistrées ; la cinquième s'ajoute à l'historique sans l'effacer. Le sort d'Étienne n'est pas tranché.
+- Schéma 6 inchangé, aucune migration de partie nécessaire.
+
 ## [2.14.0] - 2026-12-08
 
 ### Ajouté

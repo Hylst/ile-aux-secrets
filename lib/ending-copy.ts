@@ -10,6 +10,7 @@ export const ENDING_BADGES: Record<string, { emoji: string; label: string; color
   tresor_trouve: { emoji: "◆", label: "Trésor Découvert", color: "text-primary" },
   depart_sans_tresor: { emoji: "◈", label: "Premier Pas", color: "text-accent-foreground/50" },
   la_passeuse: { emoji: "✧", label: "La Passeuse", color: "text-primary" },
+  le_dernier_veilleur: { emoji: "✦", label: "Le Dernier Veilleur", color: "text-primary" },
 }
 
 export function formatEndingLabel(endingId: string) {
@@ -18,6 +19,7 @@ export function formatEndingLabel(endingId: string) {
     tresor_trouve: "Trésor découvert",
     depart_sans_tresor: "Départ sans trésor",
     la_passeuse: "La Passeuse",
+    le_dernier_veilleur: "Le Dernier Veilleur",
   }[endingId] ?? endingId.replaceAll("_", " ")
 }
 
@@ -65,6 +67,9 @@ function transmissionSentence(flags: string[]): string {
 }
 
 export function getEndingRationale(state: EndingCopyState) {
+  if (state.endingId === "le_dernier_veilleur") {
+    return "Vous avez recoupé les dates, l'ordre des cachets et l'acte de notoriété, puis vous avez refusé les trois verdicts pour tenir la salle ouverte. Cette cinquième fin ne remplace pas La Passeuse : elle ajoute un rôle public à la transmission privée."
+  }
   if (state.endingId === "la_passeuse") {
     return "Vous avez relié le livre de bord de 1782, les deux serments et l'horloge des marées. Cette quatrième fin ne remplace pas les trois autres : elle ajoute ce que vous avez choisi de transmettre."
   }

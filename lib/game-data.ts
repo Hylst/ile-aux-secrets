@@ -112,6 +112,13 @@ export const journalCharacters: JournalCharacter[] = [
     clueIds: ["registre_radiation", "note_service_1986", "cachet_capitainerie"],
   },
   {
+    id: "helene_vautier",
+    name: "Hélène Vautier",
+    known: "Conservatrice du fonds cartographique, elle veut stabiliser, numériser et encadrer l'accès des cartes. Elle ne les revendique pas pour elle-même et reconnaît que la famille en est héritière.",
+    unknowns: "Son argument sur la conservation est vérifiable; il ne dit pas si le service d'archives a bien traité les demandes de la famille. Elle n'a pas signé le refus de 2004.",
+    clueIds: ["inventaire_fonds_moreau", "refus_famille_2004", "acte_notoriete"],
+  },
+  {
     id: "premier_veilleur",
     name: "Yves Le Goff",
     known: "Le livre de bord de 1782 le nomme premier veilleur des archives de l'île. Il commandait un navire chargé de cartes et de registres, pas d'or.",
@@ -339,7 +346,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.14.0",
+  version: "2.15.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -406,6 +413,8 @@ export const gameMap: GameMap = {
     { id: "ambiance_greffe", url: "./audio/music/greffe.mp3", loop: true, volume_modifier: 0.65, zone_id: "greffe_maritime" },
     { id: "ambiance_quai", url: "./audio/music/quai.mp3", loop: true, volume_modifier: 0.65, zone_id: "quai_lettres" },
     { id: "ambiance_atelier", url: "./audio/music/maison-atelier.mp3", loop: true, volume_modifier: 0.62, zone_id: "atelier_emile" },
+    { id: "ambiance_archives_publiques", url: "./audio/music/archives-publiques.mp3", loop: true, volume_modifier: 0.6, zone_id: "archives_publiques" },
+    { id: "ambiance_audience", url: "./audio/music/audience.mp3", loop: true, volume_modifier: 0.62, zone_id: "salle_audience" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
@@ -3227,6 +3236,17 @@ export const gameMap: GameMap = {
             journalText: "Ce que je choisis de faire de la radiation : je l'ai remise à Émile sans la lire. Il sait que le port a retiré le nom d'Étienne; il ne sait pas ce qui lui est arrivé.",
           },
           {
+            id: "capitainerie_convocation",
+            text: "Suivre la convocation aux archives publiques",
+            action: "goto_zone",
+            target: "archives_publiques",
+            requires_completed_game: true,
+            requires_flags: ["radiation_choisie"],
+            hint: "La convocation arrive après une première traversée et la décision sur la radiation.",
+            consequenceText: "Une convocation au nom des Moreau vous attend aux archives publiques.",
+            journalText: "Après la décision sur la radiation, une convocation officielle m'attendait : les cartes de la famille allaient être examinées publiquement.",
+          },
+          {
             text: "Redescendre sur le quai",
             action: "goto_zone",
             target: "quai_lettres",
@@ -3464,6 +3484,369 @@ export const gameMap: GameMap = {
         ],
       },
     },
+
+    // ------------------------------------------
+    // LE PROCES DES CARTES, LES ARCHIVES PUBLIQUES
+    // ------------------------------------------
+    {
+      id: "archives_publiques",
+      name: "Les Archives Publiques",
+      description: "La salle où les cartes des Moreau sont examinées publiquement",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Les archives publiques gardent les cartes des Moreau dans un carton coté B-14. Trois pièces datées doivent être recoupées : un inventaire de 1897, une copie de 1961 et un registre de communications de 1986. Une conservatrice attend.",
+      relatedClueIds: ["inventaire_fonds_moreau", "registre_communications", "copie_marie_1961"],
+      hints: [
+        "Les archives publiques s'ouvrent depuis la maison de la capitainerie, après la décision sur la radiation.",
+        "Trois pièces datées du carton B-14 doivent être lues avant de rencontrer la conservatrice.",
+        "L'ordre des trois pièces se lit aux dates et aux cachets, pas à la pile.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/archive_maritime_scene.webp",
+        music: "ambiance_archives_publiques",
+        text: "Les archives publiques empilent des boîtes numérotées. Sur la table d'examen, les cartes des Moreau reposent hors de leurs chemises. Une conservatrice attend, un registre ouvert devant elle.",
+        detailText: "La lumière blanche des néons remplace celle du port. Chaque boîte porte une cote, une date et un tampon de communication. Le carton B-14 est ouvert sur trois documents : un inventaire ancien, une copie manuscrite et un registre de prêts. Rien ici ne raconte la mer; tout y est daté, numéroté, réclamable.",
+        revisitDescriptions: [
+          { requires_flags: ["inventaire_fonds_moreau"], text: "Le carton B-14 reste ouvert. L'inventaire ancien prouve que les cartes étaient classées avant la famille; il ne dit pas comment elles sont arrivées." },
+          { requires_flags: ["enigme_dates_resolue"], text: "Les trois pièces sont rangées dans l'ordre chronologique. La copie de 1961 apparaît entre un inventaire de 1897 et une communication de 1986." },
+          { requires_flags: ["verdict_choisi"], text: "La table d'examen est rangée. Le verdict a changé le statut des copies, pas l'âge des documents." },
+        ],
+        hotspots: [
+          {
+            id: "archives_inventaire",
+            name: "Inventaire du fonds Moreau",
+            coords: { x: 10, y: 20, width: 20, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Un inventaire relié de cuir pâle porte le cachet de 1897. Une main ancienne a coté les cartes B-14 et noté « fonds cartographique, communication sur autorisation ». La famille n'y est pas nommée comme propriétaire; elle n'y est pas nommée du tout.",
+              sets_flags: ["inventaire_fonds_moreau"],
+              clueId: "inventaire_fonds_moreau",
+              journalText: "L'inventaire de 1897 classe déjà les cartes B-14 comme fonds cartographique à communication autorisée. La famille Moreau n'y est pas nommée; la propriété des cartes n'était pas pensée comme familiale.",
+            },
+          },
+          {
+            id: "archives_communications",
+            name: "Registre des communications",
+            coords: { x: 62, y: 20, width: 20, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Le registre note une communication au musée en 1986, signée par un conservateur, puis un retour en 1988. Une demande de la famille est refusée en 2004. Les motifs du refus ne sont pas écrits dans ce registre.",
+              sets_flags: ["registre_communications"],
+              clueId: "registre_communications",
+              journalText: "Les cartes B-14 ont été communiquées au musée en 1986 et rendues en 1988. Une demande de la famille est refusée en 2004 sans motif inscrit. Les copies ont donc circulé hors de l'île.",
+            },
+          },
+          {
+            id: "archives_copie",
+            name: "Copie manuscrite de 1961",
+            coords: { x: 36, y: 66, width: 20, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Une copie manuscrite des cartes porte la date de 1961 et une écriture que la lettre du phare attribue à Marie. Le tracé suit le portulan, sauf une anse que l'original ne montre pas. La marge porte « ne pas communiquer sans la famille ».",
+              sets_flags: ["copie_marie_1961"],
+              clueId: "copie_marie_1961",
+              journalText: "Une copie de 1961, attribuée à Marie par son écriture, diffère du portulan sur une anse. Sa marge demande de ne pas communiquer sans la famille. Elle est plus récente que l'inventaire et plus ancienne que la communication au musée.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire toucher les documents avant les arguments, pour que le procès porte sur des pièces datées et pas sur des camps.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "moderee",
+          objective: "Recouper les pièces du fonds B-14",
+          revealLevel: "clue",
+          entryContext: "La convocation de la capitainerie mène aux archives publiques.",
+          expectedEvolution: "Le joueur découvre que les cartes ont circulé entre la famille, le musée et les archives bien avant le procès.",
+          exitHint: "Lisez les trois pièces du carton B-14, puis entrez dans le bureau de la conservatrice.",
+          character: "Hélène Vautier, la conservatrice",
+        },
+        choices: [
+          {
+            text: "Entrer dans le bureau de la conservatrice",
+            action: "goto_zone",
+            target: "bureau_conservateur",
+            requires_flags: ["inventaire_fonds_moreau", "registre_communications", "copie_marie_1961"],
+            hint: "Lisez les trois pièces du carton B-14 avant de rencontrer la conservatrice.",
+          },
+          { text: "Revenir à la capitainerie", action: "goto_zone", target: "maison_capitainerie" },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LE PROCES DES CARTES, LE BUREAU
+    // ------------------------------------------
+    {
+      id: "bureau_conservateur",
+      name: "Le Bureau de la Conservatrice",
+      description: "Le bureau où Hélène Vautier défend la conservation des documents",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Le bureau de la conservatrice est petit et rangé. Hélène Vautier y garde les demandes de communication, dont celle de 1986 et le refus opposé à Émile en 2004. Elle ne réclame pas les cartes pour elle-même.",
+      relatedClueIds: ["demande_musee_1986", "refus_famille_2004"],
+      hints: [
+        "La conservatrice se rencontre avant l'audience.",
+        "La demande de 1986 vient du musée, pas de la famille.",
+        "Le refus de 2004 est adressé à Émile; la signature est illisible.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/greffe_maritime_scene.webp",
+        music: "ambiance_archives_publiques",
+        text: "Le bureau de la conservatrice est petit et rangé. Des chemises montent jusqu'au plafond; une lampe éclaire un inventaire annoté. Hélène Vautier ne se lève pas tout de suite.",
+        detailText: "Deux chaises, une table nette, un écran éteint. Sur le mur, un plan du port marque les réserves. Une pile de demandes de communication attend, dont plusieurs lettres de la famille Moreau. La pièce ne ressemble pas à un tribunal; elle ressemble à un lieu où l'on décide qui pourra lire.",
+        revisitDescriptions: [
+          { requires_flags: ["conservatrice_rencontree"], text: "Hélène Vautier a repris son inventaire. Elle ne vous retient pas; elle attend que la salle d'audience dise ce que la famille et le service doivent faire des copies." },
+          { requires_flags: ["refus_famille_2004"], text: "La lettre de 2004 reste sur le coin de la table. La signature illisible n'a pas changé; le refus non plus." },
+        ],
+        hotspots: [
+          {
+            id: "conservateur_helene",
+            name: "Hélène Vautier, conservatrice",
+            coords: { x: 30, y: 34, width: 30, height: 36 },
+            on_click: {
+              type: "dialog",
+              text: "Hélène Vautier garde le fonds cartographique depuis douze ans. Elle dit que les cartes ne sont pas en danger chez les Moreau, mais que leur état l'est : papier acide, encre qui s'effrite, copies qui circulent sans registre. Elle ne veut pas les confisquer; elle veut les stabiliser, les numériser et fixer les conditions d'accès. Quand vous parlez de la famille, elle répond qu'une famille change, alors qu'un fonds doit durer.",
+              sets_flags: ["conservatrice_rencontree"],
+              journalText: "Hélène Vautier, conservatrice, veut stabiliser et numériser les cartes. Elle ne les revendique pas pour l'État; elle doute qu'une famille suffise à garantir leur conservation. Son argument ne fait pas d'elle une ennemie.",
+            },
+          },
+          {
+            id: "conservateur_demande_1986",
+            name: "Demande de communication de 1986",
+            coords: { x: 60, y: 13, width: 24, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "La demande de 1986 vient du musée, signée par un conservateur aujourd'hui décédé. Elle décrit les cartes comme « documents d'intérêt public » et promet un inventaire. En marge, une note de la capitainerie autorise la sortie pour deux ans. Le retour aura lieu en 1988.",
+              sets_flags: ["demande_musee_1986"],
+              clueId: "demande_musee_1986",
+              journalText: "La demande de 1986 émane du musée et décrit les cartes comme documents d'intérêt public. La capitainerie a autorisé la sortie pour deux ans; le retour de 1988 clôt la boucle.",
+            },
+          },
+          {
+            id: "conservateur_refus_2004",
+            name: "Refus de 2004",
+            coords: { x: 60, y: 66, width: 24, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Une lettre de 2004 refuse à la famille la communication des cartes conservées au musée. Le motif invoqué est « état matériel ». Une note interne ajoute que la demande venait d'Émile et qu'aucune copie ne lui a été envoyée. Le refus n'est signé par aucun nom lisible.",
+              sets_flags: ["refus_famille_2004"],
+              clueId: "refus_famille_2004",
+              journalText: "En 2004, la communication des cartes est refusée à Émile pour état matériel, sans qu'aucune copie lui soit envoyée. La signature est illisible. Le refus est administratif, pas hostile.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Donner à l'antagoniste un argument réel et vérifiable, sans en faire une ennemie morale.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "moderee",
+          objective: "Comprendre ce que la conservatrice veut protéger",
+          revealLevel: "revelation",
+          entryContext: "Les archives publiques ouvrent sur le bureau étroit d'Hélène Vautier.",
+          expectedEvolution: "Le joueur voit que la conservation et l'accès familial peuvent s'opposer sans que l'un des camps soit malhonnête.",
+          exitHint: "Parlez à Hélène Vautier, lisez les deux lettres, puis gagnez la salle d'audience.",
+          character: "Hélène Vautier, conservatrice",
+        },
+        choices: [
+          {
+            text: "Entrer dans la salle d'audience",
+            action: "goto_zone",
+            target: "salle_audience",
+            requires_flags: ["conservatrice_rencontree"],
+            hint: "Entendez d'abord la conservatrice.",
+          },
+          { text: "Revenir aux archives", action: "goto_zone", target: "archives_publiques" },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LE PROCES DES CARTES, L'AUDIENCE
+    // ------------------------------------------
+    {
+      id: "salle_audience",
+      name: "La Salle d'Audience",
+      description: "La salle où le dossier B-14 est discuté en public",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La salle d'audience est haute et nue. L'acte de notoriété de 2004 y reconnaît les héritiers Moreau, mais soumet les copies numériques à l'autorisation du service d'archives. Trois cachets datent le trajet du carton B-14.",
+      relatedClueIds: ["acte_notoriete"],
+      hints: [
+        "L'acte de notoriété se lit sur la table d'audience.",
+        "Les trois cachets suivent le trajet du carton : port, musée, archives.",
+        "La cour de la capitainerie s'ouvre après l'acte et l'ordre des cachets.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/salle_audience_scene.webp",
+        music: "ambiance_audience",
+        text: "La salle d'audience est haute et nue. Des bancs, une table, et sur le mur le plan des réserves. Le public est venu en petit nombre. Un dossier Moreau est posé bien en évidence.",
+        detailText: "Personne ne porte de toge. Une greffière note, une avocate range des copies, la conservatrice feuillette l'inventaire. Au fond, une fenêtre donne sur la cour de la capitainerie, où le drapeau du port pend sans vent. Le procès n'est pas celui d'une famille contre l'État; c'est une discussion sur des cartons et des droits.",
+        revisitDescriptions: [
+          { requires_flags: ["acte_notoriete"], text: "L'acte de notoriété reste ouvert sur la table. Il partage la propriété des cartes et la garde des copies, ce qui explique pourquoi personne ne repart les mains vides." },
+          { requires_flags: ["enigme_cachets_resolue"], text: "Les trois cachets sont alignés dans l'ordre du transfert. La greffière les a recouverts d'un papier pour que le prochain visiteur les retrouve par lui-même." },
+        ],
+        hotspots: [
+          {
+            id: "audience_acte",
+            name: "Acte de notoriété",
+            coords: { x: 38, y: 46, width: 26, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "L'acte de notoriété de 2004 attribue la propriété des cartes aux héritiers Moreau, Émile compris. Il précise que les copies numériques restent soumises à l'autorisation du service d'archives. Une clause ajoute que la famille peut demander une copie à ses frais. Émile n'a jamais demandé.",
+              sets_flags: ["acte_notoriete"],
+              clueId: "acte_notoriete",
+              journalText: "L'acte de notoriété de 2004 reconnaît les héritiers Moreau propriétaires des cartes, mais soumet les copies numériques à l'autorisation du service d'archives. La famille peut demander une copie à ses frais; Émile ne l'a pas fait.",
+            },
+          },
+          {
+            id: "audience_public",
+            name: "Le public du fond",
+            coords: { x: 12, y: 62, width: 22, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Quelques personnes sont venues : un homme qui dit avoir navigué avec Étienne, une étudiante qui prend des notes, une femme qui ressemble à Jeanne Vasseur sans que ce soit elle. Personne ne réclame les cartes. L'une d'elles demande seulement si les noms seront publiés.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Montrer que la propriété et l'accès sont deux questions différentes, tranchées par des actes et des cachets.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "forte",
+          objective: "Lire l'acte et retrouver l'ordre des cachets",
+          revealLevel: "revelation",
+          entryContext: "Le bureau de la conservatrice donne sur la salle d'audience.",
+          expectedEvolution: "Le joueur découvre un partage de droits plus qu'un procès, et reconstitue le trajet matériel du carton B-14.",
+          exitHint: "Lisez l'acte, retrouvez l'ordre des trois cachets, puis descendez dans la cour.",
+          character: "Les héritiers, le service d'archives, le public",
+        },
+        choices: [
+          {
+            text: "Descendre dans la cour de la capitainerie",
+            action: "goto_zone",
+            target: "cour_capitainerie",
+            requires_flags: ["acte_notoriete", "enigme_cachets_resolue"],
+            hint: "Lisez l'acte et retrouvez l'ordre des cachets avant de descendre.",
+          },
+          { text: "Revenir au bureau de la conservatrice", action: "goto_zone", target: "bureau_conservateur" },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LE PROCES DES CARTES, LA COUR
+    // ------------------------------------------
+    {
+      id: "cour_capitainerie",
+      name: "La Cour de la Capitainerie",
+      description: "La cour où les copies changent de mains",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La cour de la capitainerie porte les copies des cartes sur une table. Trois chemises attendent une signature : publier, protéger, rendre à la famille. Une quatrième feuille blanche n'a pas de titre.",
+      relatedClueIds: ["acte_notoriete"],
+      hints: [
+        "Les trois verdicts ne s'excluent que par la décision, pas par la morale.",
+        "Rester tenir la salle ouverte exige les deux énigmes et l'acte de notoriété.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/quai_lettres_scene.webp",
+        music: "ambiance_audience",
+        text: "La cour de la capitainerie est battue par le vent du port. Le drapeau pend, les bancs de pierre sont usés. Une table sous un auvent porte les copies des cartes, encore sans signature.",
+        detailText: "Des mouettes crient au-dessus des toits. La salle d'audience donne sur cette cour; la décision n'est pas prononcée ici, mais c'est ici que les copies changent de mains. Trois chemises sont posées : publier, protéger, rendre. Une quatrième feuille blanche n'a pas de titre.",
+        revisitDescriptions: [
+          { requires_flags: ["verdict_publie"], text: "La chemise de publication est partie. La table garde les deux autres, et la feuille blanche où le nom du veilleur n'est pas encore écrit." },
+          { requires_flags: ["verdict_protege"], text: "La chemise de conservation est retournée aux réserves. La table garde les copies de lecture et la feuille blanche." },
+          { requires_flags: ["verdict_famille"], text: "La chemise de restitution a quitté la cour. Émile ou un autre héritier en décidera désormais; la table n'a plus rien à trancher à sa place." },
+        ],
+        hotspots: [
+          {
+            id: "cour_table",
+            name: "La table des copies",
+            coords: { x: 36, y: 50, width: 28, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "Trois chemises et une feuille blanche. La première porte « publication », la deuxième « conservation », la troisième « restitution ». La feuille blanche attend un nom.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Laisser une décision réelle sans désigner un camp moralement supérieur, et offrir un dernier geste différent des trois verdicts.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "climax",
+          objective: "Décider ce que deviennent les copies",
+          revealLevel: "climax",
+          entryContext: "L'audience se referme sur la cour de la capitainerie.",
+          expectedEvolution: "Le joueur peut publier, protéger, rendre à la famille ou rester tenir la salle ouverte; chaque issue reste sauvegardée sans effacer les fins existantes.",
+          exitHint: "Choisissez une chemise, ou inscrivez votre nom sur la feuille blanche.",
+          character: "Les héritiers Moreau, Hélène Vautier, le public",
+        },
+        choices: [
+          {
+            // Les trois verdicts partagent un identifiant : un seul peut être pris.
+            id: "verdict_copies",
+            text: "Publier les copies",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["acte_notoriete", "enigme_cachets_resolue"],
+            sets_flags: ["verdict_choisi", "verdict_publie"],
+            consequenceText: "Les copies quittent la table sous condition de citation. Le fonds reste protégé.",
+            journalText: "Ce que je choisis de raconter : je publie les copies. Les cartes restent où elles sont, mais leur lecture ne dépendra plus d'une autorisation.",
+          },
+          {
+            id: "verdict_copies",
+            text: "Protéger les originaux",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["acte_notoriete", "enigme_cachets_resolue"],
+            sets_flags: ["verdict_choisi", "verdict_protege"],
+            consequenceText: "Les chemises retournent aux réserves. L'accès restera encadré.",
+            journalText: "Ce que je choisis de raconter : je protège les originaux. Les copies resteront sous condition d'accès, avec un inventaire public.",
+          },
+          {
+            id: "verdict_copies",
+            text: "Rendre les copies à la famille",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["acte_notoriete", "enigme_cachets_resolue"],
+            sets_flags: ["verdict_choisi", "verdict_famille"],
+            consequenceText: "La famille reprend les copies. Le service garde les originaux.",
+            journalText: "Ce que je choisis de raconter : je rends les copies à la famille. Émile ou un autre héritier décidera, sans que le service d'archives tranche à sa place.",
+          },
+          {
+            id: "cour_rester_veilleur",
+            text: "Rester et tenir la salle ouverte",
+            action: "ending",
+            target: "le_dernier_veilleur",
+            requires_flags: ["enigme_dates_resolue", "enigme_cachets_resolue", "acte_notoriete", "conservatrice_rencontree"],
+            hint: "Il faut avoir recoupé les dates, les cachets et l'acte de notoriété.",
+            consequenceText: "La feuille blanche reçoit un nom. La salle de lecture restera ouverte.",
+          },
+          { text: "Remonter dans la salle d'audience", action: "goto_zone", target: "salle_audience" },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
   ],
 
   // ------------------------------------------
@@ -3614,6 +3997,19 @@ export const gameMap: GameMap = {
         title: "La Passeuse",
         subtitle: "Fin supplémentaire : Ce qui reste à transmettre",
         text: "Vous posez la main sur la dernière dalle. Derrière, ce n'est pas un trésor : une salle basse remplie de carnets, de cartes corrigées et de lettres sans destinataire. Sur le seuil, une lampe de laiton porte des initiales que rien ne permet d'attribuer avec certitude.\n\nLe livre de bord de 1782 dit seulement qu'Yves Le Goff a reçu la garde des archives. La note en marge ajoute que « le sang » n'est pas une pureté, mais le nom donné à ceux qui acceptent de porter ce qui reste. Vous comprenez que la transmission n'a jamais été un seul geste : chaque époque a protégé une part et confié l'autre.\n\nUne inscription au-dessus de la porte donne un nom à ce rôle : la Passeuse. Le mot ne dit rien de vous; il dit ce que vous faites. Vous n'emportez pas les registres. Vous laissez une page blanche dans le carnet, avec la date du jour et les questions encore ouvertes.\n\nDehors, la marée reprend la cale. La chapelle basse garde les noms; vous gardez la manière de les raconter.",
+      },
+    },
+    {
+      id: "le_dernier_veilleur",
+      condition: {
+        has_items: [],
+        requires_flags: ["enigme_dates_resolue", "enigme_cachets_resolue", "acte_notoriete", "conservatrice_rencontree"],
+      },
+      scene: {
+        background: "./assets/images/scenes/salle_audience_scene.webp",
+        title: "Le Dernier Veilleur",
+        subtitle: "Fin supplémentaire : la salle qui reste ouverte",
+        text: "Vous ne signez aucune des trois chemises. Sur la feuille blanche, vous écrivez votre nom, la date du jour, puis six mots : « salle ouverte, copies accessibles, registre tenu ».\n\nHélène Vautier lit par-dessus votre épaule. Elle ne proteste pas. Elle demande qui ouvrira la salle les jours où vous serez absent. Vous répondez que vous ne savez pas encore, et que c'est pour cela que le registre restera visible : un veilleur seul n'est pas une institution.\n\nLa capitainerie vous accorde la petite salle de lecture, celle qui donne sur la cour. Elle contient trois tables, une lampe et les doubles des cartes. Vous n'y entrez pas comme propriétaire. Vous y entrez comme celui qui tient la porte ouverte et note qui entre.\n\nLe premier visiteur est l'homme du fond de l'audience. Il avait navigué avec Étienne, dit-il. Il ne demande pas à voir les originaux. Il demande à lire les noms inscrits dans la marge du portulan et il repart sans rien emporter.\n\nLe soir, vous rangez les copies, mais pas trop loin. Vous laissez sur la table l'inventaire de 1897, la copie de 1961 et le registre de 1986. Le carton B-14 reste à portée de main, avec ses incertitudes.\n\nVous n'avez pas résolu la question du père d'Émile, ni la destination d'Étienne. Vous n'avez pas prouvé que la famille avait raison contre le service, ni l'inverse. Vous avez seulement cessé de laisser la salle fermée.\n\nSur la porte, la plaque dit « salle de lecture ». En dessous, à la main, quelqu'un a écrit « veilleur ». Vous ne biffez pas le mot. Vous ajoutez une date et vous éteignez la lampe, en sachant qu'un autre viendra l'allumer.\n\nC'est peut-être cela, être le dernier veilleur : non pas le dernier de la lignée, mais celui après qui la veille n'a plus besoin d'un secret pour continuer.",
       },
     },
   ],

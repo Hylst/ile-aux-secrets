@@ -74,6 +74,7 @@ export function EndingScreen() {
     ["promesse_respect", "signal_phare", "respect_gardien"],
     ["choix_protection", "choix_revelation"],
     ["choix_compassion"],
+    ["verdict_publie", "verdict_protege", "verdict_famille"],
   ]
   const meaningfulChoiceCount = decisionGroups.filter((group) =>
     group.some((flag) => state.flags.includes(flag)),
@@ -156,7 +157,7 @@ export function EndingScreen() {
               <StatBlock label="Durée" value={playtimeLabel} />
               <StatBlock label="Déplacements" value={`${state.totalMoves}`} />
             <StatBlock label="Notes de journal" value={`${state.journalEntries.length}`} />
-            <StatBlock label="Choix décisifs" value={`${meaningfulChoiceCount}/6`} />
+            <StatBlock label="Choix décisifs" value={`${meaningfulChoiceCount}/${decisionGroups.length}`} />
             <StatBlock
               label="Fin obtenue"
                 value={badge?.label ?? "Inconnue"}
@@ -173,16 +174,16 @@ export function EndingScreen() {
                 <p className="text-[10px] uppercase tracking-widest text-primary/40">Post-jeu</p>
                 <h3 id="postgame-title" className="mt-1 font-serif text-sm font-semibold text-primary">Les traces de votre traversée</h3>
               </div>
-              <span className="text-xs font-bold text-primary/70">{state.endingHistory.length}/4 fins</span>
+              <span className="text-xs font-bold text-primary/70">{state.endingHistory.length}/{gameMap.endings.length} fins</span>
             </div>
-            <div className="mt-3 flex gap-1.5" aria-label={`${state.endingHistory.length} fin(s) découverte(s) sur 4`}>
+            <div className="mt-3 flex gap-1.5" aria-label={`${state.endingHistory.length} fin(s) découverte(s) sur ${gameMap.endings.length}`}>
               {Object.keys(ENDING_BADGES).map((endingId) => {
                 const discovered = state.endingHistory.includes(endingId)
                 return <span key={endingId} className={`h-1.5 flex-1 rounded-full ${discovered ? "bg-primary" : "bg-primary/15"}`} aria-hidden="true" />
               })}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-accent-foreground/55">
-              {state.endingHistory.length >= 4
+              {state.endingHistory.length >= gameMap.endings.length
                 ? "Toutes les issues de l'île sont désormais inscrites dans votre journal."
                 : "Chaque décision ouvre une autre lecture de l'île. Rejouez pour suivre les indices laissés de côté."}
             </p>

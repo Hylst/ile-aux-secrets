@@ -24,11 +24,24 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | D. Confort et accessibilité | 2.12.0 | fait, production 2759 | 2 emplacements, texte seul, a11y 1,00, 165 tests, 51 E2E | aucun appareil réel |
 | E. Registre des absents | 2.13.0 | fait, production 2761 | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E | aucun appareil réel |
 | F. Maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E | aucun appareil réel |
-| G. Procès des cartes | 2.15.0 | à faire | - | décision sur la cinquième fin |
+| G. Procès des cartes | 2.15.0 | fait, à déployer | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E | aucun appareil réel |
 | H. Dernière marée | 2.16.0 | à faire | - | dépend de G |
 | I. Version 3.0.0 | 3.0.0 | à faire | - | dépend de A à H |
 
 ## Prochaine étape
+
+Étape H, la dernière marée : trois scènes (plage au petit matin, chapelle des
+Mémoires, quai), un dernier choix entre rester, partir et revenir, une variante
+d'épilogue pour chacune des cinq fins, une page de journal finale exportable en
+texte local, trois illustrations et deux boucles.
+
+La 2.15.0 ferme l'étape G. Les archives publiques, le bureau d'Hélène Vautier,
+la salle d'audience et la cour de la capitainerie ajoutent quatre scènes hors
+carte, six indices, deux énigmes documentaires et trois verdicts exclusifs.
+« Le Dernier Veilleur » devient la cinquième fin, sans effacer les quatre
+autres. 193 tests Vitest, 61 E2E, schéma 6 inchangé.
+
+## Historique des étapes
 
 Étape D, lot 6 : le confort et l'accessibilité. Les contrastes de la carte, de la
 scène et des états verrouillés, la navigation clavier complète et le mode texte

@@ -64,6 +64,16 @@ export const postGameObjectives: PostGameObjective[] = [
     signals: ["greffe_maritime", "registre_radiation_lu", "radiation_choisie"],
   },
   {
+    id: "proces_cartes",
+    title: "Le procès des cartes",
+    steps: [
+      "Entrer dans les archives publiques",
+      "Entendre la conservatrice",
+      "Trancher sur les copies",
+    ],
+    signals: ["archives_publiques", "conservatrice_rencontree", "verdict_choisi"],
+  },
+  {
     id: "cartes_corrigees",
     title: "Les cartes corrigées",
     steps: [

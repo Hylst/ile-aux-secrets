@@ -196,7 +196,7 @@ empruntée ni ce qu'elle cherchait. La route alternative ne remplace pas le
 passage de la chambre des cartes : elle ne s'ouvre qu'après une première fin et
 laisse la route historique intacte.
 
-## 6. Les quatre fins
+## 6. Les cinq fins
 
 | Fin | Geste | Question à laquelle elle répond | Ce qu'elle ne tranche pas |
 | --- | --- | --- | --- |
@@ -204,11 +204,18 @@ laisse la route historique intacte.
 | Explorateur accompli | Réunir les preuves et écrire son propre témoignage | Que peut-on savoir de l'île ? | Le père d'Émile, l'identité du gardien |
 | Départ sans trésor | Choisir de ne pas franchir le passage | Que refuse-t-on de posséder ? | Ce que le passage contenait |
 | La Passeuse | Relier 1782, les serments et l'horloge | Que reste-t-il à transmettre ? | L'identité du gardien, la lignée prouvée |
+| Le Dernier Veilleur | Tenir une salle de lecture ouverte et y inscrire son nom | Que devient une mémoire qui n'appartient à personne ? | La propriété morale des copies, le sort d'Étienne, la paternité d'Émile |
 
 Les trois issues de la maison d'Émile ne remplacent aucune fin. Elles ajoutent
 une phrase à l'épilogue et une entrée « Ce que je choisis de raconter » dans le
-journal. Une cinquième fin ne sera décidée qu'à l'étape G, après le registre des
-absents et le procès des cartes, et seulement si elle apporte un geste distinct.
+journal.
+
+La cinquième fin, « Le Dernier Veilleur », est décidée à l'étape G. Elle ne
+remplace aucune des quatre autres : elle ajoute un rôle public à la
+transmission privée de La Passeuse. Le geste est de tenir une salle de lecture
+ouverte et d'y inscrire son nom, pas de trancher la propriété des cartes. Les
+trois verdicts du procès (publier, protéger, rendre à la famille) restent des
+décisions de scénario consignées au journal et ne modifient aucune fin.
 
 ## 7. Questions réservées aux étapes suivantes
 
@@ -225,9 +232,9 @@ absents et le procès des cartes, et seulement si elle apporte un geste distinct
   É.L. et une date illisible ; Émile l'attribue à Marie sans preuve. La
   transmission des cartes est un choix du joueur (publier, musée local,
   famille), consigné au journal sans modifier aucune fin.
-- Étape G : que faut-il publier, protéger ou rendre aux familles ?
-- Étape H : comment faire converger les fragments, le registre et la maison sans
-  ajouter une scène qui ne répond à aucune question ?
+- Étape G, traitée en 2.15.0 : le procès des cartes distingue la propriété des originaux, l'accès aux copies et la publication. Les trois verdicts sont exclusifs mais aucun n'est présenté comme moralement supérieur. Le Dernier Veilleur ajoute une salle de lecture ouverte sans effacer les quatre fins existantes et sans établir la destination d'Étienne.
+- Étape H : comment faire converger les fragments, le registre, la maison et le
+  procès sans ajouter une scène qui ne répond à aucune question ?
 
 ## 8. Règles de rédaction
 

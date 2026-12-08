@@ -160,6 +160,11 @@
       ]
     },
     {
+      "path": "clues/inventaire_fonds.webp",
+      "role": "clue-illustration",
+      "alt": "L'inventaire du fonds Moreau, registre de cuir ouvert et cachet d'encre ancien"
+    },
+    {
       "path": "clues/lanterne_boue.webp",
       "role": "unclassified",
       "alt": "clues/lanterne boue"
@@ -243,6 +248,11 @@
       "path": "clues/photo_quai_1986.webp",
       "role": "unclassified",
       "alt": "clues/photo quai 1986"
+    },
+    {
+      "path": "clues/refus_2004.webp",
+      "role": "clue-illustration",
+      "alt": "La lettre de refus de 2004, enveloppe ouverte et cachet illisible sur un bureau sombre"
     },
     {
       "path": "clues/registre_radiation.webp",
@@ -563,6 +573,11 @@
       "path": "scenes/quai_lettres_scene.webp",
       "role": "unclassified",
       "alt": "scenes/quai lettres scene"
+    },
+    {
+      "path": "scenes/salle_audience_scene.webp",
+      "role": "narrative-scene",
+      "alt": "La salle d'audience de la capitainerie, bancs de bois, dossier ouvert et lumière du port"
     },
     {
       "path": "scenes/sanctuaire_scene.webp",

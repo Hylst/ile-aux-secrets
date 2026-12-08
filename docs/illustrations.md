@@ -1,6 +1,6 @@
 # Provenance des illustrations d'indice
 
-Les vingt-sept illustrations de `public/assets/images/clues/`, les fonds de
+Les vingt-neuf illustrations de `public/assets/images/clues/`, les fonds de
 scène réutilisés comme indices, les quatre portraits de personnages et le
 portrait d'Émile âgé de `public/assets/images/characters/` sont produits pour le
 jeu. Les images d'indice sont générées localement avec `wainsfw`, modèle
@@ -182,3 +182,16 @@ images.
 | `scenes/jardin_marees_scene.webp` | jardin côtier, bassins de pierre, repères de marée, barrière vers la mer | scène `jardin_marees` |
 | `clues/carnet_marees.webp` | carnet de marées ouvert, courbes à l'encre, règle de laiton | indice `carnet_marees_emile` |
 | `items/regle_cartographe.webp` | règle de laiton gravée sur une carte marine | objet `regle_cartographe` |
+
+
+## Procès des cartes 2.15.0
+
+Une vue de lieu et deux illustrations d'indice ont été générées le 8 décembre
+2026 avec Agnes Image 2.1 Flash, puis converties en WebP qualité 86. Tesseract
+en français ne relève aucun mot lisible sur les trois images.
+
+| Fichier | Sujet | Usage |
+| --- | --- | --- |
+| `scenes/salle_audience_scene.webp` | salle d'audience haute et nue, bancs, dossier ouvert, lumière du port | scènes `salle_audience` et fin `le_dernier_veilleur` |
+| `clues/inventaire_fonds.webp` | inventaire de cuir ouvert, cachet d'encre ancien, lampe de laiton | indice `inventaire_fonds_moreau` |
+| `clues/refus_2004.webp` | lettre administrative froissée, enveloppe ouverte, cachet illisible | indice `refus_famille_2004` |
