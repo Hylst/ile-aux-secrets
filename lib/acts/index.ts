@@ -49,7 +49,7 @@ export const postGameObjectives: PostGameObjective[] = [
     steps: [
       "Retrouver le tracé d'origine aux archives",
       "Lire les corrections d'Étienne à l'observatoire",
-      "Suivre la descente de Marie au phare",
+      "Retrouver le calque de Marie au phare",
     ],
     signals: [
       "fragment_trace_origine",

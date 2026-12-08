@@ -126,7 +126,7 @@ issues de la maison ajoutent des drapeaux (`emile_registres`,
 | Post-jeu Passeuse | Relier 1782, serments et horloge | fin `la_passeuse` |
 | Post-jeu cartes | Retrouver le tracé d'origine | `fragment_trace_origine` |
 | Post-jeu cartes | Lire les corrections d'Étienne | `fragment_corrections_etienne` |
-| Post-jeu cartes | Suivre la descente de Marie | `fragment_corrections_marie` |
+| Post-jeu cartes | Retrouver le calque de Marie | `fragment_corrections_marie` |
 
 Les sentinelles `partie_terminee` et `fin_inscrite` ne cochent que l'épilogue.
 Elles ne cochent jamais les objectifs post-jeu. Une fin est reconnue par son
