@@ -6,6 +6,7 @@ import {
   evaluateHypothesis,
   getHypothesisEpilogue,
   getHypothesisOption,
+  getVisibleHypothesisQuestions,
   hypothesisQuestions,
   linkedClueIds,
   sanitizeHypothesisLinks,
@@ -48,6 +49,14 @@ describe("hypothèses d'enquête", () => {
     const transmission = hypothesisQuestions.find((question) => question.id === "raconter_emile")!
     expect(transmission.question).toContain("Émile")
     expect(transmission.options.map((option) => option.id)).toEqual(["raconter_registres", "raconter_apaisee"])
+  })
+
+  it("ne montre la question sur Émile qu'après la lettre du seuil", () => {
+    const before = getVisibleHypothesisQuestions(new Set(["emile_rencontre"]))
+    expect(before.some((question) => question.id === "raconter_emile")).toBe(false)
+
+    const after = getVisibleHypothesisQuestions(new Set(["lettre_marie_emile"]))
+    expect(after.some((question) => question.id === "raconter_emile")).toBe(true)
   })
 
   it("refuse une hypothèse sans indice, avec moins de deux indices ou sans appui", () => {

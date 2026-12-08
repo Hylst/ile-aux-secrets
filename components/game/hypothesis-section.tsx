@@ -13,7 +13,7 @@ import { audioService } from "@/lib/audio-service"
 import {
   MAX_LINKED_CLUES,
   evaluateHypothesis,
-  hypothesisQuestions,
+  getVisibleHypothesisQuestions,
   hypothesisStatusLabels,
   type HypothesisOption,
   type HypothesisQuestion,
@@ -34,6 +34,7 @@ const stanceClasses = {
 export function HypothesisSection({ discoveredClues }: { discoveredClues: NarrativeFlag[] }) {
   const { state, dispatch } = useGame()
   const discoveredIds = useMemo(() => new Set([...state.flags, ...state.cluesFound]), [state.flags, state.cluesFound])
+  const visibleQuestions = useMemo(() => getVisibleHypothesisQuestions(discoveredIds), [discoveredIds])
   const retainedCount = Object.keys(state.hypotheses).length
 
   return (
@@ -46,11 +47,11 @@ export function HypothesisSection({ discoveredClues }: { discoveredClues: Narrat
           Aucune hypothèse ne peut être retenue sans indice. Elle reste une lecture provisoire, même après la fin.
         </p>
         <p className="mt-2 text-[10px] uppercase tracking-widest text-primary/40">
-          {retainedCount} hypothèse(s) retenue(s) sur {hypothesisQuestions.length}
+          {retainedCount} hypothèse(s) retenue(s) sur {visibleQuestions.length}
         </p>
       </div>
 
-      {hypothesisQuestions.map((question) => {
+      {visibleQuestions.map((question) => {
         const saved = state.hypotheses[question.id]
         return (
           <HypothesisCard

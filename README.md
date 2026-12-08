@@ -216,11 +216,14 @@ la cuisine.
 - La 2.10.3 consolide le canon et les crédits. Les objectifs post-jeu ne sont
   plus cochés par la seule première fin; la maison d'Émile, les deux lettres et
   les trois issues ont leurs propres objectifs. Les trois indices de la maison
-  entrent dans les hypothèses de paternité, d'autre nom et de transmission. Le
+  entrent dans les hypothèses de paternité, d'autre nom et de transmission. La
+  cinquième question, « Que faut-il raconter à Émile ? », n'apparaît qu'après la
+  lettre de Marie à Émile, pour ne pas annoncer la maison avant le seuil. Le
   prénom choisi apparaît chez Émile, chez Anselmo, dans le journal et dans
   l'épilogue. Le crédit exact est « Graphismes, voix et narration générés par
   IA, orchestrés / guidés par Geoffroy alias Hylst. ». La maison derrière la
-  taverne est annoncée avant la première fin, sans être ouvrable.
+  taverne est annoncée avant la première fin, sans être ouvrable. 147 tests
+  Vitest et 40 E2E Playwright.
 - La 2.10.3 documente la chronologie, les personnages, les lieux et les règles du
   doute dans [`docs/canon.md`](./docs/canon.md), avec la matrice des indices,
   des routes, des fins et des objectifs dans

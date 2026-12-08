@@ -26,6 +26,8 @@ export interface HypothesisQuestion {
   id: string
   question: string
   intro: string
+  /** Indices qui doivent être découverts pour que la question apparaisse. */
+  requires_clues?: string[]
   options: HypothesisOption[]
 }
 
@@ -363,6 +365,7 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
     id: "raconter_emile",
     question: "Que faut-il raconter à Émile ?",
     intro: "La cuisine ne demande pas un verdict. Les registres, les deux lettres et le refus d'Émile de nommer son père laissent deux gestes possibles, avec leurs coûts.",
+    requires_clues: ["lettre_marie_emile"],
     options: [
       {
         id: "raconter_registres",
@@ -427,6 +430,13 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
 ]
 
 export const hypothesisQuestionIds = hypothesisQuestions.map((question) => question.id)
+
+/** Une question n'apparaît qu'une fois ses indices d'ouverture découverts. */
+export function getVisibleHypothesisQuestions(discoveredIds: ReadonlySet<string>): HypothesisQuestion[] {
+  return hypothesisQuestions.filter((question) =>
+    (question.requires_clues ?? []).every((clueId) => discoveredIds.has(clueId)),
+  )
+}
 
 export function getHypothesisQuestion(questionId: string): HypothesisQuestion | undefined {
   return hypothesisQuestions.find((question) => question.id === questionId)

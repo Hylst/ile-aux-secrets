@@ -61,6 +61,9 @@ export function validateContentRegistry(): ContentValidationIssue[] {
     if (hypothesisQuestionIds.has(question.id)) issues.push({ path: `hypotheses.${question.id}`, message: "Identifiant de question dupliqué" })
     hypothesisQuestionIds.add(question.id)
     if (!question.question.trim() || !question.intro.trim()) issues.push({ path: `hypotheses.${question.id}`, message: "Question ou mise en garde vide" })
+    for (const clueId of question.requires_clues ?? []) {
+      addUnknownReference(issues, `hypotheses.${question.id}.requires_clues`, clueId, clueIds, "Indice éditorial")
+    }
     if (question.options.length < 2) issues.push({ path: `hypotheses.${question.id}.options`, message: "Deux lectures au minimum sont requises" })
     const optionIds = new Set<string>()
     question.options.forEach((option) => {

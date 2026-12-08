@@ -12,7 +12,7 @@ import { postGameObjectives } from "@/lib/acts"
 import { isObjectiveSignalMet } from "@/lib/objectives"
 import { audioService } from "@/lib/audio-service"
 import { filterJournalClues, type ClueFilter } from "@/lib/journal-search"
-import { hypothesisQuestions, linkedClueIds } from "@/lib/hypotheses"
+import { getVisibleHypothesisQuestions, linkedClueIds } from "@/lib/hypotheses"
 import { findVoiceClip } from "@/lib/voice-catalog"
 import { HypothesisSection } from "./hypothesis-section"
 import { VoicePlayer } from "./voice-player"
@@ -132,6 +132,7 @@ export function JournalModal() {
   const filteredClues = filterJournalClues(discoveredClues, { query: clueQuery, filter: clueFilter, linkedIds })
   const linkedDiscoveredCount = discoveredClues.filter((clue) => linkedIds.has(clue.id)).length
   const retainedHypotheses = Object.keys(state.hypotheses).length
+  const visibleHypothesisCount = getVisibleHypothesisQuestions(new Set(knownClueIds)).length
   const mapZoneCount = gameMap.zones.filter((zone) => zone.coords.width && zone.coords.width > 0).length
   const discoveredMapZoneCount = state.discoveredZones.filter((zoneId) =>
     gameMap.zones.some((zone) => zone.id === zoneId && zone.coords.width && zone.coords.width > 0),
@@ -222,7 +223,7 @@ export function JournalModal() {
                     : t === "voix"
                       ? `Voix (${discoveredVoices.length})`
                     : t === "hypotheses"
-                      ? `Hypothèses (${retainedHypotheses}/${hypothesisQuestions.length})`
+                      ? `Hypothèses (${retainedHypotheses}/${visibleHypothesisCount})`
                     : t === "evenements"
                       ? `Événements (${eventEntries.length})`
                       : t === "fins"

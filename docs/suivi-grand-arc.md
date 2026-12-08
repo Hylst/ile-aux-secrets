@@ -35,7 +35,7 @@ superposables et une route alternative vers la chapelle basse viennent après la
 consolidation 2.10.3. La décision sur la paternité d'Étienne reste ouverte, comme
 prévu.
 
-La 2.10.3 a été validée par 146 tests Vitest, 40 E2E, le typecheck, la
+La 2.10.3 a été validée par 147 tests Vitest, 40 E2E, le typecheck, la
 validation de contenu et le build. Elle ne change ni média, ni schéma de
 sauvegarde. La production reste à vérifier après le déploiement.
 

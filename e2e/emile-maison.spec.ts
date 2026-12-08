@@ -82,6 +82,9 @@ test('la maison d Émile garde les registres, les deux lettres et l historique d
   await page.getByRole('tab', { name: /Événements/ }).click()
   await expect(page.getByText('Ce que je choisis de raconter', { exact: false }).first()).toBeVisible()
 
+  await page.getByRole('tab', { name: /^Hypothèses/ }).click()
+  await expect(page.getByText('Que faut-il raconter à Émile ?')).toBeVisible()
+
   await page.getByRole('tab', { name: /^Objectifs/ }).click()
   await expect(page.getByText('Après la première traversée')).toBeVisible()
   await expect(page.getByText('Retrouver le seuil').locator('xpath=ancestor::li')).toHaveAttribute('data-objective-done', 'true')
@@ -153,8 +156,10 @@ test('les objectifs post-jeu restent à faire après la première fin', async ({
   await seedSave(page, completedTreasureSave())
   await page.goto('./', { waitUntil: 'networkidle' })
   await page.keyboard.press('j')
-  await page.getByRole('tab', { name: /^Objectifs/ }).click()
+  await page.getByRole('tab', { name: /^Hypothèses/ }).click()
+  await expect(page.getByText('Que faut-il raconter à Émile ?')).toHaveCount(0)
 
+  await page.getByRole('tab', { name: /^Objectifs/ }).click()
   await expect(page.getByText('Après la première traversée')).toBeVisible()
   await expect(page.getByText('La maison derrière la taverne')).toBeVisible()
   await expect(page.getByText('Retrouver le seuil').locator('xpath=ancestor::li')).toHaveAttribute('data-objective-done', 'false')
