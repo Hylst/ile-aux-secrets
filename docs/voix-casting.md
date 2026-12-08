@@ -76,6 +76,12 @@ Les prises brutes sont générées avec `piper.exe`, puis traitées avec ffmpeg.
 Les commandes complètes et les seeds des deux effets sont dans
 `docs/audio-provenance.md`.
 
+## Correctif visuel 2.9.1
+
+Le titre du carnet sonore est placé sous la vignette d'onde, et la vignette
+est masquée en dessous de 640 px. Les captures 1440 et 320 px ont été revues
+après le correctif. Déploiement 2740, hash `cd089993969b8868`.
+
 ## Règles de lecture
 
 - Aucune lecture automatique : le bouton est le seul déclencheur.

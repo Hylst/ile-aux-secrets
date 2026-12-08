@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.9.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.9.1. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -183,6 +183,9 @@ prises Piper locales, documentées dans
   (seeds 293 et 307). Ils respectent la case « effets sonores ».
 - 6 E2E dédiés et un test unitaire du catalogue. `deploy/check-touch.mjs`
   rejoue la lecture, la pause et l'arrêt au doigt sur la production.
+- La 2.9.1 corrige le bandeau du carnet sonore : le titre et le sous-titre
+  sont placés sous la vignette, et la vignette est masquée en dessous de
+  640 px pour laisser la place aux cartes de voix.
 
 ## Suivi et enrichissement
 

@@ -57,6 +57,15 @@ au plan est consigné dans `docs/suivi-grand-arc.md` et
 - Tesseract français sans texte sur la vignette d'onde.
 - `deploy/check-touch.mjs` étendu à la lecture, la pause et l'arrêt au doigt.
 
+## Correctif 2.9.1
+
+La capture 1440 et la capture 320 ont montré que le titre « Carnet sonore »
+se superposait aux barres d'onde. Le titre et le sous-titre sont désormais
+placés sous la vignette, et la vignette est masquée en dessous de 640 px pour
+laisser la place aux cartes de voix. Le correctif ne change ni les voix, ni les
+transcriptions, ni les tests de lecture. Il est déployé en 2740, hash
+`cd089993969b8868`.
+
 ## Limites
 
 - Aucun iPhone ou Android réel.
@@ -64,7 +73,7 @@ au plan est consigné dans `docs/suivi-grand-arc.md` et
 - La vignette d'onde est décorative, pas calculée sur les prises.
 - Lighthouse n'est pas remesuré dans ce lot ; la vague 6 garde les contrastes.
 
-## Production
+## Production 2.9.0
 
 - Source : `1d5e637`.
 - Build de plateforme : `c795b35`.

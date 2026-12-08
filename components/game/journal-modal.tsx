@@ -422,19 +422,19 @@ export function JournalModal() {
               <EmptyState message="Les voix apparaîtront ici lorsque l'île vous aura confié un message, un écho ou une réponse." />
             ) : (
               <section aria-labelledby="carnet-sonore-title" className="flex flex-col gap-4">
-                <div className="relative aspect-[3/1] overflow-hidden rounded-lg border border-primary/15 bg-accent/40">
-                  <Image
-                    src="./assets/images/ui/onde-sonore.webp"
-                    alt=""
-                    fill
-                    sizes="(min-width: 640px) 480px, 100vw"
-                    className="object-cover opacity-80"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-accent/20 to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4">
-                    <h3 id="carnet-sonore-title" className="font-serif text-base font-semibold text-primary">Carnet sonore</h3>
-                    <p className="mt-0.5 text-[11px] text-accent-foreground/60">Les prises restent locales, avec leur transcription.</p>
+                <div>
+                  <div className="relative hidden aspect-[3/1] overflow-hidden rounded-lg border border-primary/15 bg-accent/40 sm:block">
+                    <Image
+                      src="./assets/images/ui/onde-sonore.webp"
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 480px, 100vw"
+                      className="object-cover opacity-80"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-accent/45 via-transparent to-transparent" />
                   </div>
+                  <h3 id="carnet-sonore-title" className="mt-3 font-serif text-base font-semibold text-primary">Carnet sonore</h3>
+                  <p className="mt-0.5 text-[11px] text-accent-foreground/60">Les prises restent locales, avec leur transcription.</p>
                 </div>
 
                 <p className="rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/55">

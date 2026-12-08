@@ -2,6 +2,15 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.9.1] - 2026-12-08
+
+### Corrigé
+- Le titre et le sous-titre du carnet sonore ne se superposent plus aux barres d'onde. Ils sont placés sous la vignette, lisibles en 1440 comme en 320 px.
+- La vignette reste purement décorative, avec un dégradé plus léger en bas.
+
+### Vérification
+- 33 E2E en local et en production, captures 1440 et 320 px, déploiement 2740, hash `cd089993969b8868`.
+
 ## [2.9.0] - 2026-12-08
 
 ### Ajouté
