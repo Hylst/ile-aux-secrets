@@ -49,6 +49,18 @@ transformer la fin obtenue en échec.
 - Tesseract français : aucun mot lisible sur les quatre nouvelles images.
 - Boucle AudioGen de 28 secondes, seed 1962, -18,7 LUFS, MP3 64 kbit/s.
 
+## Déploiement
+
+- Source : commit `7e121a5`, CI GitHub verte `48160509299`.
+- Build plateforme : commit `ca97c89`, déploiement Coolify 2762.
+- Production : HTTP 200, hash `2230eca1aab38e2c`, version 2.14.0 servie.
+- 58 E2E de production verts, dont les deux parcours de transmission.
+- Lighthouse production sur le titre : performance 0,96, accessibilité 1,00,
+  bonnes pratiques 1,00, SEO 1,00, CLS 0,000, LCP 2,8 s.
+- `check-touch` 13/13, `check-a11y` 0 commande sans nom, `check-prod` 342
+  contrôles et 88 pages, `check-save-resilience` 2 clés, `platform-smoke` 92
+  applications, `check-ocr-names` 207 images, garde-fous de dépôt à 0.
+
 ## Limites
 
 - Aucun appareil réel. Les nouvelles scènes sont vérifiées en 320, 390, 1024,
@@ -56,4 +68,3 @@ transformer la fin obtenue en échec.
 - La boucle n'a pas été écoutée sur appareil réel ; l'absence de voix n'a pas
   été confirmée par transcription.
 - L'attribution de la règle à Marie reste une mémoire familiale, pas une preuve.
-- La production reste à déployer et à vérifier après ce rapport.

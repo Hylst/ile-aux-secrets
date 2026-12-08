@@ -23,7 +23,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | C. Cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E | aucun appareil réel |
 | D. Confort et accessibilité | 2.12.0 | fait, production 2759 | 2 emplacements, texte seul, a11y 1,00, 165 tests, 51 E2E | aucun appareil réel |
 | E. Registre des absents | 2.13.0 | fait, production 2761 | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E | aucun appareil réel |
-| F. Maison des marées | 2.14.0 | fait, à déployer | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E | aucun appareil réel |
+| F. Maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E | aucun appareil réel |
 | G. Procès des cartes | 2.15.0 | à faire | - | décision sur la cinquième fin |
 | H. Dernière marée | 2.16.0 | à faire | - | dépend de G |
 | I. Version 3.0.0 | 3.0.0 | à faire | - | dépend de A à H |

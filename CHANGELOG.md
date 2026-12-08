@@ -11,6 +11,7 @@
 
 ### Vérification
 - 184 tests Vitest, 58 E2E Playwright, typecheck, validation de contenu et build verts.
+- 58 E2E de production, Lighthouse production du titre à 1,00 en accessibilité, bonnes pratiques et SEO, performance 0,96. Source `7e121a5`, build `ca97c89`, déploiement 2762, hash `2230eca1aab38e2c`.
 - Schéma 6 inchangé, aucune migration de partie nécessaire.
 
 Toutes les modifications notables du projet sont consignées ici.
