@@ -1,6 +1,6 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 8 décembre 2026 (version 2.9.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 8 décembre 2026 (version 2.10.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
 
@@ -9,9 +9,9 @@
 - [x] Scènes secondaires et embranchements, puzzle de séquence, climax, fins calculées et post-jeu.
 - [x] Sauvegarde locale versionnée, migration défensive et contrôles d’invariants.
 - [x] Interface responsive et interactions clavier/tactile avec annonces accessibles et mouvement réduit.
-- [x] Journal enrichi : profils de personnages, lore d’objets, indices structurés et liens internes; descriptions de revisite conditionnelles dans les 23 scènes, détails sensoriels facultatifs, avec priorité aux conditions les plus spécifiques.
+- [x] Journal enrichi : profils de personnages, lore d’objets, indices structurés et liens internes; descriptions de revisite conditionnelles dans les 25 scènes, détails sensoriels facultatifs, avec priorité aux conditions les plus spécifiques.
 - [x] Dialogues de scène en portail accessible avec focus initial, restitution au déclencheur et fermeture clavier; onglets du journal visibles sur petit écran et choix accessibles après défilement vertical.
-- [x] Audio local : 30 boucles, dont une par zone, un thème de titre, un thème de voyage, un climax, la cale de 1782, le carré du capitaine, la chambre des cartes, la chapelle basse et quatre fins, et 8 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
+- [x] Audio local : 31 boucles, dont une par zone, un thème de titre, un thème de voyage, un climax, la cale de 1782, le carré du capitaine, la chambre des cartes, la chapelle basse, la maison d’Émile et quatre fins, et 10 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
 - [x] 2.3.0 : objectifs de chapitre évalués sur des signaux réels, notes d'indice et objets auto-collectés dans le journal, portraits d'Étienne, Marie et Anselmo, énigme des quatre lanternes à la Crique, sentier de gauche vers la clairière, marqueurs de carte de 48 px sans chevauchement et épilogue qui reprend le choix de la chapelle.
 - [x] 2.3.0 : QA locale en 1440 x 900, 1920 x 1080, 1024 x 768, 390 x 844 et 320 x 568 ; énigme des lanternes résolue, archives déverrouillées, journal des objets et portraits vérifiés, aucun chevauchement de marqueurs, aucune erreur console, aucun débordement horizontal.
 - [x] 2.4.0 : pelle, lanterne et corde trouvées par un point d’intérêt, énigmes des lanternes et des pierres avec boutons mélangés, fresque à quatre signes, fin secrète conditionnée aux deux puzzles, page d’état civil d’Émile, quatre portraits carrés, sept illustrations d’indice et des fonds de scène réutilisés.
@@ -36,6 +36,7 @@
 - [x] 2.8.2, médias : trois fonds de scène pour la cale, le carré et la chambre des cartes ; quatre illustrations d'indice ; trois boucles AudioGen normalisées à -18 LUFS, prompts et seeds documentés.
 - [x] 2.8.2, contrôles : 124 tests Vitest, 27 E2E Playwright en local et en production, Tesseract sans texte sur les sept images, `ci:verify` et build verts. Production 2731, hash `9165b51a88d5b5f9`, `check-touch` 13/13, `check-a11y` 4 états, `check-prod` 342 contrôles et 88 pages, `platform-smoke` 92 applications. La transcription des boucles AudioGen reste à confirmer à l'écoute.
 - [x] 2.8.3, noms accessibles : le texte narratif en cours d'écriture ne masque plus son récit par un `aria-label` ; le bouton d'inventaire reprend son libellé, son compteur et son pourcentage visibles. Lighthouse local : accessibilité 0,96 sur la carte et la scène, seul le contraste reste à corriger en vague 6.
+- [x] 2.10.0, étape B : maison d'Émile après une première fin, seuil et cuisine, deux lettres croisées de 1963 et 1987, portrait d'Émile âgé, boucle intimiste, trois issues consignées dans les événements du journal. Émile reste invisible sans l'acte de naissance; l'historique des fins n'est pas modifié. 135 tests Vitest, 38 E2E.
 - [x] 2.9.1, bandeau du carnet sonore : titre et sous-titre sous la vignette, vignette masquée en dessous de 640 px, captures 1440 et 320 px vérifiées. 127 tests Vitest, 33 E2E, déploiement 2740, hash `cd089993969b8868`.
 - [x] 2.9.0, voix et carnet sonore : trois MP3 Piper locaux (Étienne radio, gardien de la lagune, Marie sous la cloche), transcriptions permanentes, lecteur avec pause, reprise, volume du jeu et arrêt à la fermeture, onglet Voix du journal, deux effets d'amorce et vignette d'onde. Six E2E dédiés et garde-fou tactile étendu. La voix de Marie utilise `fr_FR-siwis-medium` et les deux voix masculines le locuteur 1 de `fr_FR-upmc-medium`, décision documentée dans `docs/voix-casting.md`.
 - [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (110 tests, types, lint, validation/rapport éditorial et assets).

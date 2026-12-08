@@ -49,26 +49,28 @@ lib/
   ending-copy.test.ts         Tests des textes de fin
   hypotheses.test.ts          Tests des hypothèses, de la recherche, de la sauvegarde et des épilogues
   lot1-memoire.test.ts        Tests de la cale de 1782, du compas, de la chapelle basse et de La Passeuse
+  lot4-emile.test.ts          Tests de la maison d'Émile, des deux lettres croisées et des trois issues
   game-qa.test.ts             Tests des parcours et propriétés du jeu
   objectives.test.ts          Tests des objectifs de chapitre
   treasure-gate.test.ts       Tests de la porte du sommet
 public/
   assets/images/              Illustrations WebP et manifeste local
-  assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo et Émile
-  assets/images/clues/        Quinze illustrations d’indice du journal
+  assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé
+  assets/images/clues/        Vingt et une illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
-  audio/music/                Vingt-huit boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse et quatre fins
-  audio/sfx/                  Huit effets sonores MP3
+  audio/music/                Trente et une boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile et quatre fins
+  audio/sfx/                  Dix effets sonores MP3
 docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio
   illustrations.md            Prompts, seeds et licences des illustrations d’indice
   plan-enrichissement.md      Plan de progression, backlog et suivi des lots
   rapports/lot-1-memoire-veilleurs.md Rapport du lot 1, contrôles et limites
   rapports/lot-2-hypotheses.md Rapport du lot 2, contrôles et limites
+  rapports/emile-2.10.0.md   Rapport du lot 4, maison d'Émile, contrôles et limites
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel
-  generate-audio-assets.mjs   Génération des 27 boucles synthétiques et des effets MP3 ; les 3 boucles de l'épave de 1782 viennent d'AudioGen
+  generate-audio-assets.mjs   Génération des 28 boucles synthétiques et des effets MP3 ; les 3 boucles de l'épave de 1782 viennent d'AudioGen
   generate-content-report.mjs Rapport de contenu
   validate-content.mjs        Validation du registre narratif
 reports/                      Rapports générés par les outils de contenu/CI

@@ -1,6 +1,6 @@
 # L'Île aux secrets
 
-Aventure point-and-click en dix-huit marqueurs de carte et vingt-trois scènes,
+Aventure point-and-click en dix-huit marqueurs de carte et vingt-cinq scènes,
 quatre actes et un épilogue. Une carte déchirée, un carnet, une île absente des
 cartes : on explore, on collecte, on résout les énigmes du vieux pirate.
 
@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.9.1. Le build statique est écrit dans `out/`
+Version du jeu : 2.10.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -50,6 +50,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.8.0, une cale plus ancienne s'ouvre sous l'épave après la première fin. Le livre de bord de 1782, le compas des marées et la chambre des cartes mènent à la chapelle basse, où l'horloge des marées et les deux serments éclairent la transmission. La fin supplémentaire « La Passeuse » s'ajoute aux trois fins existantes, sans les effacer.
 - Depuis la 2.8.2, la cale, le carré du capitaine et la chambre des cartes ont leurs propres fonds peints et leurs propres boucles d'ambiance. Les pages de 1782 et les deux serments ont des illustrations dédiées. Les réglages audio se ferment avec Échap, le journal se parcourt aux flèches, l'inventaire rend le focus à l'objet ouvert et le texte narratif achevé n'est plus un faux bouton.
 - Depuis la 2.9.0, trois voix locales donnent un corps au message radio attribué à Étienne, à l'écho du gardien sous la porte noyée et à la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions, la mention « Voix attribuée, identité non confirmée », un lecteur avec pause et reprise, et deux effets d'amorce. Aucune lecture ne démarre sans un geste.
+- Depuis la 2.10.0, après une première fin, une lampe brûle dans la maison de famille derrière la taverne. Le joueur peut lire la lettre de Marie à Émile sur le seuil, entrer si l'acte de naissance a été trouvé, lire la lettre d'Émile à Marie, puis poser les registres sur la table, raconter une version apaisée, ou repartir sans le voir. Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987; elles se répondent sans nommer le père d'Émile.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -59,13 +60,13 @@ https://games.hylst.fr/ile-aux-secrets/.
   l'Explorateur accompli demande les deux énigmes facultatives. Le journal
   rappelle que ces deux énigmes ouvrent une issue réservée aux explorateurs
   accomplis.
-- Dix-neuf illustrations d'indice accompagnent le journal : photographie d'Émile et
+- Vingt et une illustrations d'indice accompagnent le journal : photographie d'Émile et
   Marie, registre des veilleurs, disque de la constellation, silhouette de
   Marie, acte de naissance, quatre lanternes, lettre scellée, foulard bleu aux
   trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée,
   lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782,
-  page de route, page de cargaison, note en marge, deux serments et horloge des
-  marées. Des fonds de scène servent
+  page de route, page de cargaison, note en marge, deux serments, horloge des
+  marées et les deux lettres croisées de 1963 et 1987. Des fonds de scène servent
   aussi pour le fragment de carte, la fresque, la révélation du sommet, le message
   radio, la voix de la lagune, les trois cercles du jardin, le carnet de
   l'observatoire et la cloche de la chapelle. Une page d'état civil relie Émile à
@@ -152,7 +153,7 @@ médias de l'épave de 1782.
 - Un lieu déjà examiné est nommé dans le message de revisite, au lieu d'un
   « Vous avez déjà exploré cet endroit » générique.
 - 27 tests Playwright : les dix de la 2.8.1, dix contrôles d'interface et sept
-  contrôles de gameplay, dont les 23 scènes, les mauvaises séquences des deux
+  contrôles de gameplay, dont les 25 scènes, les mauvaises séquences des deux
   énigmes, la recherche du journal, une hypothèse conservée après rechargement,
   le mouvement réduit et le 320 px.
 - La 2.8.3 corrige deux noms accessibles : le texte narratif en cours d'écriture
@@ -186,6 +187,27 @@ prises Piper locales, documentées dans
 - La 2.9.1 corrige le bandeau du carnet sonore : le titre et le sous-titre
   sont placés sous la vignette, et la vignette est masquée en dessous de
   640 px pour laisser la place aux cartes de voix.
+
+## Maison d'Émile 2.10.0
+
+La 2.10.0 reprend le lot 4 et l'étape B du grand arc. La maison de famille
+s'ouvre dans le village après une première fin, avec deux scènes, le seuil et
+la cuisine.
+
+- `maison_emile_seuil_scene.webp` montre la maison à la tombée du jour, une
+  fenêtre éclairée et une enveloppe sur le seuil. `maison_emile_scene.webp`
+  montre Émile âgé dans la cuisine, deux tasses, une boîte de cartes et une
+  lettre sur la table.
+- La lettre de Marie à Émile est datée du 3 mars 1963; celle d'Émile à Marie
+  du 3 mars 1987. Elles se répondent sans confirmer ce qui s'est passé entre
+  les deux dates et sans nommer le père d'Émile.
+- Émile n'apparaît pas sans l'acte de naissance. Sans lui, le joueur peut
+  lire la lettre sur le seuil et repartir; avec lui, il peut poser les
+  registres sur la table ou raconter une version apaisée.
+- Chaque issue écrit une entrée « Ce que je choisis de raconter » dans les
+  événements du journal et laisse l'historique des fins intact.
+- `maison-emile.mp3` ajoute une boucle intimiste, texture `hearth`, seed 331.
+  135 tests Vitest et 38 E2E Playwright, dont cinq dédiés à la maison.
 
 ## Suivi et enrichissement
 

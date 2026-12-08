@@ -43,6 +43,7 @@ const musicTracks = [
   // d'AudioGen Stable Audio 3 et ne sont pas reproduits par ce script.
   { file: "chapelle-basse.mp3", seconds: 28, seed: 277, texture: "water", chord: [82.41, 123.47, 164.81, 220], movement: 0.07 },
   { file: "epilogue-passeuse.mp3", seconds: 28, seed: 281, texture: "water", chord: [110, 164.81, 220, 329.63], movement: 0.11 },
+  { file: "maison-emile.mp3", seconds: 28, seed: 331, texture: "hearth", chord: [98, 146.83, 196, 246.94], movement: 0.06 },
 ]
 
 const soundEffects = [
@@ -156,6 +157,8 @@ function createMusicRenderer(track) {
         texture = lowpass[side] * 0.09 + filteredAir * 0.006 + Math.sin(time * Math.PI * 2 * 0.05 + track.seed) * 0.004
       } else if (track.texture === "brass") {
         texture = lowpass[side] * 0.035 + filteredAir * 0.022 + Math.sin(time * Math.PI * 2 * 0.42 + track.seed) * 0.003
+      } else if (track.texture === "hearth") {
+        texture = lowpass[side] * (0.04 + 0.022 * swell) + filteredAir * 0.01 + Math.sin(time * Math.PI * 2 * 0.13 + track.seed) * 0.003
       } else {
         texture = lowpass[side] * 0.045 + filteredAir * 0.014
       }

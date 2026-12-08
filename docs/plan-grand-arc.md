@@ -4,7 +4,7 @@ Document de programme, distinct du plan détaillé des lots 0 à 7. Il fixe la
 direction narrative et les paliers de contenu après la 2.8.2. Le suivi
 d'exécution vit dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 
-Version de référence : 2.9.0, 8 décembre 2026.
+Version de référence : 2.10.0, 8 décembre 2026.
 
 ## 1. Point de départ
 
@@ -220,9 +220,9 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | A.2 | Voix de la lagune | 2.9.0 | Moyenne | fait | A.1 | Lecture et arrêt |
 | A.3 | Voix de Marie | 2.9.0 | Haute | fait | A.1 | Fiche et transcription |
 | A.4 | Carnet sonore | 2.9.0 | Moyenne | fait | A.1 | Journal accessible |
-| B.1 | Maison d'Émile | 2.10.0 | Haute | à faire | A.4 | Trois choix |
-| B.2 | Deux lettres croisées | 2.10.0 | Moyenne | à faire | B.1 | Dates cohérentes |
-| B.3 | Portrait d'Émile âgé | 2.10.0 | Haute | à faire | B.1 | OCR sans texte |
+| B.1 | Maison d'Émile | 2.10.0 | Haute | fait | A.4 | Trois choix |
+| B.2 | Deux lettres croisées | 2.10.0 | Moyenne | fait | B.1 | Dates cohérentes |
+| B.3 | Portrait d'Émile âgé | 2.10.0 | Haute | fait | B.1 | OCR sans texte |
 | C.1 | Trois fragments de cartes | 2.11.0 | Moyenne | à faire | B.1 | Sources et fiches |
 | C.2 | Calques de la carte | 2.11.0 | Haute | à faire | C.1 | 320 px et clavier |
 | C.3 | Route alternative | 2.11.0 | Moyenne | à faire | C.2 | Pas de régression |

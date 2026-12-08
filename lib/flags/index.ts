@@ -356,6 +356,39 @@ export const narrativeFlags: NarrativeFlag[] = [
     image: "./assets/images/scenes/montagne_scene.webp",
     imageAlt: "La paroi en forme de crâne et les cristaux de la fissure",
   },
+  {
+    id: "lettre_marie_emile",
+    label: "La lettre de Marie à Émile",
+    description: "Une lettre datée du 3 mars 1963 confie une boîte de cartes à la maison.",
+    observation: "La lettre est datée du 3 mars 1963. Marie écrit à Émile le jour de son premier anniversaire et lui demande d'ouvrir la boîte de cartes le jour de ses vingt-cinq ans, pas avant. Elle ne nomme pas le père.",
+    interpretation: "La lettre fixe un rendez-vous et une consigne; elle ne dit pas si Marie est partie ou morte.",
+    conclusion: "La promesse de 1963 est datée; la lettre d'Émile de 1987 lui répond sans confirmer ce qui s'est passé entre les deux.",
+    nextStep: "Comparer cette lettre à celle d'Émile et à l'acte de naissance.",
+    image: "./assets/images/clues/lettre_marie_emile.webp",
+    imageAlt: "Une enveloppe jaunie posée sur le seuil d'une maison, à la tombée du jour",
+  },
+  {
+    id: "lettre_emile_marie",
+    label: "La lettre d'Émile à Marie",
+    description: "Une lettre datée du 3 mars 1987, jamais envoyée, répond à celle de 1963.",
+    observation: "La lettre est datée du 3 mars 1987. Émile écrit qu'il a attendu à la maison le jour de ses vingt-cinq ans et qu'il a trouvé la boîte de cartes. Il ne dit pas si Marie est venue.",
+    interpretation: "La lettre répond à la promesse de 1963 sans confirmer ce qui s'est passé entre les deux dates.",
+    conclusion: "Les deux lettres se répondent; ni l'une ni l'autre ne nomme le père d'Émile.",
+    nextStep: "Comparer les deux dates et la boîte de cartes aux registres.",
+    image: "./assets/images/clues/lettre_emile_marie.webp",
+    imageAlt: "Une lettre ancienne posée sur une table de cuisine, près d'une boîte de cartes",
+  },
+  {
+    id: "emile_rencontre",
+    label: "La rencontre avec Émile",
+    description: "Émile vit dans la maison de famille et parle de Marie avec prudence.",
+    observation: "Émile ouvre la porte de la maison du village. Il dit votre prénom, celui que Marie écrivait, et refuse de nommer son père.",
+    interpretation: "Il ne confirme pas son lien exact avec vous; son récit ne contredit pas les documents.",
+    conclusion: "Émile est vivant et habite la maison; la paternité d'Étienne reste une hypothèse.",
+    nextStep: "Comparer son récit aux deux lettres et à l'acte de naissance.",
+    image: "./assets/images/characters/emile_age_portrait.webp",
+    imageAlt: "Portrait d'Émile âgé dans la cuisine de la maison de famille",
+  },
 ]
 
 const additionalFlagIds = [
@@ -368,6 +401,7 @@ const additionalFlagIds = [
   "serment_chapelle", "choix_protection", "choix_transmission", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
   "marques_jetee_lues", "acte_naissance_emile", "compas_marees_resolu", "horloge_marees_lue", "horloge_marees_reglee",
+  "emile_sans_voir", "emile_registres", "emile_version_apaisee",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -381,6 +415,7 @@ export const terminalNarrativeFlagIds = [
   "lettre_observatoire", "choix_protection", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "confiance_ermite", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
   "marques_jetee_lues", "acte_naissance_emile",
+  "lettre_marie_emile", "lettre_emile_marie", "emile_rencontre", "emile_sans_voir", "emile_registres", "emile_version_apaisee",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

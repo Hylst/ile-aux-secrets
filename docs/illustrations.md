@@ -1,14 +1,13 @@
 # Provenance des illustrations d'indice
 
-Les dix-neuf illustrations de `public/assets/images/clues/`, les fonds de scène
-réutilisés comme indices et les quatre portraits de
-`public/assets/images/characters/` sont produits pour le jeu. Les images
-d'indice sont générées localement avec `wainsfw`, modèle `z-image-turbo-sdcpp`,
-en 1024 x 1024, 8 steps, format WebP qualité 86. Les trois images de la vague 2
-ont été produites le 6 décembre 2026 avec les seeds 6427 et 6430. Les sept images
-de la 2.8.2 ont été produites le 7 décembre 2026 avec le même modèle, des seeds
-documentés plus bas et un OCR Tesseract français sans détection de texte. Aucun
-texte, logo ou filigrane ne doit être lisible dans l'image finale.
+Les vingt et une illustrations de `public/assets/images/clues/`, les fonds de
+scène réutilisés comme indices, les quatre portraits de personnages et le
+portrait d'Émile âgé de `public/assets/images/characters/` sont produits pour le
+jeu. Les images d'indice sont générées localement avec `wainsfw`, modèle
+`z-image-turbo-sdcpp` pour les lots antérieurs et `qwen-image-21-uc-sdcpp` pour
+la 2.10.0, en 1024 x 1024, format WebP qualité 86. Les steps, les seeds et les
+modèles sont documentés plus bas. Un OCR Tesseract français contrôle chaque
+image. Aucun texte, logo ou filigrane ne doit être lisible dans l'image finale.
 
 - Licence : AGPL-3.0-or-later, comme le projet.
 - Direction artistique : aventure tropicale peinte, ombres indigo, laiton chaud,
@@ -39,6 +38,8 @@ texte, logo ou filigrane ne doit être lisible dans l'image finale.
 | `page_marge_1782.webp` | trois étoiles reliées à l'encre dans la marge d'une page ancienne | 572108705 | indice `page_marge_1782` |
 | `deux_serments.webp` | deux plaques de pierre, vagues sculptées et spirale, bougie | 1233164762 | indice `deux_serments` |
 | `horloge_marees.webp` | horloge de laiton à cadran vierge, encastrée dans la pierre humide | 6427 | indice `horloge_marees` |
+| `lettre_marie_emile.webp` | enveloppe scellée de cire sur un seuil, à la tombée du jour | 404 | indice `lettre_marie_emile` |
+| `lettre_emile_marie.webp` | lettre ancienne sur une table de cuisine, compas et boîte de cartes | 405 | indice `lettre_emile_marie` |
 
 Les fonds de scène déjà présents servent aussi d'illustration pour certains
 indices : `foret_scene.webp` pour les initiales, `grotte_scene.webp` pour la
@@ -66,6 +67,26 @@ illisibles : ils donnent la matière d'une carte ancienne sans porter de mot
 lisible. Le contrôle Tesseract en français ne détecte aucun texte sur les sept
 images de la vague.
 
+## Maison d'Émile 2.10.0
+
+Les deux fonds de la maison, le portrait d'Émile âgé et les deux lettres ont été
+produits le 8 décembre 2026 avec `wainsfw`, modèle `qwen-image-21-uc-sdcpp`,
+1024 x 1024, 20 steps, guidance 2.5, format WebP qualité 86. Le serveur Qwen
+déjà chargé a été réutilisé pour éviter un second modèle en VRAM.
+
+| Fichier | Sujet | Seed |
+| --- | --- | ---: |
+| `scenes/maison_emile_seuil_scene.webp` | maison de famille au crépuscule, fenêtre éclairée et enveloppe sur le seuil | 402 |
+| `scenes/maison_emile_scene.webp` | cuisine de la maison, Émile âgé à la table, deux tasses et boîte de cartes | 403 |
+| `characters/emile_age_portrait.webp` | recadrage carré du visage d'Émile dans la cuisine | recadrage de 403 |
+| `clues/lettre_marie_emile.webp` | enveloppe scellée sur le seuil | 404 |
+| `clues/lettre_emile_marie.webp` | lettre ancienne sur la table de cuisine | 405 |
+
+Les prompts excluent les visages sur les images de maison et de lettres, et
+toutes les images excluent le lettrage lisible, les mots, les logos et les
+filigranes. Tesseract en français ne relève aucun mot sur les cinq images ; le
+seuil renvoie seulement des marques de ponctuation sur un détail de pierre.
+
 ## Vignette du carnet sonore
 
 `public/assets/images/ui/onde-sonore.webp` est une vignette décorative de
@@ -82,6 +103,7 @@ personnage. Elle sert de bandeau au carnet sonore du journal. SHA-256 :
 | `marie_portrait.webp` | Marie | portrait 512 x 512 déjà présent |
 | `anselmo_portrait.webp` | Anselmo | recadrage carré de `ermite_portrait.webp` |
 | `emile_portrait.webp` | Émile | recadrage carré de `photo_emile_marie.webp` |
+| `emile_age_portrait.webp` | Émile âgé, rencontre | recadrage carré de `maison_emile_scene.webp` |
 
 ## Prompts de référence
 
@@ -89,7 +111,8 @@ Les prompts sont conservés dans l'historique de génération de `wainsfw`. Les
 contraintes communes sont : `painterly realistic`, `muted indigo shadows`,
 `warm brass light`, `no readable text`, `no lettering`, `no watermark`. Les
 documents (registre, acte, lettre) sont cadrés serrés pour éviter tout en-tête
-lisible ; le contenu narratif reste dans le texte du jeu.
+lisible ; le contenu narratif reste dans le texte du jeu. La 2.10.0 ajoute
+`no words`, `no handwriting` et `no signature` aux prompts de lettres.
 
 Les trois images de la version 2.5.0 suivent les mêmes contraintes. Le foulard
 est posé sur un autel de basalte avec un fragment de carte à trois étoiles. La

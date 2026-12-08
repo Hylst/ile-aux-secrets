@@ -2,6 +2,20 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.10.0] - 2026-12-08
+
+### Ajouté
+- Deux scènes de post-jeu dans le village : le seuil de la maison, accessible après une première fin, et la cuisine d'Émile, qui exige l'acte de naissance.
+- Deux lettres croisées, datées du 3 mars 1963 et du 3 mars 1987. Elles se répondent sans confirmer ce qui s'est passé entre les deux et sans nommer le père d'Émile.
+- Trois issues : poser les registres sur la table, raconter une version apaisée, ou repartir sans le voir. Chacune écrit une entrée « Ce que je choisis de raconter » dans les événements du journal.
+- Un portrait d'Émile âgé, deux fonds peints (le seuil et la cuisine), deux illustrations de lettres et la boucle intimiste `maison-emile.mp3` (texture `hearth`, seed 331).
+- Trois indices : `lettre_marie_emile`, `lettre_emile_marie` et `emile_rencontre`, avec une variante de la fiche d'Émile après la rencontre.
+
+### Vérification
+- 135 tests Vitest, 38 E2E Playwright en local et en production, dont cinq dédiés à la maison.
+- Tesseract français sans mot lisible sur les cinq images ; le seuil renvoie seulement des marques de ponctuation.
+- Déploiement à vérifier.
+
 ## [2.9.1] - 2026-12-08
 
 ### Corrigé

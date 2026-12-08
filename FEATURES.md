@@ -11,6 +11,7 @@
 - Depuis la 2.7.0, le journal contient un onglet Hypothèses : quatre questions, des lectures opposées, des indices à relier, des verdicts qui gardent les contradictions visibles et des épilogues conditionnels. Les hypothèses sont sauvegardées, consultables après la fin et ne bloquent aucune issue. La recherche et les filtres du journal distinguent les indices reliés de ceux qui restent à relire.
 - Depuis la 2.8.0, une cale de 1782 s'ouvre sous l'épave après la première fin. Trois pages du livre de bord, un compas de marées et une chambre des cartes mènent à la chapelle basse, où l'horloge et les deux serments révèlent que protéger et transmettre ont coexisté. La fin supplémentaire « La Passeuse » s'inscrit dans l'historique sans effacer les trois fins existantes.
 - Depuis la 2.9.0, trois voix locales accompagnent le message radio attribué à Étienne, l'écho du gardien sous la porte noyée et la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions et la mention « Voix attribuée, identité non confirmée » ; chaque fiche d'indice concernée propose un lecteur avec pause et reprise. Aucune lecture ne démarre sans un geste.
+- Depuis la 2.10.0, la maison de famille s'ouvre dans le village après une première fin. Le seuil propose la lettre de Marie à Émile, puis la cuisine d'Émile si l'acte de naissance a été trouvé. Les deux lettres de 1963 et 1987 se répondent sans nommer le père; les trois issues (registres, version apaisée, départ sans le voir) écrivent une entrée « Ce que je choisis de raconter » sans effacer l'historique des fins.
 - La carte ne donne plus le nom des lieux secrets non visités ; ils restent des médaillons verrouillés et deviennent identifiables après la première visite.
 
 ## Exploration et énigmes
@@ -18,9 +19,9 @@
 - Carte interactive avec zones accessibles, zones verrouillées et indices progressifs; dix-huit marqueurs de 48 px qui ne se chevauchent pas, l’épave intérieure restant une scène de la plage.
 - Scènes illustrées avec texte narratif, interactions, inventaire et journal.
 - Journal organisé en lieux, objets, personnages, indices, voix, hypothèses, événements, fins et objectifs; les profils s’ouvrent avec les premières traces découvertes, affichent un portrait local quand il existe et renvoient uniquement vers des indices déjà trouvés.
-- Notes d’indice pour les découvertes sans fiche complète, contexte des objets trouvés et portraits d’Étienne, Marie, Anselmo et Émile.
-- Quinze illustrations d'indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes, lettre, foulard aux trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée, lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782 et horloge des marées. Des fonds de scène réutilisés complètent les fiches du fragment de carte, de la fresque, de la révélation du sommet, du message radio, de la voix de la lagune, des trois cercles du jardin, du carnet de l'observatoire et de la cloche de la chapelle.
-- Lore des objets, détails sensoriels consultables dans chacune des 23 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
+- Notes d’indice pour les découvertes sans fiche complète, contexte des objets trouvés et portraits d’Étienne, Marie, Anselmo et Émile, et le portrait d’Émile âgé dans la fiche de la rencontre.
+- Vingt et une illustrations d'indice locales dans le journal : photographie de famille, registre, constellation, silhouette, acte de naissance, lanternes, lettre, foulard aux trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée, lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782, horloge des marées et les deux lettres croisées de 1963 et 1987. Des fonds de scène réutilisés complètent les fiches du fragment de carte, de la fresque, de la révélation du sommet, du message radio, de la voix de la lagune, des trois cercles du jardin, du carnet de l'observatoire et de la cloche de la chapelle.
+- Lore des objets, détails sensoriels consultables dans chacune des 25 scènes et textes de revisite conditionnels qui évoluent selon les preuves recueillies, sans alourdir les textes principaux.
 - Pelle, lanterne et corde se trouvent par un point d’intérêt visible, avec un dialogue et un retour en cas de nouvelle visite. Le coffre, le puits et la grotte redeviennent de vraies étapes d’exploration.
 - Puzzle de séquence à la Grotte des Murmures, proposé après l’observation de la fresque, avec quatre signes gravés, boutons mélangés, feedback non punitif et un drapeau distinct.
 - Énigme des quatre lanternes à la Crique des Lanternes : le puzzle n’apparaît qu’après l’examen des marques de la jetée, les boutons sont mélangés, le retour n’est pas punitif et la récompense ouvre les archives maritimes.
@@ -40,7 +41,7 @@
 
 ## Audio
 
-- 30 boucles musicales d'ambiance, dont une par zone, un thème de titre, le thème du voyage, une version climax du sommet, la cale de 1782, le carré du capitaine, la chambre des cartes, la chapelle basse et quatre fins, et 10 effets sonores personnalisés au format MP3.
+- 31 boucles musicales d'ambiance, dont une par zone, un thème de titre, le thème du voyage, une version climax du sommet, la cale de 1782, le carré du capitaine, la chambre des cartes, la chapelle basse, la maison d'Émile et quatre fins, et 10 effets sonores personnalisés au format MP3.
 - Trois voix de personnages dans `public/audio/voice/`, avec transcription, lecteur local, pause, reprise et arrêt à la fermeture. Deux effets d'amorce, radio et lagune, accompagnent les écoutes.
 - Les fichiers sont rangés dans `public/audio/music/`, `public/audio/sfx/` et `public/audio/voice/`.
 - La lecture ne démarre qu’après une interaction utilisateur, pour respecter la politique d’autoplay des navigateurs.

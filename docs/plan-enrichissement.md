@@ -2,7 +2,7 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.9.0 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.10.0 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
@@ -25,20 +25,20 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.9.0
+## 2. État de référence 2.10.0
 
 | Élément | État |
 | --- | --- |
-| Lieux jouables | 23 scènes, 18 marqueurs de carte, l'épave intérieure et la cale de 1782 étant des scènes de la plage |
+| Lieux jouables | 25 scènes, 18 marqueurs de carte, l'épave intérieure, la cale de 1782 et la maison d'Émile étant des scènes hors carte |
 | Actes | 5 chapitres, de l'arrivée aux conséquences |
 | Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
 | Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
 | Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs |
-| Audio | 30 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
-| Images | 70 WebP, dont 19 illustrations d'indice, 4 portraits et la vignette d'onde |
+| Audio | 31 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
+| Images | 75 WebP, dont 21 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 127 tests Vitest, 33 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.9.1, déployée et vérifiée en 2740 |
+| Tests | 135 tests Vitest, 38 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.10.0, déploiement à vérifier |
 
 ## 3. Principes éditoriaux
 
@@ -194,19 +194,22 @@ Les détails et les mesures sont dans `docs/voix-casting.md`.
 
 ### Lot 4. Émile et le présent
 
+Statut : fait en 2.10.0, voir le rapport
+[`rapports/emile-2.10.0.md`](./rapports/emile-2.10.0.md) et le suivi des vagues.
+
 Objectif : sortir l'histoire de la seule île et donner un visage au présent.
 
 Contenu :
 
-- Une scène d'épilogue au village, déclenchée après une fin, où le joueur peut
-  rencontrer Émile ou seulement lire sa lettre.
+- Deux scènes d'épilogue au village, le seuil et la cuisine, déclenchées après
+  une fin, où le joueur peut rencontrer Émile ou seulement lire sa lettre.
 - Un portrait d'Émile âgé, une illustration de la maison de famille, une
   illustration de la table de cuisine.
-- Deux lettres : une d'Émile à Marie, une de Marie à Émile, dont les dates se
-  répondent sans se confirmer.
+- Deux lettres datées de 1963 et 1987 : une d'Émile à Marie, une de Marie à
+  Émile, dont les dates se répondent sans se confirmer.
 - Une boucle musicale intimiste pour la maison.
-- Un choix : montrer les registres à Émile, lui raconter une version apaisée,
-  ou repartir sans le voir.
+- Trois issues : montrer les registres à Émile, lui raconter une version
+  apaisée, ou repartir sans le voir.
 - Une entrée de journal « Ce que je choisis de raconter ».
 
 Critères d'acceptation :
@@ -308,10 +311,10 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 3.3 | 3 | Voix de Marie | Haute | fait en 2.9.0 | 3.1 | Fiche et transcription |
 | 3.4 | 3 | Carnet sonore | Moyenne | fait en 2.9.0 | 3.1 | Journal accessible |
 | 3.5 | 3 | Effets radio et lagune | Basse | fait en 2.9.0 | 3.1 | Documentation audio |
-| 4.1 | 4 | Portrait d'Émile âgé | Haute | à faire | 0.4 | OCR sans texte |
-| 4.2 | 4 | Scène de la maison | Haute | à faire | 4.1 | Trois choix |
-| 4.3 | 4 | Deux lettres croisées | Moyenne | à faire | 4.2 | Dates cohérentes |
-| 4.4 | 4 | Musique intimiste | Moyenne | à faire | 4.2 | Boucle locale |
+| 4.1 | 4 | Portrait d'Émile âgé | Haute | fait en 2.10.0 | 0.4 | OCR sans texte |
+| 4.2 | 4 | Scène de la maison | Haute | fait en 2.10.0 | 4.1 | Trois choix |
+| 4.3 | 4 | Deux lettres croisées | Moyenne | fait en 2.10.0 | 4.2 | Dates cohérentes |
+| 4.4 | 4 | Musique intimiste | Moyenne | fait en 2.10.0 | 4.2 | Boucle locale |
 | 5.1 | 5 | Trois fragments de cartes | Moyenne | à faire | 0.2 | Sources et fiches |
 | 5.2 | 5 | Calques de la carte | Haute | à faire | 5.1 | 320 px et clavier |
 | 5.3 | 5 | Route alternative | Moyenne | à faire | 5.2 | Pas de régression |
@@ -432,14 +435,15 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 | 2026-12-08 | Le catalogue audio est l'unique source des chemins de musique | Éviter qu'une piste du catalogue reste silencieuse dans le service |
 | 2026-12-08 | Échap appartient au panneau ouvert, pas au menu pause | Un inventaire ou des réglages audio ne doivent pas ouvrir la pause |
 | 2026-12-08 | Trois fonds et quatre indices remplacent les réutilisations | Donner à la cale de 1782 une identité visuelle propre sans ajouter de marqueur |
+| 2026-12-08 | La maison d'Émile est un post-jeu en deux scènes, le seuil et la cuisine | Séparer la lettre de Marie, lisible sans acte, de la rencontre, qui exige l'acte de naissance |
+| 2026-12-08 | Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987 | Faire répondre les dates sans confirmer ce qui s'est passé entre les deux ni nommer le père |
+| 2026-12-08 | Les trois issues écrivent « Ce que je choisis de raconter » dans les événements | Garder la trace du choix sans transformer l'historique des fins en échec |
 
 ## 12. Prochaine action recommandée
 
-Les lots 1 et 2 sont livrés. La vague 0 de fiabilisation et les finitions 2.8.2
-sont livrées ; la vague 3 peut commencer par le lot 3.1, la voix radio
-d'Étienne, puis le carnet sonore. La voix de Marie dépend du lot 1 (livré)
-pour la chapelle basse ; elle peut être produite avec la voix radio d'Étienne.
-Les contrastes et les cibles d'indice relevés par Lighthouse restent dans le lot
-6.4, pas dans la vague 3. La vision de programme après le lot 7 est décrite dans
-[`plan-grand-arc.md`](./plan-grand-arc.md), avec son fichier de suivi
-[`suivi-grand-arc.md`](./suivi-grand-arc.md).
+Les lots 1 à 4 sont livrés. La vague 0 de fiabilisation, les finitions 2.8.2
+et les voix 2.9.x sont livrées ; la prochaine étape est le lot 5, les cartes
+corrigées, puis l'accessibilité du lot 6. Les contrastes et les cibles d'indice
+relevés par Lighthouse restent dans le lot 6.4. La vision de programme après le
+lot 7 est décrite dans [`plan-grand-arc.md`](./plan-grand-arc.md), avec son
+fichier de suivi [`suivi-grand-arc.md`](./suivi-grand-arc.md).

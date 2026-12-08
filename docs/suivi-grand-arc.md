@@ -18,7 +18,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | Étape | Version | Statut | Preuves | Limites |
 | --- | --- | --- | --- | --- |
 | A. Voix et carnet sonore | 2.9.1 | fait, production 2740 | 3 MP3, 2 effets, 6 E2E, transcriptions | aucun appareil réel |
-| B. Émile et la maison | 2.10.0 | à faire | - | dépend de A |
+| B. Émile et la maison | 2.10.0 | fait, déploiement à vérifier | 2 scènes, 2 lettres, 3 issues, 5 E2E | aucun appareil réel |
 | C. Cartes corrigées | 2.11.0 | à faire | - | dépend de B |
 | D. Confort et accessibilité | 2.12.0 | à faire | - | dépend de C |
 | E. Registre des absents | 2.13.0 | à faire | - | décision sur la radiation |
@@ -29,9 +29,10 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 
 ## Prochaine étape
 
-Étape B, lot 4 : Émile et la maison. La scène du village, les deux lettres
-croisées et le portrait d'Émile âgé viennent après les trois voix de l'étape A.
-La décision sur la paternité d'Étienne reste ouverte, comme prévu.
+Étape C, lot 5 : les cartes corrigées. Trois fragments, des calques
+superposables et une route alternative vers la chapelle basse viennent après la
+maison d'Émile. La décision sur la paternité d'Étienne reste ouverte, comme
+prévu.
 
 ## Journal des décisions
 
@@ -43,3 +44,6 @@ La décision sur la paternité d'Étienne reste ouverte, comme prévu.
 | 2026-12-08 | Les décisions de l'étape E sont repoussées après D | Elles ne bloquent pas les voix, Émile, les cartes et l'accessibilité |
 | 2026-12-08 | Étienne et le gardien prennent le locuteur masculin 1 de `fr_FR-upmc-medium` ; Marie prend `fr_FR-siwis-medium` | Le locuteur 0 d'upmc est féminin et sert déjà à la narration ; le texte décrit une voix de femme pour Marie |
 | 2026-12-08 | Le carnet sonore est un onglet Voix du journal | Il garde les transcriptions et la mention d'incertitude au même endroit que les indices |
+| 2026-12-08 | La maison d'Émile est un post-jeu en deux scènes | Le seuil est lisible sans acte ; la cuisine et Émile exigent l'acte de naissance |
+| 2026-12-08 | Les deux lettres partagent la date du 3 mars, à 24 ans d'écart | Les dates se répondent sans confirmer la présence, la mort ou le départ de Marie |
+| 2026-12-08 | Les trois issues écrivent « Ce que je choisis de raconter » | Le journal garde la décision sans toucher à l'historique des fins |

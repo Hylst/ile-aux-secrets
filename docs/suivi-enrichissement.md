@@ -21,10 +21,11 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.8.3 | Noms accessibles du texte et de l'inventaire | 2.8.3 | fait, production 2733 | 27 E2E, Lighthouse a11y 0,96 |
 | 2.9.0 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | 3 voix, 2 effets, 6 E2E, transcription Whisper |
 | 2.9.1 | Bandeau du carnet sonore | 2.9.1 | fait, production 2740 | titre sous la vignette, 320 px |
+| 2.10.0 | Étape B, maison d'Émile | 2.10.0 | fait, déploiement à vérifier | 2 scènes, 2 lettres, 3 issues, 5 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
-| 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
+| 4 | Lot 4, Émile et le présent | 2.10.0 | fait, déploiement à vérifier | deux scènes, deux lettres, trois issues |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
 
@@ -254,3 +255,38 @@ Statut : fait, déployé en 2713, production vérifiée.
 - Le carnet sonore ne révèle une voix qu'après la découverte de son indice.
 - Les effets d'amorce sont liés à la case effets sonores ; la voix reste liée au
   volume général.
+
+## Vague 2.10.0 : Émile et la maison
+
+### Livré
+
+- Deux scènes de post-jeu dans le village : `maison_emile_seuil` et
+  `maison_emile`. Le seuil est accessible après une première fin ; la cuisine
+  exige en plus `acte_naissance_emile`.
+- La lettre de Marie à Émile, datée du 3 mars 1963, et celle d'Émile à Marie,
+  datée du 3 mars 1987. Les dates se répondent sans confirmer ce qui s'est
+  passé entre les deux, et aucune ne nomme le père.
+- Trois issues : poser les registres sur la table, raconter une version apaisée,
+  ou repartir sans le voir. Chacune écrit une entrée « Ce que je choisis de
+  raconter » dans les événements du journal.
+- Deux fonds peints (le seuil et la cuisine), un portrait d'Émile âgé recadré
+  depuis la cuisine, deux illustrations de lettres et une boucle `hearth`
+  (`maison-emile.mp3`, seed 331).
+- Le portrait d'Émile âgé et une variante de sa fiche de personnage après la
+  rencontre. La paternité d'Étienne reste une hypothèse.
+- 8 tests Vitest et 5 E2E dédiés, dont le seuil sans acte, les trois issues, le
+  journal, le rechargement et 320 px.
+
+### Preuves
+
+- 135 tests Vitest, typecheck, validation et rapport de contenu, build.
+- 38 E2E Playwright locaux, dont les cinq de la maison.
+- Tesseract français ne relève aucun mot lisible sur les cinq images ; le seuil
+  renvoie seulement des marques de ponctuation sur un détail de pierre.
+
+### Limites
+
+- Aucun iPhone ou Android réel. La vérification tactile reste automatisée.
+- Émile est interprété par une image générée, pas par un acteur ni une voix.
+- La lettre d'Émile reste dans la cuisine : un joueur qui n'a pas l'acte de
+  naissance ne peut pas la lire avant d'avoir trouvé l'acte.

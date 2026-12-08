@@ -94,8 +94,15 @@ export const journalCharacters: JournalCharacter[] = [
     name: "Émile",
     known: "Son prénom apparaît au dos d'une photographie avec Marie. Une page d'état civil le présente comme le fils de Marie, né en 1962; le nom du père n'est pas inscrit.",
     unknowns: "La page ne nomme pas le père et ne permet pas d'affirmer qu'Étienne soit le sien. Le lien exact avec le narrateur reste une hypothèse.",
-    clueIds: ["trace_marie", "acte_naissance_emile"],
+    clueIds: ["trace_marie", "acte_naissance_emile", "emile_rencontre", "lettre_emile_marie", "lettre_marie_emile"],
     portrait: "./assets/images/characters/emile_portrait.webp",
+    variants: [
+      {
+        requires_flags: ["emile_rencontre"],
+        known: "Vous l'avez rencontré dans la maison de famille, après votre première traversée. Il vit au village et garde la boîte de cartes de Marie.",
+        unknowns: "Il n'a pas nommé son père et n'a pas confirmé son lien exact avec vous; les deux lettres ne tranchent pas la question.",
+      },
+    ],
   },
   {
     id: "premier_veilleur",
@@ -323,7 +330,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.9.1",
+  version: "2.10.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -386,6 +393,7 @@ export const gameMap: GameMap = {
     { id: "ambiance_carre_capitaine", url: "./audio/music/carre-capitaine.mp3", loop: true, volume_modifier: 0.6, zone_id: "carre_capitaine" },
     { id: "ambiance_chambre_cartes", url: "./audio/music/chambre-cartes.mp3", loop: true, volume_modifier: 0.72, zone_id: "chambre_cartes" },
     { id: "ambiance_chapelle_basse", url: "./audio/music/chapelle-basse.mp3", loop: true, volume_modifier: 0.6, zone_id: "chapelle_basse" },
+    { id: "ambiance_maison", url: "./audio/music/maison-emile.mp3", loop: true, volume_modifier: 0.6, zone_id: "maison_emile" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
@@ -1041,6 +1049,15 @@ export const gameMap: GameMap = {
             text: "Retourner à la clairière",
             action: "goto_zone",
             target: "clairiere",
+          },
+          {
+            text: "Monter jusqu'à la maison d'Émile",
+            action: "goto_zone",
+            target: "maison_emile_seuil",
+            requires_completed_game: true,
+            hideUntilAvailable: true,
+            consequenceText: "La lumière de la cuisine éclaire le sentier derrière la taverne.",
+            journalText: "Après la première traversée, une lampe brûle encore dans la maison de famille, derrière la taverne.",
           },
           {
             text: "Consulter la carte de l'île",
@@ -2529,6 +2546,214 @@ export const gameMap: GameMap = {
           },
           {
             text: "Revenir à la carte",
+            action: "goto_map",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // MAISON D'ÉMILE, LE SEUIL
+    // ------------------------------------------
+    {
+      id: "maison_emile_seuil",
+      name: "Le Seuil de la Maison",
+      description: "La maison de famille, derrière la taverne, à la tombée du jour",
+      coords: { x: 68, y: 55, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Derrière la taverne, une maison basse garde une fenêtre allumée. Une enveloppe repose sur le seuil; personne ne vient ouvrir.",
+      relatedClueIds: ["lettre_marie_emile"],
+      hints: [
+        "La maison ne se rejoint qu'après une première traversée.",
+        "L'enveloppe sur le seuil porte une date et une écriture de femme.",
+        "Sans l'acte de naissance d'Émile, vous ne savez pas à qui vous adresser.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/maison_emile_seuil_scene.webp",
+        music: "ambiance_maison",
+        text: "La maison de famille se tient derrière la taverne, plus basse que les autres, avec un toit de tuiles moussues et une fenêtre éclairée. Une enveloppe jaunie repose sur le seuil; personne ne vient ouvrir.",
+        detailText: "Le jardin est entretenu à la main: un carré de persil, deux pieds de tomates et un banc de bois sous l'auvent. La fenêtre éclaire une table, une lampe et une tasse; le reste de la pièce demeure hors de vue. L'enveloppe sur le seuil n'a pas de timbre et porte seulement un prénom.",
+        revisitDescriptions: [
+          { requires_flags: ["lettre_marie_emile"], text: "L'enveloppe est lue. La date de 1963 et la signature de Marie répondent à une autre lettre, plus récente, sans établir ce qui s'est passé entre les deux." },
+          { requires_flags: ["acte_naissance_emile"], text: "L'acte de naissance vous a appris qu'Émile est le fils de Marie. La maison porte son prénom sur la boîte aux lettres; la porte peut encore rester fermée si vous le décidez." },
+        ],
+        hotspots: [
+          {
+            id: "lettre_sous_porte",
+            name: "Enveloppe sur le seuil",
+            coords: { x: 32, y: 66, width: 40, height: 24 },
+            on_click: {
+              type: "dialog",
+              text: "L'enveloppe porte le prénom d'Émile et une date: 3 mars 1963. La lettre est signée Marie. Elle parle d'une boîte de cartes confiée à la maison et d'une promesse qu'elle ne peut pas tenir. Aucun nom de père n'y figure.",
+              sets_flags: ["lettre_marie_emile"],
+              clueId: "lettre_marie_emile",
+              journalText: "Une lettre de Marie à Émile, datée du 3 mars 1963, confie une boîte de cartes à la maison et ne nomme pas le père. Sa promesse ne dit pas si elle est partie ou si elle est morte.",
+            },
+          },
+          {
+            id: "fenetre_cuisine",
+            name: "Fenêtre de la cuisine",
+            coords: { x: 22, y: 30, width: 24, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Derrière la vitre, une lampe de laiton éclaire une table, une tasse et une chaise tirée. Le rideau empêche de voir qui est assis; la maison ne se donne pas au premier regard.",
+              journalText: "Une lampe brûle dans la cuisine. Le rideau cache la personne attablée; la maison est habitée.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire du seuil un choix entre rencontrer Émile et lire seulement ce que la maison laisse passer.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "moderee",
+          objective: "Savoir qui habite encore la maison",
+          revealLevel: "clue",
+          entryContext: "Après une première fin, une lumière brûle dans la maison de famille.",
+          expectedEvolution: "Le joueur peut lire la lettre de Marie sans rencontrer Émile; la rencontre reste conditionnée par l'acte de naissance.",
+          exitHint: "Lisez l'enveloppe, puis décidez de frapper ou de repartir.",
+          character: "Marie par la lettre; Émile présent sans être nommé",
+        },
+        choices: [
+          {
+            text: "Frapper et entrer",
+            action: "goto_zone",
+            target: "maison_emile",
+            requires_flags: ["acte_naissance_emile"],
+            hint: "Sans l'acte de naissance d'Émile, vous ne savez pas à qui vous adresser.",
+            consequenceText: "Vous frappez. La chaise racle le sol, puis la porte s'ouvre.",
+            journalText: "J'ai frappé à la maison d'Émile après avoir trouvé son acte de naissance.",
+          },
+          {
+            text: "Repartir sans le voir",
+            action: "goto_zone",
+            target: "village",
+            sets_flags: ["emile_sans_voir"],
+            consequenceText: "La lumière de la cuisine reste allumée derrière vous.",
+            journalText: "Ce que je choisis de raconter : je suis reparti sans frapper et j'ai laissé l'enveloppe sur le seuil.",
+          },
+          {
+            text: "Revenir au village",
+            action: "goto_zone",
+            target: "village",
+          },
+          {
+            text: "Consulter la carte",
+            action: "goto_map",
+          },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // MAISON D'ÉMILE, LA CUISINE
+    // ------------------------------------------
+    {
+      id: "maison_emile",
+      name: "La Maison d'Émile",
+      description: "La cuisine de la maison de famille, après la première traversée",
+      coords: { x: 68, y: 55, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La cuisine sent le bois brûlé et le café. Émile a posé deux tasses sur la table sans demander qui vous êtes. Une boîte de cartes attend contre le mur.",
+      relatedClueIds: ["emile_rencontre", "lettre_emile_marie"],
+      hints: [
+        "La maison ne s'ouvre qu'après une première fin et avec l'acte de naissance.",
+        "La lettre d'Émile à Marie repose près de la boîte de cartes.",
+        "Vous pouvez montrer les registres, raconter une version apaisée, ou repartir sans rien dire.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/maison_emile_scene.webp",
+        music: "ambiance_maison",
+        text: "Émile ouvre sans attendre. Il a les cheveux gris et les mains d'un homme qui a beaucoup plié de papier. « Entre. La bouilloire est encore chaude. » Il ne vous donne aucun titre de famille; il dit votre prénom, celui que Marie écrivait.",
+        detailText: "La cuisine est petite et tenue. Un couteau, deux tasses dépareillées, une boîte de cartes contre le mur. Sur la table, une lettre est posée à plat, datée de 1987. Émile ne la range pas quand vous la regardez; il attend.",
+        revisitDescriptions: [
+          { requires_flags: ["emile_registres"], text: "Les registres restent ouverts entre vous. Émile relit un nom sans commenter, puis il dit: « Marie m'a appris à ne pas confondre un document avec une réponse. » Il ne nomme pas son père." },
+          { requires_flags: ["emile_version_apaisee"], text: "Émile écoute la version apaisée sans interrompre. Quand vous avez fini, il repose sa tasse: « Marie racontait presque la même chose. Presque. » Le doute reste, et il ne demande pas à le refermer." },
+          { requires_flags: ["emile_rencontre"], text: "La boîte de cartes est toujours contre le mur. Émile ne vous demande pas de choisir entre protéger et transmettre; il vous demande seulement ce que vous ferez de ce que vous savez." },
+        ],
+        hotspots: [
+          {
+            id: "emile_table",
+            name: "Émile à la table",
+            coords: { x: 24, y: 4, width: 34, height: 42 },
+            on_click: {
+              type: "dialog",
+              text: "Émile parle de Marie sans la défendre ni l'accuser. Il dit qu'elle revenait parfois au village et qu'elle ne restait jamais longtemps. Il ne nomme pas son père; quand vous posez la question, il répond: « Ce n'est pas à moi de te donner un nom que je n'ai pas. »",
+              sets_flags: ["emile_rencontre"],
+              clueId: "emile_rencontre",
+              journalText: "Émile vit dans la maison de famille. Il parle de Marie avec prudence et refuse de nommer son père; il ne confirme pas son lien exact avec le narrateur.",
+            },
+          },
+          {
+            id: "lettre_emile_marie",
+            name: "Lettre d'Émile à Marie",
+            coords: { x: 25, y: 90, width: 24, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "La lettre porte la date du 3 mars 1987, le jour des vingt-cinq ans d'Émile. Il écrit à Marie qu'il a attendu à la maison et qu'il a trouvé la boîte de cartes. Il ne dit pas si elle est venue. Il ne nomme pas son père, et la lettre n'a jamais été envoyée.",
+              sets_flags: ["lettre_emile_marie"],
+              clueId: "lettre_emile_marie",
+              journalText: "Une lettre d'Émile à Marie, datée du 3 mars 1987, répond à celle de 1963. Elle ne prouve ni la présence ni la mort de Marie, et ne nomme pas le père d'Émile.",
+            },
+          },
+          {
+            id: "boite_cartes",
+            name: "Boîte de cartes",
+            coords: { x: 64, y: 54, width: 26, height: 30 },
+            on_click: {
+              type: "dialog",
+              text: "La boîte contient des cartes de l'île corrigées par deux mains. Émile dit qu'elles viennent de la maison et qu'elles n'ont jamais été vendues. Il ne sait pas qui a ajouté les corrections les plus récentes.",
+              journalText: "La boîte de cartes de la maison contient deux écritures. Émile ne sait pas qui a ajouté les corrections les plus récentes.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Donner un visage au présent sans trancher la paternité d'Étienne.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "repos",
+          tension: "moderee",
+          objective: "Décider ce que vous racontez à Émile",
+          revealLevel: "revelation",
+          entryContext: "Après une première fin et avec l'acte de naissance, la maison d'Émile ouvre sa cuisine.",
+          expectedEvolution: "Émile écoute; les registres et les lettres restent des sources, pas des verdicts.",
+          exitHint: "Lisez la lettre et parlez à Émile avant de choisir ce que vous racontez.",
+          character: "Émile, Marie par les lettres",
+        },
+        choices: [
+          {
+            id: "emile_montrer_registres",
+            text: "Poser les registres sur la table",
+            action: "goto_zone",
+            target: "village",
+            once: true,
+            sets_flags: ["emile_registres"],
+            consequenceText: "Émile pose la main sur les pages sans les tourner tout de suite. La cuisine reste silencieuse.",
+            journalText: "Ce que je choisis de raconter : j'ai posé les registres et les preuves sur la table d'Émile, sans lui cacher les incertitudes.",
+          },
+          {
+            id: "emile_version_apaisee",
+            text: "Raconter une version apaisée",
+            action: "goto_zone",
+            target: "village",
+            once: true,
+            sets_flags: ["emile_version_apaisee"],
+            consequenceText: "Émile vous écoute jusqu'au bout. Il ne vous contredit pas, mais il ne vous croit pas tout à fait non plus.",
+            journalText: "Ce que je choisis de raconter : j'ai raconté à Émile une version apaisée, en laissant les questions les plus dures de côté.",
+          },
+          {
+            text: "Revenir au village",
+            action: "goto_zone",
+            target: "village",
+          },
+          {
+            text: "Consulter la carte",
             action: "goto_map",
           },
         ],

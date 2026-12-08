@@ -15,6 +15,16 @@
       ]
     },
     {
+      "path": "characters/emile_age_portrait.webp",
+      "role": "character-portrait",
+      "alt": "Portrait d'Émile âgé dans la cuisine de la maison de famille",
+      "palette": [
+        "#080610",
+        "#76563f",
+        "#261714"
+      ]
+    },
+    {
       "path": "characters/emile_jeune_portrait.webp",
       "role": "character-portrait",
       "alt": "Young Étienne Moreau, the explorer's grandfather",
@@ -145,6 +155,16 @@
       ]
     },
     {
+      "path": "clues/lettre_emile_marie.webp",
+      "role": "clue-illustration",
+      "alt": "Une lettre ancienne posée sur une table de cuisine, près d'une boîte de cartes",
+      "palette": [
+        "#0f0911",
+        "#ceae80",
+        "#6f543a"
+      ]
+    },
+    {
       "path": "clues/lettre_marie.webp",
       "role": "clue-illustration",
       "alt": "Une enveloppe scell�e de cire rouge sur un bureau",
@@ -152,6 +172,16 @@
         "#c9b48a",
         "#8b2f2a",
         "#1b2430"
+      ]
+    },
+    {
+      "path": "clues/lettre_marie_emile.webp",
+      "role": "clue-illustration",
+      "alt": "Une enveloppe jaunie posée sur le seuil d'une maison, à la tombée du jour",
+      "palette": [
+        "#060419",
+        "#1d1833",
+        "#897572"
       ]
     },
     {
@@ -417,6 +447,26 @@
         "#172d3b",
         "#849ca0",
         "#b88b52"
+      ]
+    },
+    {
+      "path": "scenes/maison_emile_scene.webp",
+      "role": "narrative-scene",
+      "alt": "Émile âgé attablé dans la cuisine de la maison de famille, deux tasses et une boîte de cartes",
+      "palette": [
+        "#0a040b",
+        "#1c1119",
+        "#694e3b"
+      ]
+    },
+    {
+      "path": "scenes/maison_emile_seuil_scene.webp",
+      "role": "narrative-scene",
+      "alt": "La maison de famille à la tombée du jour, une fenêtre éclairée et une enveloppe sur le seuil",
+      "palette": [
+        "#0a0a13",
+        "#04030b",
+        "#241f29"
       ]
     },
     {

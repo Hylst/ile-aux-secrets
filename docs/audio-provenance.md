@@ -1,7 +1,7 @@
 # Provenance audio
 
 Les musiques et effets de L'Île aux Secrets sont générés localement. Les
-vingt-sept boucles historiques et les dix effets viennent de
+vingt-huit boucles historiques et les dix effets viennent de
 `scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les trois
 boucles de l'épave de 1782 (`cale-1782.mp3`, `carre-capitaine.mp3` et
 `chambre-cartes.mp3`) viennent d'AudioGen, modèle Stable Audio 3 Small-SFX,
@@ -14,7 +14,7 @@ n'est utilisé.
   Les trois boucles AudioGen ne sont pas reproduites par ce script.
 - Les fichiers synthétiques existants sont déterministes : les seeds et les
   textures produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 30 boucles sont dans `public/audio/music/`, les 10 effets dans
+- Les 31 boucles sont dans `public/audio/music/`, les 10 effets dans
   `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
   64 kbit/s. Les trois boucles AudioGen ont été normalisées à -18 LUFS.
 
@@ -52,6 +52,11 @@ n'est utilisé.
 | `chambre-cartes.mp3` | Chambre des Cartes | 1784 | AudioGen, gouttes, cartes, laiton | 28,00 s |
 | `chapelle-basse.mp3` | Chapelle Basse | 277 | water | 28,06 s |
 | `epilogue-passeuse.mp3` | Fin La Passeuse | 281 | water | 28,06 s |
+| `maison-emile.mp3` | Maison d'Émile | 331 | hearth | 28,06 s |
+
+La texture `hearth` a été ajoutée au générateur pour la 2.10.0 : un souffle
+doux, un bourdonnement lent et une respiration de feu. La boucle est
+synthétique et déterministe ; elle ne vient pas d'AudioGen.
 
 ## Effets sonores
 
