@@ -20,7 +20,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | A. Voix et carnet sonore | 2.9.1 | fait, production 2740 | 3 MP3, 2 effets, 6 E2E, transcriptions | aucun appareil réel |
 | B. Émile et la maison | 2.10.1 | fait, production 2744 (2.10.0 en 2742) | 2 scènes, 2 lettres, 3 issues, 5 E2E | aucun appareil réel |
 | B2. Canon et crédits | 2.10.3 | fait, production 2751 | bible, matrices, objectifs post-jeu, 5e question gatée, crédit | aucun nouveau média |
-| C. Cartes corrigées | 2.11.0 | fait, production 2753 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E | aucun appareil réel |
+| C. Cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E | aucun appareil réel |
 | D. Confort et accessibilité | 2.12.0 | à faire | - | dépend de C |
 | E. Registre des absents | 2.13.0 | à faire | - | décision sur la radiation |
 | F. Maison des marées | 2.14.0 | à faire | - | dépend de B |
@@ -41,8 +41,8 @@ sauvegarde. Production 2751, hash `be40a40a35a4ab49`.
 
 La 2.11.0 a été validée par 155 tests Vitest, 45 E2E, le typecheck, la
 validation de contenu et le build. Elle ajoute trois indices, trois illustrations
-et trois calques, sans nouveau marqueur ni changement de schéma. Production 2753,
-hash `2b9e624672d1f33f`.
+et trois calques, sans nouveau marqueur ni changement de schéma. Production 2754,
+hash `a315c719388328e1`.
 
 ## Journal des décisions
 

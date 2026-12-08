@@ -38,7 +38,7 @@ preuves.
 | Images | 78 WebP de jeu, dont 24 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
 | Tests | 155 tests Vitest, 45 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.11.0, déployée et vérifiée en 2753 (2.10.3 en 2751) |
+| Production | Version 2.11.0, déployée et vérifiée en 2754 (2.10.3 en 2751) |
 
 ## 3. Principes éditoriaux
 

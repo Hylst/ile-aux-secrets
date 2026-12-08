@@ -115,8 +115,8 @@ Aucun nouvel audio, aucun nouvel objet, aucun nouveau marqueur.
 ## 7. Déploiement
 
 - Source : commit `297ac0b`, CI GitHub verte.
-- Build plateforme : commit `ce675158`, déploiement Coolify 2753.
-- Production : HTTP 200, hash `2b9e624672d1f33f`, version 2.11.0 servie.
+- Build plateforme : commit `f3d6350`, déploiement Coolify 2754.
+- Production : HTTP 200, hash `a315c719388328e1`, version 2.11.0 servie.
 - 45 E2E de production verts, dont les 5 tests des cartes corrigées.
 - `check-touch` 13/13, `check-a11y` 0 commande sans nom, `check-prod` 342
   contrôles et 88 pages, `check-save-resilience` 2 clés, `platform-smoke` 92
