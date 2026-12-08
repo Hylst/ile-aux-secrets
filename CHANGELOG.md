@@ -17,6 +17,7 @@ Toutes les modifications notables du projet sont consignées ici.
 ### Vérification
 - 175 tests Vitest, 55 E2E Playwright locaux, typecheck, validation de contenu et build verts.
 - La radiation est expliquée sans établir ce qu'Étienne est devenu ; les quatre fins existantes restent inchangées.
+- 55 E2E de production, Lighthouse production du titre à 1,00 en accessibilité, bonnes pratiques et SEO, performance 0,97. Source `d650c4b`, build `05c204a`, déploiement 2761, hash `122f903445ce9acb`.
 - Schéma 6 inchangé, aucune migration de partie nécessaire.
 
 ## [2.12.0] - 2026-12-08

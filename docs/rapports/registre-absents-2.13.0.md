@@ -56,6 +56,18 @@ personnelle.
   comme des drapeaux consommés, au lieu d'exiger une déclaration terminale
   artificielle.
 
+## Déploiement
+
+- Source : commit `d650c4b`, CI GitHub verte `48144944587`.
+- Build plateforme : commit `05c204a`, déploiement Coolify 2761.
+- Production : HTTP 200, hash `122f903445ce9acb`, version 2.13.0 servie.
+- 55 E2E de production verts, dont les trois gestes de la radiation.
+- Lighthouse production sur le titre : performance 0,97, accessibilité 1,00,
+  bonnes pratiques 1,00, SEO 1,00, CLS 0,000, LCP 2,6 s.
+- `check-touch` 13/13, `check-a11y` 0 commande sans nom, `check-prod` 342
+  contrôles et 88 pages, `check-save-resilience` 2 clés, `platform-smoke` 92
+  applications, `check-ocr-names` 207 images, garde-fous de dépôt à 0.
+
 ## Limites
 
 - Aucun appareil réel. Les nouvelles scènes sont vérifiées en 320, 390, 1024,
@@ -64,4 +76,3 @@ personnelle.
   n'a pas été confirmée par transcription.
 - Le sort d'Étienne reste ouvert : le chapitre explique le geste administratif,
   pas la destination personnelle.
-- La production reste à déployer et à vérifier après ce rapport.
