@@ -67,9 +67,9 @@ e2e/
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé
-  assets/images/clues/        Vingt-quatre illustrations d’indice du journal
+  assets/images/clues/        Vingt-six illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
-  audio/music/                Trente et une boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile et quatre fins
+  audio/music/                Trente-trois boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile, greffe, quai et quatre fins
   audio/sfx/                  Dix effets sonores MP3
 docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio

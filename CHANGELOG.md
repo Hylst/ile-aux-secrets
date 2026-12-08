@@ -2,6 +2,23 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.13.0] - 2026-12-08
+
+### Ajouté
+- Quatre scènes administratives après l'épilogue : le greffe maritime, la salle des douanes, le quai des lettres et la maison de la capitainerie. Elles restent des scènes intérieures, sans nouveau marqueur de carte.
+- Huit indices documentaires sur la radiation de 1986 : registre de radiation, note de service, cachet de la capitainerie, bordereau de douane, liste des navires, lettre de rappel, photographie du quai et registre des absences.
+- Jeanne Vasseur, greffière du port, dont le témoignage partiel reconnaît la signature sans nommer l'auteur de l'ordre.
+- Trois gestes finaux : rendre la radiation publique, la laisser dans les archives ou la remettre à Émile sans la lire. Le troisième exige la rencontre d'Émile.
+- Objectif post-jeu « Le registre des absents », deux illustrations d'indice, deux vues de lieu et deux boucles AudioGen (`greffe.mp3`, `quai.mp3`).
+
+### Corrigé
+- Le contrôle de contenu compte désormais les signaux des objectifs post-jeu comme des drapeaux consommés, au lieu d'exiger une déclaration terminale artificielle.
+
+### Vérification
+- 175 tests Vitest, 55 E2E Playwright locaux, typecheck, validation de contenu et build verts.
+- La radiation est expliquée sans établir ce qu'Étienne est devenu ; les quatre fins existantes restent inchangées.
+- Schéma 6 inchangé, aucune migration de partie nécessaire.
+
 ## [2.12.0] - 2026-12-08
 
 ### Ajouté

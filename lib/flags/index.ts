@@ -422,6 +422,82 @@ export const narrativeFlags: NarrativeFlag[] = [
     image: "./assets/images/clues/fragment_corrections_marie.webp",
     imageAlt: "Un fragment de carte plié avec une ligne bleue pointillée vers une porte sous une falaise",
   },
+  {
+    id: "registre_radiation",
+    label: "La radiation de 1986",
+    description: "Le registre du port porte une ligne barrée au nom d'Étienne, datée du 12 novembre 1986.",
+    observation: "Le nom d'Étienne Moreau est barré d'un trait rouge. La mention dit « absence de domicile connu » et la signature porte « J. Vasseur, pour la capitainerie ».",
+    interpretation: "La radiation est un acte administratif du port. Elle ne dit ni qu'Étienne est mort, ni qu'il a quitté l'île de son plein gré.",
+    conclusion: "Le nom a été retiré par une décision du port, pas par une autorité judiciaire. La raison personnelle de l'absence reste hors du registre.",
+    nextStep: "Comparer la radiation avec la note de service et le registre des absences.",
+    image: "./assets/images/clues/registre_radiation.webp",
+    imageAlt: "Un registre ancien ouvert sous une lampe de laiton, avec une ligne barrée d'encre rouge",
+  },
+  {
+    id: "note_service_1986",
+    label: "La note de service",
+    description: "Une note du 10 novembre 1986 ordonne de retirer les noms sans adresse vérifiée.",
+    observation: "La note demande de nettoyer le registre avant l'inspection du port. Elle porte un cachet de la capitainerie, pas de signature. L'ordre oral n'est pas conservé.",
+    interpretation: "La radiation répond à une consigne administrative préparée deux jours plus tôt. La note ne nomme pas la personne qui a donné l'ordre.",
+    conclusion: "Le port a agi pour une inspection, pas pour établir la vérité sur une disparition.",
+    nextStep: "Retrouver le cachet et la liste des noms concernés.",
+  },
+  {
+    id: "cachet_capitainerie",
+    label: "Le cachet de la capitainerie",
+    description: "Le cachet triangulaire authentifie la note de 1986 et reprend un motif déjà présent en 1782.",
+    observation: "Le même triangle apparaît sur une page de cargaison de 1782 et sur le registre du village. Le cachet de 1986 est net; l'encre est plus récente.",
+    interpretation: "Le motif prouve une continuité administrative sur deux siècles. Il ne prouve pas que les mêmes personnes l'ont utilisé, ni que le sens du symbole soit resté identique.",
+    conclusion: "L'acte de 1986 est authentique. Son auteur humain reste une signature et un cachet, pas une personne identifiée.",
+    nextStep: "Comparer les dates, les signatures et les bordereaux de douane.",
+  },
+  {
+    id: "bordereau_douane",
+    label: "Le bordereau de douane",
+    description: "Une caisse de cartes et de registres au nom des Moreau a quitté l'île le 13 novembre 1986.",
+    observation: "Le bordereau mentionne une caisse de cartes et de registres, propriété de la famille Moreau, à destination de l'entrepôt de Saint-Martin. Aucun nom de passager n'y figure.",
+    interpretation: "Les papiers d'Étienne ont été déplacés après la radiation. Le bordereau ne dit pas si une personne les a accompagnés.",
+    conclusion: "Une partie des archives a quitté l'île. La disparition personnelle n'est pas documentée par ce départ.",
+    nextStep: "Vérifier la liste des navires et la photographie du quai.",
+  },
+  {
+    id: "liste_navires",
+    label: "La liste des navires",
+    description: "La Mouette est partie le 13 novembre 1986 avec un passager nommé « E. Moreau ».",
+    observation: "Le prénom du passager est raturé. La liste donne l'heure du départ et le nom du navire, mais pas l'âge ni la destination du passager.",
+    interpretation: "Le passager peut être Étienne ou un autre Moreau. La rature empêche de l'affirmer, et le quai n'a pas conservé de billet nominatif.",
+    conclusion: "Un Moreau a pu quitter l'île le lendemain de la radiation. L'identité du passager reste ouverte.",
+    nextStep: "Comparer la date avec la photographie du quai et la lettre de rappel.",
+  },
+  {
+    id: "lettre_rappel",
+    label: "La lettre de rappel",
+    description: "Une lettre du port à Étienne, datée du 20 novembre 1986, est revenue « destinataire inconnu ».",
+    observation: "La lettre demande à Étienne de régulariser sa situation. Elle a été postée après la radiation et porte le cachet de retour du port.",
+    interpretation: "Le port a tenté de joindre Étienne après l'avoir retiré du registre. La lettre prouve une tentative de contact, pas une réponse.",
+    conclusion: "La radiation n'a pas mis fin à toute correspondance administrative. Le port lui-même ne savait pas où joindre Étienne.",
+    nextStep: "Lire le registre des absences et la photographie du quai.",
+  },
+  {
+    id: "photo_quai_1986",
+    label: "La photographie du quai",
+    description: "Une photo du 13 novembre 1986 montre une silhouette de dos près d'une charrette et d'une malle.",
+    observation: "Le visage est hors champ. Au dos, une main a écrit « ne pas publier ». La date correspond au départ de La Mouette.",
+    interpretation: "La silhouette peut être Étienne, un autre passager ou un docker. La photographie documente un départ, pas une identité.",
+    conclusion: "Le quai a gardé une image du jour où les archives ont quitté l'île. Elle ne prouve pas qui se trouvait sur le quai.",
+    nextStep: "Comparer la photographie avec la liste des navires et le registre des absences.",
+    image: "./assets/images/clues/photo_quai_1986.webp",
+    imageAlt: "Une photographie ancienne posée sur un bureau, montrant une silhouette de dos près d'une charrette et d'une malle sur un quai",
+  },
+  {
+    id: "registre_absences",
+    label: "Le registre des absences",
+    description: "Trois noms ont été retirés en 1986; l'un d'eux porte la mention « revenu en 1988 ».",
+    observation: "Le registre classe les absences par année. En face d'un autre nom, une main postérieure a ajouté « revenu en 1988 ». Aucune colonne ne demande la cause de l'absence.",
+    interpretation: "Le port ne distinguait pas toujours l'absence administrative de la disparition personnelle. Une radiation pouvait être suivie d'un retour.",
+    conclusion: "Le registre prouve que la radiation de 1986 ne vaut pas disparition définitive. Il ne dit pas ce qu'Étienne est devenu.",
+    nextStep: "Décider ce que devient la radiation.",
+  },
 ]
 
 const additionalFlagIds = [
@@ -435,6 +511,10 @@ const additionalFlagIds = [
   "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
   "marques_jetee_lues", "acte_naissance_emile", "compas_marees_resolu", "horloge_marees_lue", "horloge_marees_reglee",
   "emile_sans_voir", "emile_registres", "emile_version_apaisee", "piste_maison_emile", "route_chapelle_basse",
+  "registre_radiation_lu", "note_service_lue", "cachet_capitainerie_lu", "bordereau_douane_lu",
+  "liste_navires_lue", "lettre_rappel_lue", "photo_quai_lue", "registre_absences_lu",
+  "jeanne_rencontre", "bureau_capitaine_visite", "radiation_publique", "radiation_archivee",
+  "radiation_emile", "radiation_choisie",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -450,6 +530,9 @@ export const terminalNarrativeFlagIds = [
   "marques_jetee_lues", "acte_naissance_emile", "piste_maison_emile",
   "lettre_marie_emile", "lettre_emile_marie", "emile_rencontre", "emile_sans_voir", "emile_registres", "emile_version_apaisee",
   "fragment_trace_origine", "fragment_corrections_etienne", "fragment_corrections_marie", "route_chapelle_basse",
+  "note_service_lue", "cachet_capitainerie_lu", "bordereau_douane_lu", "liste_navires_lue",
+  "lettre_rappel_lue", "photo_quai_lue", "jeanne_rencontre", "bureau_capitaine_visite",
+  "radiation_publique", "radiation_archivee", "radiation_emile",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

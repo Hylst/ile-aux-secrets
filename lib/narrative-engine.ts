@@ -1,7 +1,7 @@
 import type { Choice, GameMap, HotspotAction, Zone } from "./game-data"
 import type { NarrativeConditions, NarrativeEffects, NarrativeEvent } from "./game-types"
 import { NARRATIVE_EVENT_TYPES } from "./game-identifiers"
-import { chapterObjectives } from "./acts"
+import { chapterObjectives, postGameObjectives } from "./acts"
 import { terminalNarrativeFlagIds } from "./flags"
 
 export interface NarrativeSnapshot {
@@ -202,7 +202,7 @@ export function validateNarrativeGraph(map: GameMap): TransitionIssue[] {
   for (const zone of map.zones) {
     if (!reachable.has(zone.id)) issues.push({ path: `zones.${zone.id}`, message: "Scène orpheline : inaccessible via sorties narratives, déverrouillages ou carte" })
   }
-  for (const objective of Object.values(chapterObjectives)) {
+  for (const objective of [...Object.values(chapterObjectives), ...postGameObjectives]) {
     for (const signal of objective.signals) referencedFlags.add(signal)
   }
   for (const flag of producedFlags) {

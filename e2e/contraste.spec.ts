@@ -16,6 +16,9 @@ declare global {
 const axeSource = readFileSync(path.join(process.cwd(), 'node_modules', 'axe-core', 'axe.min.js'), 'utf8')
 
 async function expectReadableContrast(page: Page, label: string) {
+  // Les entrées de scène et les panneaux ont une transition d'opacité:
+  // mesurer pendant le fondu fausse les couleurs composites.
+  await page.waitForTimeout(700)
   await page.addScriptTag({ content: axeSource })
   const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] } }))
   const details = result.violations.flatMap((violation) =>
@@ -61,6 +64,49 @@ test.describe('contrastes mesurés', () => {
       await page.waitForTimeout(100)
       await expectReadableContrast(page, `onglet ${tab}`)
     }
+
+    expectNoProblems(problems)
+  })
+
+  test('les quatre scènes du registre des absents restent lisibles', async ({ page }) => {
+    const problems = collectProblems(page)
+    await seedSave(page, baseSave({
+      currentView: 'scene',
+      currentZone: 'archives_maritimes',
+      discoveredZones: ['archives_maritimes', 'crique_lanternes'],
+      unlockedZones: ['archives_maritimes', 'crique_lanternes'],
+      visitCount: { archives_maritimes: 1 },
+      flags: ['registre_veilleurs'],
+      gameCompleted: true,
+      completedEndingId: 'tresor_trouve',
+      endingHistory: ['tresor_trouve'],
+      chapterId: 'consequences',
+    }))
+    await page.goto('./', { waitUntil: 'networkidle' })
+    await skipSceneText(page)
+    await page.getByRole('button', { name: /Ouvrir la porte du greffe maritime/ }).click()
+    await expect(page.getByRole('heading', { name: 'Le Greffe Maritime' })).toBeVisible()
+    await skipSceneText(page)
+    await expectReadableContrast(page, 'greffe maritime')
+    await page.getByRole('button', { name: /Registre des radiations/ }).click()
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click()
+
+    await page.getByRole('button', { name: /Passer à la salle des douanes/ }).click()
+    await expect(page.getByRole('heading', { name: 'La Salle des Douanes' })).toBeVisible()
+    await skipSceneText(page)
+    await expectReadableContrast(page, 'salle des douanes')
+
+    await page.getByRole('button', { name: /Sortir sur le quai des lettres/ }).click()
+    await expect(page.getByRole('heading', { name: 'Le Quai des Lettres' })).toBeVisible()
+    await skipSceneText(page)
+    await expectReadableContrast(page, 'quai des lettres')
+    await page.getByRole('button', { name: /Registre des absences/ }).click()
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click()
+
+    await page.getByRole('button', { name: /Monter à la maison de la capitainerie/ }).click()
+    await expect(page.getByRole('heading', { name: 'La Maison de la Capitainerie' })).toBeVisible()
+    await skipSceneText(page)
+    await expectReadableContrast(page, 'maison de la capitainerie')
 
     expectNoProblems(problems)
   })

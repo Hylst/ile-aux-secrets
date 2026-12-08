@@ -22,7 +22,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | B2. Canon et crédits | 2.10.3 | fait, production 2751 | bible, matrices, objectifs post-jeu, 5e question gatée, crédit | aucun nouveau média |
 | C. Cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E | aucun appareil réel |
 | D. Confort et accessibilité | 2.12.0 | fait, production 2759 | 2 emplacements, texte seul, a11y 1,00, 165 tests, 51 E2E | aucun appareil réel |
-| E. Registre des absents | 2.13.0 | à faire | - | décision sur la radiation |
+| E. Registre des absents | 2.13.0 | fait, à déployer | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E | aucun appareil réel |
 | F. Maison des marées | 2.14.0 | à faire | - | dépend de B |
 | G. Procès des cartes | 2.15.0 | à faire | - | décision sur la cinquième fin |
 | H. Dernière marée | 2.16.0 | à faire | - | dépend de G |
@@ -43,6 +43,17 @@ La 2.11.0 a été validée par 155 tests Vitest, 45 E2E, le typecheck, la
 validation de contenu et le build. Elle ajoute trois indices, trois illustrations
 et trois calques, sans nouveau marqueur ni changement de schéma. Production 2754,
 hash `a315c719388328e1`.
+
+La 2.13.0 ouvre et ferme l'étape E. Le greffe maritime, la salle des douanes,
+le quai des lettres et la maison de la capitainerie répondent à la radiation de
+1986 : Jeanne Vasseur en reconnaît la signature, la note de service et le cachet
+en expliquent le cadre, le bordereau et la liste des navires suivent les papiers,
+la lettre de rappel prouve que le port ne savait pas où joindre Étienne, la
+photographie du quai ne montre qu'une silhouette de dos et le registre des
+absences rappelle qu'un nom radié pouvait revenir. Trois gestes finaux sont
+sauvegardés : publier, archiver ou remettre la radiation à Émile. 175 tests
+Vitest, 55 E2E, quatre scènes sans nouveau marqueur. Le sort d'Étienne reste
+ouvert et les quatre fins existantes ne sont pas modifiées.
 
 La 2.12.0 ferme l'étape D. Elle ajoute deux emplacements de sauvegarde avec nom,
 date et durée, un mode texte seul persisté hors partie, les contrastes mesurés

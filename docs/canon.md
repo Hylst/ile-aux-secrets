@@ -33,7 +33,10 @@ justifiée dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 | 1961 | Initiales sur l'arbre et médaillon | É.M. et M.L. sont associés; le médaillon porte « Pour Marie, avec tout mon amour. 1961. » | Le lien exact entre Étienne, Marie et ces initiales reste une hypothèse |
 | 3 mars 1962 | Naissance d'Émile | Émile est né de Marie Lefèvre; le père n'est pas inscrit | La paternité d'Étienne n'est ni confirmée ni infirmée |
 | 3 mars 1963 | Lettre de Marie à Émile | Marie confie une boîte de cartes à la maison et demande de l'ouvrir à vingt-cinq ans | Marie ne nomme pas le père et ne dit pas où elle se trouve |
-| 12 novembre 1986 | Disparition administrative | Le nom d'Étienne Moreau ne figure plus dans les registres du port | La destination, la date réelle et l'auteur de la radiation ne sont pas donnés |
+| 10 novembre 1986 | Note de service | La capitainerie ordonne de retirer les noms sans adresse vérifiée avant une inspection | L'auteur de l'ordre oral et le capitaine en poste ne sont pas nommés |
+| 12 novembre 1986 | Disparition administrative | Le nom d'Étienne Moreau ne figure plus dans les registres du port; Jeanne Vasseur signe la radiation pour la capitainerie | La destination d'Étienne, la date réelle de son départ et l'auteur de l'ordre téléphonique ne sont pas établis |
+| 13 novembre 1986 | Départ de La Mouette | Une caisse de cartes et de registres des Moreau part vers l'entrepôt de Saint-Martin; un passager « E. Moreau » figure sur la liste | Le prénom du passager est raturé; rien ne prouve qu'Étienne ait pris ce navire |
+| 20 novembre 1986 | Lettre de rappel | Le port écrit à Étienne pour régulariser sa situation; la lettre revient « destinataire inconnu » | L'adresse utilisée et la personne qui a reçu ou renvoyé le pli ne sont pas connues |
 | 3 mars 1987 | Lettre d'Émile à Marie | Émile a attendu le jour de ses vingt-cinq ans et a trouvé la boîte de cartes | La lettre n'a jamais été envoyée; elle ne dit pas si Marie est venue |
 | Présent | Traversée du narrateur | Le narrateur hérite de la carte annotée et rejoint l'île | Le récit ne date pas précisément l'arrivée ni le retour |
 
@@ -73,6 +76,15 @@ Né le 3 mars 1962, fils de Marie. Il vit dans la maison de famille derrière la
 taverne. Il parle de Marie avec prudence, refuse de nommer son père et ne
 confirme pas son lien exact avec le narrateur. Sa lettre de 1987 montre qu'il a
 attendu et cherché, sans obtenir de réponse.
+
+### Jeanne Vasseur
+
+Greffière du port au moment de la radiation de 1986. Elle signe l'acte « pour la
+capitainerie » sur un ordre téléphonique qu'elle n'a pas conservé. Elle affirme
+qu'on lui avait demandé de nettoyer le registre avant une inspection et qu'elle
+ignorait où se trouvait Étienne. Son témoignage est partiel et daté par les
+registres, pas par une déposition. Elle ne sait pas qui a donné l'ordre et ne
+peut pas dire ce qu'Étienne est devenu.
 
 ### Anselmo
 
@@ -119,6 +131,16 @@ et une présence; le timbre et le contenu évoquent Étienne, sans l'authentifie
 - **Archives maritimes** : registre des veilleurs, acte de naissance d'Émile.
 - **Observatoire de nuit** : constellation des veilleurs, carnet.
 - **Chapelle des Mémoires** : serment, cloche, choix de transmission.
+
+### Post-jeu du registre des absents
+
+- **Greffe maritime** : registre des radiations, note de service, cachet de la
+  capitainerie, témoignage de Jeanne Vasseur.
+- **Salle des douanes** : bordereau de la caisse Moreau, liste des navires.
+- **Quai des lettres** : lettre de rappel revenue, photographie du quai,
+  registre des absences.
+- **Maison de la capitainerie** : bureau du capitaine, décision finale sur la
+  radiation.
 
 ### Post-jeu de 1782
 
@@ -187,8 +209,11 @@ absents et le procès des cartes, et seulement si elle apporte un geste distinct
 - Étape C, traitée en 2.11.0 : les trois fragments viennent des archives
   maritimes, de l'observatoire de nuit et du phare. La descente sous la chapelle
   basse est attribuée à Marie par ressemblance d'écriture, sans preuve.
-- Étape E : qui a signé la radiation de 1986, et que cachait le registre des
-  absents ?
+- Étape E, traitée en 2.13.0 : Jeanne Vasseur a signé la radiation sur un ordre
+  téléphonique de la capitainerie. La note de service et le registre des absences
+  expliquent le geste administratif, sans établir ce qu'Étienne est devenu. Le
+  passager de La Mouette reste non identifié et la lettre de rappel prouve que
+  le port lui-même ne savait pas où le joindre.
 - Étape F : quelle maison des marées relie le compas, l'horloge et les cycles de
   l'île ?
 - Étape G : que faut-il publier, protéger ou rendre aux familles ?

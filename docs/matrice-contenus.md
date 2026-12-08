@@ -1,6 +1,6 @@
 # Matrice des contenus
 
-Version de référence : 2.11.0, 8 décembre 2026. Ce fichier relie chaque indice,
+Version de référence : 2.13.0, 8 décembre 2026. Ce fichier relie chaque indice,
 chaque hypothèse, chaque route et chaque fin. Il sert aux contrôles de contenu et
 aux étapes suivantes du grand arc.
 
@@ -46,6 +46,14 @@ aux étapes suivantes du grand arc.
 | `fragment_trace_origine` | Archives maritimes | Le tracé côtier d'origine, annoté 1782 au crayon | La main du copiste, la date réelle du dessin | Aucune |
 | `fragment_corrections_etienne` | Observatoire de nuit | Le raccourci du village est barré et la route de l'observatoire rouverte | La signature, la date de la correction | Aucune |
 | `fragment_corrections_marie` | Phare | Une descente sous la chapelle des Mémoires rejoint la chapelle basse | L'attribution de la main, la date, l'usage réel de la descente | Aucune |
+| `registre_radiation` | Greffe maritime | Le nom d'Étienne est barré au 12 novembre 1986, signé J. Vasseur pour la capitainerie | La destination d'Étienne, l'auteur de l'ordre | Aucune |
+| `note_service_1986` | Greffe maritime | Une inspection a motivé le retrait des noms sans adresse vérifiée | Le nom du capitaine, l'ordre oral | Aucune |
+| `cachet_capitainerie` | Greffe maritime | Le cachet authentifie la note et reprend un motif de 1782 | L'identité des mains, le sens actuel du symbole | Aucune |
+| `bordereau_douane` | Salle des douanes | Une caisse de cartes et de registres Moreau part vers Saint-Martin le 13 novembre 1986 | La présence d'Étienne dans la caisse | Aucune |
+| `liste_navires` | Salle des douanes | La Mouette part avec un passager « E. Moreau » | Le prénom raturé, l'identité du passager | Aucune |
+| `lettre_rappel` | Quai des lettres | Le port écrit à Étienne après la radiation; le pli revient « destinataire inconnu » | L'adresse et la réponse d'Étienne | Aucune |
+| `photo_quai_1986` | Quai des lettres | Une silhouette de dos quitte le quai le 13 novembre 1986 | L'identité de la silhouette | Aucune |
+| `registre_absences` | Quai des lettres | Une radiation pouvait être suivie d'un retour; un nom revient en 1988 | Le sort d'Étienne | Aucune |
 
 ## 2. Hypothèses
 
@@ -81,6 +89,10 @@ condition de fin.
 | Chapelle basse vers la Passeuse | Serment, horloge, deux serments | Quatrième fin | Ne remplace pas les trois autres |
 | Village vers seuil de la maison | Première fin | Lettre de 1963, fenêtre | N'ouvre pas la cuisine |
 | Seuil vers cuisine | Acte de naissance | Émile, lettre de 1987, trois issues | Ne change pas l'historique des fins |
+| Archives vers greffe | Première fin et registre des veilleurs | Radiation, note de service, cachet | Ne prouve pas ce qu'Étienne est devenu |
+| Greffe vers douanes | Greffe ouvert | Bordereau, liste des navires | Ne dit pas qui a pris le navire |
+| Greffe ou quai vers capitainerie | Radiation et registre des absences lus | Décision sur la radiation | N'ajoute aucune fin |
+| Capitainerie vers décision | Deux registres lus | Radiation publique, archivée ou remise à Émile | Ne modifie pas l'historique des fins |
 
 Le seuil de la maison est annoncé avant la première fin par la maison fermée du
 village et par le détail de la scène. La route vers le seuil reste masquée tant
@@ -127,6 +139,9 @@ issues de la maison ajoutent des drapeaux (`emile_registres`,
 | Post-jeu cartes | Retrouver le tracé d'origine | `fragment_trace_origine` |
 | Post-jeu cartes | Lire les corrections d'Étienne | `fragment_corrections_etienne` |
 | Post-jeu cartes | Retrouver le calque de Marie | `fragment_corrections_marie` |
+| Post-jeu absents | Ouvrir le greffe maritime | scène `greffe_maritime` |
+| Post-jeu absents | Lire la radiation de 1986 | `registre_radiation_lu` |
+| Post-jeu absents | Décider ce que devient la radiation | `radiation_choisie` |
 
 Les sentinelles `partie_terminee` et `fin_inscrite` ne cochent que l'épilogue.
 Elles ne cochent jamais les objectifs post-jeu. Une fin est reconnue par son
@@ -139,6 +154,12 @@ identifiant dans `endingHistory`, pas par le seul drapeau `gameCompleted`.
 - La 2.11.0 n'ajoute aucun champ obligatoire. Les trois fragments sont des
   drapeaux et des indices (`cluesFound`); `route_chapelle_basse` note seulement
   la descente empruntée.
+- La 2.12.0 n'ajoute aucun champ obligatoire : le mode texte seul et les deux
+  emplacements vivent hors de la sauvegarde de partie.
+- La 2.13.0 n'ajoute aucun champ obligatoire. Les huit indices documentaires
+  sont des fiches et des drapeaux; `radiation_choisie` note le geste final,
+  `radiation_publique`, `radiation_archivee` ou `radiation_emile` en garde la
+  variante.
 - `playerName` est lu par le récit, le journal, la maison et l'épilogue.
 - `endingHistory` porte les fins réellement atteintes.
 - `hypotheses` est nettoyé à la lecture : une hypothèse sans preuve connue est

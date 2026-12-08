@@ -2,21 +2,22 @@
 
 Les musiques et effets de L'Île aux Secrets sont générés localement. Les
 vingt-huit boucles synthétiques et les dix effets viennent de
-`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les trois
-boucles de l'épave de 1782 (`cale-1782.mp3`, `carre-capitaine.mp3` et
-`chambre-cartes.mp3`) viennent d'AudioGen, modèle Stable Audio 3 Small-SFX,
-avec des seeds documentés. Aucun échantillon, boucle ou enregistrement tiers
-n'est utilisé.
+`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les cinq
+boucles AudioGen (`cale-1782.mp3`, `carre-capitaine.mp3`,
+`chambre-cartes.mp3`, `greffe.mp3` et `quai.mp3`) viennent de Stable Audio 3
+Small-SFX, avec des seeds documentés. Aucun échantillon, boucle ou
+enregistrement tiers n'est utilisé.
 
-- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les trois
+- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les cinq
   rendus Stable Audio 3 suivent la Stability AI Community License.
 - Commande de régénération des boucles synthétiques : `pnpm audio:generate`.
-  Les trois boucles AudioGen ne sont pas reproduites par ce script.
+  Les cinq boucles AudioGen ne sont pas reproduites par ce script.
 - Les fichiers synthétiques existants sont déterministes : les seeds et les
   textures produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 31 boucles sont dans `public/audio/music/`, les 10 effets dans
+- Les 33 boucles sont dans `public/audio/music/`, les 10 effets dans
   `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
-  64 kbit/s. Les trois boucles AudioGen ont été normalisées à -18 LUFS.
+  64 kbit/s. Les cinq boucles AudioGen ont été normalisées entre -18 et
+  -18,5 LUFS.
 
 ## Boucles d'ambiance
 
@@ -133,3 +134,19 @@ Les deux effets d'amorce sont produits par
 correspondante, à 50 % du volume, et respectent la case « effets sonores ».
 Les transcriptions Whisper locales sont correctes pour les trois prises après
 réglage de l'écho de la lagune.
+
+
+## Boucles du registre des absents 2.13.0
+
+Deux boucles ont été générées le 8 décembre 2026 avec Stable Audio 3 Small-SFX,
+28 secondes, 8 steps, Q8_0, sur une RTX 5070 8 Go. Elles ont été normalisées à
+-18 LUFS (quai) et -18,5 LUFS (greffe), puis encodées en MP3 64 kbit/s,
+22 050 Hz, stéréo. Les prompts et seeds sont dans
+`docs/audio-provenance/greffe.wav.provenance.json` et
+`docs/audio-provenance/quai.wav.provenance.json`. Aucune parole ni voix n'est
+demandée.
+
+| Fichier | Zone | Prompt | Seed | Loudness |
+| --- | --- | --- | ---: | ---: |
+| `greffe.mp3` | Greffe maritime et capitainerie | pluie sur les vitres, horloge, pages, lampe de laiton, corne lointaine, bois qui craque | 1986 | -18,5 LUFS |
+| `quai.mp3` | Quai des lettres | eau contre la pierre, mouettes, cordages, coque, corne douce, pas sur les pavés | 1987 | -18,0 LUFS |

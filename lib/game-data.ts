@@ -105,6 +105,13 @@ export const journalCharacters: JournalCharacter[] = [
     ],
   },
   {
+    id: "jeanne_vasseur",
+    name: "Jeanne Vasseur",
+    known: "Greffière du port, elle reconnaît avoir signé la radiation d'Étienne en 1986 sur un ordre téléphonique de la capitainerie. Elle conserve une copie de la note de service, pas l'ordre oral.",
+    unknowns: "Elle ne sait pas ce qu'Étienne est devenu et ne peut pas nommer la personne qui a donné l'ordre. Son témoignage est daté par les registres, pas par une déposition.",
+    clueIds: ["registre_radiation", "note_service_1986", "cachet_capitainerie"],
+  },
+  {
     id: "premier_veilleur",
     name: "Yves Le Goff",
     known: "Le livre de bord de 1782 le nomme premier veilleur des archives de l'île. Il commandait un navire chargé de cartes et de registres, pas d'or.",
@@ -332,7 +339,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.12.0",
+  version: "2.13.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -396,6 +403,8 @@ export const gameMap: GameMap = {
     { id: "ambiance_chambre_cartes", url: "./audio/music/chambre-cartes.mp3", loop: true, volume_modifier: 0.72, zone_id: "chambre_cartes" },
     { id: "ambiance_chapelle_basse", url: "./audio/music/chapelle-basse.mp3", loop: true, volume_modifier: 0.6, zone_id: "chapelle_basse" },
     { id: "ambiance_maison", url: "./audio/music/maison-emile.mp3", loop: true, volume_modifier: 0.6, zone_id: "maison_emile" },
+    { id: "ambiance_greffe", url: "./audio/music/greffe.mp3", loop: true, volume_modifier: 0.65, zone_id: "greffe_maritime" },
+    { id: "ambiance_quai", url: "./audio/music/quai.mp3", loop: true, volume_modifier: 0.65, zone_id: "quai_lettres" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
@@ -1920,6 +1929,16 @@ export const gameMap: GameMap = {
         },
         choices: [
           {
+            id: "archives_ouvrir_greffe",
+            text: "Ouvrir la porte du greffe maritime",
+            action: "goto_zone",
+            target: "greffe_maritime",
+            requires_completed_game: true,
+            requires_flags: ["registre_veilleurs"],
+            hint: "Lisez le registre des veilleurs, puis revenez après une première traversée.",
+            consequenceText: "Une porte de service s'ouvre derrière les archives. Le port a gardé ses propres registres.",
+          },
+          {
             text: "Monter vers le crâne avec la vérité complète",
             action: "goto_zone",
             target: "montagne",
@@ -2823,6 +2842,387 @@ export const gameMap: GameMap = {
             text: "Consulter la carte",
             action: "goto_map",
           },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // REGISTRE DES ABSENTS, LE GREFFE MARITIME
+    // ------------------------------------------
+    {
+      id: "greffe_maritime",
+      name: "Le Greffe Maritime",
+      description: "Le bureau des registres du port, après la première traversée",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Le greffe du port sent la cire et le papier humide. Jeanne Vasseur y classe les bordereaux de 1986. Une ligne barrée à l'encre rouge attend dans le registre des radiations.",
+      relatedClueIds: ["registre_radiation", "note_service_1986", "cachet_capitainerie"],
+      hints: [
+        "Le greffe ne s'ouvre qu'après une première traversée et la lecture du registre des veilleurs.",
+        "Lisez la radiation, la note de service et le cachet avant de monter à la capitainerie.",
+        "Le registre des absences se trouve sur le quai, pas dans la maison de la capitainerie.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/greffe_maritime_scene.webp",
+        music: "ambiance_greffe",
+        text: "Le greffe sent la cire et le papier humide. Derrière le comptoir, Jeanne Vasseur classe des bordereaux. Sur la table, un registre ouvert porte une ligne barrée à l'encre rouge.",
+        detailText: "La pluie glisse sur les vitres du port. Des liasses de bordereaux s'empilent sous une lampe de laiton; une boîte de cachets en bois attend près de l'encre. Jeanne Vasseur travaille sans se retourner, comme si la porte s'ouvrait souvent à cette heure.",
+        revisitDescriptions: [
+          { requires_flags: ["registre_radiation_lu"], text: "La ligne barrée est toujours là. Jeanne Vasseur ne la recopie pas; elle dit que le registre garde la trace du geste, pas la raison de la personne qui l'a demandé." },
+          { requires_flags: ["radiation_publique"], text: "Une copie de la radiation est sortie du greffe. Jeanne Vasseur a cessé de ranger les bordereaux de 1986; elle attend de voir ce que le port en fera." },
+        ],
+        hotspots: [
+          {
+            id: "greffe_jeanne",
+            name: "Jeanne Vasseur, greffière",
+            coords: { x: 10, y: 30, width: 30, height: 38 },
+            on_click: {
+              type: "dialog",
+              text: "Jeanne Vasseur a signé la radiation le 12 novembre 1986, sur un ordre téléphonique de la capitainerie. Elle dit qu'on lui avait demandé de nettoyer le registre avant une inspection et qu'elle ignorait où se trouvait Étienne. Elle conserve une copie de la note de service, mais pas l'ordre oral.",
+              sets_flags: ["jeanne_rencontre"],
+              journalText: "Jeanne Vasseur, greffière du port, reconnaît avoir signé la radiation de 1986 sur ordre téléphonique. Elle ne sait pas ce qu'Étienne est devenu et n'a pas conservé l'ordre oral.",
+            },
+          },
+          {
+            id: "greffe_registre_radiation",
+            name: "Registre des radiations",
+            coords: { x: 42, y: 58, width: 25, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "La page du 12 novembre 1986 porte le nom d'Étienne Moreau, barré d'un trait rouge. La mention dit « absence de domicile connu ». La signature, « J. Vasseur, pour la capitainerie », engage le port, pas un tribunal.",
+              sets_flags: ["registre_radiation_lu"],
+              clueId: "registre_radiation",
+              journalText: "Le registre du port porte la radiation d'Étienne Moreau au 12 novembre 1986, pour absence de domicile connu, signée J. Vasseur pour la capitainerie. L'acte est administratif; il ne dit pas ce qu'Étienne est devenu.",
+            },
+          },
+          {
+            id: "greffe_note_service",
+            name: "Note de service de 1986",
+            coords: { x: 68, y: 12, width: 22, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "Une note du 10 novembre 1986 demande de retirer les noms sans adresse vérifiée avant l'inspection du port. Elle porte un cachet, pas de signature. L'ordre vient de la capitainerie; le nom de la personne qui l'a dicté n'est pas écrit.",
+              sets_flags: ["note_service_lue"],
+              clueId: "note_service_1986",
+              journalText: "Une note de service du 10 novembre 1986 ordonne de retirer les noms sans adresse vérifiée avant une inspection. Elle est authentifiée par un cachet, sans nom d'auteur.",
+            },
+          },
+          {
+            id: "greffe_cachet",
+            name: "Cachet de la capitainerie",
+            coords: { x: 70, y: 70, width: 20, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Le cachet triangulaire de la capitainerie authentifie la note. Le même motif apparaît sur une page de cargaison de 1782 et sur le registre du village. Le cachet prouve une continuité administrative, pas l'identité des mains qui l'ont utilisé.",
+              sets_flags: ["cachet_capitainerie_lu"],
+              clueId: "cachet_capitainerie",
+              journalText: "Le cachet triangulaire de la capitainerie authentifie la note de 1986. Le même motif figure sur des documents de 1782 et au village; il prouve une continuité administrative, pas une identité.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire toucher du doigt la décision administrative avant de la juger.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "moderee",
+          objective: "Retrouver l'acte qui a retiré le nom d'Étienne",
+          revealLevel: "clue",
+          entryContext: "Après une première traversée, une porte du fond des archives mène au greffe du port.",
+          expectedEvolution: "Le joueur découvre que la radiation est datée et signée, mais que la raison réelle de la disparition reste hors du registre.",
+          exitHint: "Lisez la radiation, la note et le cachet, puis descendez aux douanes ou sortez sur le quai.",
+          character: "Jeanne Vasseur, greffière du port",
+        },
+        choices: [
+          {
+            text: "Passer à la salle des douanes",
+            action: "goto_zone",
+            target: "salle_douanes",
+            consequenceText: "Une porte intérieure mène aux caisses et aux bordereaux de douane.",
+          },
+          {
+            text: "Sortir sur le quai des lettres",
+            action: "goto_zone",
+            target: "quai_lettres",
+            consequenceText: "L'air du port remplace l'odeur de cire.",
+          },
+          {
+            text: "Monter à la maison de la capitainerie",
+            action: "goto_zone",
+            target: "maison_capitainerie",
+            requires_flags: ["registre_radiation_lu", "registre_absences_lu"],
+            hint: "Lisez la radiation au greffe et le registre des absences sur le quai avant de monter.",
+          },
+          {
+            text: "Revenir aux archives maritimes",
+            action: "goto_zone",
+            target: "archives_maritimes",
+          },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // REGISTRE DES ABSENTS, LA SALLE DES DOUANES
+    // ------------------------------------------
+    {
+      id: "salle_douanes",
+      name: "La Salle des Douanes",
+      description: "Les caisses et les bordereaux du port, après la radiation",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La salle des douanes garde les bordereaux de sortie du port. Une caisse de cartes et de registres au nom des Moreau a quitté l'île le 13 novembre 1986. Le nom du passager est raturé.",
+      relatedClueIds: ["bordereau_douane", "liste_navires"],
+      hints: [
+        "Le bordereau de douane décrit ce qui a quitté l'île, pas qui l'a accompagné.",
+        "La liste des navires porte une rature sur le prénom du passager.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/archive_maritime_scene.webp",
+        music: "ambiance_archives",
+        text: "La salle des douanes empile des caisses et des registres. Une fenêtre donne sur le quai; la marée basse découvre des pieux noirs. Un bordereau dépasse d'une liasse, encore marqué du cachet du port.",
+        detailText: "Les étagères portent des bordereaux classés par année. Une caisse de cartes et de registres au nom des Moreau a été pesée ici avant de partir. Le quai, derrière la vitre, garde les mêmes pieux que la photographie de 1986.",
+        revisitDescriptions: [
+          { requires_flags: ["bordereau_douane_lu"], text: "La caisse des Moreau n'est plus sur le quai. Le bordereau reste classé à l'année 1986, avec la mention de l'entrepôt de Saint-Martin et aucun nom de passager." },
+          { requires_flags: ["liste_navires_lue"], text: "La liste des navires est revenue sur le dessus de la pile. La rature du prénom est toujours aussi nette; elle ne dit pas si le passager était Étienne." },
+        ],
+        hotspots: [
+          {
+            id: "douane_bordereau",
+            name: "Bordereau de douane",
+            coords: { x: 34, y: 56, width: 28, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "Le bordereau du 13 novembre 1986 décrit une caisse de cartes et de registres au nom de la famille Moreau. La destination porte « entrepôt de Saint-Martin ». Rien n'indique qui a accompagné la caisse.",
+              sets_flags: ["bordereau_douane_lu"],
+              clueId: "bordereau_douane",
+              journalText: "Un bordereau de douane du 13 novembre 1986 liste une caisse de cartes et de registres au nom des Moreau, vers l'entrepôt de Saint-Martin. Les papiers ont quitté l'île, pas forcément une personne.",
+            },
+          },
+          {
+            id: "douane_liste_navires",
+            name: "Liste des navires",
+            coords: { x: 66, y: 28, width: 24, height: 30 },
+            on_click: {
+              type: "dialog",
+              text: "La liste mentionne La Mouette, partie le 13 novembre 1986 avec un passager inscrit « E. Moreau ». Le prénom est raturé; la rature empêche de savoir s'il s'agit d'Étienne ou d'un autre Moreau.",
+              sets_flags: ["liste_navires_lue"],
+              clueId: "liste_navires",
+              journalText: "La liste des navires mentionne La Mouette, partie le 13 novembre 1986 avec un passager « E. Moreau ». Le prénom est raturé; l'identité du passager n'est pas établie.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Séparer le déplacement des archives de la disparition d'une personne.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Savoir ce que le port a fait sortir de l'île",
+          revealLevel: "clue",
+          entryContext: "Le greffe ouvre sur la salle des douanes, où les bordereaux de 1986 sont encore classés.",
+          expectedEvolution: "Le joueur découvre que des cartes et des registres ont quitté l'île, sans preuve que la personne ait pris le même navire.",
+          exitHint: "Lisez le bordereau et la liste des navires, puis retournez au greffe ou gagnez le quai.",
+          character: "Les registres de la douane",
+        },
+        choices: [
+          { text: "Revenir au greffe", action: "goto_zone", target: "greffe_maritime" },
+          { text: "Sortir sur le quai des lettres", action: "goto_zone", target: "quai_lettres" },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // REGISTRE DES ABSENTS, LE QUAI DES LETTRES
+    // ------------------------------------------
+    {
+      id: "quai_lettres",
+      name: "Le Quai des Lettres",
+      description: "Le quai des lettres recommandées et des départs de 1986",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Le quai des lettres garde les plis revenus et les registres d'absences du port. Une lettre adressée à Étienne est revenue avec la mention « destinataire inconnu ». Une photographie de 1986 montre une silhouette de dos.",
+      relatedClueIds: ["lettre_rappel", "photo_quai_1986", "registre_absences"],
+      hints: [
+        "La lettre de rappel est datée après la radiation.",
+        "Le registre des absences prouve qu'une radiation pouvait être suivie d'un retour.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/quai_lettres_scene.webp",
+        music: "ambiance_quai",
+        text: "Le quai est désert. Une grue dort au-dessus des caisses; un bateau tire sur ses amarres. Dans le bureau du port, une lettre revenue et un registre d'absences attendent côte à côte.",
+        detailText: "L'eau frappe les pierres sous le quai. Les caisses de courrier portent encore des étiquettes de 1986; une lampe reste allumée dans le bureau des lettres. Le registre des absences est ouvert à la page des noms retirés.",
+        revisitDescriptions: [
+          { requires_flags: ["registre_absences_lu"], text: "Le registre est resté ouvert sur les trois noms de 1986. La mention « revenu en 1988 » empêche de lire la radiation comme une disparition définitive." },
+          { requires_flags: ["photo_quai_lue"], text: "La photographie est retournée contre la lampe. La silhouette de dos ne prend pas de nom; la mention « ne pas publier » reste la seule annotation." },
+        ],
+        hotspots: [
+          {
+            id: "quai_lettre_rappel",
+            name: "Lettre de rappel",
+            coords: { x: 22, y: 52, width: 26, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Une lettre du port adressée à Étienne, datée du 20 novembre 1986, est revenue avec la mention « destinataire inconnu ». Elle lui demandait de régulariser sa situation. Le port lui a donc écrit après l'avoir radié.",
+              sets_flags: ["lettre_rappel_lue"],
+              clueId: "lettre_rappel",
+              journalText: "Une lettre du port à Étienne, datée du 20 novembre 1986, est revenue « destinataire inconnu ». Elle demandait une régularisation après la radiation; elle prouve une tentative de contact, pas une réponse.",
+            },
+          },
+          {
+            id: "quai_photo_1986",
+            name: "Photographie du quai",
+            coords: { x: 56, y: 26, width: 24, height: 28 },
+            on_click: {
+              type: "dialog",
+              text: "La photographie, datée du 13 novembre 1986, montre une silhouette de dos près d'une charrette et d'une malle. Le visage est hors champ. Au dos, une main a écrit « ne pas publier ».",
+              sets_flags: ["photo_quai_lue"],
+              clueId: "photo_quai_1986",
+              journalText: "Une photographie du 13 novembre 1986 montre une silhouette de dos près d'une charrette et d'une malle. Le visage manque et la mention « ne pas publier » n'identifie personne.",
+            },
+          },
+          {
+            id: "quai_registre_absences",
+            name: "Registre des absences",
+            coords: { x: 68, y: 66, width: 22, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Le registre liste trois noms retirés en 1986. En face d'un autre nom, une main postérieure a ajouté « revenu en 1988 ». Une radiation pouvait donc être suivie d'un retour; le port ne distinguait pas toujours l'absence de la disparition.",
+              sets_flags: ["registre_absences_lu"],
+              clueId: "registre_absences",
+              journalText: "Le registre des absences liste trois noms retirés en 1986. L'un d'eux porte la mention « revenu en 1988 »; une radiation administrative n'équivaut donc pas à une mort.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Donner au joueur la preuve que l'acte administratif ne tranche pas la vie d'une personne.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "tension",
+          tension: "croissante",
+          objective: "Comparer la radiation avec les traces du quai",
+          revealLevel: "revelation",
+          entryContext: "Le quai des lettres conserve les plis revenus et les registres d'absences du port.",
+          expectedEvolution: "Le joueur comprend qu'une radiation pouvait être réversible et que le port a continué d'écrire à Étienne après l'avoir retiré.",
+          exitHint: "Lisez la lettre, la photographie et le registre des absences avant de monter à la capitainerie.",
+          character: "Les archives du quai, Jeanne Vasseur par ses dossiers",
+        },
+        choices: [
+          { text: "Revenir au greffe", action: "goto_zone", target: "greffe_maritime" },
+          { text: "Passer par la salle des douanes", action: "goto_zone", target: "salle_douanes" },
+          {
+            text: "Monter à la maison de la capitainerie",
+            action: "goto_zone",
+            target: "maison_capitainerie",
+            requires_flags: ["registre_radiation_lu", "registre_absences_lu"],
+            hint: "Lisez la radiation au greffe et le registre des absences sur le quai avant de monter.",
+          },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // REGISTRE DES ABSENTS, LA CAPITAINERIE
+    // ------------------------------------------
+    {
+      id: "maison_capitainerie",
+      name: "La Maison de la Capitainerie",
+      description: "Le bureau du capitaine du port, où la radiation peut changer de mains",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La maison de la capitainerie domine le port. Le bureau garde une table, une carte et un téléphone muet. La radiation de 1986 peut être publiée, laissée aux archives ou remise à Émile.",
+      relatedClueIds: ["registre_radiation", "registre_absences"],
+      hints: [
+        "La capitainerie ne s'ouvre qu'après la lecture de la radiation et du registre des absences.",
+        "Trois gestes sont possibles : publier, archiver ou remettre la radiation à Émile.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/greffe_maritime_scene.webp",
+        music: "ambiance_greffe",
+        text: "La maison de la capitainerie domine le port. Le bureau garde une table, une carte et un téléphone muet. La décision de 1986 peut encore changer de mains.",
+        detailText: "La pièce est plus haute que le greffe et sent le bois ciré. Une carte du port couvre la table; le téléphone n'a plus de ligne. Par la fenêtre, le quai et la caisse de courrier de 1986 tiennent dans le même cadre.",
+        revisitDescriptions: [
+          { requires_flags: ["radiation_publique"], text: "La copie de la radiation n'est plus sur le bureau. La capitainerie garde la note de service; le port devra désormais répondre de la décision devant d'autres que lui." },
+          { requires_flags: ["radiation_archivee"], text: "Le classeur de 1986 a retrouvé sa place. La radiation reste consultable, mais la pièce n'a pas changé de mains et la décision n'a pas été publiée." },
+          { requires_flags: ["radiation_emile"], text: "Le bureau est vide de la copie remise à Émile. Ni vous ni lui n'avez lu la radiation ensemble; la décision administrative a changé de mains sans devenir une réponse." },
+        ],
+        hotspots: [
+          {
+            id: "capitainerie_bureau",
+            name: "Bureau du capitaine",
+            coords: { x: 58, y: 34, width: 28, height: 26 },
+            on_click: {
+              type: "dialog",
+              text: "Le bureau ne contient pas l'ordre original, seulement une copie de la note de service. Une ligne a été ajoutée à la main: « régulariser les absents avant l'inspection ». Aucun nom de capitaine ne l'accompagne.",
+              sets_flags: ["bureau_capitaine_visite"],
+              journalText: "Le bureau de la capitainerie ne conserve que la note de service, sans l'ordre oral ni le nom du capitaine qui l'a transmis.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Laisser au joueur le geste final sur la décision administrative, sans trancher la disparition.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "forte",
+          objective: "Décider ce que devient la radiation de 1986",
+          revealLevel: "climax",
+          entryContext: "Après le greffe et le quai, la maison de la capitainerie ouvre son bureau.",
+          expectedEvolution: "Le joueur peut publier, archiver ou remettre la radiation; chaque geste est consigné sans modifier les fins existantes.",
+          exitHint: "Lisez le bureau, puis choisissez ce que vous faites de la radiation.",
+          character: "Le port, Jeanne Vasseur par ses dossiers, Émile par la radiation",
+        },
+        choices: [
+          {
+            id: "radiation_publier",
+            text: "Rendre la radiation publique",
+            action: "goto_map",
+            once: true,
+            sets_flags: ["radiation_choisie", "radiation_publique"],
+            consequenceText: "La copie de la radiation quitte la capitainerie. Le port devra répondre de son acte.",
+            journalText: "Ce que je choisis de faire de la radiation : je l'ai rendue publique. Le port devra reconnaître que le nom d'Étienne a été retiré par une décision administrative, sans qu'aucune enquête n'ait établi ce qu'il est devenu.",
+          },
+          {
+            id: "radiation_archiver",
+            text: "Laisser la radiation dans les archives",
+            action: "goto_map",
+            once: true,
+            sets_flags: ["radiation_choisie", "radiation_archivee"],
+            consequenceText: "La radiation retourne dans le classeur de 1986. Elle reste consultable, mais ne sera pas publiée.",
+            journalText: "Ce que je choisis de faire de la radiation : je l'ai laissée dans les archives, avec la note de service et le registre des absences. La décision reste consultable, mais elle ne sera pas publiée.",
+          },
+          {
+            id: "radiation_remettre_emile",
+            text: "Remettre la radiation à Émile sans la lire",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["emile_rencontre"],
+            hint: "Rencontrez Émile dans la maison de famille avant de lui remettre la radiation.",
+            sets_flags: ["radiation_choisie", "radiation_emile"],
+            consequenceText: "Émile reçoit la copie sans que vous la lisiez devant lui. Il sait que le port a retiré le nom; il ne sait pas davantage ce qui est arrivé.",
+            journalText: "Ce que je choisis de faire de la radiation : je l'ai remise à Émile sans la lire. Il sait que le port a retiré le nom d'Étienne; il ne sait pas ce qui lui est arrivé.",
+          },
+          {
+            text: "Redescendre sur le quai",
+            action: "goto_zone",
+            target: "quai_lettres",
+          },
+          { text: "Consulter la carte", action: "goto_map" },
         ],
       },
     },

@@ -1,8 +1,9 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 8 décembre 2026 (version 2.12.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 8 décembre 2026 (version 2.13.0). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
+- [x] 2.13.0, registre des absents : quatre scènes administratives après l'épilogue, huit indices documentaires, Jeanne Vasseur, trois gestes finaux sur la radiation, objectif post-jeu « Le registre des absents », deux illustrations d'indice, deux vues de lieu et deux boucles AudioGen. Aucune fin existante modifiée, schéma 6 inchangé. 175 tests Vitest, 55 E2E.
 - [x] 2.12.0, confort et accessibilité : deux emplacements de sauvegarde avec nom, date et durée, mode texte seul persisté hors partie, contrastes de la carte, de la scène, du journal, des fiches, des hypothèses, des objectifs et du carnet sonore à 4,5, navigation clavier des calques et du carnet sonore, zoom 200 % et 320 à 1920 px sans débordement. 165 tests Vitest, 51 E2E, Lighthouse local 1,00 en accessibilité sur le titre, la carte et la scène. Schéma 6 inchangé.
 - [x] 2.11.0, cartes corrigées : trois fragments avec fiche et source, panneau Calques superposables, animation respectant `prefers-reduced-motion`, route alternative vers la chapelle basse après une première fin, objectif post-jeu « Les cartes corrigées », trois illustrations Agnes Image 2.1 Flash sans texte. Aucun nouveau marqueur, schéma 6 inchangé. 155 tests Vitest, 45 E2E.
 

@@ -212,6 +212,10 @@ export function validateContentRegistry(): ContentValidationIssue[] {
     .flatMap((objective) => objective.signals)
     .filter((signal) => flagIds.has(signal))
     .forEach((signal) => consumedFlags.add(signal))
+  postGameObjectives
+    .flatMap((objective) => objective.signals)
+    .filter((signal) => flagIds.has(signal))
+    .forEach((signal) => consumedFlags.add(signal))
   gameMap.zones.forEach((zone) => {
     zone.scene.choices.forEach((choice) => {
       choice.sets_flags?.forEach((flag) => producedFlags.add(flag))

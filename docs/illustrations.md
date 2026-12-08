@@ -1,6 +1,6 @@
 # Provenance des illustrations d'indice
 
-Les vingt-quatre illustrations de `public/assets/images/clues/`, les fonds de
+Les vingt-six illustrations de `public/assets/images/clues/`, les fonds de
 scène réutilisés comme indices, les quatre portraits de personnages et le
 portrait d'Émile âgé de `public/assets/images/characters/` sont produits pour le
 jeu. Les images d'indice sont générées localement avec `wainsfw`, modèle
@@ -146,3 +146,24 @@ entre des fougères, avec une flamme derrière le verre ; les marques du laiton
 restent illisibles. Anselmo est assis sur une pierre moussue, dos aux menhirs,
 avec son chapeau de paille et sa barbe blanche. Les trois fichiers passent
 Tesseract en français sans détection de texte.
+
+
+## Registre des absents 2.13.0
+
+Les deux nouvelles illustrations d'indice et les deux vues de lieu ont été
+générées le 8 décembre 2026 avec Agnes Image 2.1 Flash, sans seed exposé par
+l'API. Les rendus ont été convertis en WebP qualité 86, sans texte ni filigrane
+demandé. Tesseract en français ne relève aucun mot lisible sur les quatre
+images ; la vue du quai renvoie seulement des marques isolées dues au gréement
+et aux oiseaux.
+
+| Fichier | Sujet | Usage |
+| --- | --- | --- |
+| `scenes/greffe_maritime_scene.webp` | bureau du greffe, registres, lampe de laiton, fenêtre sur le port | greffe maritime et maison de la capitainerie |
+| `scenes/quai_lettres_scene.webp` | quai brumeux, caisses de courrier, bateau de pêche | quai des lettres |
+| `clues/registre_radiation.webp` | registre ouvert, ligne barrée d'encre rouge, cachet de cire | indice `registre_radiation` |
+| `clues/photo_quai_1986.webp` | photographie ancienne d'une silhouette de dos près d'une charrette et d'une malle | indice `photo_quai_1986` |
+
+La salle des douanes réutilise `archive_maritime_scene.webp`, déjà présente :
+les étagères et les cartes conviennent à un bureau de douane sans ajouter une
+troisième vue de lieu.

@@ -27,6 +27,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.10.3 | Canon, crédits et objectifs post-jeu | 2.10.3 | fait, production 2751 | bible, matrices, 5e question gatée, hook, 147 tests, 40 E2E |
 | 2.11.0 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E |
 | 2.12.0 | Lots 6 et 7, confort et accessibilité | 2.12.0 | fait, production 2759 | 165 tests, 51 E2E, a11y 1,00, deux emplacements |
+| 2.13.0 | Le registre des absents | 2.13.0 | fait, à déployer | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
@@ -409,3 +410,31 @@ Statut : fait, production 2759 vérifiée.
 - Les performances locales ne sont pas comparables à la production ; la mesure
 de production du titre est reportée, la carte et la scène restent mesurées en
 local sur la route de semis.
+
+## Vague 2.13.0 : le registre des absents
+
+Statut : fait, à déployer.
+
+### Livré
+
+- Quatre scènes administratives après l'épilogue, sans nouveau marqueur :
+  greffe maritime, salle des douanes, quai des lettres, maison de la
+  capitainerie.
+- Huit indices documentaires et une greffière, Jeanne Vasseur, dont le
+  témoignage partiel reconnaît la signature de la radiation de 1986.
+- Trois gestes finaux : publier, archiver ou remettre la radiation à Émile.
+- Objectif post-jeu « Le registre des absents », deux illustrations d'indice,
+  deux vues de lieu et deux boucles AudioGen.
+
+### Preuves
+
+- 175 tests Vitest, 55 E2E Playwright, typecheck, validation de contenu et build.
+- Audit axe-core des quatre nouvelles scènes.
+- Tesseract : aucun mot lisible sur les quatre images.
+- Boucles seeds 1986 et 1987, 28 secondes, -18 à -18,5 LUFS.
+
+### Limites
+
+- Aucun appareil réel.
+- Le sort d'Étienne reste ouvert.
+- Les deux boucles n'ont pas été écoutées sur appareil réel.

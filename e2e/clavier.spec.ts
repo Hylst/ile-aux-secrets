@@ -29,7 +29,9 @@ test.describe('parcours au clavier', () => {
 
     await page.keyboard.press('j')
     const lieux = page.getByRole('tab', { name: /^Lieux/ })
-    await expect(lieux).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Journal de bord' })).toBeVisible()
+    // Le piège de focus du journal place le premier contrôle après l'ouverture.
+    await page.waitForTimeout(150)
     await lieux.focus()
     for (const label of ['Objets', 'Personnages', 'Indices', 'Voix']) {
       await page.keyboard.press('ArrowRight')

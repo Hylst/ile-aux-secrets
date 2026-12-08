@@ -10,6 +10,8 @@ const SCENE_ASSET_ASPECTS: Record<string, number> = {
   "ending_departure.webp": 1,
   "epave_interieur.webp": 1,
   "foret_scene.webp": 1,
+  "greffe_maritime_scene.webp": 1312 / 736,
+  "quai_lettres_scene.webp": 1312 / 736,
   "grotte_scene.webp": 1,
   "montagne_scene.webp": 1,
   "plage_scene.webp": 1,

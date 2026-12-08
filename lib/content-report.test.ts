@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises"
 import { describe, expect, it } from "vitest"
 import { chapterObjectives, gameContent, gameMap, GAME_CONTENT_SCHEMA_VERSION } from "./game-data"
+import { postGameObjectives } from "./acts"
 import { contentRegistry } from "./content-registry"
 import { terminalNarrativeFlagIds } from "./flags"
 import { puzzleOutcomeFlags } from "./puzzles"
@@ -88,7 +89,7 @@ describe("content inventory report", () => {
     expect(gameContent.map).toBe(gameMap)
     const scenes = collectSceneReport()
     const flagsProduced = new Set([...scenes.flatMap((scene) => scene.effects), ...puzzleOutcomeFlags])
-    const chapterSignals = Object.values(chapterObjectives)
+    const chapterSignals = [...Object.values(chapterObjectives), ...postGameObjectives]
       .flatMap((objective) => objective.signals)
       .filter((signal) => contentRegistry.flags.includes(signal))
     const flagsConsumed = new Set([

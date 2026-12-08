@@ -235,6 +235,16 @@
       ]
     },
     {
+      "path": "clues/photo_quai_1986.webp",
+      "role": "unclassified",
+      "alt": "clues/photo quai 1986"
+    },
+    {
+      "path": "clues/registre_radiation.webp",
+      "role": "unclassified",
+      "alt": "clues/registre radiation"
+    },
+    {
       "path": "clues/registre_veilleurs.webp",
       "role": "clue-illustration",
       "alt": "Un registre de cuir ferm� par un sceau de cire rouge",
@@ -445,6 +455,11 @@
       "alt": "scenes/foret scene"
     },
     {
+      "path": "scenes/greffe_maritime_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/greffe maritime scene"
+    },
+    {
       "path": "scenes/grotte_scene.webp",
       "role": "unclassified",
       "alt": "scenes/grotte scene"
@@ -523,6 +538,11 @@
       "path": "scenes/plage_scene.webp",
       "role": "unclassified",
       "alt": "scenes/plage scene"
+    },
+    {
+      "path": "scenes/quai_lettres_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/quai lettres scene"
     },
     {
       "path": "scenes/sanctuaire_scene.webp",

@@ -622,7 +622,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
                         onClick={() => handleChoiceClick(choice)}
                         className={`animate-choice-${Math.min(index, 4)} group flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                           isUnavailable
-                            ? "border-accent-foreground/20 bg-accent/70 text-accent-foreground/70"
+                            ? "border-accent-foreground/20 bg-accent text-accent-foreground/80"
                             : "border-primary/25 bg-accent text-primary-readable hover:border-primary/60 hover:bg-primary/[0.12] active:scale-[0.99]"
                         }`}
                         aria-disabled={isUnavailable}
