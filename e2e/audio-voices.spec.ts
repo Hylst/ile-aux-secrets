@@ -12,9 +12,14 @@ async function openJournal(page: import('@playwright/test').Page): Promise<void>
 test.describe('voix et carnet sonore', () => {
   test('le message radio se lit, se met en pause et s arrete a la fermeture', async ({ page }) => {
     const problems = collectProblems(page)
+    const mp3Requests: string[] = []
+    page.on('request', (request) => {
+      if (request.url().endsWith('.mp3')) mp3Requests.push(request.url())
+    })
     await seedSave(page, baseSave({
       currentView: 'map',
       volume: 0.6,
+      sfxEnabled: true,
       flags: ['message_radio'],
       cluesFound: ['message_radio'],
     }))
@@ -36,6 +41,7 @@ test.describe('voix et carnet sonore', () => {
     await page.waitForTimeout(700)
     expect(await audio.evaluate((element) => (element as HTMLAudioElement).paused)).toBe(false)
     expect(await audio.evaluate((element) => (element as HTMLAudioElement).currentTime)).toBeGreaterThan(0.2)
+    expect(mp3Requests.some((url) => url.includes('radio-static.mp3'))).toBe(true)
 
     const pause = article.getByRole('button', { name: /^Mettre en pause/ })
     await pause.click()
@@ -57,8 +63,13 @@ test.describe('voix et carnet sonore', () => {
 
   test('le carnet sonore garde les transcriptions et l attribution', async ({ page }) => {
     const problems = collectProblems(page)
+    const mp3Requests: string[] = []
+    page.on('request', (request) => {
+      if (request.url().endsWith('.mp3')) mp3Requests.push(request.url())
+    })
     await seedSave(page, baseSave({
       currentView: 'map',
+      sfxEnabled: true,
       flags: VOICE_FLAGS,
       cluesFound: VOICE_FLAGS,
     }))
@@ -70,6 +81,11 @@ test.describe('voix et carnet sonore', () => {
     await expect(page.getByText('Le gardien ne doit pas être sauvé contre son gré')).toBeVisible()
     await expect(page.getByText("Le gardien n'est pas prisonnier. Il est celui qui dit non.")).toBeVisible()
     await expect(page.getByText("Nous t'avons entendu. Maintenant, choisis ce que le monde mérite de savoir.")).toBeVisible()
+
+    const lagune = page.locator('[data-voice-player="lagune-porte"]')
+    await lagune.getByRole('button', { name: /^Écouter la voix/ }).click()
+    await page.waitForTimeout(500)
+    expect(mp3Requests.some((url) => url.includes('lagoon-breath.mp3'))).toBe(true)
 
     const marie = page.locator('[data-voice-player="marie-cloche"]')
     await marie.getByRole('button', { name: /^Écouter la voix/ }).click()

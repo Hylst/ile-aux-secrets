@@ -19,6 +19,10 @@ describe("catalogue des voix", () => {
       expect(clip.attribution, clip.id).toContain("identité non confirmée")
       expect(clip.transcript).not.toMatch(/[\u2014\u2013]/)
       expect(clip.attribution).not.toMatch(/[\u2014\u2013]/)
+      if (clip.sfx) {
+        expect(existsSync(publicFile(clip.sfx)), clip.sfx).toBe(true)
+        expect(statSync(publicFile(clip.sfx)).size, clip.sfx).toBeGreaterThan(1_000)
+      }
     }
   })
 
