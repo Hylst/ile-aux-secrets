@@ -68,7 +68,7 @@ docs/
 scripts/
   ci-verify.mjs               Vérification automatisée agrégée
   generate-asset-manifest.mjs Génération du manifeste visuel
-  generate-audio-assets.mjs   Génération des 28 boucles et des effets MP3
+  generate-audio-assets.mjs   Génération des 27 boucles synthétiques et des effets MP3 ; les 3 boucles de l'épave de 1782 viennent d'AudioGen
   generate-content-report.mjs Rapport de contenu
   validate-content.mjs        Validation du registre narratif
 reports/                      Rapports générés par les outils de contenu/CI

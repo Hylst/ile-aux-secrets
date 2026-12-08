@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.8.1. Le build statique est écrit dans `out/`
+Version du jeu : 2.8.2. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -48,6 +48,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.6.0, l'écran titre et la carte gagnent un thème musical dédié; le sommet passe à une version climax quand les deux énigmes sont résolues, et un son d'indice distinct accompagne les découvertes.
 - Depuis la 2.7.0, le journal ouvre un onglet Hypothèses : quatre questions ouvertes, deux lectures par question, deux ou trois indices découverts à relier, verdicts prudents (compatible, contradictoire, fragile) et phrases d'épilogue propres à l'hypothèse retenue. Le carnet ne valide aucune réponse unique. Un filtre « À relire » et une recherche par nom, lieu ou mot-clé accompagnent les indices.
 - Depuis la 2.8.0, une cale plus ancienne s'ouvre sous l'épave après la première fin. Le livre de bord de 1782, le compas des marées et la chambre des cartes mènent à la chapelle basse, où l'horloge des marées et les deux serments éclairent la transmission. La fin supplémentaire « La Passeuse » s'ajoute aux trois fins existantes, sans les effacer.
+- Depuis la 2.8.2, la cale, le carré du capitaine et la chambre des cartes ont leurs propres fonds peints et leurs propres boucles d'ambiance. Les pages de 1782 et les deux serments ont des illustrations dédiées. Les réglages audio se ferment avec Échap, le journal se parcourt aux flèches, l'inventaire rend le focus à l'objet ouvert et le texte narratif achevé n'est plus un faux bouton.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -57,12 +58,13 @@ https://games.hylst.fr/ile-aux-secrets/.
   l'Explorateur accompli demande les deux énigmes facultatives. Le journal
   rappelle que ces deux énigmes ouvrent une issue réservée aux explorateurs
   accomplis.
-- Quinze illustrations d'indice accompagnent le journal : photographie d'Émile et
+- Dix-neuf illustrations d'indice accompagnent le journal : photographie d'Émile et
   Marie, registre des veilleurs, disque de la constellation, silhouette de
   Marie, acte de naissance, quatre lanternes, lettre scellée, foulard bleu aux
   trois étoiles, projection de la chapelle, bougie du serment, bouteille scellée,
-  lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782 et
-  horloge des marées. Des fonds de scène servent
+  lanterne dans la boue, Anselmo dans la clairière, livre de bord de 1782,
+  page de route, page de cargaison, note en marge, deux serments et horloge des
+  marées. Des fonds de scène servent
   aussi pour le fragment de carte, la fresque, la révélation du sommet, le message
   radio, la voix de la lagune, les trois cercles du jardin, le carnet de
   l'observatoire et la cloche de la chapelle. Une page d'état civil relie Émile à
@@ -94,11 +96,12 @@ https://games.hylst.fr/ile-aux-secrets/.
   fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
   écouter/pause. Les quatre musiques d'épilogue accompagnent les fins et
   s'effacent en quittant l'écran.
-- Vingt-huit boucles d'ambiance MP3 locales : une par zone, un thème de titre,
+- Trente boucles d'ambiance MP3 locales : une par zone, un thème de titre,
   le thème du voyage pour l'introduction et la carte, une version climax du
-  sommet, la cale de 1782, la chapelle basse et quatre musiques de fin. Huit effets sonores, dont un son d'indice
-  distinct. Les quatre musiques de fin distinguent le trésor, l'Explorateur
-  accompli, le départ sans trésor et La Passeuse.
+  sommet, la cale de 1782, le carré du capitaine, la chambre des cartes, la
+  chapelle basse et quatre musiques de fin. Huit effets sonores, dont un son
+  d'indice distinct. Les quatre musiques de fin distinguent le trésor,
+  l'Explorateur accompli, le départ sans trésor et La Passeuse.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
@@ -117,7 +120,7 @@ garde-fous rejouables.
 - CI GitHub `.github/workflows/e2e.yml` : installation de Chromium, build et
   suite à chaque push et pull request.
 - `lib/storage-matrix.test.ts` couvre les schémas 1 à 6, la fin en cours et la
-  sauvegarde de secours ancienne. 118 tests Vitest au total.
+  sauvegarde de secours ancienne. 124 tests Vitest au total.
 - `deploy/check-touch.mjs` rejoue la cale, le compas, l'horloge et les deux
   serments au doigt jusqu'à La Passeuse, avec des cibles à 44 px.
 - `deploy/check-a11y.mjs` démarre le jeu et audite l'onboarding, la carte, le
@@ -132,11 +135,34 @@ garde-fous rejouables.
   [`docs/qa-performance.md`](./docs/qa-performance.md). Aucun appareil réel n'a
   encore été testé.
 
+## Finitions 2.8.2
+
+La 2.8.2 corrige les défauts trouvés par une seconde passe E2E et complète les
+médias de l'épave de 1782.
+
+- Le catalogue audio est désormais l'unique source des chemins de musique :
+  la cale, le carré du capitaine, la chambre des cartes et la fin La Passeuse
+  chargent réellement leurs MP3. Un test unitaire refuse une piste sans fichier.
+- Les vues de la cale, du carré et de la chambre ont leurs propres fonds WebP ;
+  les pages de 1782 et les deux serments ont quatre illustrations dédiées.
+- Le panneau audio, l'inventaire et l'aide de la carte se ferment avec Échap et
+  rendent le focus. Le journal se parcourt aux flèches. Le dialogue de Nouvelle
+  partie garde le focus. Le texte narratif achevé n'est plus un faux bouton.
+- Un lieu déjà examiné est nommé dans le message de revisite, au lieu d'un
+  « Vous avez déjà exploré cet endroit » générique.
+- 27 tests Playwright : les dix de la 2.8.1, dix contrôles d'interface et sept
+  contrôles de gameplay, dont les 23 scènes, les mauvaises séquences des deux
+  énigmes, la recherche du journal, une hypothèse conservée après rechargement,
+  le mouvement réduit et le 320 px.
+
 ## Suivi et enrichissement
 
 Le plan de progression, le backlog narratif et le tableau de suivi des lots
 vivent dans [`docs/plan-enrichissement.md`](./docs/plan-enrichissement.md).
 Chaque lot terminé doit y passer au statut `fait` avec ses tests et ses médias.
+La vision de programme après le lot 7 est dans
+[`docs/plan-grand-arc.md`](./docs/plan-grand-arc.md), avec son fichier de suivi
+[`docs/suivi-grand-arc.md`](./docs/suivi-grand-arc.md).
 
 ## Notes de conversion
 

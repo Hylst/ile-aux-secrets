@@ -1,0 +1,31 @@
+{
+  "tool": "audiogen-online",
+  "tool_version": "0.2.0",
+  "created_utc": "2026-12-07T14:44:14+00:00",
+  "action": "sa3",
+  "backend": "sa3.cpp",
+  "model": "small-sfx",
+  "provider": null,
+  "inputs": {
+    "prompt": "low chart room under a wreck, water dripping on stone, rolled maps rustling, faint brass resonance, distant tide, candle wax, no music, no voice, mysterious calm ambience",
+    "variant": "small-sfx",
+    "label": "Stable Audio 3 Small-SFX",
+    "seconds": 28.0,
+    "steps": 8,
+    "seed": 1784,
+    "encoding": "q8_0",
+    "ae_encoding": "q8_0",
+    "models_dir": "D:\\0CODE\\OpenCode\\AudioGen\\models\\sa3",
+    "device": "CUDA0 (NVIDIA GeForce RTX 5070 Laptop GPU, 8.0 GB)",
+    "elapsed_s": 2.83,
+    "license": "Stability AI Community License (CA < 1 M$ pour usage commercial)",
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 1234800,
+    "duration_s": 28.0
+  },
+  "outputs": [
+    "D:\\0CODE\\0FINAL\\games\\ile-aux-secrets-game-development\\public\\audio\\music\\chambre-cartes.wav"
+  ],
+  "license_note": "Vérifiez la licence sur la fiche du modèle et les CGU/crédits du provider avant publication ou usage commercial."
+}

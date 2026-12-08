@@ -321,7 +321,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.8.1",
+  version: "2.8.2",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -380,7 +380,9 @@ export const gameMap: GameMap = {
     { id: "ambiance_archives", url: "./audio/music/archives.mp3", loop: true, volume_modifier: 0.7, zone_id: "archives_maritimes" },
     { id: "ambiance_observatoire", url: "./audio/music/observatory.mp3", loop: true, volume_modifier: 0.7, zone_id: "observatoire_nuit" },
     { id: "ambiance_chapelle", url: "./audio/music/chapel.mp3", loop: true, volume_modifier: 0.7, zone_id: "chapelle_memoires" },
-    { id: "ambiance_epave_1782", url: "./audio/music/epave-1782.mp3", loop: true, volume_modifier: 0.62, zone_id: "epave_1782" },
+    { id: "ambiance_cale_1782", url: "./audio/music/cale-1782.mp3", loop: true, volume_modifier: 0.62, zone_id: "epave_1782" },
+    { id: "ambiance_carre_capitaine", url: "./audio/music/carre-capitaine.mp3", loop: true, volume_modifier: 0.6, zone_id: "carre_capitaine" },
+    { id: "ambiance_chambre_cartes", url: "./audio/music/chambre-cartes.mp3", loop: true, volume_modifier: 0.72, zone_id: "chambre_cartes" },
     { id: "ambiance_chapelle_basse", url: "./audio/music/chapelle-basse.mp3", loop: true, volume_modifier: 0.6, zone_id: "chapelle_basse" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
@@ -2182,8 +2184,8 @@ export const gameMap: GameMap = {
         "Lisez la page de route avant de monter dans le carré du capitaine.",
       ],
       scene: {
-        background: "./assets/images/scenes/epave_interieur.webp",
-        music: "ambiance_epave_1782",
+        background: "./assets/images/scenes/cale_1782_scene.webp",
+        music: "ambiance_cale_1782",
         text: "Sous la coque, la marée basse a découvert une trappe. Une échelle descend dans une cale plus ancienne, où le sel a gardé des caisses, des pages de livre de bord et, plus haut, un compas mural. L'air sent le cuir froid et le fer.",
         detailText: "L'eau suinte entre les membrures et forme des flaques immobiles. Les caisses portent des marques de douane effacées; une page de livre de bord repose sur un lutrin de bois noirci, ouverte à la première ligne lisible. Plus haut, le compas du capitaine attend sous une vitre fendue.",
         revisitDescriptions: [
@@ -2266,8 +2268,8 @@ export const gameMap: GameMap = {
         "Le compas mural attend une heure de marée précise.",
       ],
       scene: {
-        background: "./assets/images/scenes/epave_interieur.webp",
-        music: "ambiance_epave_1782",
+        background: "./assets/images/scenes/carre_capitaine_scene.webp",
+        music: "ambiance_carre_capitaine",
         items_found: ["livre_bord_1782"],
         text: "Le carré du capitaine tient encore autour d'une table fixée au sol. Un compas de laiton est vissé au mur; des pages sèches reposent sous une vitre. Par la cloison, la mer compte les secondes.",
         detailText: "Une couchette étroite occupe le fond, sous une étagère vide. Le compas mural garde son aiguille inclinée vers l'ouest; un cadran de cuivre porte des heures de marée plutôt que des points cardinaux. La page de cargaison est protégée par une vitre fendue, comme si quelqu'un avait voulu la relire souvent.",
@@ -2365,8 +2367,8 @@ export const gameMap: GameMap = {
         "Le passage vers la chapelle basse s'ouvre après la lecture de la marge.",
       ],
       scene: {
-        background: "./assets/images/scenes/epave_interieur.webp",
-        music: "ambiance_epave_1782",
+        background: "./assets/images/scenes/chambre_cartes_scene.webp",
+        music: "ambiance_chambre_cartes",
         text: "La chambre des cartes est plus basse que la cale. Des rouleaux pendent à des cordes et une carte de l'île porte deux écritures différentes. Une trappe de service descend vers la chapelle basse.",
         detailText: "Les cartes sont suspendues comme du linge, loin du sol humide. Certaines portent le tracé d'origine, d'autres des corrections à l'encre rouge. La page de marge du livre de bord est posée sur une table, sous une pierre plate; l'écriture n'est pas celle du capitaine.",
         revisitDescriptions: [

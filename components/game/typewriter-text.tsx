@@ -70,12 +70,12 @@ export function TypewriterText({
   return (
     <div className="relative">
       <p
-        className={`cursor-pointer ${className}`}
-        onClick={skip}
-        role="button"
-        tabIndex={0}
+        className={`${isComplete ? "" : "cursor-pointer"} ${className}`}
+        onClick={isComplete ? undefined : skip}
+        role={isComplete ? undefined : "button"}
+        tabIndex={isComplete ? undefined : 0}
         aria-label={isComplete ? undefined : "Cliquer pour passer le texte"}
-        onKeyDown={(e) => {
+        onKeyDown={isComplete ? undefined : (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault()
             skip()

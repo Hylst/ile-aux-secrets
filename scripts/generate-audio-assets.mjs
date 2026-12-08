@@ -39,7 +39,8 @@ const musicTracks = [
   { file: "epilogue-tresor.mp3", seconds: 28, seed: 229, texture: "water", chord: [130.81, 196, 261.63, 329.63], movement: 0.1 },
   { file: "epilogue-secret.mp3", seconds: 28, seed: 233, texture: "stars", chord: [110, 164.81, 220, 277.18], movement: 0.16 },
   { file: "epilogue-depart.mp3", seconds: 28, seed: 239, texture: "surf", chord: [98, 146.83, 196, 293.66], movement: 0.09 },
-  { file: "epave-1782.mp3", seconds: 28, seed: 271, texture: "hull", chord: [65.41, 98, 146.83, 196], movement: 0.05 },
+  // cale-1782.mp3, carre-capitaine.mp3 et chambre-cartes.mp3 viennent
+  // d'AudioGen Stable Audio 3 et ne sont pas reproduits par ce script.
   { file: "chapelle-basse.mp3", seconds: 28, seed: 277, texture: "water", chord: [82.41, 123.47, 164.81, 220], movement: 0.07 },
   { file: "epilogue-passeuse.mp3", seconds: 28, seed: 281, texture: "water", chord: [110, 164.81, 220, 329.63], movement: 0.11 },
 ]

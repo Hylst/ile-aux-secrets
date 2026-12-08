@@ -1,36 +1,8 @@
 "use client"
 
-import { gameMap } from "./game-data"
+import { findAudioTrack } from "./audio-catalog"
 
 type SoundEffect = "click" | "discovery" | "clue" | "unlock" | "transition" | "page" | "error" | "victory"
-
-const MUSIC_TRACKS: Record<string, string> = {
-  theme_titre: "./audio/music/title-theme.mp3",
-  "onboarding-voyage": "./audio/music/onboarding-voyage.mp3",
-  ambiance_plage: "./audio/music/shoreline.mp3",
-  ambiance_epave: "./audio/music/epave.mp3",
-  ambiance_foret: "./audio/music/woodland.mp3",
-  ambiance_clairiere: "./audio/music/glade.mp3",
-  ambiance_grotte: "./audio/music/cavern.mp3",
-  ambiance_village: "./audio/music/ruins.mp3",
-  ambiance_montagne: "./audio/music/highlands.mp3",
-  ambiance_montagne_climax: "./audio/music/montagne-climax.mp3",
-  ambiance_crique: "./audio/music/cove.mp3",
-  ambiance_ancres: "./audio/music/ancres.mp3",
-  ambiance_phare: "./audio/music/phare.mp3",
-  ambiance_sanctuaire: "./audio/music/sanctuaire.mp3",
-  ambiance_cabane: "./audio/music/cabane.mp3",
-  ambiance_lagune: "./audio/music/lagune.mp3",
-  ambiance_jardin: "./audio/music/jardin.mp3",
-  ambiance_radio: "./audio/music/radio.mp3",
-  ambiance_observatoire_jour: "./audio/music/observatoire-jour.mp3",
-  ambiance_archives: "./audio/music/archives.mp3",
-  ambiance_observatoire: "./audio/music/observatory.mp3",
-  ambiance_chapelle: "./audio/music/chapel.mp3",
-  ambiance_epilogue_tresor: "./audio/music/epilogue-tresor.mp3",
-  ambiance_epilogue_secret: "./audio/music/epilogue-secret.mp3",
-  ambiance_epilogue_depart: "./audio/music/epilogue-depart.mp3",
-}
 
 const SOUND_EFFECTS: Record<SoundEffect, string> = {
   click: "./audio/sfx/ui-click.mp3",
@@ -213,8 +185,8 @@ class AudioService {
     this.requestedMusicSrc = src
     if (!this._musicEnabled || !this.isUnlocked) return
 
-    const musicPath = MUSIC_TRACKS[src]
-    if (!musicPath) {
+    const track = findAudioTrack(src)
+    if (!track) {
       this.audioError = `Piste musicale inconnue : ${src}`
       return
     }
@@ -222,9 +194,8 @@ class AudioService {
     if (this.currentMusicSrc === src && this.bgMusic && !this.bgMusic.paused) return
     this.stopMusic(false)
 
-    const track = gameMap.audio_tracks.find((candidate) => candidate.id === src)
-    this.currentMusicModifier = track?.volume_modifier ?? MUSIC_REFERENCE_MODIFIER
-    const player = this.createPlayer(musicPath, true)
+    this.currentMusicModifier = track.volume_modifier
+    const player = this.createPlayer(track.url, track.loop)
     player.volume = 0
     player.addEventListener("error", () => {
       this.audioError = "Impossible de charger la musique d'ambiance"

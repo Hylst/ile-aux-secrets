@@ -5,7 +5,7 @@
 // Brume sur zones verrouillées, légende, journal, progress badge
 // =============================================
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { useGame } from "@/lib/game-context"
 import { gameMap } from "@/lib/game-data"
@@ -24,6 +24,8 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
   const [hoveredZone, setHoveredZone] = useState<string | null>(null)
   const [showHelp, setShowHelp] = useState(false)
   const [hintZoneId, setHintZoneId] = useState<string | null>(null)
+  const helpButtonRef = useRef<HTMLButtonElement>(null)
+  const helpPanelRef = useRef<HTMLDivElement>(null)
 
   const mapZones = gameMap.zones.filter((z) => z.coords.width && z.coords.width > 0)
   const discoveredMapZoneCount = state.discoveredZones.filter((zoneId) =>
@@ -74,10 +76,13 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
 
   useEffect(() => {
     if (!showHelp) return
+    helpPanelRef.current?.querySelector<HTMLElement>("button")?.focus()
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault()
         e.stopPropagation()
         setShowHelp(false)
+        helpButtonRef.current?.focus()
       }
     }
     window.addEventListener("keydown", handleKeyDown, true)
@@ -151,9 +156,12 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
           </button>
           {/* Help */}
           <button
+            ref={helpButtonRef}
             onClick={() => { audioService.playClick(); setShowHelp(!showHelp) }}
             className="flex h-11 w-11 items-center justify-center rounded-md text-primary/55 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Aide"
+            aria-expanded={showHelp}
+            aria-controls={showHelp ? "map-help-panel" : undefined}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -250,8 +258,11 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
       {/* Help panel */}
       {showHelp && (
         <div
+          ref={helpPanelRef}
+          id="map-help-panel"
           className="absolute top-14 right-4 z-30 max-w-64 animate-fade-in rounded-lg border border-primary/30 bg-accent/95 p-4 shadow-xl backdrop-blur-sm"
-          role="tooltip"
+          role="dialog"
+          aria-label="Comment jouer"
         >
           <h2 className="font-serif text-xs font-bold text-primary mb-2">Comment jouer</h2>
           <ul className="space-y-1.5 text-xs leading-relaxed text-accent-foreground/70">
@@ -261,7 +272,11 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
             <li>Appuyez sur <kbd className="text-[10px] border border-primary/30 rounded px-1">J</kbd> pour ouvrir le journal.</li>
           </ul>
           <button
-            onClick={() => { audioService.playClick(); setShowHelp(false) }}
+            onClick={() => {
+              audioService.playClick()
+              setShowHelp(false)
+              helpButtonRef.current?.focus()
+            }}
             className="mt-3 flex min-h-11 items-center text-xs text-primary/50 hover:text-primary transition-colors"
           >
             Fermer
@@ -362,8 +377,8 @@ export function TreasureMap({ onOpenPause }: TreasureMapProps) {
                   <button
                     type="button"
                     onClick={() => { audioService.playClick(); setHintZoneId(isHintVisible ? null : zone.id) }}
-                    className="absolute z-20 flex h-5 min-w-5 items-center justify-center rounded-full border border-primary/60 bg-accent/95 px-1 text-[9px] font-bold text-primary shadow-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    style={{ left: `calc(${zone.coords.x}% + 22px)`, top: `calc(${zone.coords.y}% - 22px)` }}
+                    className="absolute z-20 flex h-7 min-w-7 items-center justify-center rounded-full border border-primary/60 bg-accent/95 px-1 text-[9px] font-bold text-primary shadow-md transition-transform before:absolute before:-inset-2 before:rounded-full before:content-[''] hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    style={{ left: `calc(${zone.coords.x}% + 24px)`, top: `calc(${zone.coords.y}% - 24px)` }}
                     aria-label={`Indice niveau ${hint.level} sur ${hint.total} pour ${zone.name}`}
                     aria-expanded={isHintVisible}
                   >

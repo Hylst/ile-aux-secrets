@@ -209,10 +209,18 @@ describe("lot 1, la mémoire des veilleurs", () => {
 
   it("fournit les médias locaux de la vague", () => {
     const assets = [
+      "../public/assets/images/scenes/cale_1782_scene.webp",
+      "../public/assets/images/scenes/carre_capitaine_scene.webp",
+      "../public/assets/images/scenes/chambre_cartes_scene.webp",
       "../public/assets/images/scenes/chapelle_basse_scene.webp",
-      "../public/assets/images/clues/livre_bord_1782.webp",
+      "../public/assets/images/clues/livre_bord_pages.webp",
+      "../public/assets/images/clues/page_cargaison_1782.webp",
+      "../public/assets/images/clues/page_marge_1782.webp",
+      "../public/assets/images/clues/deux_serments.webp",
       "../public/assets/images/clues/horloge_marees.webp",
-      "../public/audio/music/epave-1782.mp3",
+      "../public/audio/music/cale-1782.mp3",
+      "../public/audio/music/carre-capitaine.mp3",
+      "../public/audio/music/chambre-cartes.mp3",
       "../public/audio/music/chapelle-basse.mp3",
       "../public/audio/music/epilogue-passeuse.mp3",
     ]

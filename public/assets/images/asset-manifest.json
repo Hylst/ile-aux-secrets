@@ -105,6 +105,11 @@
       "alt": "clues/constellation veilleurs"
     },
     {
+      "path": "clues/deux_serments.webp",
+      "role": "clue-illustration",
+      "alt": "Deux plaques de pierre, l'une gravée de vagues, l'autre d'une spirale"
+    },
+    {
       "path": "clues/ermite_rencontre.webp",
       "role": "unclassified",
       "alt": "clues/ermite rencontre"
@@ -158,6 +163,21 @@
         "#c1955d",
         "#173b42"
       ]
+    },
+    {
+      "path": "clues/livre_bord_pages.webp",
+      "role": "clue-illustration",
+      "alt": "Une page de livre de bord avec un trait de côte à l'encre et un compas de laiton"
+    },
+    {
+      "path": "clues/page_cargaison_1782.webp",
+      "role": "clue-illustration",
+      "alt": "Un parchemin scellé de cire rouge devant des caisses et un baril"
+    },
+    {
+      "path": "clues/page_marge_1782.webp",
+      "role": "clue-illustration",
+      "alt": "Trois étoiles dessinées dans la marge d'une page ancienne, avec un compas"
     },
     {
       "path": "clues/photo_emile_marie.webp",
@@ -308,6 +328,21 @@
         "#c2935d",
         "#55644f"
       ]
+    },
+    {
+      "path": "scenes/cale_1782_scene.webp",
+      "role": "narrative-scene",
+      "alt": "La cale basse de l'épave de 1782, caisses salées et lanterne de laiton"
+    },
+    {
+      "path": "scenes/carre_capitaine_scene.webp",
+      "role": "narrative-scene",
+      "alt": "Le carré du capitaine, table de cartes, compas de laiton et bougie"
+    },
+    {
+      "path": "scenes/chambre_cartes_scene.webp",
+      "role": "narrative-scene",
+      "alt": "La chambre des cartes de l'épave, rouleaux et carte corrigée sous la lumière des bougies"
     },
     {
       "path": "scenes/chapelle_basse_scene.webp",

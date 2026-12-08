@@ -1,17 +1,22 @@
 # Provenance audio
 
-Les musiques et effets de L'Île aux Secrets sont générés localement par
-`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Aucun
-échantillon, boucle ou enregistrement tiers n'est utilisé. Les pistes sont
-synthétisées à partir d'oscillateurs, de bruits filtrés et de phases seedées,
-puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
+Les musiques et effets de L'Île aux Secrets sont générés localement. Les
+vingt-sept boucles historiques et les huit effets viennent de
+`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les trois
+boucles de l'épave de 1782 (`cale-1782.mp3`, `carre-capitaine.mp3` et
+`chambre-cartes.mp3`) viennent d'AudioGen, modèle Stable Audio 3 Small-SFX,
+avec des seeds documentés. Aucun échantillon, boucle ou enregistrement tiers
+n'est utilisé.
 
-- Licence du code et des rendus : AGPL-3.0-or-later, comme le projet.
-- Commande de régénération : `pnpm audio:generate`.
-- Les fichiers existants sont déterministes : les seeds et les textures
-  produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 28 boucles sont dans `public/audio/music/`, les 8 effets dans
-  `public/audio/sfx/`.
+- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les trois
+  rendus Stable Audio 3 suivent la Stability AI Community License.
+- Commande de régénération des boucles synthétiques : `pnpm audio:generate`.
+  Les trois boucles AudioGen ne sont pas reproduites par ce script.
+- Les fichiers synthétiques existants sont déterministes : les seeds et les
+  textures produisent les mêmes octets tant que le renderer n'est pas modifié.
+- Les 30 boucles sont dans `public/audio/music/`, les 8 effets dans
+  `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
+  64 kbit/s. Les trois boucles AudioGen ont été normalisées à -18 LUFS.
 
 ## Boucles d'ambiance
 
@@ -42,7 +47,9 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 | `epilogue-tresor.mp3` | Fin Trésor découvert | 229 | water | 28,06 s |
 | `epilogue-secret.mp3` | Fin Explorateur accompli | 233 | stars | 28,06 s |
 | `epilogue-depart.mp3` | Fin Départ sans trésor | 239 | surf | 28,06 s |
-| `epave-1782.mp3` | Cale de 1782 | 271 | hull | 28,06 s |
+| `cale-1782.mp3` | Cale de 1782 | 1782 | AudioGen, coque inondée | 28,00 s |
+| `carre-capitaine.mp3` | Carré du Capitaine | 1783 | AudioGen, bois, compas, papier | 28,00 s |
+| `chambre-cartes.mp3` | Chambre des Cartes | 1784 | AudioGen, gouttes, cartes, laiton | 28,00 s |
 | `chapelle-basse.mp3` | Chapelle Basse | 277 | water | 28,06 s |
 | `epilogue-passeuse.mp3` | Fin La Passeuse | 281 | water | 28,06 s |
 
@@ -58,6 +65,22 @@ puis encodées en MP3 22 050 Hz, stéréo, 64 kbit/s.
 | `journal-page.mp3` | ouverture du journal | 197 | 0,34 s |
 | `error-thud.mp3` | action refusée | 211 | 0,32 s |
 | `victory-chime.mp3` | fin et victoire | 227 | 2,20 s |
+
+## Boucles AudioGen de la cale
+
+Les trois boucles de la 2.8.2 ont été générées le 7 décembre 2026 avec le modèle
+Stable Audio 3 Small-SFX, 28 secondes, 8 steps, encodage Q8_0, sur une RTX 5070
+8 Go. Les prompts et les seeds sont conservés dans
+`docs/audio-provenance/` (`*.wav.provenance.json`). Les rendus ont été
+normalisés à -18 LUFS puis encodés en MP3 64 kbit/s. Aucune parole ni voix
+n'est demandée. Le contrôle de transcription locale n'a pas été mené à terme :
+l'absence de voix reste à confirmer à l'écoute sur appareil réel.
+
+| Fichier | Prompt | Seed |
+| --- | --- | ---: |
+| `cale-1782.mp3` | coque inondée, bois qui craque, eau contre les membrures, chaîne lointaine, drone bas | 1782 |
+| `carre-capitaine.mp3` | cabine du capitaine, bois qui craque, compas de laiton, papier sec, bougie, mer lointaine | 1783 |
+| `chambre-cartes.mp3` | salle des cartes basse, gouttes sur la pierre, rouleaux de cartes, résonance de laiton, marée lointaine | 1784 |
 
 ## Narration
 

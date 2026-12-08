@@ -17,6 +17,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
 | 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait, production 2720 | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
+| 2.8.2 | Finitions, médias de l'épave, audit interface | 2.8.2 | fait localement, déploiement à venir | 124 tests, 27 E2E, 7 images, 3 boucles |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
@@ -64,6 +65,40 @@ Statut : faite, production 2720 vérifiée.
   désormais les choix de scène.
 - L'écran de fin ne peut pas être mesuré par Lighthouse comme une page froide :
   la sauvegarde le ramène sur la carte. Il reste couvert par les E2E.
+
+## Finitions 2.8.2
+
+Statut : fait localement, build et E2E verts, déploiement à venir.
+
+### Livré
+
+- Catalogue audio unique : `findAudioTrack` résout les 30 boucles ; les trois
+  pistes silencieuses de la cale, de la chapelle basse et de La Passeuse sont
+  corrigées.
+- Trois fonds de scène carrés pour la cale, le carré du capitaine et la chambre
+  des cartes ; quatre illustrations pour les pages de 1782 et les deux serments.
+- Trois boucles AudioGen de 28 secondes, normalisées à -18 LUFS, avec prompts,
+  seeds et provenance dans `docs/audio-provenance/`.
+- Fermeture Échap et restitution du focus pour le panneau audio, l'inventaire et
+  l'aide de la carte ; navigation du journal aux flèches, Home et End.
+- Focus piégé dans le dialogue Nouvelle partie, texte narratif achevé sans rôle
+  de bouton, message de revisite nommant le lieu, cible d'indice à 28 px et
+  libellé d'inventaire complet.
+- Dix E2E d'interface et sept E2E de gameplay, soit 27 tests Playwright.
+
+### Preuves
+
+- 124 tests Vitest, typecheck, `ci:verify` et build de production.
+- `pnpm test:e2e` : 27 tests, 27 réussis.
+- Tesseract français : aucune détection de texte sur les sept nouvelles images.
+- `check-ocr-names` et `check-assets` seront rejoués après la copie du build.
+
+### Limites
+
+- La transcription des trois boucles AudioGen n'a pas été menée à terme ; leur
+  absence de voix reste à confirmer à l'écoute sur appareil réel.
+- Aucun iPhone ni Android réel n'a été testé.
+- Les contrastes de la carte et de la scène restent dans la vague 6.
 
 ## Vague 1 : lot 2 et recherche
 

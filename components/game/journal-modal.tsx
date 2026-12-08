@@ -5,7 +5,7 @@
 // Carnet consultable : lieux visités + objets collectés
 // =============================================
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react"
 import { useGame } from "@/lib/game-context"
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type NarrativeFlag } from "@/lib/game-data"
 import { isObjectiveSignalMet } from "@/lib/objectives"
@@ -16,6 +16,8 @@ import { HypothesisSection } from "./hypothesis-section"
 import Image from "next/image"
 
 type Tab = "lieux" | "objets" | "personnages" | "indices" | "hypotheses" | "evenements" | "fins" | "objectifs"
+
+const TAB_ORDER: Tab[] = ["lieux", "objets", "personnages", "indices", "hypotheses", "evenements", "fins", "objectifs"]
 
 export function JournalModal() {
   const { state, dispatch, getItem } = useGame()
@@ -95,6 +97,21 @@ export function JournalModal() {
     setSelectedClueId(clueId)
     setTab("indices")
   }
+
+  const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, current: Tab) => {
+    const index = TAB_ORDER.indexOf(current)
+    let nextIndex: number | null = null
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % TAB_ORDER.length
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + TAB_ORDER.length) % TAB_ORDER.length
+    if (event.key === "Home") nextIndex = 0
+    if (event.key === "End") nextIndex = TAB_ORDER.length - 1
+    if (nextIndex === null) return
+    event.preventDefault()
+    audioService.playClick()
+    const nextTab = TAB_ORDER[nextIndex]
+    setTab(nextTab)
+    requestAnimationFrame(() => document.getElementById(`journal-tab-${nextTab}`)?.focus())
+  }
   const zoneEntries = state.journalEntries.filter((e) => e.category === "lieu" || (!e.category && e.zoneId))
   const itemEntries = state.journalEntries.filter((e) => e.category === "objet" || (!e.category && e.itemId))
   const eventEntries = state.journalEntries.filter((e) => e.category === "evenement")
@@ -164,14 +181,16 @@ export function JournalModal() {
 
         {/* Tabs */}
         <div className="flex shrink-0 flex-wrap gap-x-4 border-b border-primary/15 px-5" role="tablist" aria-label="Sections du journal">
-          {(["lieux", "objets", "personnages", "indices", "hypotheses", "evenements", "fins", "objectifs"] as Tab[]).map((t) => (
+          {TAB_ORDER.map((t) => (
             <button
               key={t}
               onClick={() => { audioService.playClick(); setTab(t) }}
+              onKeyDown={(event) => handleTabKeyDown(event, t)}
               id={`journal-tab-${t}`}
               role="tab"
               aria-selected={tab === t}
               aria-controls="journal-tabpanel"
+              tabIndex={tab === t ? 0 : -1}
               className={`min-h-11 shrink-0 text-xs tracking-widest uppercase transition-all duration-200 focus-visible:outline-none ${
                 tab === t
                   ? "border-b-2 border-primary text-primary font-medium"

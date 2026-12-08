@@ -2,6 +2,9 @@
 
 Date : 07/12/2026
 Build mesuré : production 2.8.0, `https://games.hylst.fr/ile-aux-secrets/`
+Note : ces mesures restent la référence 2.8.1. La 2.8.2 n'a pas été remesurée
+avant son déploiement ; la mesure est à refaire sur la production après
+livraison.
 Outil : Lighthouse 12.8.2, profil mobile par défaut (412 x 823, throttling 4G,
 CPU x4), Chrome headless.
 

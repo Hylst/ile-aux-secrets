@@ -2,6 +2,31 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.8.2] - 2026-12-08
+
+### Ajouté
+- Trois fonds de scène dédiés à l'épave de 1782 : `cale_1782_scene.webp`, `carre_capitaine_scene.webp` et `chambre_cartes_scene.webp`.
+- Quatre illustrations d'indice : `livre_bord_pages.webp`, `page_cargaison_1782.webp`, `page_marge_1782.webp` et `deux_serments.webp`.
+- Trois boucles d'ambiance AudioGen : `cale-1782.mp3`, `carre-capitaine.mp3` et `chambre-cartes.mp3`, normalisées à -18 LUFS.
+- Dix contrôles E2E d'interface et sept contrôles E2E de gameplay : 27 tests Playwright au total.
+- `lib/audio-catalog.test.ts` et `lib/referenced-assets.test.ts` vérifient les chemins audio et toutes les images référencées.
+
+### Corrigé
+- Le service audio ne connaissait pas `ambiance_epave_1782`, `ambiance_chapelle_basse` ni `ambiance_epilogue_passeuse` : ces trois pistes étaient silencieuses. Le service lit maintenant le catalogue unique du jeu.
+- Le panneau audio, l'inventaire et l'aide de la carte se ferment avec Échap et rendent le focus ; ils n'ouvrent plus le menu pause par accident.
+- Le journal se parcourt avec les flèches, Home et End ; chaque onglet a un `tabIndex` cohérent.
+- Le dialogue de Nouvelle partie piège le focus entre Annuler et Recommencer.
+- Le texte narratif achevé n'est plus un `role="button"` focusable sans action.
+- Un lieu déjà examiné est nommé dans le message de revisite.
+- Le bouton d'indice de la carte passe de 20 à 28 px, avec une zone tactile élargie.
+- Le libellé accessible de l'inventaire reprend le nombre d'objets et le pourcentage.
+
+### Vérification
+- 124 tests Vitest, typecheck, `ci:verify` et build de production.
+- `pnpm test:e2e` : 27 tests, 27 réussis, dont les 23 scènes et les cinq viewports.
+- Les sept nouvelles images passent Tesseract en français sans détection de texte.
+- Les trois boucles AudioGen sont documentées avec prompts, seeds, licence et provenance.
+
 ## [2.8.1] - 2026-12-07
 
 ### Ajouté

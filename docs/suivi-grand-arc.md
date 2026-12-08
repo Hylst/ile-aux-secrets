@@ -1,0 +1,44 @@
+# Suivi du grand arc
+
+Mis à jour le 8 décembre 2026. La spécification est
+[`plan-grand-arc.md`](./plan-grand-arc.md). Ce fichier consigne l'exécution
+réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
+[`suivi-enrichissement.md`](./suivi-enrichissement.md).
+
+## Règles
+
+- Une étape se termine par une version jouable, buildée, testée et déployée.
+- Aucune étape n'est déclarée faite sans tests, build et parcours navigateur.
+- Une décision qui s'écarte du plan est écrite ici avant d'être codée.
+- Les documents du jeu et de la plateforme passent avant le commit de build.
+- Les tests sur appareil réel restent une action manuelle séparée.
+
+## État des étapes
+
+| Étape | Version | Statut | Preuves | Limites |
+| --- | --- | --- | --- | --- |
+| A. Voix et carnet sonore | 2.9.0 | à faire | - | dépend du lot 3 |
+| B. Émile et la maison | 2.10.0 | à faire | - | dépend de A |
+| C. Cartes corrigées | 2.11.0 | à faire | - | dépend de B |
+| D. Confort et accessibilité | 2.12.0 | à faire | - | dépend de C |
+| E. Registre des absents | 2.13.0 | à faire | - | décision sur la radiation |
+| F. Maison des marées | 2.14.0 | à faire | - | dépend de B |
+| G. Procès des cartes | 2.15.0 | à faire | - | décision sur la cinquième fin |
+| H. Dernière marée | 2.16.0 | à faire | - | dépend de G |
+| I. Version 3.0.0 | 3.0.0 | à faire | - | dépend de A à H |
+
+## Prochaine étape
+
+Étape A, lot 3.1 : la voix radio d'Étienne. Le casting et la fiche de voix
+doivent être écrits avant la génération. La voix de Marie peut être produite
+dans la même session, la chapelle basse étant déjà livrée. Le carnet sonore
+vient ensuite.
+
+## Journal des décisions
+
+| Date | Décision | Raison |
+| --- | --- | --- |
+| 2026-12-08 | Le grand arc prolonge le plan des lots 3 à 7 sans le remplacer | Garder un suivi détaillé par lot et une vision de programme |
+| 2026-12-08 | La cible de parcours est 110 à 130 minutes | Aller au-delà des 70 à 90 minutes du plan initial sans remplissage |
+| 2026-12-08 | La cinquième fin reste une issue autonome | Ne pas écraser les quatre fins existantes |
+| 2026-12-08 | Les décisions de l'étape E sont repoussées après D | Elles ne bloquent pas les voix, Émile, les cartes et l'accessibilité |

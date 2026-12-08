@@ -5,7 +5,7 @@
 // Bouton + panneau déployable (musique / SFX / volume)
 // =============================================
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useGame } from "@/lib/game-context"
 import { audioService } from "@/lib/audio-service"
 import { selectAudioState } from "@/lib/game-state/selectors"
@@ -37,6 +37,9 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
   const { state, dispatch } = useGame()
   const [open, setOpen] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const panelId = useId()
 
   const buttonClass =
     variant === "pill"
@@ -57,12 +60,28 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
     return () => document.removeEventListener("mousedown", onDown)
   }, [open])
 
+  // Échap ferme le panneau sans ouvrir le menu pause, et rend le focus au bouton.
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      event.preventDefault()
+      event.stopPropagation()
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+    document.addEventListener("keydown", onKeyDown, true)
+    panelRef.current?.querySelector<HTMLElement>("button, input")?.focus()
+    return () => document.removeEventListener("keydown", onKeyDown, true)
+  }, [open])
+
   const audioState = selectAudioState(state)
   const anySound = audioState.musicEnabled || audioState.sfxEnabled
 
   return (
     <div ref={wrapperRef} className="relative">
       <button
+        ref={buttonRef}
         onClick={() => {
           audioService.playClick()
           setOpen((o) => !o)
@@ -70,6 +89,7 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
         className={buttonClass}
         aria-label={`Réglages audio. ${audioState.label}`}
         aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
         title="Réglages audio"
       >
         {anySound ? (
@@ -88,7 +108,13 @@ export function AudioControls({ variant = "ghost" }: { variant?: "ghost" | "pill
       </button>
 
       {open && (
-        <div className="animate-fade-in-up absolute right-0 top-full z-50 mt-2 w-[min(16rem,calc(100vw-2rem))] rounded-lg border border-primary/30 bg-accent/95 p-4 shadow-xl backdrop-blur-md">
+        <div
+          ref={panelRef}
+          id={panelId}
+          role="group"
+          aria-label="Réglages audio"
+          className="animate-fade-in-up absolute right-0 top-full z-50 mt-2 w-[min(16rem,calc(100vw-2rem))] rounded-lg border border-primary/30 bg-accent/95 p-4 shadow-xl backdrop-blur-md"
+        >
           <p className="mb-3 font-serif text-[10px] uppercase tracking-[0.2em] text-primary/60">
             Réglages audio
           </p>

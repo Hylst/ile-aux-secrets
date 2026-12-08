@@ -50,7 +50,33 @@ export function TitleScreen() {
     const timer = window.setTimeout(() => {
       confirmRef.current?.querySelector<HTMLButtonElement>("button")?.focus()
     }, 0)
-    return () => window.clearTimeout(timer)
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        event.stopPropagation()
+        setShowConfirm(false)
+        return
+      }
+      if (event.key !== "Tab" || !confirmRef.current) return
+      const focusable = Array.from(confirmRef.current.querySelectorAll<HTMLElement>("button:not([disabled])"))
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown, true)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener("keydown", handleKeyDown, true)
+    }
   }, [showConfirm])
 
   useEffect(() => {

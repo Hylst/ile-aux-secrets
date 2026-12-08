@@ -295,8 +295,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Le navire transportait une mémoire, pas de l'or; la disparition de l'île semble organisée.",
     conclusion: "L'île a été retirée des cartes par décision, pas par accident.",
     nextStep: "Chercher la page de cargaison dans le carré du capitaine.",
-    image: "./assets/images/clues/livre_bord_1782.webp",
-    imageAlt: "Un livre de bord ouvert sur une table de bois, dans la pénombre d'une cale",
+    image: "./assets/images/clues/livre_bord_pages.webp",
+    imageAlt: "Une page de livre de bord sur un parchemin, avec un trait de côte à l'encre et un compas de laiton",
   },
   {
     id: "page_cargaison_1782",
@@ -306,8 +306,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Le premier veilleur est un marin; son lien avec la famille Moreau n'est pas établi.",
     conclusion: "La mémoire a été confiée à un gardien, sans preuve de parenté avec Étienne.",
     nextStep: "Comparer ce nom aux actes, aux copies postérieures et à la note en marge.",
-    image: "./assets/images/clues/livre_bord_1782.webp",
-    imageAlt: "Un livre de bord ouvert sur une table de bois, dans la pénombre d'une cale",
+    image: "./assets/images/clues/page_cargaison_1782.webp",
+    imageAlt: "Un parchemin scellé de cire rouge posé devant des caisses et un baril, dans la cale",
   },
   {
     id: "page_marge_1782",
@@ -317,8 +317,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "« Le sang » désigne la transmission familiale, pas une pureté ni un pouvoir surnaturel.",
     conclusion: "La formule est une règle de prudence; elle ne prouve rien sur l'identité du premier veilleur.",
     nextStep: "La comparer aux lettres de Marie et à l'acte de naissance d'Émile.",
-    image: "./assets/images/clues/livre_bord_1782.webp",
-    imageAlt: "Un livre de bord ouvert sur une table de bois, dans la pénombre d'une cale",
+    image: "./assets/images/clues/page_marge_1782.webp",
+    imageAlt: "Une page ancienne avec trois étoiles reliées à l'encre dans la marge, un compas et une bougie",
   },
   {
     id: "horloge_marees",
@@ -339,8 +339,8 @@ export const narrativeFlags: NarrativeFlag[] = [
     interpretation: "Les deux serments ont coexisté; ils ne s'excluent pas et ne disent pas lequel est le plus juste.",
     conclusion: "La transmission n'est pas un choix binaire; chaque génération a gardé une part et passé l'autre.",
     nextStep: "Choisir ce que vous transmettez à votre tour, sans effacer les autres voix.",
-    image: "./assets/images/scenes/chapelle_basse_scene.webp",
-    imageAlt: "Deux plaques de pierre gravées côte à côte dans une chapelle basse",
+    image: "./assets/images/clues/deux_serments.webp",
+    imageAlt: "Deux plaques de pierre côte à côte, l'une gravée de vagues, l'autre d'une spirale, devant une bougie",
   },
   {
     id: "revelation_montagne",

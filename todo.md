@@ -1,6 +1,6 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 7 décembre 2026 (version 2.8.1). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 8 décembre 2026 (version 2.8.2). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
 
@@ -11,7 +11,7 @@
 - [x] Interface responsive et interactions clavier/tactile avec annonces accessibles et mouvement réduit.
 - [x] Journal enrichi : profils de personnages, lore d’objets, indices structurés et liens internes; descriptions de revisite conditionnelles dans les 23 scènes, détails sensoriels facultatifs, avec priorité aux conditions les plus spécifiques.
 - [x] Dialogues de scène en portail accessible avec focus initial, restitution au déclencheur et fermeture clavier; onglets du journal visibles sur petit écran et choix accessibles après défilement vertical.
-- [x] Audio local : 28 boucles, dont une par zone, un thème de titre, un thème de voyage, un climax, la cale de 1782, la chapelle basse et quatre fins, et 8 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
+- [x] Audio local : 30 boucles, dont une par zone, un thème de titre, un thème de voyage, un climax, la cale de 1782, le carré du capitaine, la chambre des cartes, la chapelle basse et quatre fins, et 8 effets sonores MP3 personnalisés ; aucun son n’est synthétisé dans l’application.
 - [x] 2.3.0 : objectifs de chapitre évalués sur des signaux réels, notes d'indice et objets auto-collectés dans le journal, portraits d'Étienne, Marie et Anselmo, énigme des quatre lanternes à la Crique, sentier de gauche vers la clairière, marqueurs de carte de 48 px sans chevauchement et épilogue qui reprend le choix de la chapelle.
 - [x] 2.3.0 : QA locale en 1440 x 900, 1920 x 1080, 1024 x 768, 390 x 844 et 320 x 568 ; énigme des lanternes résolue, archives déverrouillées, journal des objets et portraits vérifiés, aucun chevauchement de marqueurs, aucune erreur console, aucun débordement horizontal.
 - [x] 2.4.0 : pelle, lanterne et corde trouvées par un point d’intérêt, énigmes des lanternes et des pierres avec boutons mélangés, fresque à quatre signes, fin secrète conditionnée aux deux puzzles, page d’état civil d’Émile, quatre portraits carrés, sept illustrations d’indice et des fonds de scène réutilisés.
@@ -32,6 +32,9 @@
 - [x] 2.8.1, fiabilité : suite Playwright dans `e2e/`, CI GitHub, dix tests dont parcours complet, quatre fins, deux énigmes et cinq viewports ; matrice de sauvegarde des schémas 1 à 6 et fin en cours ; `check-touch` étendu à la cale, au compas, à l'horloge et aux serments ; `check-a11y` démarre le jeu et audite onboarding, carte, carnet et scène.
 - [x] 2.8.1, contrôles : 118 tests Vitest, typecheck, `ci:verify` et build. E2E 10/10, `check-touch` 13/13, `check-a11y` 0 commande sans nom sur quatre états, Lighthouse titre 1,00, carte 0,91 et scène 0,94 en performance.
 - [x] 2.8.1, limites documentées : accessibilité Lighthouse à 0,91 sur la carte et 0,96 sur la scène ; contrastes, cibles d'indice de 20 px et libellé d'inventaire inscrits pour la vague 6 ; aucun appareil réel testé, protocole dans `docs/qa-appareils.md`.
+- [x] 2.8.2, corrections : catalogue audio unique et trois musiques du lot 1 réellement chargées ; Échap et focus du panneau audio, de l'inventaire et de l'aide ; navigation du journal aux flèches ; focus du dialogue Nouvelle partie ; texte narratif achevé sans rôle de bouton ; revisite nommée ; indice à 28 px ; libellé d'inventaire complet.
+- [x] 2.8.2, médias : trois fonds de scène pour la cale, le carré et la chambre des cartes ; quatre illustrations d'indice ; trois boucles AudioGen normalisées à -18 LUFS, prompts et seeds documentés.
+- [x] 2.8.2, contrôles : 124 tests Vitest, 27 E2E Playwright, Tesseract sans texte sur les sept images, `ci:verify` et build verts. La transcription des boucles AudioGen reste à confirmer à l'écoute.
 - [x] Contrôle automatisé : `pnpm ci:verify` réussi après les dernières corrections (110 tests, types, lint, validation/rapport éditorial et assets).
 - [x] Preview navigateur : à 562×392, panneau de détail consultable, puis interaction bouteille → retour carte → revisite de la plage vérifiée; le texte conditionnel apparaît et aucune erreur applicative n'est relevée en console.
 - [x] Build de production : `pnpm build` réussi.

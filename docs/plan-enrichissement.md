@@ -2,7 +2,7 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.8.0 (6 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.8.2 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
@@ -34,11 +34,11 @@ preuves.
 | Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
 | Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
 | Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs |
-| Audio | 28 boucles, 8 effets, 6 narrations d'introduction |
-| Images | 62 WebP, dont 15 illustrations d'indice et 4 portraits |
+| Audio | 30 boucles, 8 effets, 6 narrations d'introduction |
+| Images | 69 WebP, dont 19 illustrations d'indice et 4 portraits |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 110 tests Vitest, E2E local, garde-fous plateforme |
-| Production | Version 2.8.0, vérifiée après le déploiement de la vague 2 |
+| Tests | 124 tests Vitest, 27 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.8.2, à vérifier après le déploiement de la vague de finitions |
 
 ## 3. Principes éditoriaux
 
@@ -82,6 +82,17 @@ chantiers.
 - [x] Son d'indice, thème de titre, thème de carte, climax du sommet.
 - [x] Trois illustrations d'indice et trois sons.
 - [x] E2E multi-viewports, sauvegarde, restauration de secours, OCR.
+
+### Finitions 2.8.2 (fait)
+
+La passe E2E du 8 décembre 2026 a corrigé trois musiques jamais chargées
+(`ambiance_epave_1782`, `ambiance_chapelle_basse`, `ambiance_epilogue_passeuse`),
+les fermetures Échap du panneau audio, de l'inventaire et de l'aide, la
+navigation du journal aux flèches, le focus du dialogue Nouvelle partie, le faux
+bouton du texte narratif et le message de revisite générique. Elle ajoute trois
+fonds de scène et quatre illustrations d'indice, ainsi que trois boucles
+AudioGen pour la cale, le carré et la chambre des cartes. Voir
+[`rapports/finitions-2.8.2.md`](./rapports/finitions-2.8.2.md).
 
 ### Lot 1. Acte V : la mémoire des veilleurs
 
@@ -413,12 +424,17 @@ build local. Les tests sur appareil réel restent une action manuelle séparée.
 | 2026-12-06 | La cale de 1782 se rejoint depuis la plage | Éviter un dix-neuvième marqueur et garder les compteurs de carte |
 | 2026-12-06 | La route de la cale exige une première fin | Utiliser `gameCompleted`, sans nouveau drapeau persisté |
 | 2026-12-06 | Le livre de bord distingue trois pages et une copie | Garder la chaîne des mains et des dates visible |
+| 2026-12-08 | Le catalogue audio est l'unique source des chemins de musique | Éviter qu'une piste du catalogue reste silencieuse dans le service |
+| 2026-12-08 | Échap appartient au panneau ouvert, pas au menu pause | Un inventaire ou des réglages audio ne doivent pas ouvrir la pause |
+| 2026-12-08 | Trois fonds et quatre indices remplacent les réutilisations | Donner à la cale de 1782 une identité visuelle propre sans ajouter de marqueur |
 
 ## 12. Prochaine action recommandée
 
-Les lots 1 et 2 sont livrés. La vague 0 de fiabilisation est faite localement en
-2.8.1 ; après son déploiement, la vague 3 peut commencer par le lot 3.1, la voix
-radio d'Étienne, puis le carnet sonore. La voix de Marie dépend du lot 1 (livré)
+Les lots 1 et 2 sont livrés. La vague 0 de fiabilisation et les finitions 2.8.2
+sont livrées ; la vague 3 peut commencer par le lot 3.1, la voix radio
+d'Étienne, puis le carnet sonore. La voix de Marie dépend du lot 1 (livré)
 pour la chapelle basse ; elle peut être produite avec la voix radio d'Étienne.
 Les contrastes et les cibles d'indice relevés par Lighthouse restent dans le lot
-6.4, pas dans la vague 3.
+6.4, pas dans la vague 3. La vision de programme après le lot 7 est décrite dans
+[`plan-grand-arc.md`](./plan-grand-arc.md), avec son fichier de suivi
+[`suivi-grand-arc.md`](./suivi-grand-arc.md).

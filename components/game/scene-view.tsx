@@ -268,8 +268,15 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
         taverne: "Vous avez déjà lu la note sur le comptoir.",
         journal_comptoir: "Le journal est dans votre poche.",
         entree_secrete: "La fissure ne révèle rien de plus; le passage reste à votre choix.",
+        caisses_sel_1782: "Le sel a scellé les caisses; leur contenu a déjà été relevé.",
+        compas_mural: "L'aiguille du compas ne bouge plus; le réglage est consigné dans votre carnet.",
+        cadre_capitaine: "Le portrait du capitaine ne porte plus de nom lisible.",
+        carte_deux_mains: "Les deux écritures se superposent sans se confondre; la carte est déjà relevée.",
       }
-      dispatch({ type: "SHOW_DIALOG", payload: msgs[hotspot.id] ?? "Vous avez déjà exploré cet endroit." })
+      dispatch({
+        type: "SHOW_DIALOG",
+        payload: msgs[hotspot.id] ?? `Vous avez déjà examiné « ${hotspot.name} ». Rien de nouveau ne s'y révèle pour l'instant.`,
+      })
       return
     }
 

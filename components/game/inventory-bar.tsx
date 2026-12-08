@@ -5,7 +5,7 @@
 // Dock discret, aperçu des objets, lore et progression
 // =============================================
 
-import { useState, useEffect, useRef } from "react"
+import { useCallback, useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { ChevronDown, Image as ImageIcon, ScrollText, X } from "lucide-react"
 import { useGame } from "@/lib/game-context"
@@ -19,6 +19,14 @@ export function InventoryBar() {
   const [isExpanded, setIsExpanded] = useState(false)
   const [highlightedItem, setHighlightedItem] = useState<string | null>(null)
   const prevCountRef = useRef(state.inventory.length)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  const closeItem = useCallback(() => {
+    setSelectedItem(null)
+    setShowLore(false)
+    requestAnimationFrame(() => openerRef.current?.focus())
+  }, [])
 
   // Auto-ouvrir + surligner sur nouvel objet
   useEffect(() => {
@@ -36,19 +44,34 @@ export function InventoryBar() {
     prevCountRef.current = curr
   }, [state.inventory])
 
+  useEffect(() => {
+    if (!selectedItem) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      event.preventDefault()
+      event.stopPropagation()
+      closeItem()
+    }
+    document.addEventListener("keydown", onKeyDown, true)
+    panelRef.current?.querySelector<HTMLElement>('button[aria-label="Fermer la fiche de l’objet"]')?.focus()
+    return () => document.removeEventListener("keydown", onKeyDown, true)
+  }, [selectedItem, closeItem])
+
   if (state.inventory.length === 0) return null
 
   const selectedItemData = selectedItem ? getItem(selectedItem) : null
   const progress = Math.round((state.inventory.length / gameMap.items.length) * 100)
   const previewItems = state.inventory.slice(0, 6)
 
-  const handleItemClick = (itemId: string) => {
+  const handleItemClick = (itemId: string, opener?: HTMLElement) => {
     if (selectedItem === itemId) {
       audioService.playClick()
       setSelectedItem(null)
       setShowLore(false)
+      requestAnimationFrame(() => openerRef.current?.focus())
     } else {
       audioService.playDialog()
+      openerRef.current = opener ?? null
       setSelectedItem(itemId)
       setShowLore(false)
     }
@@ -57,7 +80,12 @@ export function InventoryBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col items-center px-3 pb-[env(safe-area-inset-bottom)]" data-inventory-dock>
       {selectedItemData && (
-        <div className="mb-2 w-full max-w-3xl animate-fade-in rounded-xl border border-primary/30 bg-accent/97 p-3 shadow-xl backdrop-blur-sm">
+        <div
+          ref={panelRef}
+          role="region"
+          aria-label={`Fiche de ${selectedItemData.name}`}
+          className="mb-2 w-full max-w-3xl animate-fade-in rounded-xl border border-primary/30 bg-accent/97 p-3 shadow-xl backdrop-blur-sm"
+        >
           <div className="flex items-start gap-3">
             <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-primary/30 shadow-md">
               <Image src={selectedItemData.icon} alt={selectedItemData.name} fill className="object-cover" />
@@ -95,11 +123,10 @@ export function InventoryBar() {
             <button
               onClick={() => {
                 audioService.playClick()
-                setSelectedItem(null)
-                setShowLore(false)
+                closeItem()
               }}
               className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-accent-foreground/35 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              aria-label="Fermer"
+              aria-label="Fermer la fiche de l’objet"
             >
               <X size={14} aria-hidden="true" />
             </button>
@@ -115,7 +142,7 @@ export function InventoryBar() {
           }}
           className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2 text-xs text-primary/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-expanded={isExpanded}
-          aria-label={`Inventaire : ${state.inventory.length} objet${state.inventory.length > 1 ? "s" : ""}`}
+          aria-label={`Inventaire : ${state.inventory.length} objet${state.inventory.length > 1 ? "s" : ""} sur ${gameMap.items.length}, ${progress} pour cent`}
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary" aria-hidden="true">
@@ -176,7 +203,7 @@ export function InventoryBar() {
                 return (
                   <button
                     key={itemId}
-                    onClick={() => handleItemClick(itemId)}
+                    onClick={(event) => handleItemClick(itemId, event.currentTarget)}
                     className={`relative h-[52px] w-[52px] overflow-hidden rounded-lg border-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       isHighlighted
                         ? "animate-pulse-pop scale-110 border-primary shadow-[0_0_20px_rgba(180,140,60,0.75)]"

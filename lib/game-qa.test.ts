@@ -820,7 +820,7 @@ describe("assets locaux et style éditorial", () => {
   })
 
   it("fournit les quatre musiques de fin, la cale et la chapelle basse", () => {
-    for (const trackId of ["theme_titre", "ambiance_epilogue_tresor", "ambiance_epilogue_secret", "ambiance_epilogue_depart", "ambiance_epilogue_passeuse", "ambiance_epave_1782", "ambiance_chapelle_basse", "ambiance_montagne_climax"]) {
+    for (const trackId of ["theme_titre", "ambiance_epilogue_tresor", "ambiance_epilogue_secret", "ambiance_epilogue_depart", "ambiance_epilogue_passeuse", "ambiance_cale_1782", "ambiance_carre_capitaine", "ambiance_chambre_cartes", "ambiance_chapelle_basse", "ambiance_montagne_climax"]) {
       const track = gameMap.audio_tracks.find((candidate) => candidate.id === trackId)
       expect(track, trackId).toBeDefined()
       const path = new URL(`../public/${track!.url.replace(/^\.\//, "")}`, import.meta.url)

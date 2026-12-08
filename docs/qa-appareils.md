@@ -2,7 +2,7 @@
 
 Date : 07/12/2026
 Statut : protocole prêt, aucun appareil réel disponible ce jour.
-Portée : L'Île aux secrets, version 2.8.1 et suivantes.
+Portée : L'Île aux secrets, version 2.8.2 et suivantes.
 
 ## Pourquoi ce document
 
