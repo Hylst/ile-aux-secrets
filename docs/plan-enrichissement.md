@@ -2,7 +2,7 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.8.2 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.8.3 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
@@ -38,7 +38,7 @@ preuves.
 | Images | 69 WebP, dont 19 illustrations d'indice et 4 portraits |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
 | Tests | 124 tests Vitest, 27 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.8.2, déployée et vérifiée en 2731 |
+| Production | Version 2.8.3, déployée et vérifiée en 2733 |
 
 ## 3. Principes éditoriaux
 

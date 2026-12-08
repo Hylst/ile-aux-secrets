@@ -142,7 +142,6 @@ export function InventoryBar() {
           }}
           className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2 text-xs text-primary/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-expanded={isExpanded}
-          aria-label={`Inventaire : ${state.inventory.length} objet${state.inventory.length > 1 ? "s" : ""} sur ${gameMap.items.length}, ${progress} pour cent`}
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary" aria-hidden="true">

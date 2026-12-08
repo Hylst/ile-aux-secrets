@@ -2,6 +2,17 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.8.3] - 2026-12-08
+
+### Corrigé
+- Le texte narratif en cours d'écriture n'utilise plus un `aria-label` qui masquait son texte visible : il porte une description « Cliquer pour passer le texte » et laisse son nom accessible au récit.
+- Le bouton d'inventaire n'a plus de `aria-label` divergent : son nom accessible reprend le libellé, le nombre d'objets, le pourcentage et le compteur visibles.
+- Lighthouse accessibilité locale passe de 0,91 à 0,96 sur la carte et de 0,96 à 0,96 sur la scène, sans erreur de nom accessible ; le contraste reste le seul écart, inscrit pour la vague 6.
+
+### Vérification
+- Build et 27 E2E Playwright à rejouer avant copie.
+- Les deux corrections sont couvertes par les tests d'interface existants.
+
 ## [2.8.2] - 2026-12-08
 
 ### Ajouté

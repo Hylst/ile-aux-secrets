@@ -5,7 +5,7 @@
 // Click / Espace / Enter pour passer l'animation
 // =============================================
 
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useId, useState, useRef } from "react"
 
 interface TypewriterTextProps {
   text: string
@@ -22,6 +22,7 @@ export function TypewriterText({
 }: TypewriterTextProps) {
   const [displayedText, setDisplayedText] = useState("")
   const [isComplete, setIsComplete] = useState(false)
+  const hintId = useId()
   const indexRef = useRef(0)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const onCompleteRef = useRef(onComplete)
@@ -74,7 +75,7 @@ export function TypewriterText({
         onClick={isComplete ? undefined : skip}
         role={isComplete ? undefined : "button"}
         tabIndex={isComplete ? undefined : 0}
-        aria-label={isComplete ? undefined : "Cliquer pour passer le texte"}
+        aria-describedby={isComplete ? undefined : hintId}
         onKeyDown={isComplete ? undefined : (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault()
@@ -87,6 +88,7 @@ export function TypewriterText({
           <span className="inline-block w-[2px] h-[1em] bg-primary ml-0.5 align-text-bottom animate-typewriter-cursor" />
         )}
       </p>
+      {!isComplete && <span id={hintId} className="sr-only">Cliquer pour passer le texte</span>}
       {!isComplete && (
         <span className="pointer-events-none absolute -top-1 right-0 text-[9px] uppercase tracking-wider text-primary/40">
           Cliquer pour passer

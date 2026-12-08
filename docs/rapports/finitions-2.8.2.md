@@ -82,6 +82,22 @@ d'information.
   `check-sources`, `check-renames`, `check-origins` et `check-save-resilience` :
   0 échec.
 
+## Complément 2.8.3
+
+Lighthouse local a trouvé deux derniers noms accessibles divergents après la
+2.8.2 :
+
+- le texte narratif en cours d'écriture portait un `aria-label` qui remplaçait
+  son récit visible ; il porte désormais une description et laisse le récit
+  comme nom accessible ;
+- le bouton d'inventaire portait un `aria-label` qui ne reprenait pas le
+  compteur et le pourcentage visibles ; il n'a plus de nom divergent et son nom
+  accessible vient de son contenu.
+
+L'accessibilité Lighthouse locale passe de 0,91 à 0,96 sur la carte et reste à
+0,96 sur la scène. Le contraste est le seul écart restant, inscrit pour la vague
+6. La 2.8.3 est déployée en 2733.
+
 ## Limites
 
 - Aucun iPhone ni Android réel.

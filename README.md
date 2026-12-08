@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.8.2. Le build statique est écrit dans `out/`
+Version du jeu : 2.8.3. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -135,7 +135,7 @@ garde-fous rejouables.
   [`docs/qa-performance.md`](./docs/qa-performance.md). Aucun appareil réel n'a
   encore été testé.
 
-## Finitions 2.8.2
+## Finitions 2.8.2 et 2.8.3
 
 La 2.8.2 corrige les défauts trouvés par une seconde passe E2E et complète les
 médias de l'épave de 1782.
@@ -154,6 +154,11 @@ médias de l'épave de 1782.
   contrôles de gameplay, dont les 23 scènes, les mauvaises séquences des deux
   énigmes, la recherche du journal, une hypothèse conservée après rechargement,
   le mouvement réduit et le 320 px.
+- La 2.8.3 corrige deux noms accessibles : le texte narratif en cours d'écriture
+  ne masque plus son récit par un `aria-label`, et le bouton d'inventaire reprend
+  son libellé, son compteur et son pourcentage visibles. Lighthouse local passe
+  à 0,96 en accessibilité sur la carte et la scène ; le contraste reste le seul
+  écart, prévu en vague 6.
 
 ## Suivi et enrichissement
 
