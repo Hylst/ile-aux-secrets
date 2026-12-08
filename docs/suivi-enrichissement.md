@@ -1,6 +1,6 @@
 # Suivi d'exécution du plan d'enrichissement
 
-Mis à jour le 7 décembre 2026. La spécification reste
+Mis à jour le 8 décembre 2026. La spécification reste
 [`plan-enrichissement.md`](./plan-enrichissement.md). Ce fichier consigne
 l'exécution réelle, les preuves et les écarts, vague par vague.
 
@@ -19,9 +19,10 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait, production 2720 | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
 | 2.8.2 | Finitions, médias de l'épave, audit interface | 2.8.2 | fait, production 2731 | 124 tests, 27 E2E, 7 images, 3 boucles |
 | 2.8.3 | Noms accessibles du texte et de l'inventaire | 2.8.3 | fait, production 2733 | 27 E2E, Lighthouse a11y 0,96 |
+| 2.9.0 | Lot 3, voix et carnet sonore | 2.9.0 | fait, déploiement à vérifier | 3 voix, 2 effets, 6 E2E, transcription Whisper |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
-| 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
+| 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, déploiement à vérifier | trois voix, deux effets, carnet sonore |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
@@ -211,3 +212,44 @@ Statut : fait, déployé en 2713, production vérifiée.
 - Le livre de bord garde trois pages et une copie postérieure : la formule
   familiale reste une règle de transmission, pas une preuve de surnaturel.
 - Le premier veilleur n'est pas rattaché généalogiquement à Étienne.
+
+## Vague 2.9.0 : voix et carnet sonore
+
+### Livré
+
+- Trois voix Piper locales : `etienne-radio.mp3` (10,93 s), `lagune-porte.mp3`
+  (5,38 s) et `marie-cloche.mp3` (5,74 s), mono 44,1 kHz, 128 kbit/s,
+  normalisées à -16 LUFS.
+- Un lecteur avec transcription permanente, pause, reprise, volume du jeu et
+  arrêt à la fermeture. Une seule voix peut être lue à la fois.
+- Un onglet Voix dans le journal, avec la mention « Voix attribuée, identité non
+  confirmée » et une vignette d'onde de 960 x 320 sans texte.
+- Deux effets déterministes : `radio-static.mp3` (seed 293) et
+  `lagoon-breath.mp3` (seed 307), gated par la case effets sonores.
+- `docs/voix-casting.md`, mise à jour de `docs/audio-provenance.md` et
+  `docs/illustrations.md`.
+- 3 tests Vitest supplémentaires et 6 E2E dédiés. `check-touch` rejoue la
+  lecture, la pause et l'arrêt au doigt.
+
+### Limites
+
+- Aucun iPhone ou Android réel. La vérification tactile reste automatisée.
+- Les voix n'ont pas été écoutées par un auditeur humain dans cette session ;
+  la transcription Whisper et les mesures de hauteur servent de contrôle.
+- La vignette d'onde est décorative, pas une forme d'onde calculée sur les
+  prises.
+
+### Écarts au plan
+
+- Le plan prévoyait `fr_FR-upmc-medium` pour les trois voix. Le locuteur 0 de ce
+  modèle est féminin ; Étienne et le gardien utilisent le locuteur 1, masculin.
+  Marie utilise `fr_FR-siwis-medium`, voix féminine distincte de la narratrice.
+- La voix de Marie ne dépend plus de la chapelle basse pour être produite : la
+  scène de la cloche existe déjà dans la chapelle des Mémoires.
+
+### Décisions
+
+- Le sous-titre reste visible même en pause et après la fin de la lecture.
+- Le carnet sonore ne révèle une voix qu'après la découverte de son indice.
+- Les effets d'amorce sont liés à la case effets sonores ; la voix reste liée au
+  volume général.

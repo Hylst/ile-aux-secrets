@@ -1,7 +1,7 @@
 # Provenance audio
 
 Les musiques et effets de L'Île aux Secrets sont générés localement. Les
-vingt-sept boucles historiques et les huit effets viennent de
+vingt-sept boucles historiques et les dix effets viennent de
 `scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les trois
 boucles de l'épave de 1782 (`cale-1782.mp3`, `carre-capitaine.mp3` et
 `chambre-cartes.mp3`) viennent d'AudioGen, modèle Stable Audio 3 Small-SFX,
@@ -14,7 +14,7 @@ n'est utilisé.
   Les trois boucles AudioGen ne sont pas reproduites par ce script.
 - Les fichiers synthétiques existants sont déterministes : les seeds et les
   textures produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 30 boucles sont dans `public/audio/music/`, les 8 effets dans
+- Les 30 boucles sont dans `public/audio/music/`, les 10 effets dans
   `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
   64 kbit/s. Les trois boucles AudioGen ont été normalisées à -18 LUFS.
 
@@ -65,6 +65,8 @@ n'est utilisé.
 | `journal-page.mp3` | ouverture du journal | 197 | 0,34 s |
 | `error-thud.mp3` | action refusée | 211 | 0,32 s |
 | `victory-chime.mp3` | fin et victoire | 227 | 2,20 s |
+| `radio-static.mp3` | amorce de radio, souffle et crackle | 293 | 1,67 s |
+| `lagoon-breath.mp3` | souffle de lagune, eau et bulles | 307 | 2,66 s |
 
 ## Boucles AudioGen de la cale
 
@@ -84,6 +86,45 @@ l'absence de voix reste à confirmer à l'écoute sur appareil réel.
 
 ## Narration
 
-Les six MP3 de `public/audio/voice/` viennent de Piper, voix
-`fr_FR-upmc-medium`, encodés en 128 kbit/s et normalisés à -16 LUFS. Ils ne
-sont pas régénérés par `pnpm audio:generate`.
+Les six MP3 de narration de `public/audio/voice/` viennent de Piper, voix
+`fr_FR-upmc-medium`, locuteur 0, encodés en 128 kbit/s et normalisés à
+-16 LUFS. Ils ne sont pas régénérés par `pnpm audio:generate`.
+
+## Voix des fiches d'indice
+
+Les trois voix de la 2.9.0 sont des prises Piper locales, documentées dans
+`docs/voix-casting.md`. Le modèle `fr_FR-upmc-medium` contient deux locuteurs :
+le locuteur 0, féminin, sert à la narration ; le locuteur 1, masculin, sert à
+Étienne et au gardien. Marie utilise `fr_FR-siwis-medium`, voix féminine
+distincte. Les prises sont mono, 44,1 kHz, MP3 128 kbit/s, normalisées à
+-16 LUFS. Aucune voix réelle n'est clonée.
+
+Commandes de production, depuis un dossier temporaire hors dépôt :
+
+```bash
+python -m piper.download_voices fr_FR-upmc-medium fr_FR-siwis-medium --download-dir piper-voices
+
+piper.exe -m piper-voices/fr_FR-upmc-medium.onnx \
+  -c piper-voices/fr_FR-upmc-medium.onnx.json \
+  -i etienne.txt -f raw/etienne.wav -s 1 \
+  --length-scale 1.02 --sentence-silence 0.35
+
+ffmpeg -y -i raw/etienne.wav \
+  -af "highpass=f=280,lowpass=f=3300,acompressor=threshold=-20dB:ratio=3:attack=5:release=90,volume=6dB,alimiter=limit=0.95,adelay=700|700,loudnorm=I=-16:TP=-2:LRA=7" \
+  -ar 44100 -ac 1 etienne.wav
+
+ffmpeg -y -i etienne.wav -codec:a libmp3lame -b:a 128k -ar 44100 -ac 1 etienne-radio.mp3
+```
+
+| Fichier | Voix | Texte | Durée | Loudness | SHA-256 |
+| --- | --- | --- | ---: | ---: | --- |
+| `etienne-radio.mp3` | upmc, locuteur 1 | message attribué à Étienne | 10,93 s | -16,0 LUFS | `2b78ad81f7a4c2df...` |
+| `lagune-porte.mp3` | upmc, locuteur 1, hauteur -6 % | gardien sous la porte noyée | 5,38 s | -16,0 LUFS | `6a9c76701fab1f9c...` |
+| `marie-cloche.mp3` | siwis, locuteur 0 | voix attribuée à Marie | 5,74 s | -16,1 LUFS | `8db99b7abedf3d54...` |
+
+Les deux effets d'amorce sont produits par
+`scripts/generate-audio-assets.mjs` : `radio-static.mp3` (seed 293) et
+`lagoon-breath.mp3` (seed 307). Ils sont joués avec le début de la prise
+correspondante, à 50 % du volume, et respectent la case « effets sonores ».
+Les transcriptions Whisper locales sont correctes pour les trois prises après
+réglage de l'écho de la lagune.

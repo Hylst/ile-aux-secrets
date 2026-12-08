@@ -4,7 +4,7 @@ Document de programme, distinct du plan détaillé des lots 0 à 7. Il fixe la
 direction narrative et les paliers de contenu après la 2.8.2. Le suivi
 d'exécution vit dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 
-Version de référence : 2.8.2, 8 décembre 2026.
+Version de référence : 2.9.0, 8 décembre 2026.
 
 ## 1. Point de départ
 
@@ -216,10 +216,10 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 
 | ID | Étape | Version | Priorité | Statut | Dépend de | Critère de sortie |
 | --- | --- | --- | --- | --- | --- | --- |
-| A.1 | Voix radio d'Étienne | 2.9.0 | Haute | à faire | 2.8.2 | MP3, sous-titre, pause |
-| A.2 | Voix de la lagune | 2.9.0 | Moyenne | à faire | A.1 | Lecture et arrêt |
-| A.3 | Voix de Marie | 2.9.0 | Haute | à faire | A.1 | Fiche et transcription |
-| A.4 | Carnet sonore | 2.9.0 | Moyenne | à faire | A.1 | Journal accessible |
+| A.1 | Voix radio d'Étienne | 2.9.0 | Haute | fait | 2.8.2 | MP3, sous-titre, pause |
+| A.2 | Voix de la lagune | 2.9.0 | Moyenne | fait | A.1 | Lecture et arrêt |
+| A.3 | Voix de Marie | 2.9.0 | Haute | fait | A.1 | Fiche et transcription |
+| A.4 | Carnet sonore | 2.9.0 | Moyenne | fait | A.1 | Journal accessible |
 | B.1 | Maison d'Émile | 2.10.0 | Haute | à faire | A.4 | Trois choix |
 | B.2 | Deux lettres croisées | 2.10.0 | Moyenne | à faire | B.1 | Dates cohérentes |
 | B.3 | Portrait d'Émile âgé | 2.10.0 | Haute | à faire | B.1 | OCR sans texte |
@@ -262,17 +262,17 @@ images générées passent Tesseract en français avant intégration.
 
 ## 7. Indicateurs de réussite
 
-| Indicateur | 2.8.2 | Cible 3.0 |
+| Indicateur | 2.9.0 | Cible 3.0 |
 | --- | ---: | ---: |
 | Scènes jouables | 23 | 30 |
 | Marqueurs de carte | 18 | 18, sans nouveau marqueur |
 | Objets | 9 | 13 |
 | Indices | 32 | 56 |
 | Fins | 4 | 5 |
-| Images WebP | 69 | 89 |
+| Images WebP | 70 | 89 |
 | Boucles audio | 30 | 38 |
-| Tests Vitest | 124 | 180 |
-| Tests E2E | 27 | 45 |
+| Tests Vitest | 127 | 180 |
+| Tests E2E | 33 | 45 |
 | Parcours principal | 35 à 45 min | 110 à 130 min |
 | Rejouabilité | 10 à 15 min | 25 à 35 min |
 

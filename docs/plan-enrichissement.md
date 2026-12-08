@@ -2,7 +2,7 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.8.3 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.9.0 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
@@ -34,11 +34,11 @@ preuves.
 | Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
 | Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
 | Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs |
-| Audio | 30 boucles, 8 effets, 6 narrations d'introduction |
-| Images | 69 WebP, dont 19 illustrations d'indice et 4 portraits |
+| Audio | 30 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
+| Images | 70 WebP, dont 19 illustrations d'indice, 4 portraits et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 124 tests Vitest, 27 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.8.3, déployée et vérifiée en 2733 |
+| Tests | 127 tests Vitest, 33 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.9.0, déploiement à vérifier |
 
 ## 3. Principes éditoriaux
 
@@ -187,6 +187,11 @@ Critères d'acceptation :
 - Les sous-titres restent visibles et complets.
 - E2E : lire, mettre en pause, quitter, revenir, couper le son.
 
+Écart au plan, consigné le 8 décembre 2026 : le modèle `fr_FR-upmc-medium`
+contient deux locuteurs. Le locuteur 1, masculin, porte Étienne et le gardien ;
+Marie utilise `fr_FR-siwis-medium`, voix féminine distincte de la narratrice.
+Les détails et les mesures sont dans `docs/voix-casting.md`.
+
 ### Lot 4. Émile et le présent
 
 Objectif : sortir l'histoire de la seule île et donner un visage au présent.
@@ -298,11 +303,11 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | 2.2 | 2 | Relier des indices | Haute | fait | 2.1 | Sauvegarde et relecture |
 | 2.3 | 2 | Effets sur l'épilogue | Moyenne | fait | 2.2 | Textes conditionnels |
 | 2.4 | 2 | Recherche et filtre du journal | Moyenne | fait | 2.1 | 320 px clavier |
-| 3.1 | 3 | Voix radio d'Étienne | Haute | à faire | - | MP3 local et sous-titre |
-| 3.2 | 3 | Voix de la lagune | Moyenne | à faire | 3.1 | Lecture et pause |
-| 3.3 | 3 | Voix de Marie | Haute | à faire | 3.1 | Fiche et transcription |
-| 3.4 | 3 | Carnet sonore | Moyenne | à faire | 3.1 | Journal accessible |
-| 3.5 | 3 | Effets radio et lagune | Basse | à faire | 3.1 | Documentation audio |
+| 3.1 | 3 | Voix radio d'Étienne | Haute | fait en 2.9.0 | - | MP3 local et sous-titre |
+| 3.2 | 3 | Voix de la lagune | Moyenne | fait en 2.9.0 | 3.1 | Lecture et pause |
+| 3.3 | 3 | Voix de Marie | Haute | fait en 2.9.0 | 3.1 | Fiche et transcription |
+| 3.4 | 3 | Carnet sonore | Moyenne | fait en 2.9.0 | 3.1 | Journal accessible |
+| 3.5 | 3 | Effets radio et lagune | Basse | fait en 2.9.0 | 3.1 | Documentation audio |
 | 4.1 | 4 | Portrait d'Émile âgé | Haute | à faire | 0.4 | OCR sans texte |
 | 4.2 | 4 | Scène de la maison | Haute | à faire | 4.1 | Trois choix |
 | 4.3 | 4 | Deux lettres croisées | Moyenne | à faire | 4.2 | Dates cohérentes |

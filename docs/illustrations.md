@@ -66,6 +66,14 @@ illisibles : ils donnent la matière d'une carte ancienne sans porter de mot
 lisible. Le contrôle Tesseract en français ne détecte aucun texte sur les sept
 images de la vague.
 
+## Vignette du carnet sonore
+
+`public/assets/images/ui/onde-sonore.webp` est une vignette décorative de
+960 x 320, générée avec Pillow le 8 décembre 2026, seed 2909. Elle montre des
+barres d'onde dorées sur un fond sombre, sans texte, sans logo et sans
+personnage. Elle sert de bandeau au carnet sonore du journal. SHA-256 :
+`fa074d5518f0a77e...`. Tesseract en français ne doit rien y détecter.
+
 ## Portraits
 
 | Fichier | Personnage | Source |

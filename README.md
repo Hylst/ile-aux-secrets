@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.8.3. Le build statique est écrit dans `out/`
+Version du jeu : 2.9.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -49,6 +49,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.7.0, le journal ouvre un onglet Hypothèses : quatre questions ouvertes, deux lectures par question, deux ou trois indices découverts à relier, verdicts prudents (compatible, contradictoire, fragile) et phrases d'épilogue propres à l'hypothèse retenue. Le carnet ne valide aucune réponse unique. Un filtre « À relire » et une recherche par nom, lieu ou mot-clé accompagnent les indices.
 - Depuis la 2.8.0, une cale plus ancienne s'ouvre sous l'épave après la première fin. Le livre de bord de 1782, le compas des marées et la chambre des cartes mènent à la chapelle basse, où l'horloge des marées et les deux serments éclairent la transmission. La fin supplémentaire « La Passeuse » s'ajoute aux trois fins existantes, sans les effacer.
 - Depuis la 2.8.2, la cale, le carré du capitaine et la chambre des cartes ont leurs propres fonds peints et leurs propres boucles d'ambiance. Les pages de 1782 et les deux serments ont des illustrations dédiées. Les réglages audio se ferment avec Échap, le journal se parcourt aux flèches, l'inventaire rend le focus à l'objet ouvert et le texte narratif achevé n'est plus un faux bouton.
+- Depuis la 2.9.0, trois voix locales donnent un corps au message radio attribué à Étienne, à l'écho du gardien sous la porte noyée et à la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions, la mention « Voix attribuée, identité non confirmée », un lecteur avec pause et reprise, et deux effets d'amorce. Aucune lecture ne démarre sans un geste.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -159,6 +160,29 @@ médias de l'épave de 1782.
   son libellé, son compteur et son pourcentage visibles. Lighthouse local passe
   à 0,96 en accessibilité sur la carte et la scène ; le contraste reste le seul
   écart, prévu en vague 6.
+
+## Voix et carnet sonore 2.9.0
+
+La 2.9.0 reprend le lot 3 et l'étape A du grand arc. Les trois voix sont des
+prises Piper locales, documentées dans
+[`docs/voix-casting.md`](./docs/voix-casting.md) et
+[`docs/audio-provenance.md`](./docs/audio-provenance.md).
+
+- `etienne-radio.mp3` : message attribué à Étienne, 10,93 s, voix masculine
+  `fr_FR-upmc-medium` locuteur 1, filtre radio, -16 LUFS.
+- `lagune-porte.mp3` : écho du gardien, 5,38 s, même locuteur, hauteur abaissée
+  de 6 %, écho court, -16 LUFS.
+- `marie-cloche.mp3` : réponse attribuée à Marie, 5,74 s,
+  `fr_FR-siwis-medium`, voix féminine distincte de la narratrice, -16,1 LUFS.
+- Le lecteur affiche la transcription en permanence, applique le volume du jeu,
+  se met en pause et reprend au même endroit, et s'arrête dès que la fiche ou le
+  journal est quitté.
+- Le carnet sonore du journal regroupe les trois prises découvertes. Il ne
+  révèle pas une voix avant son indice.
+- `radio-static.mp3` et `lagoon-breath.mp3` sont deux effets locaux déterministes
+  (seeds 293 et 307). Ils respectent la case « effets sonores ».
+- 6 E2E dédiés et un test unitaire du catalogue. `deploy/check-touch.mjs`
+  rejoue la lecture, la pause et l'arrêt au doigt sur la production.
 
 ## Suivi et enrichissement
 

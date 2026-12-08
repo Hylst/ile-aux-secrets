@@ -99,6 +99,7 @@ export const narrativeFlags: NarrativeFlag[] = [
     nextStep: "Comparer le message aux lettres de Marie et au registre des veilleurs.",
     image: "./assets/images/scenes/station_radio_scene.webp",
     imageAlt: "La console de la station radio et la carte des veilleurs",
+    voiceId: "etienne-radio",
   },
   {
     id: "confession_marie",
@@ -121,6 +122,7 @@ export const narrativeFlags: NarrativeFlag[] = [
     nextStep: "Écouter la cloche de la chapelle et comparer les deux serments.",
     image: "./assets/images/scenes/lagune_echo_scene.webp",
     imageAlt: "La porte noyée de la lagune des Échos",
+    voiceId: "lagune-porte",
   },
   {
     id: "preuve_trois_cercles",
@@ -286,6 +288,7 @@ export const narrativeFlags: NarrativeFlag[] = [
     nextStep: "Lire le serment de la dernière bougie avant de décider.",
     image: "./assets/images/scenes/chapelle_memoires_scene.webp",
     imageAlt: "La cloche immergée et les bougies de la chapelle des Mémoires",
+    voiceId: "marie-cloche",
   },
   {
     id: "page_route_1782",

@@ -2,6 +2,24 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.9.0] - 2026-12-08
+
+### Ajouté
+- Trois voix locales Piper : le message radio attribué à Étienne, l'écho du gardien sous la porte noyée et la réponse attribuée à Marie sous la cloche. MP3 mono 44,1 kHz, 128 kbit/s, normalisés à -16 LUFS.
+- Un lecteur avec sous-titre permanent, pause, reprise, volume du jeu et arrêt en quittant la fiche ou le journal. Aucune lecture automatique.
+- Un carnet sonore dans le journal, avec les trois transcriptions, la mention « Voix attribuée, identité non confirmée » et une vignette d'onde locale.
+- Deux effets locaux : `radio-static.mp3` et `lagoon-breath.mp3`, seeds 293 et 307.
+- Les fiches de casting, les commandes de production et les mesures de hauteur dans `docs/voix-casting.md`.
+
+### Corrigé
+- Le modèle `fr_FR-upmc-medium` contient deux locuteurs. Étienne et le gardien utilisent le locuteur masculin 1 ; Marie utilise `fr_FR-siwis-medium`, voix féminine distincte de la narratrice.
+- La lecture s'arrête dès la fermeture du journal, sans attendre la fin de l'animation.
+- L'effet d'amorce respecte la case « effets sonores » ; la voix suit le volume du jeu.
+
+### Vérification
+- Catalogue de voix testé, 6 E2E dédiés, garde-fou tactile étendu, build et typecheck verts.
+- Transcription Whisper locale des trois prises et OCR Tesseract de la vignette sans texte.
+
 ## [2.8.3] - 2026-12-08
 
 ### Corrigé

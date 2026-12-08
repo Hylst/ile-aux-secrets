@@ -500,6 +500,16 @@
       "alt": "scenes/village scene"
     },
     {
+      "path": "ui/onde-sonore.webp",
+      "role": "decor",
+      "alt": "Ondes sonores dorées sur un fond sombre",
+      "palette": [
+        "#0d1b1a",
+        "#e8b75c",
+        "#d6a44a"
+      ]
+    },
+    {
       "path": "ui/parchment_panel.webp",
       "role": "ui-texture",
       "alt": "Subtle aged parchment texture",

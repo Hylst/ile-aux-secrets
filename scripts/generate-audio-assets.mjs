@@ -54,6 +54,8 @@ const soundEffects = [
   { file: "journal-page.mp3", kind: "page", seconds: 0.34, seed: 197 },
   { file: "error-thud.mp3", kind: "error", seconds: 0.32, seed: 211 },
   { file: "victory-chime.mp3", kind: "victory", seconds: 2.2, seed: 227 },
+  { file: "radio-static.mp3", kind: "radio", seconds: 1.6, seed: 293 },
+  { file: "lagoon-breath.mp3", kind: "lagoon", seconds: 2.6, seed: 307 },
 ]
 
 function randomGenerator(seed) {
@@ -212,6 +214,7 @@ function createEffectRenderer(effect) {
   const rightNotes = notes.map((note) => ({ ...note, frequency: note.frequency * 1.003 }))
   let lowpassLeft = 0
   let lowpassRight = 0
+  let crackleEnvelope = 0
 
   return (index) => {
     const time = index / sampleRate
@@ -250,6 +253,23 @@ function createEffectRenderer(effect) {
       const click = (noiseLeft + noiseRight) * 0.035 * Math.exp(-time * 48)
       left = thud + click
       right = thud * 0.98 + click
+    } else if (effect.kind === "radio") {
+      lowpassLeft += (noiseLeft - lowpassLeft) * 0.25
+      lowpassRight += (noiseRight - lowpassRight) * 0.25
+      crackleEnvelope *= 0.86
+      if (random() > 0.997) crackleEnvelope = 0.45 + random() * 0.35
+      const crackle = (noiseLeft * 0.6 + noiseRight * 0.4) * crackleEnvelope * 0.22
+      const hum = Math.sin(time * Math.PI * 2 * 92) * 0.035 + Math.sin(time * Math.PI * 2 * 184) * 0.012
+      const envelope = Math.min(1, time / 0.06, (duration - time) / 0.18)
+      left = ((noiseLeft - lowpassLeft) * 0.18 + hum + crackle) * envelope
+      right = ((noiseRight - lowpassRight) * 0.18 + hum * 0.98 + crackle * 0.9) * envelope
+    } else if (effect.kind === "lagoon") {
+      lowpassLeft += (noiseLeft - lowpassLeft) * 0.018
+      lowpassRight += (noiseRight - lowpassRight) * 0.018
+      const swell = Math.sin(Math.PI * Math.min(1, time / duration)) ** 1.2
+      const bubble = Math.sin(time * Math.PI * 2 * (70 + 12 * Math.sin(time * 1.7))) * 0.02
+      left = (lowpassLeft * 0.35 + bubble) * swell
+      right = (lowpassRight * 0.35 + bubble * 0.9) * swell
     }
 
     const finalLeft = Math.tanh(left * fade * 1.5) * 0.82

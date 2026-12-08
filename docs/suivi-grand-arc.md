@@ -17,7 +17,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 
 | Étape | Version | Statut | Preuves | Limites |
 | --- | --- | --- | --- | --- |
-| A. Voix et carnet sonore | 2.9.0 | à faire | - | dépend du lot 3 |
+| A. Voix et carnet sonore | 2.9.0 | fait, déploiement à vérifier | 3 MP3, 2 effets, 6 E2E, transcriptions | aucun appareil réel |
 | B. Émile et la maison | 2.10.0 | à faire | - | dépend de A |
 | C. Cartes corrigées | 2.11.0 | à faire | - | dépend de B |
 | D. Confort et accessibilité | 2.12.0 | à faire | - | dépend de C |
@@ -29,10 +29,9 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 
 ## Prochaine étape
 
-Étape A, lot 3.1 : la voix radio d'Étienne. Le casting et la fiche de voix
-doivent être écrits avant la génération. La voix de Marie peut être produite
-dans la même session, la chapelle basse étant déjà livrée. Le carnet sonore
-vient ensuite.
+Étape B, lot 4 : Émile et la maison. La scène du village, les deux lettres
+croisées et le portrait d'Émile âgé viennent après les trois voix de l'étape A.
+La décision sur la paternité d'Étienne reste ouverte, comme prévu.
 
 ## Journal des décisions
 
@@ -42,3 +41,5 @@ vient ensuite.
 | 2026-12-08 | La cible de parcours est 110 à 130 minutes | Aller au-delà des 70 à 90 minutes du plan initial sans remplissage |
 | 2026-12-08 | La cinquième fin reste une issue autonome | Ne pas écraser les quatre fins existantes |
 | 2026-12-08 | Les décisions de l'étape E sont repoussées après D | Elles ne bloquent pas les voix, Émile, les cartes et l'accessibilité |
+| 2026-12-08 | Étienne et le gardien prennent le locuteur masculin 1 de `fr_FR-upmc-medium` ; Marie prend `fr_FR-siwis-medium` | Le locuteur 0 d'upmc est féminin et sert déjà à la narration ; le texte décrit une voix de femme pour Marie |
+| 2026-12-08 | Le carnet sonore est un onglet Voix du journal | Il garde les transcriptions et la mention d'incertitude au même endroit que les indices |

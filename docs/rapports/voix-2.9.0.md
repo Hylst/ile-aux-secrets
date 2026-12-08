@@ -1,0 +1,69 @@
+# Rapport 2.9.0 : voix et carnet sonore
+
+Date : 8 décembre 2026. Étape A du grand arc, lot 3 du plan d'enrichissement.
+
+## Livré
+
+- Trois voix Piper locales, documentées dans `docs/voix-casting.md` et
+  `docs/audio-provenance.md`.
+- Un lecteur réutilisable dans les fiches d'indice et dans le carnet sonore.
+- Un onglet Voix dans le journal, avec transcriptions et mention d'incertitude.
+- Deux effets d'amorce déterministes.
+- Une vignette d'onde décorative sans texte.
+
+## Voix
+
+| Fichier | Rôle | Modèle | Durée | Loudness |
+| --- | --- | --- | ---: | ---: |
+| `etienne-radio.mp3` | message attribué à Étienne | `fr_FR-upmc-medium`, locuteur 1 | 10,93 s | -16,0 LUFS |
+| `lagune-porte.mp3` | gardien sous la porte noyée | `fr_FR-upmc-medium`, locuteur 1, hauteur -6 % | 5,38 s | -16,0 LUFS |
+| `marie-cloche.mp3` | voix attribuée à Marie | `fr_FR-siwis-medium` | 5,74 s | -16,1 LUFS |
+
+Le modèle `fr_FR-upmc-medium` contient deux locuteurs. Le locuteur 0 est
+féminin et sert à la narration ; le locuteur 1 est masculin. Marie utilise une
+voix féminine distincte pour ne pas être confondue avec la narratrice. Cet écart
+au plan est consigné dans `docs/suivi-grand-arc.md` et
+`docs/plan-enrichissement.md`.
+
+## Effets
+
+- `radio-static.mp3`, seed 293, 1,67 s.
+- `lagoon-breath.mp3`, seed 307, 2,66 s.
+- Les deux sont produits par `scripts/generate-audio-assets.mjs`. Le script
+  régénère les fichiers historiques à l'identique : les empreintes SHA-256 des
+  fichiers existants n'ont pas changé.
+
+## Interface
+
+- `components/game/voice-player.tsx` : lecture, pause, reprise, progression,
+  transcription permanente, volume du jeu, arrêt à la fermeture et une seule
+  voix active à la fois.
+- `components/game/journal-modal.tsx` : onglet Voix, compteur des voix
+  découvertes, bandeau d'onde, mention « Voix attribuée, identité non
+  confirmée » et lecteur dans les fiches d'indice concernées.
+- `lib/voice-catalog.ts` : catalogue unique des trois prises.
+- `lib/flags/index.ts` : liens entre les fiches `message_radio`, `voix_etienne`
+  et `appel_chapelle` et leurs voix.
+
+## Tests
+
+- 127 tests Vitest, dont 3 pour le catalogue des voix.
+- 33 E2E Playwright, dont 6 dédiés : lecture, pause, reprise, arrêt à la
+  fermeture, volume à zéro, absence de révélation avant l'indice, 320 px,
+  nom accessible et cible de 44 px.
+- `pnpm ci:verify` vert.
+- Transcription Whisper locale correcte pour les trois prises après réglage de
+  l'écho de la lagune.
+- Tesseract français sans texte sur la vignette d'onde.
+- `deploy/check-touch.mjs` étendu à la lecture, la pause et l'arrêt au doigt.
+
+## Limites
+
+- Aucun iPhone ou Android réel.
+- Les voix n'ont pas été validées par un auditeur humain dans cette session.
+- La vignette d'onde est décorative, pas calculée sur les prises.
+- Lighthouse n'est pas remesuré dans ce lot ; la vague 6 garde les contrastes.
+
+## Production
+
+À compléter après le déploiement : numéro, commit, hash et contrôles.

@@ -12,12 +12,14 @@ import { isObjectiveSignalMet } from "@/lib/objectives"
 import { audioService } from "@/lib/audio-service"
 import { filterJournalClues, type ClueFilter } from "@/lib/journal-search"
 import { hypothesisQuestions, linkedClueIds } from "@/lib/hypotheses"
+import { findVoiceClip } from "@/lib/voice-catalog"
 import { HypothesisSection } from "./hypothesis-section"
+import { VoicePlayer } from "./voice-player"
 import Image from "next/image"
 
-type Tab = "lieux" | "objets" | "personnages" | "indices" | "hypotheses" | "evenements" | "fins" | "objectifs"
+type Tab = "lieux" | "objets" | "personnages" | "indices" | "voix" | "hypotheses" | "evenements" | "fins" | "objectifs"
 
-const TAB_ORDER: Tab[] = ["lieux", "objets", "personnages", "indices", "hypotheses", "evenements", "fins", "objectifs"]
+const TAB_ORDER: Tab[] = ["lieux", "objets", "personnages", "indices", "voix", "hypotheses", "evenements", "fins", "objectifs"]
 
 export function JournalModal() {
   const { state, dispatch, getItem } = useGame()
@@ -118,6 +120,10 @@ export function JournalModal() {
   const endingEntries = state.journalEntries.filter((e) => e.category === "fin")
   const knownClueIds = [...new Set([...state.flags, ...state.cluesFound])]
   const discoveredClues = narrativeFlags.filter((flag) => knownClueIds.includes(flag.id))
+  const discoveredVoices = discoveredClues.flatMap((clue) => {
+    const clip = findVoiceClip(clue.voiceId)
+    return clip ? [clip] : []
+  })
   const revealedCharacters = journalCharacters.filter((character) => character.clueIds.some((id) => knownClueIds.includes(id)))
   const clueNotes = state.journalEntries.filter((entry) => entry.category === "indice")
   const visibleClueNotes = clueNotes.filter((entry) => !entry.clueId || !discoveredClues.some((clue) => clue.id === entry.clueId))
@@ -205,6 +211,8 @@ export function JournalModal() {
                       ? `Personnages (${revealedCharacters.length})`
                       : t === "indices"
                       ? `Indices (${discoveredClues.length + visibleClueNotes.length})`
+                    : t === "voix"
+                      ? `Voix (${discoveredVoices.length})`
                     : t === "hypotheses"
                       ? `Hypothèses (${retainedHypotheses}/${hypothesisQuestions.length})`
                     : t === "evenements"
@@ -381,6 +389,7 @@ export function JournalModal() {
                           />
                         </div>
                       )}
+                      <ClueVoice clue={clue} active={tab === "indices" && visible} />
                       <dl className="mt-3 grid gap-2 text-xs leading-relaxed">
                         <div><dt className="font-semibold text-primary/65">Observation</dt><dd className="text-accent-foreground/65">{clue.observation}</dd></div>
                         <div><dt className="font-semibold text-primary/65">Interprétation</dt><dd className="text-accent-foreground/65">{clue.interpretation}</dd></div>
@@ -406,6 +415,39 @@ export function JournalModal() {
                 </div>
               )}
             </>
+          )}
+
+          {tab === "voix" && (
+            discoveredVoices.length === 0 ? (
+              <EmptyState message="Les voix apparaîtront ici lorsque l'île vous aura confié un message, un écho ou une réponse." />
+            ) : (
+              <section aria-labelledby="carnet-sonore-title" className="flex flex-col gap-4">
+                <div className="relative aspect-[3/1] overflow-hidden rounded-lg border border-primary/15 bg-accent/40">
+                  <Image
+                    src="./assets/images/ui/onde-sonore.webp"
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 480px, 100vw"
+                    className="object-cover opacity-80"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-accent/20 to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4">
+                    <h3 id="carnet-sonore-title" className="font-serif text-base font-semibold text-primary">Carnet sonore</h3>
+                    <p className="mt-0.5 text-[11px] text-accent-foreground/60">Les prises restent locales, avec leur transcription.</p>
+                  </div>
+                </div>
+
+                <p className="rounded-md border border-primary/15 bg-primary/[0.04] px-3 py-2 text-[11px] leading-relaxed text-accent-foreground/55">
+                  Voix attribuée, identité non confirmée. Chaque prise est une reconstitution locale ; le texte et les circonstances l&apos;attribuent, sans prouver qui parle. Aucune lecture ne démarre sans un geste.
+                </p>
+
+                <div className="flex flex-col gap-3">
+                  {discoveredVoices.map((clip) => (
+                    <VoicePlayer key={clip.id} clip={clip} active={tab === "voix" && visible} variant="notebook" />
+                  ))}
+                </div>
+              </section>
+            )
           )}
 
           {tab === "hypotheses" && <HypothesisSection discoveredClues={discoveredClues} />}
@@ -542,6 +584,11 @@ function JournalItemEntry({ itemName, itemIcon, itemLore, text, timestamp, relat
       </div>
     </article>
   )
+}
+
+function ClueVoice({ clue, active }: { clue: NarrativeFlag; active: boolean }) {
+  const clip = findVoiceClip(clue.voiceId)
+  return clip ? <VoicePlayer clip={clip} active={active} /> : null
 }
 
 function RelatedClueLinks({ clues, onSelectClue }: { clues: NarrativeFlag[]; onSelectClue: (clueId: string) => void }) {
