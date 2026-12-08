@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.10.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.10.1. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -208,6 +208,8 @@ la cuisine.
   événements du journal et laisse l'historique des fins intact.
 - `maison-emile.mp3` ajoute une boucle intimiste, texture `hearth`, seed 331.
   135 tests Vitest et 38 E2E Playwright, dont cinq dédiés à la maison.
+- La 2.10.1 replace le défilement en haut à chaque changement de scène : la
+  maison ne s'ouvre plus au milieu de son contenu en 320 px.
 
 ## Suivi et enrichissement
 

@@ -4,7 +4,7 @@ Document de programme, distinct du plan détaillé des lots 0 à 7. Il fixe la
 direction narrative et les paliers de contenu après la 2.8.2. Le suivi
 d'exécution vit dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 
-Version de référence : 2.10.0, 8 décembre 2026.
+Version de référence : 2.10.1, 8 décembre 2026.
 
 ## 1. Point de départ
 

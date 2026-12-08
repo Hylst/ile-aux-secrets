@@ -77,6 +77,15 @@ les pistes historiques à l'identique : les fichiers existants n'ont pas changé
 - Le portrait d'Émile âgé est un recadrage de la cuisine, pour garder le même
   visage que la scène.
 
+## Correctif 2.10.1
+
+Le test 320 px a montré que la scène suivante conservait le défilement de la
+précédente : le seuil s'ouvrait à 344 px du haut après un choix pris en bas du
+village. `SceneView` remonte son conteneur à zéro à chaque changement de zone.
+Le test vérifie le seuil et la cuisine dès l'entrée, avant le clic sur le texte
+qui passe la machine à écrire. Le correctif ne change ni le contenu, ni les
+médias, ni les choix.
+
 ## Limites
 
 - Aucun iPhone ou Android réel. La vérification tactile reste automatisée.

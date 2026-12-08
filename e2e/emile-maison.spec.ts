@@ -168,11 +168,13 @@ test('le seuil et la cuisine tiennent en 320 px sans débordement', async ({ bro
   expect(await overflow(), 'debordement du village').toBeLessThanOrEqual(1)
   await page.getByRole('button', { name: "Monter jusqu'à la maison d'Émile" }).click()
   await expect(page.getByRole('heading', { name: 'Le Seuil de la Maison' })).toBeVisible()
+  expect(await page.locator('[data-scene-root]').evaluate((element) => element.scrollTop), 'défilement du seuil').toBe(0)
   await skipSceneText(page)
   expect(await overflow(), 'debordement du seuil').toBeLessThanOrEqual(1)
 
   await page.getByRole('button', { name: 'Frapper et entrer' }).click()
   await expect(page.getByRole('heading', { name: "La Maison d'Émile" })).toBeVisible()
+  expect(await page.locator('[data-scene-root]').evaluate((element) => element.scrollTop), 'défilement de la cuisine').toBe(0)
   await skipSceneText(page)
   expect(await overflow(), 'debordement de la cuisine').toBeLessThanOrEqual(1)
   await expect(page.getByRole('button', { name: 'Poser les registres sur la table' })).toBeVisible()

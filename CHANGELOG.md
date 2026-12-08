@@ -2,6 +2,15 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.10.1] - 2026-12-08
+
+### Corrigé
+- Changer de scène replace le défilement en haut. Après un choix en bas d'une scène, la scène suivante ne s'ouvre plus au milieu de son contenu en 320 px.
+- Le test E2E 320 px de la maison d'Émile vérifie le défilement dès l'entrée dans le seuil et dans la cuisine.
+
+### Vérification
+- Build et 38 E2E locaux. Déploiement à vérifier.
+
 ## [2.10.0] - 2026-12-08
 
 ### Ajouté

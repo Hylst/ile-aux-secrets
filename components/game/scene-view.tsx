@@ -35,6 +35,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
   const [choicesKey, setChoicesKey] = useState(0)
   const [pendingEndingAction, setPendingEndingAction] = useState<HotspotAction | null>(null)
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null)
+  const sceneRootRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const dialogOpenerRef = useRef<HTMLElement | null>(null)
   const endingDialogRef = useRef<HTMLDivElement>(null)
@@ -57,6 +58,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
     setNewItemNotif(null)
     if (itemNotifTimerRef.current) clearTimeout(itemNotifTimerRef.current)
     setChoicesKey((k) => k + 1)
+    sceneRootRef.current?.scrollTo(0, 0)
   }, [state.currentZoneId])
 
   useEffect(() => {
@@ -420,7 +422,7 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
   const onTypewriterComplete = useCallback(() => setShowChoices(true), [])
 
   return (
-    <div className="fixed inset-0 flex flex-col overflow-y-auto bg-accent" data-scene-root>
+    <div ref={sceneRootRef} className="fixed inset-0 flex flex-col overflow-y-auto bg-accent" data-scene-root>
       <div className="scene-ambient pointer-events-none fixed inset-0" aria-hidden="true" />
       <SceneToolbar
         zoneName={zone.name}
