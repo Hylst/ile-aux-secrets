@@ -66,4 +66,16 @@ au plan est consigné dans `docs/suivi-grand-arc.md` et
 
 ## Production
 
-À compléter après le déploiement : numéro, commit, hash et contrôles.
+- Source : `1d5e637`.
+- Build de plateforme : `c795b35`.
+- Déploiement : 2738.
+- Version servie : 2.9.0.
+- Hash de `index.html` : `c0e65aa58d0f3027`.
+- Les trois MP3, les deux effets et la vignette répondent en 200.
+- 33 E2E Playwright rejoués contre la production.
+- `check-touch` 13/13 avec la voix, `check-a11y` 4 états, `check-prod` 342
+  contrôles et 88 pages, `check-save-resilience` 2 clés et 0 exception,
+  `platform-smoke` 92 applications, `check-ocr-names` 207 images, `check-assets`,
+  `check-counts`, `check-lastmod`, `check-sources`, `check-docs`, `check-origins`,
+  `check-archives` et `check-portal-filter` à 0.
+- CI source verte : exécution `48042586309`.

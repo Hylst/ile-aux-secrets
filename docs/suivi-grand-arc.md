@@ -17,7 +17,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 
 | Étape | Version | Statut | Preuves | Limites |
 | --- | --- | --- | --- | --- |
-| A. Voix et carnet sonore | 2.9.0 | fait, déploiement à vérifier | 3 MP3, 2 effets, 6 E2E, transcriptions | aucun appareil réel |
+| A. Voix et carnet sonore | 2.9.0 | fait, production 2738 | 3 MP3, 2 effets, 6 E2E, transcriptions | aucun appareil réel |
 | B. Émile et la maison | 2.10.0 | à faire | - | dépend de A |
 | C. Cartes corrigées | 2.11.0 | à faire | - | dépend de B |
 | D. Confort et accessibilité | 2.12.0 | à faire | - | dépend de C |

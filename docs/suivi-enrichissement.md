@@ -19,10 +19,10 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait, production 2720 | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
 | 2.8.2 | Finitions, médias de l'épave, audit interface | 2.8.2 | fait, production 2731 | 124 tests, 27 E2E, 7 images, 3 boucles |
 | 2.8.3 | Noms accessibles du texte et de l'inventaire | 2.8.3 | fait, production 2733 | 27 E2E, Lighthouse a11y 0,96 |
-| 2.9.0 | Lot 3, voix et carnet sonore | 2.9.0 | fait, déploiement à vérifier | 3 voix, 2 effets, 6 E2E, transcription Whisper |
+| 2.9.0 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | 3 voix, 2 effets, 6 E2E, transcription Whisper |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
-| 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, déploiement à vérifier | trois voix, deux effets, carnet sonore |
+| 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
 | 4 | Lot 4, Émile et le présent | 2.10.0 | à faire | dépend du lot 1 pour la chapelle basse |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | à faire | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | à faire | dépend des vagues 1 à 5 |
