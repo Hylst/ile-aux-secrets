@@ -44,6 +44,16 @@ export const postGameObjectives: PostGameObjective[] = [
     signals: ["la_passeuse"],
   },
   {
+    id: "maison_marees",
+    title: "La maison des marées",
+    steps: [
+      "Monter à l'atelier de cartographie",
+      "Lire le carnet de marées",
+      "Décider ce que deviennent les cartes",
+    ],
+    signals: ["atelier_emile", "carnet_marees_emile", "transmission_choisie"],
+  },
+  {
     id: "registre_absents",
     title: "Le registre des absents",
     steps: [

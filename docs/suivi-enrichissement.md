@@ -28,6 +28,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.11.0 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2754 | 3 fragments, 3 calques, route alternative, 155 tests, 45 E2E |
 | 2.12.0 | Lots 6 et 7, confort et accessibilité | 2.12.0 | fait, production 2759 | 165 tests, 51 E2E, a11y 1,00, deux emplacements |
 | 2.13.0 | Le registre des absents | 2.13.0 | fait, production 2761 | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E |
+| 2.14.0 | La maison des marées | 2.14.0 | fait, à déployer | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
@@ -440,3 +441,30 @@ Statut : fait, production 2761 vérifiée.
 - Aucun appareil réel.
 - Le sort d'Étienne reste ouvert.
 - Les deux boucles n'ont pas été écoutées sur appareil réel.
+
+## Vague 2.14.0 : la maison des marées
+
+Statut : fait, à déployer.
+
+### Livré
+
+- Atelier de cartographie et jardin des marées, deux scènes intérieures
+  accessibles depuis la maison d'Émile après la lettre de 1987.
+- Quatre indices et une règle de laiton devenue dixième objet de l'inventaire.
+- Deux lettres : la demande du musée local et la réponse non envoyée d'Émile.
+- Trois transmissions sauvegardées : publier, musée local, famille.
+- Objectif post-jeu « La maison des marées », deux vues de lieu, une
+  illustration d'indice et une boucle AudioGen.
+
+### Preuves
+
+- 184 tests Vitest, 58 E2E Playwright, typecheck, validation de contenu et build.
+- Audit axe-core de l'atelier et du jardin.
+- Tesseract : aucun mot lisible sur les quatre images.
+- Boucle seed 1962, 28 secondes, -18,7 LUFS.
+
+### Limites
+
+- Aucun appareil réel.
+- La boucle n'a pas été écoutée sur appareil réel.
+- La règle attribuée à Marie reste une mémoire familiale, pas une preuve.

@@ -1,6 +1,6 @@
 # Provenance des illustrations d'indice
 
-Les vingt-six illustrations de `public/assets/images/clues/`, les fonds de
+Les vingt-sept illustrations de `public/assets/images/clues/`, les fonds de
 scène réutilisés comme indices, les quatre portraits de personnages et le
 portrait d'Émile âgé de `public/assets/images/characters/` sont produits pour le
 jeu. Les images d'indice sont générées localement avec `wainsfw`, modèle
@@ -167,3 +167,18 @@ et aux oiseaux.
 La salle des douanes réutilise `archive_maritime_scene.webp`, déjà présente :
 les étagères et les cartes conviennent à un bureau de douane sans ajouter une
 troisième vue de lieu.
+
+
+## Maison des marées 2.14.0
+
+Deux vues de lieu, une illustration d'indice et l'icône d'objet ont été
+générées le 8 décembre 2026 avec Agnes Image 2.1 Flash, puis converties en WebP
+qualité 86. Tesseract en français ne relève aucun mot lisible sur les quatre
+images.
+
+| Fichier | Sujet | Usage |
+| --- | --- | --- |
+| `scenes/atelier_emile_scene.webp` | atelier de cartographie, table, cartes, fenêtre ronde sur le jardin | scène `atelier_emile` |
+| `scenes/jardin_marees_scene.webp` | jardin côtier, bassins de pierre, repères de marée, barrière vers la mer | scène `jardin_marees` |
+| `clues/carnet_marees.webp` | carnet de marées ouvert, courbes à l'encre, règle de laiton | indice `carnet_marees_emile` |
+| `items/regle_cartographe.webp` | règle de laiton gravée sur une carte marine | objet `regle_cartographe` |

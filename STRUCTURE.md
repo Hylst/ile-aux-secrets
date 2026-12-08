@@ -55,6 +55,8 @@ lib/
   lot1-memoire.test.ts        Tests de la cale de 1782, du compas, de la chapelle basse et de La Passeuse
   lot4-emile.test.ts          Tests de la maison d'Émile, des deux lettres croisées et des trois issues
   lot5-cartes.test.ts         Tests des cartes corrigées, des calques et de la route alternative
+  lot6-absents.test.ts        Tests du registre des absents et des trois gestes de radiation
+  lot7-maison-marees.test.ts  Tests de l’atelier, du jardin et des transmissions
   preferences.test.ts         Tests du mode texte seul et de sa persistance
   save-slots.test.ts          Tests des deux emplacements, de la reprise et du secours isolé
   game-qa.test.ts             Tests des parcours et propriétés du jeu
@@ -67,9 +69,9 @@ e2e/
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé
-  assets/images/clues/        Vingt-six illustrations d’indice du journal
+  assets/images/clues/        Vingt-sept illustrations d’indice du journal
   assets/images/scenes/       Fonds de scène
-  audio/music/                Trente-trois boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile, greffe, quai et quatre fins
+  audio/music/                Trente-quatre boucles d’ambiance MP3, une par zone, thèmes du titre et du voyage, climax, cale de 1782, chapelle basse, maison d’Émile, atelier, greffe, quai et quatre fins
   audio/sfx/                  Dix effets sonores MP3
 docs/
   audio-provenance.md         Sources, seeds et licences des pistes audio

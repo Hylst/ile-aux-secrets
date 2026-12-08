@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.14.0] - 2026-12-08
+
+### Ajouté
+- L'atelier de cartographie et le jardin des marées, deux scènes intérieures accessibles depuis la maison d'Émile après la lettre de 1987.
+- Quatre indices : carnet de marées, règle de cartographe, réponse d'Émile au musée, caisse de cartes préparée. La règle devient le dixième objet de l'inventaire.
+- Deux lettres : la demande du musée local et la réponse d'Émile, écrite mais jamais envoyée.
+- Trois gestes de transmission sauvegardés : publier les cartes, les confier au musée local ou les garder dans la famille. Aucun ne modifie une fin existante.
+- Objectif post-jeu « La maison des marées », deux vues de lieu, une illustration d'indice et la boucle AudioGen `maison-atelier.mp3`.
+
+### Vérification
+- 184 tests Vitest, 58 E2E Playwright, typecheck, validation de contenu et build verts.
+- Schéma 6 inchangé, aucune migration de partie nécessaire.
+
 Toutes les modifications notables du projet sont consignées ici.
 
 ## [2.13.0] - 2026-12-08

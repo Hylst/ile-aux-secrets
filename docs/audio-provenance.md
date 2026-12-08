@@ -2,22 +2,22 @@
 
 Les musiques et effets de L'Île aux Secrets sont générés localement. Les
 vingt-huit boucles synthétiques et les dix effets viennent de
-`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les cinq
+`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les six
 boucles AudioGen (`cale-1782.mp3`, `carre-capitaine.mp3`,
-`chambre-cartes.mp3`, `greffe.mp3` et `quai.mp3`) viennent de Stable Audio 3
-Small-SFX, avec des seeds documentés. Aucun échantillon, boucle ou
+`chambre-cartes.mp3`, `greffe.mp3`, `quai.mp3` et `maison-atelier.mp3`)
+viennent de Stable Audio 3 Small-SFX, avec des seeds documentés. Aucun échantillon, boucle ou
 enregistrement tiers n'est utilisé.
 
-- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les cinq
+- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les six
   rendus Stable Audio 3 suivent la Stability AI Community License.
 - Commande de régénération des boucles synthétiques : `pnpm audio:generate`.
-  Les cinq boucles AudioGen ne sont pas reproduites par ce script.
+  Les six boucles AudioGen ne sont pas reproduites par ce script.
 - Les fichiers synthétiques existants sont déterministes : les seeds et les
   textures produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 33 boucles sont dans `public/audio/music/`, les 10 effets dans
+- Les 34 boucles sont dans `public/audio/music/`, les 10 effets dans
   `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
-  64 kbit/s. Les cinq boucles AudioGen ont été normalisées entre -18 et
-  -18,5 LUFS.
+  64 kbit/s. Les six boucles AudioGen ont été normalisées entre -18 et
+  -18,7 LUFS.
 
 ## Boucles d'ambiance
 
@@ -150,3 +150,13 @@ demandée.
 | --- | --- | --- | ---: | ---: |
 | `greffe.mp3` | Greffe maritime et capitainerie | pluie sur les vitres, horloge, pages, lampe de laiton, corne lointaine, bois qui craque | 1986 | -18,5 LUFS |
 | `quai.mp3` | Quai des lettres | eau contre la pierre, mouettes, cordages, coque, corne douce, pas sur les pavés | 1987 | -18,0 LUFS |
+
+
+## Boucle de l'atelier 2.14.0
+
+`maison-atelier.mp3` a été générée le 8 décembre 2026 avec Stable Audio 3
+Small-SFX, 28 secondes, 8 steps, Q8_0, seed 1962, sur une RTX 5070 8 Go. Elle a
+été normalisée à -18,7 LUFS, puis encodée en MP3 64 kbit/s, 22 050 Hz, stéréo.
+Le prompt et la seed sont dans
+`docs/audio-provenance/maison-atelier.wav.provenance.json`. Aucune parole n'est
+demandée.

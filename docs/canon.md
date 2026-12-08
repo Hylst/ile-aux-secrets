@@ -142,6 +142,12 @@ et une présence; le timbre et le contenu évoquent Étienne, sans l'authentifie
 - **Maison de la capitainerie** : bureau du capitaine, décision finale sur la
   radiation.
 
+### Post-jeu de la maison des marées
+
+- **Atelier de cartographie** : carnet de marées, règle de laiton, lettres du
+  musée et d'Émile, caisse préparée, décision de transmission.
+- **Jardin des marées** : repères gravés, barrière du rivage.
+
 ### Post-jeu de 1782
 
 - **Cale de 1782** : page de route, caisses de sel.
@@ -214,8 +220,11 @@ absents et le procès des cartes, et seulement si elle apporte un geste distinct
   expliquent le geste administratif, sans établir ce qu'Étienne est devenu. Le
   passager de La Mouette reste non identifié et la lettre de rappel prouve que
   le port lui-même ne savait pas où le joindre.
-- Étape F : quelle maison des marées relie le compas, l'horloge et les cycles de
-  l'île ?
+- Étape F, traitée en 2.14.0 : le carnet de marées et les repères du jardin
+  relient les cycles de l'île au travail d'Émile. La règle de laiton porte
+  É.L. et une date illisible ; Émile l'attribue à Marie sans preuve. La
+  transmission des cartes est un choix du joueur (publier, musée local,
+  famille), consigné au journal sans modifier aucune fin.
 - Étape G : que faut-il publier, protéger ou rendre aux familles ?
 - Étape H : comment faire converger les fragments, le registre et la maison sans
   ajouter une scène qui ne répond à aucune question ?

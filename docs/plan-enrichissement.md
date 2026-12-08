@@ -25,19 +25,19 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.11.0
+## 2. État de référence 2.14.0
 
 | Élément | État |
 | --- | --- |
-| Lieux jouables | 29 scènes, 18 marqueurs de carte, l'épave intérieure, la cale de 1782, la maison d'Émile et les quatre scènes du registre des absents étant hors carte |
+| Lieux jouables | 31 scènes, 18 marqueurs de carte, l'épave intérieure, la cale de 1782, la maison d'Émile, l'atelier, le jardin et les quatre scènes du registre des absents étant hors carte |
 | Actes | 5 chapitres, de l'arrivée aux conséquences |
 | Fins | Trésor de l'Île, Explorateur accompli, Un Autre Jour, La Passeuse |
 | Énigmes | Séquence des pierres (Grotte), ordre des lanternes (Crique), compas de 1782, horloge de la chapelle basse |
-| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs ; 46 indices et cinq objectifs post-jeu (maison, récit, Passeuse, cartes corrigées, registre des absents) |
-| Audio | 33 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
-| Images | 82 WebP de jeu, dont 26 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
+| Journal | Lieux, objets, personnages, indices, hypothèses, événements, fins, objectifs ; 50 indices et six objectifs post-jeu (maison, récit, Passeuse, cartes corrigées, registre des absents, maison des marées) |
+| Audio | 34 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
+| Images | 86 WebP de jeu, dont 27 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 175 tests Vitest, 55 E2E Playwright, garde-fous plateforme |
+| Tests | 184 tests Vitest, 58 E2E Playwright, garde-fous plateforme |
 | Production | Version 2.12.0, déployée et vérifiée en 2759 |
 
 ## 3. Principes éditoriaux

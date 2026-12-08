@@ -12,6 +12,8 @@ const SCENE_ASSET_ASPECTS: Record<string, number> = {
   "foret_scene.webp": 1,
   "greffe_maritime_scene.webp": 1312 / 736,
   "quai_lettres_scene.webp": 1312 / 736,
+  "atelier_emile_scene.webp": 1312 / 736,
+  "jardin_marees_scene.webp": 1312 / 736,
   "grotte_scene.webp": 1,
   "montagne_scene.webp": 1,
   "plage_scene.webp": 1,

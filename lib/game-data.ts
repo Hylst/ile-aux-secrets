@@ -339,7 +339,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.13.0",
+  version: "2.14.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -405,6 +405,7 @@ export const gameMap: GameMap = {
     { id: "ambiance_maison", url: "./audio/music/maison-emile.mp3", loop: true, volume_modifier: 0.6, zone_id: "maison_emile" },
     { id: "ambiance_greffe", url: "./audio/music/greffe.mp3", loop: true, volume_modifier: 0.65, zone_id: "greffe_maritime" },
     { id: "ambiance_quai", url: "./audio/music/quai.mp3", loop: true, volume_modifier: 0.65, zone_id: "quai_lettres" },
+    { id: "ambiance_atelier", url: "./audio/music/maison-atelier.mp3", loop: true, volume_modifier: 0.62, zone_id: "atelier_emile" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
@@ -2834,6 +2835,14 @@ export const gameMap: GameMap = {
             journalText: "Ce que je choisis de raconter : j'ai raconté à Émile une version apaisée, en laissant les questions les plus dures de côté.",
           },
           {
+            text: "Monter à l'atelier de cartographie",
+            action: "goto_zone",
+            target: "atelier_emile",
+            requires_flags: ["lettre_emile_marie"],
+            hint: "Lisez d'abord la lettre d'Émile à Marie, posée sur la table.",
+            consequenceText: "L'escalier mène à une pièce pleine de cartes et d'instruments.",
+          },
+          {
             text: "Revenir au village",
             action: "goto_zone",
             target: "village",
@@ -3226,6 +3235,235 @@ export const gameMap: GameMap = {
         ],
       },
     },
+
+    // ------------------------------------------
+    // LA MAISON DES MAREES, L'ATELIER
+    // ------------------------------------------
+    {
+      id: "atelier_emile",
+      name: "L'Atelier de Cartographie",
+      description: "La pièce où Émile a mesuré les marées et préparé ses cartes",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "L'atelier sent le papier sec et le laiton. Une table de cartographie occupe la pièce, couverte de cartes de l'île et d'un carnet de marées ouvert. Une caisse attend près de la porte, comme si elle devait partir.",
+      relatedClueIds: ["carnet_marees_emile", "refus_musee_emile", "cartes_preparees", "regle_cartographe"],
+      hints: [
+        "L'atelier s'ouvre depuis la cuisine, après la lettre de 1987.",
+        "Le carnet de marées est ouvert sur la table; il ne contient pas que des mesures.",
+        "La caisse est prête, mais Émile n'a pas décidé ce qu'il en ferait.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/atelier_emile_scene.webp",
+        music: "ambiance_atelier",
+        text: "L'atelier sent le papier sec et le laiton. Une table de cartographie occupe la pièce, couverte de cartes de l'île et d'un carnet de marées ouvert. Par la fenêtre ronde, le jardin descend vers la mer.",
+        detailText: "Des règles de laiton et un compas attendent près d'un encrier sec. Les cartes sont annotées de dates et de hauteurs d'eau; plusieurs portent la même écriture d'Émile, d'autres une main plus ancienne. Une caisse de bois est clouée à moitié, des feuilles dépassent des fentes. Sur une étagère, deux lettres sont posées côte à côte, l'une sur papier officiel, l'autre à l'encre bleue.",
+        revisitDescriptions: [
+          { requires_flags: ["carnet_marees_emile"], text: "Le carnet reste ouvert à la même page. Émile a mesuré les marées pendant des années sans publier ses relevés; la table attend encore une décision." },
+          { requires_flags: ["transmission_choisie"], text: "La table a changé de sens : la caisse ne part plus comme avant. Émile ne demande pas si vous avez bien choisi; il demande seulement ce que vous en ferez." },
+        ],
+        hotspots: [
+          {
+            id: "atelier_carnet_marees",
+            name: "Carnet de marées",
+            coords: { x: 30, y: 36, width: 26, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Le carnet relève les marées sur des années, avec des colonnes datées et des hauteurs tracées à l'encre. En marge, Émile a noté ce qui s'était passé au port les jours de grande marée : départs, naufrages, fermetures. Rien de tout cela n'a été publié.",
+              sets_flags: ["carnet_marees_emile"],
+              clueId: "carnet_marees_emile",
+              journalText: "Le carnet de marées d'Émile croise les hauteurs d'eau et les événements du port sur des années. Il ne prouve pas une règle cachée; il montre un travail précis, jamais publié.",
+            },
+          },
+          {
+            id: "atelier_regle",
+            name: "Règle de cartographe",
+            coords: { x: 18, y: 24, width: 16, height: 14 },
+            on_click: {
+              type: "give_item",
+              item: "regle_cartographe",
+              clueId: "regle_cartographe",
+              text: "La règle de laiton a servi à tracer les cartes de l'île. Elle porte les initiales É.L. et une date gravée à la main, illisible. Émile dit qu'elle vient de Marie, mais il ne peut pas le prouver.",
+              journalText: "La règle de laiton des cartes porte les initiales É.L. et une date illisible. Émile l'attribue à Marie sans preuve; elle reste l'objet de famille le plus direct.",
+            },
+          },
+          {
+            id: "atelier_lettre_musee",
+            name: "Lettre du musée",
+            coords: { x: 64, y: 14, width: 24, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Un musée local demande les cartes et le carnet, en promettant un inventaire public. La lettre est polie et datée. Elle ne dit pas qui aurait le droit de consulter les documents si la famille les donnait.",
+              sets_flags: ["lettre_musee_lue"],
+              journalText: "Un musée local a demandé les cartes et le carnet, avec un inventaire public promis. La lettre ne règle pas la question de l'accès pour la famille.",
+            },
+          },
+          {
+            id: "atelier_reponse_emile",
+            name: "Réponse d'Émile au musée",
+            coords: { x: 64, y: 62, width: 24, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "Émile a rédigé une réponse sans l'envoyer. Il écrit qu'il ne refuse pas le musée, mais qu'il ne veut pas que les cartes quittent l'île sans que quelqu'un de la famille puisse encore les lire. La lettre s'arrête avant la signature.",
+              sets_flags: ["reponse_emile_lue", "refus_musee_emile"],
+              clueId: "refus_musee_emile",
+              journalText: "La réponse d'Émile au musée n'est pas envoyée : il ne refuse pas le musée, il refuse un départ sans accès pour la famille. La lettre n'est pas signée.",
+            },
+          },
+          {
+            id: "atelier_caisse_cartes",
+            name: "Caisse de cartes préparée",
+            coords: { x: 42, y: 74, width: 24, height: 16 },
+            on_click: {
+              type: "dialog",
+              text: "La caisse est déjà clouée à moitié. Des cartes y sont rangées par date, avec le carnet et une copie des lettres. Émile a préparé un envoi sans choisir la destination; le couvercle porte trois mots au crayon, peut-être trois adresses possibles.",
+              sets_flags: ["cartes_preparees"],
+              clueId: "cartes_preparees",
+              journalText: "Une caisse de cartes, de copies et de lettres est préparée. Trois mots au crayon sur le couvercle peuvent être trois destinations; Émile n'a pas choisi.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Faire du travail d'Émile une matière à décision, pas seulement un héritage à admirer.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "decouverte",
+          tension: "moderee",
+          objective: "Comprendre ce qu'Émile n'a pas transmis",
+          revealLevel: "revelation",
+          entryContext: "La cuisine s'ouvre sur un atelier où le travail d'Émile est resté en attente.",
+          expectedEvolution: "Le joueur découvre un travail précis, un refus argumenté et une caisse prête; il doit choisir une transmission.",
+          exitHint: "Lisez le carnet, les lettres et la caisse, puis décidez ce que deviennent les cartes.",
+          character: "Émile par son atelier et ses lettres, Marie par la règle",
+        },
+        choices: [
+          {
+            id: "transmettre_publier",
+            text: "Publier les cartes et le carnet",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["carnet_marees_emile", "refus_musee_emile"],
+            hint: "Lisez le carnet et la réponse d'Émile avant de décider.",
+            sets_flags: ["transmission_choisie", "transmission_publiee"],
+            consequenceText: "Les cartes sortiront de l'île, mais tout le monde pourra les lire.",
+            journalText: "Ce que je choisis de raconter : je publie les cartes et le carnet. Le travail d'Émile et les marées du port seront lisibles hors de la famille, avec leurs incertitudes.",
+          },
+          {
+            id: "transmettre_musee",
+            text: "Confier les cartes au musée local",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["carnet_marees_emile", "refus_musee_emile"],
+            hint: "Lisez le carnet et la réponse d'Émile avant de décider.",
+            sets_flags: ["transmission_choisie", "transmission_musee"],
+            consequenceText: "Le musée gardera les documents; la famille devra demander pour les revoir.",
+            journalText: "Ce que je choisis de raconter : je confie les cartes et le carnet au musée local. Les documents seront inventoriés, mais la famille n'en aura plus la clé.",
+          },
+          {
+            id: "transmettre_famille",
+            text: "Garder les cartes dans la famille",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["carnet_marees_emile", "refus_musee_emile"],
+            hint: "Lisez le carnet et la réponse d'Émile avant de décider.",
+            sets_flags: ["transmission_choisie", "transmission_famille"],
+            consequenceText: "La caisse reste dans l'atelier. Le travail d'Émile ne partira pas, et il ne sera pas publié.",
+            journalText: "Ce que je choisis de raconter : je garde les cartes dans la famille. Elles restent lisibles dans l'atelier, mais elles ne sortiront pas de l'île.",
+          },
+          {
+            text: "Descendre au jardin des marées",
+            action: "goto_zone",
+            target: "jardin_marees",
+          },
+          {
+            text: "Redescendre dans la cuisine",
+            action: "goto_zone",
+            target: "maison_emile",
+            requires_flags: ["acte_naissance_emile"],
+            hint: "La cuisine d'Émile n'est accessible qu'avec son acte de naissance.",
+          },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LA MAISON DES MAREES, LE JARDIN
+    // ------------------------------------------
+    {
+      id: "jardin_marees",
+      name: "Le Jardin des Marées",
+      description: "Les bassins et les repères de marée derrière la maison",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Le jardin descend vers la mer par des bassins de pierre. Des repères gravés dans la pierre portent des années et des hauteurs. Une barrière ouvre sur le rivage, mais elle est fermée.",
+      relatedClueIds: ["carnet_marees_emile"],
+      hints: [
+        "Le jardin se rejoint depuis l'atelier.",
+        "Les repères de pierre correspondent aux colonnes du carnet.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/jardin_marees_scene.webp",
+        music: "ambiance_atelier",
+        text: "Le jardin descend vers la mer par des bassins de pierre. Des repères gravés portent des années et des hauteurs. Une barrière fermée garde le rivage; les fleurs poussent entre les marches.",
+        detailText: "L'eau salée stagne dans le bassin le plus bas. Chaque repère est une entaille datée, alignée avec le niveau atteint lors d'une marée notable. Le jardin n'est pas décoratif : c'est un instrument de mesure à ciel ouvert, accordé au carnet.",
+        revisitDescriptions: [
+          { requires_flags: ["transmission_famille"], text: "Le jardin reste dans la famille. Les repères ne partiront pas, mais personne hors de la maison ne les lira." },
+          { requires_flags: ["transmission_publiee"], text: "Des copies des repères sont parties avec le carnet. Le jardin reste sur place, désormais lisible ailleurs qu'ici." },
+        ],
+        hotspots: [
+          {
+            id: "jardin_reperes",
+            name: "Repères de marée",
+            coords: { x: 40, y: 55, width: 26, height: 20 },
+            on_click: {
+              type: "dialog",
+              text: "Les repères portent des années et des hauteurs gravées. Les plus anciens sont usés; les plus récents reprennent l'écriture du carnet. Une marée exceptionnelle est signalée par trois traits, sans date lisible.",
+              journalText: "Les repères du jardin correspondent aux colonnes du carnet. Une marée exceptionnelle à trois traits n'est pas datée; le jardin mesure sans expliquer.",
+            },
+          },
+          {
+            id: "jardin_barriere",
+            name: "Barrière du rivage",
+            coords: { x: 70, y: 30, width: 18, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "La barrière donne sur le rivage, mais elle est fermée par une corde entretenue. On pourrait l'ouvrir. Rien dans le jardin n'indique qu'il faille descendre à la mer aujourd'hui.",
+              journalText: "La barrière du jardin est fermée, mais entretenue. Elle laisse une issue possible vers le rivage sans l'ouvrir.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Montrer que la mesure des marées est aussi un langage de famille, entretenu sans être expliqué.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "repos",
+          tension: "calme",
+          objective: "Relier les repères du jardin au carnet",
+          revealLevel: "clue",
+          entryContext: "L'atelier d'Émile s'ouvre sur un jardin de bassins et de repères.",
+          expectedEvolution: "Le joueur voit que le jardin mesure les mêmes marées que le carnet; la décision de transmission lui appartient.",
+          exitHint: "Lisez les repères, puis remontez à l'atelier pour décider.",
+          character: "Émile, Marie par la règle",
+        },
+        choices: [
+          { text: "Remonter à l'atelier", action: "goto_zone", target: "atelier_emile" },
+          {
+            text: "Revenir à la cuisine",
+            action: "goto_zone",
+            target: "maison_emile",
+            requires_flags: ["acte_naissance_emile"],
+            hint: "La cuisine d'Émile n'est accessible qu'avec son acte de naissance.",
+          },
+          { text: "Consulter la carte", action: "goto_map" },
+        ],
+      },
+    },
   ],
 
   // ------------------------------------------
@@ -3239,6 +3477,14 @@ export const gameMap: GameMap = {
       description: "Une pelle robuste malgré la rouille. Son manche en frêne a traversé les décennies.",
       lore: "Une note attribuée à Étienne conseille d'emporter une pelle et une lampe. Celle-ci était sur la plage; rien n'indique qui l'a déposée là ni depuis quand elle y repose.",
       usable_in: ["plage"],
+    },
+    {
+      id: "regle_cartographe",
+      name: "Règle de cartographe",
+      icon: "./assets/images/items/regle_cartographe.webp",
+      description: "Une règle de laiton gravée de traits fins, qui a servi à tracer les cartes de l'île.",
+      lore: "Elle porte les initiales É.L. et une date gravée à la main, illisible. Émile l'attribue à Marie sans pouvoir le prouver; c'est l'objet de famille le plus direct retrouvé dans l'atelier.",
+      usable_in: [],
     },
     {
       id: "cle_rouillee",

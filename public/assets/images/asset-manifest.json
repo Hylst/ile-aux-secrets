@@ -100,6 +100,11 @@
       "alt": "clues/bouteille message"
     },
     {
+      "path": "clues/carnet_marees.webp",
+      "role": "unclassified",
+      "alt": "clues/carnet marees"
+    },
+    {
       "path": "clues/constellation_serpent.webp",
       "role": "clue-illustration",
       "alt": "Le disque astronomique de laiton et sa constellation de serpent",
@@ -310,6 +315,11 @@
       "alt": "items/pelle"
     },
     {
+      "path": "items/regle_cartographe.webp",
+      "role": "unclassified",
+      "alt": "items/regle cartographe"
+    },
+    {
       "path": "map/carte_principale.webp",
       "role": "unclassified",
       "alt": "map/carte principale"
@@ -373,6 +383,11 @@
         "#bd8d55",
         "#5b6956"
       ]
+    },
+    {
+      "path": "scenes/atelier_emile_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/atelier emile scene"
     },
     {
       "path": "scenes/cabane_cartographe_scene.webp",
@@ -468,6 +483,11 @@
       "path": "scenes/jardin_lucioles_scene.webp",
       "role": "unclassified",
       "alt": "scenes/jardin lucioles scene"
+    },
+    {
+      "path": "scenes/jardin_marees_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/jardin marees scene"
     },
     {
       "path": "scenes/lagune_echo_scene.webp",

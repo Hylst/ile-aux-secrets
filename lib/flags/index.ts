@@ -498,6 +498,46 @@ export const narrativeFlags: NarrativeFlag[] = [
     conclusion: "Le registre prouve que la radiation de 1986 ne vaut pas disparition définitive. Il ne dit pas ce qu'Étienne est devenu.",
     nextStep: "Décider ce que devient la radiation.",
   },
+  {
+    id: "carnet_marees_emile",
+    label: "Le carnet de marées",
+    description: "Émile a relevé les marées et les événements du port pendant des années.",
+    observation: "Les colonnes sont datées et les hauteurs tracées à l'encre. En marge, Émile note les départs, les naufrages et les fermetures du port les jours de grande marée.",
+    interpretation: "Le carnet est un travail de mesure précis, pas un journal intime. Il relie les marées aux événements du port sans leur donner de cause.",
+    conclusion: "Émile a gardé un savoir local considérable sans le publier. Le carnet ne prouve aucune règle cachée.",
+    nextStep: "Comparer les colonnes du carnet aux repères gravés dans le jardin.",
+    image: "./assets/images/clues/carnet_marees.webp",
+    imageAlt: "Un carnet de marées ouvert sur un bureau sombre, avec des courbes à l'encre et une règle de laiton",
+  },
+  {
+    id: "regle_cartographe",
+    label: "La règle de cartographe",
+    description: "Une règle de laiton gravée qui a servi aux cartes de l'île.",
+    observation: "La règle porte les initiales É.L. et une date gravée à la main, illisible. Émile l'attribue à Marie mais ne peut pas le prouver.",
+    interpretation: "Les initiales peuvent désigner Émile Lefèvre ou un autre membre de la famille. L'attribution à Marie reste une mémoire familiale.",
+    conclusion: "L'objet est réel et ancien; son propriétaire d'origine n'est pas établi.",
+    nextStep: "Comparer ses traits aux cartes de l'atelier et au carnet.",
+    image: "./assets/images/items/regle_cartographe.webp",
+    imageAlt: "Une règle de laiton gravée posée sur une carte marine, près d'un compas",
+  },
+  {
+    id: "refus_musee_emile",
+    label: "La réponse d'Émile au musée",
+    description: "Émile n'a pas envoyé sa réponse au musée, qui demandait les cartes.",
+    observation: "La lettre du musée promet un inventaire public. La réponse d'Émile n'est pas signée : il ne refuse pas le musée, il refuse un départ sans accès pour la famille.",
+    interpretation: "Le désaccord porte sur l'accès, pas sur la valeur du musée. Émile veut que les cartes restent lisibles par les siens.",
+    conclusion: "La transmission n'est pas un simple don : c'est une négociation entre protection et publication.",
+    nextStep: "Lire la caisse préparée et choisir une transmission.",
+  },
+  {
+    id: "cartes_preparees",
+    label: "La caisse préparée",
+    description: "Une caisse de cartes, de copies et de lettres attend une destination.",
+    observation: "Le couvercle porte trois mots au crayon, peut-être trois adresses. La caisse est clouée à moitié, et Émile n'a pas choisi.",
+    interpretation: "Émile a préparé le départ sans le décider. Les trois destinations possibles correspondent aux trois gestes de transmission.",
+    conclusion: "La caisse est un choix en attente, pas une décision déjà prise.",
+    nextStep: "Décider ce que deviennent les cartes.",
+  },
 ]
 
 const additionalFlagIds = [
@@ -515,6 +555,8 @@ const additionalFlagIds = [
   "liste_navires_lue", "lettre_rappel_lue", "photo_quai_lue", "registre_absences_lu",
   "jeanne_rencontre", "bureau_capitaine_visite", "radiation_publique", "radiation_archivee",
   "radiation_emile", "radiation_choisie",
+  "lettre_musee_lue", "reponse_emile_lue", "transmission_choisie", "transmission_publiee",
+  "transmission_musee", "transmission_famille",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -533,6 +575,8 @@ export const terminalNarrativeFlagIds = [
   "note_service_lue", "cachet_capitainerie_lu", "bordereau_douane_lu", "liste_navires_lue",
   "lettre_rappel_lue", "photo_quai_lue", "jeanne_rencontre", "bureau_capitaine_visite",
   "radiation_publique", "radiation_archivee", "radiation_emile",
+  "lettre_musee_lue", "reponse_emile_lue", "transmission_publiee", "transmission_musee", "transmission_famille",
+  "cartes_preparees",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

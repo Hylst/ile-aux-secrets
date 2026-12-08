@@ -8,7 +8,7 @@ Version de référence : 2.11.0, 8 décembre 2026.
 
 ## 1. Point de départ
 
-Le jeu tient aujourd'hui en 29 scènes, 18 marqueurs de carte, 9 objets,
+Le jeu tient aujourd'hui en 31 scènes, 18 marqueurs de carte, 10 objets,
 4 fins et environ 35 à 45 minutes pour un parcours complet. Les lots 3 à 7 du
 plan détaillé visent 70 à 90 minutes. Le grand arc ajoute une seconde ambition :
 faire de l'après-trouvaille une histoire jouable, sans remplacer les quatre fins
@@ -253,8 +253,8 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | E.1 | Greffe maritime | 2.13.0 | Haute | fait | B.1 | Quatre scènes |
 | E.2 | Huit indices administratifs | 2.13.0 | Haute | fait | E.1 | Sources datées |
 | E.3 | Choix de la radiation | 2.13.0 | Moyenne | fait | E.2 | Trois issues |
-| F.1 | Cuisine, atelier, jardin | 2.14.0 | Haute | à faire | B.1 | Trois scènes |
-| F.2 | Choix de transmission | 2.14.0 | Haute | à faire | F.1 | Journal et épilogue |
+| F.1 | Cuisine, atelier, jardin | 2.14.0 | Haute | fait | B.1 | Trois scènes |
+| F.2 | Choix de transmission | 2.14.0 | Haute | fait | F.1 | Journal et épilogue |
 | G.1 | Archives publiques | 2.15.0 | Haute | à faire | E.1 | Quatre scènes |
 | G.2 | Deux énigmes documentaires | 2.15.0 | Moyenne | à faire | G.1 | Solutions testées |
 | G.3 | Cinquième fin | 2.15.0 | Haute | à faire | G.2 | Historique 5/5 |

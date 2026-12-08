@@ -68,6 +68,33 @@ test.describe('contrastes mesurés', () => {
     expectNoProblems(problems)
   })
 
+  test('l’atelier et le jardin des marées restent lisibles', async ({ page }) => {
+    const problems = collectProblems(page)
+    await seedSave(page, baseSave({
+      currentView: 'scene',
+      currentZone: 'atelier_emile',
+      discoveredZones: ['atelier_emile', 'jardin_marees'],
+      unlockedZones: ['atelier_emile', 'jardin_marees'],
+      visitCount: { atelier_emile: 1 },
+      flags: ['lettre_emile_marie', 'carnet_marees_emile', 'refus_musee_emile'],
+      gameCompleted: true,
+      completedEndingId: 'tresor_trouve',
+      endingHistory: ['tresor_trouve'],
+      chapterId: 'consequences',
+    }))
+    await page.goto('./', { waitUntil: 'networkidle' })
+    await expect(page.getByRole('heading', { name: "L'Atelier de Cartographie" })).toBeVisible()
+    await skipSceneText(page)
+    await expectReadableContrast(page, 'atelier de cartographie')
+
+    await page.getByRole('button', { name: /Descendre au jardin des marées/ }).click()
+    await expect(page.getByRole('heading', { name: 'Le Jardin des Marées' })).toBeVisible()
+    await skipSceneText(page)
+    await expectReadableContrast(page, 'jardin des marées')
+
+    expectNoProblems(problems)
+  })
+
   test('les quatre scènes du registre des absents restent lisibles', async ({ page }) => {
     const problems = collectProblems(page)
     await seedSave(page, baseSave({

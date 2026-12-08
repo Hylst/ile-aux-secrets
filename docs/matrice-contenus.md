@@ -1,6 +1,6 @@
 # Matrice des contenus
 
-Version de référence : 2.13.0, 8 décembre 2026. Ce fichier relie chaque indice,
+Version de référence : 2.14.0, 8 décembre 2026. Ce fichier relie chaque indice,
 chaque hypothèse, chaque route et chaque fin. Il sert aux contrôles de contenu et
 aux étapes suivantes du grand arc.
 
@@ -54,6 +54,10 @@ aux étapes suivantes du grand arc.
 | `lettre_rappel` | Quai des lettres | Le port écrit à Étienne après la radiation; le pli revient « destinataire inconnu » | L'adresse et la réponse d'Étienne | Aucune |
 | `photo_quai_1986` | Quai des lettres | Une silhouette de dos quitte le quai le 13 novembre 1986 | L'identité de la silhouette | Aucune |
 | `registre_absences` | Quai des lettres | Une radiation pouvait être suivie d'un retour; un nom revient en 1988 | Le sort d'Étienne | Aucune |
+| `carnet_marees_emile` | Atelier | Émile a mesuré les marées et les événements du port pendant des années | Une règle cachée | Aucune |
+| `regle_cartographe` | Atelier | Une règle de laiton marquée É.L. a servi aux cartes | Le propriétaire d'origine | Aucune |
+| `refus_musee_emile` | Atelier | Émile n'a pas envoyé sa réponse au musée; il refuse un départ sans accès familial | La valeur du musée | Aucune |
+| `cartes_preparees` | Atelier | Une caisse de cartes et de copies attend une destination | La destination choisie | Aucune |
 
 ## 2. Hypothèses
 
@@ -93,6 +97,9 @@ condition de fin.
 | Greffe vers douanes | Greffe ouvert | Bordereau, liste des navires | Ne dit pas qui a pris le navire |
 | Greffe ou quai vers capitainerie | Radiation et registre des absences lus | Décision sur la radiation | N'ajoute aucune fin |
 | Capitainerie vers décision | Deux registres lus | Radiation publique, archivée ou remise à Émile | Ne modifie pas l'historique des fins |
+| Cuisine vers atelier | Lettre d'Émile à Marie lue | Carnet, règle, lettres, caisse | Ne change aucune fin |
+| Atelier vers jardin | Atelier ouvert | Repères de marée, barrière | Ne change aucune fin |
+| Atelier vers transmission | Carnet et réponse d'Émile lus | Cartes publiées, au musée ou gardées | Ne modifie pas l'historique des fins |
 
 Le seuil de la maison est annoncé avant la première fin par la maison fermée du
 village et par le détail de la scène. La route vers le seuil reste masquée tant
@@ -142,6 +149,9 @@ issues de la maison ajoutent des drapeaux (`emile_registres`,
 | Post-jeu absents | Ouvrir le greffe maritime | scène `greffe_maritime` |
 | Post-jeu absents | Lire la radiation de 1986 | `registre_radiation_lu` |
 | Post-jeu absents | Décider ce que devient la radiation | `radiation_choisie` |
+| Post-jeu marées | Monter à l'atelier | scène `atelier_emile` |
+| Post-jeu marées | Lire le carnet de marées | `carnet_marees_emile` |
+| Post-jeu marées | Décider de la transmission | `transmission_choisie` |
 
 Les sentinelles `partie_terminee` et `fin_inscrite` ne cochent que l'épilogue.
 Elles ne cochent jamais les objectifs post-jeu. Une fin est reconnue par son
@@ -160,6 +170,10 @@ identifiant dans `endingHistory`, pas par le seul drapeau `gameCompleted`.
   sont des fiches et des drapeaux; `radiation_choisie` note le geste final,
   `radiation_publique`, `radiation_archivee` ou `radiation_emile` en garde la
   variante.
+- La 2.14.0 n'ajoute aucun champ obligatoire. `transmission_choisie` note la
+  décision; `transmission_publiee`, `transmission_musee` ou
+  `transmission_famille` en garde la variante. La règle de cartographe est le
+  dixième objet de l'inventaire.
 - `playerName` est lu par le récit, le journal, la maison et l'épilogue.
 - `endingHistory` porte les fins réellement atteintes.
 - `hypotheses` est nettoyé à la lecture : une hypothèse sans preuve connue est
