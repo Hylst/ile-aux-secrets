@@ -8,7 +8,7 @@ Version de référence : 2.11.0, 8 décembre 2026.
 
 ## 1. Point de départ
 
-Le jeu tient aujourd'hui en 25 scènes, 18 marqueurs de carte, 9 objets,
+Le jeu tient aujourd'hui en 29 scènes, 18 marqueurs de carte, 9 objets,
 4 fins et environ 35 à 45 minutes pour un parcours complet. Les lots 3 à 7 du
 plan détaillé visent 70 à 90 minutes. Le grand arc ajoute une seconde ambition :
 faire de l'après-trouvaille une histoire jouable, sans remplacer les quatre fins
