@@ -38,7 +38,7 @@ preuves.
 | Images | 69 WebP, dont 19 illustrations d'indice et 4 portraits |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
 | Tests | 124 tests Vitest, 27 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.8.2, à vérifier après le déploiement de la vague de finitions |
+| Production | Version 2.8.2, déployée et vérifiée en 2731 |
 
 ## 3. Principes éditoriaux
 

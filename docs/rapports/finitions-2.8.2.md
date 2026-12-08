@@ -1,7 +1,7 @@
 # Finitions 2.8.2
 
 Date : 08/12/2026
-Statut : build et E2E verts localement, déploiement à vérifier.
+Statut : déployé en production 2731, vérifié.
 
 ## Objet
 
@@ -66,6 +66,21 @@ d'information.
 - Le journal est testé en recherche, filtre, hypothèse retenue et rechargement.
 - Le mouvement réduit affiche les choix sans attendre la machine à écrire.
 - Le 320 px garde l'inventaire et les choix dans la largeur.
+
+## Production
+
+- Source `9583e47` (2.8.2), build copié et commité `56fbe01`, déploiement
+  Coolify 2731.
+- `https://games.hylst.fr/ile-aux-secrets/` répond 200, hash
+  `9165b51a88d5b5f9`, identique au fichier de plateforme ; la version 2.8.2 est
+  présente dans le chunk servi.
+- `pnpm test:e2e:prod` : 27 tests, 27 réussis.
+- `check-touch` : 13 contrôles, 0 échec. `check-a11y` : 4 états, 0 commande
+  sans nom. `check-prod` : 342 contrôles HTTP et 88 pages. `platform-smoke` :
+  92 applications, 0 échec critique.
+- `check-assets`, `check-counts`, `check-docs`, `check-ocr-names`,
+  `check-sources`, `check-renames`, `check-origins` et `check-save-resilience` :
+  0 échec.
 
 ## Limites
 

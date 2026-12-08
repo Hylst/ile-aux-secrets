@@ -17,7 +17,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | Vague | Lots | Version | Statut | Preuves |
 | --- | --- | --- | --- | --- |
 | 0 | Fiabilisation, E2E, tactile, accessibilité, Lighthouse | 2.8.1 | fait, production 2720 | 118 tests, 10 E2E, `check-touch` 13/13, `check-a11y` 4 états |
-| 2.8.2 | Finitions, médias de l'épave, audit interface | 2.8.2 | fait localement, déploiement à venir | 124 tests, 27 E2E, 7 images, 3 boucles |
+| 2.8.2 | Finitions, médias de l'épave, audit interface | 2.8.2 | fait, production 2731 | 124 tests, 27 E2E, 7 images, 3 boucles |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | à faire | dépend du lot 1 pour la voix de Marie |
@@ -68,7 +68,7 @@ Statut : faite, production 2720 vérifiée.
 
 ## Finitions 2.8.2
 
-Statut : fait localement, build et E2E verts, déploiement à venir.
+Statut : fait, production 2731 vérifiée.
 
 ### Livré
 
@@ -89,9 +89,11 @@ Statut : fait localement, build et E2E verts, déploiement à venir.
 ### Preuves
 
 - 124 tests Vitest, typecheck, `ci:verify` et build de production.
-- `pnpm test:e2e` : 27 tests, 27 réussis.
+- `pnpm test:e2e` : 27 tests, 27 réussis en local et en production.
 - Tesseract français : aucune détection de texte sur les sept nouvelles images.
-- `check-ocr-names` et `check-assets` seront rejoués après la copie du build.
+- Production 2731, hash `9165b51a88d5b5f9`, `check-touch` 13/13,
+  `check-a11y` 4 états, `check-prod` 342 contrôles et 88 pages,
+  `platform-smoke` 92 applications, `check-ocr-names` 207 images.
 
 ### Limites
 

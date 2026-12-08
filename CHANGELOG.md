@@ -26,6 +26,7 @@ Toutes les modifications notables du projet sont consignées ici.
 - `pnpm test:e2e` : 27 tests, 27 réussis, dont les 23 scènes et les cinq viewports.
 - Les sept nouvelles images passent Tesseract en français sans détection de texte.
 - Les trois boucles AudioGen sont documentées avec prompts, seeds, licence et provenance.
+- Production : source `9583e47`, build `56fbe01`, déploiement 2731, hash `9165b51a88d5b5f9`, 27 E2E de production, `check-touch` 13/13, `check-a11y` 4 états, `check-prod` 342 contrôles et 88 pages, `platform-smoke` 92 applications.
 
 ## [2.8.1] - 2026-12-07
 
