@@ -94,7 +94,8 @@ Les commandes complètes et les seeds des deux effets sont dans
 - `lib/voice-catalog.test.ts` vérifie les trois fichiers, leurs tailles, les
   liens avec les fiches d'indice et l'absence de tiret cadratin.
 - `e2e/audio-voices.spec.ts` vérifie la lecture, la pause, la reprise, l'arrêt
-  à la fermeture, le volume à zéro, le nom accessible et la cible de 44 px.
+  à la fermeture, le volume à zéro, le nom accessible, la cible de 44 px et
+  les requêtes réseau des effets `radio-static.mp3` et `lagoon-breath.mp3`.
 - `deploy/check-touch.mjs` rejoue la lecture, la pause et l'arrêt au doigt sur
   la production.
 - La vignette `public/assets/images/ui/onde-sonore.webp` est générée avec

@@ -50,7 +50,7 @@ au plan est consigné dans `docs/suivi-grand-arc.md` et
 - 127 tests Vitest, dont 3 pour le catalogue des voix.
 - 33 E2E Playwright, dont 6 dédiés : lecture, pause, reprise, arrêt à la
   fermeture, volume à zéro, absence de révélation avant l'indice, 320 px,
-  nom accessible et cible de 44 px.
+  nom accessible, cible de 44 px et requêtes réseau des deux effets d'amorce.
 - `pnpm ci:verify` vert.
 - Transcription Whisper locale correcte pour les trois prises après réglage de
   l'écho de la lagune.
