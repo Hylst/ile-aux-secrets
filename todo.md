@@ -1,6 +1,6 @@
 # Suivi du projet : L’Île aux Secrets
 
-État révisé le 8 décembre 2026 (version 2.10.1). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
+État révisé le 8 décembre 2026 (version 2.10.2). Ce document remplace les anciennes listes de souhaits génériques, qui ne correspondaient plus à l'implémentation. Pour le détail des capacités, voir [`FEATURES.md`](./FEATURES.md) ; pour les règles de contribution, voir [`AGENTS.md`](./AGENTS.md).
 
 ## Terminé et vérifié
 
@@ -36,6 +36,7 @@
 - [x] 2.8.2, médias : trois fonds de scène pour la cale, le carré et la chambre des cartes ; quatre illustrations d'indice ; trois boucles AudioGen normalisées à -18 LUFS, prompts et seeds documentés.
 - [x] 2.8.2, contrôles : 124 tests Vitest, 27 E2E Playwright en local et en production, Tesseract sans texte sur les sept images, `ci:verify` et build verts. Production 2731, hash `9165b51a88d5b5f9`, `check-touch` 13/13, `check-a11y` 4 états, `check-prod` 342 contrôles et 88 pages, `platform-smoke` 92 applications. La transcription des boucles AudioGen reste à confirmer à l'écoute.
 - [x] 2.8.3, noms accessibles : le texte narratif en cours d'écriture ne masque plus son récit par un `aria-label` ; le bouton d'inventaire reprend son libellé, son compteur et son pourcentage visibles. Lighthouse local : accessibilité 0,96 sur la carte et la scène, seul le contraste reste à corriger en vague 6.
+- [x] 2.10.2, crédits des voix générées par IA : l'écran titre et le menu pause nomment les voix avec les graphismes et la narration, comme la fiche publique. Aucun changement de gameplay, de média ni de sauvegarde. 135 tests Vitest, 38 E2E et build verts.
 - [x] 2.10.1, défilement des scènes : le conteneur de scène remonte à zéro à chaque changement de zone, pour que la maison d'Émile ne s'ouvre plus au milieu de son contenu en 320 px. Le test 320 px vérifie le seuil et la cuisine dès l'entrée. 135 tests Vitest, 38 E2E.
 - [x] 2.10.0, étape B : maison d'Émile après une première fin, seuil et cuisine, deux lettres croisées de 1963 et 1987, portrait d'Émile âgé, boucle intimiste, trois issues consignées dans les événements du journal. Émile reste invisible sans l'acte de naissance; l'historique des fins n'est pas modifié. 135 tests Vitest, 38 E2E.
 - [x] 2.9.1, bandeau du carnet sonore : titre et sous-titre sous la vignette, vignette masquée en dessous de 640 px, captures 1440 et 320 px vérifiées. 127 tests Vitest, 33 E2E, déploiement 2740, hash `cd089993969b8868`.

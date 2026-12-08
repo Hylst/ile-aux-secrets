@@ -2,6 +2,15 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.10.2] - 2026-12-08
+
+### Corrigé
+- Les crédits de l'écran titre et du menu pause nomment désormais les voix générées par IA avec les graphismes et la narration. La fiche publique et les documents de provenance les annonçaient déjà.
+- Aucun changement de gameplay, de média, de sauvegarde ou de parcours.
+
+### Vérification
+- 135 tests Vitest, 38 E2E Playwright et build de production verts.
+
 ## [2.10.1] - 2026-12-08
 
 ### Corrigé

@@ -4,11 +4,11 @@ Document de programme, distinct du plan détaillé des lots 0 à 7. Il fixe la
 direction narrative et les paliers de contenu après la 2.8.2. Le suivi
 d'exécution vit dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 
-Version de référence : 2.10.1, 8 décembre 2026.
+Version de référence : 2.10.2, 8 décembre 2026.
 
 ## 1. Point de départ
 
-Le jeu tient aujourd'hui en 23 scènes, 18 marqueurs de carte, 9 objets,
+Le jeu tient aujourd'hui en 25 scènes, 18 marqueurs de carte, 9 objets,
 4 fins et environ 35 à 45 minutes pour un parcours complet. Les lots 3 à 7 du
 plan détaillé visent 70 à 90 minutes. Le grand arc ajoute une seconde ambition :
 faire de l'après-trouvaille une histoire jouable, sans remplacer les quatre fins

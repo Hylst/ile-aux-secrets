@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.10.1. Le build statique est écrit dans `out/`
+Version du jeu : 2.10.2. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -50,7 +50,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.8.0, une cale plus ancienne s'ouvre sous l'épave après la première fin. Le livre de bord de 1782, le compas des marées et la chambre des cartes mènent à la chapelle basse, où l'horloge des marées et les deux serments éclairent la transmission. La fin supplémentaire « La Passeuse » s'ajoute aux trois fins existantes, sans les effacer.
 - Depuis la 2.8.2, la cale, le carré du capitaine et la chambre des cartes ont leurs propres fonds peints et leurs propres boucles d'ambiance. Les pages de 1782 et les deux serments ont des illustrations dédiées. Les réglages audio se ferment avec Échap, le journal se parcourt aux flèches, l'inventaire rend le focus à l'objet ouvert et le texte narratif achevé n'est plus un faux bouton.
 - Depuis la 2.9.0, trois voix locales donnent un corps au message radio attribué à Étienne, à l'écho du gardien sous la porte noyée et à la réponse attribuée à Marie sous la cloche. Le journal ouvre un carnet sonore avec les transcriptions, la mention « Voix attribuée, identité non confirmée », un lecteur avec pause et reprise, et deux effets d'amorce. Aucune lecture ne démarre sans un geste.
-- Depuis la 2.10.0, après une première fin, une lampe brûle dans la maison de famille derrière la taverne. Le joueur peut lire la lettre de Marie à Émile sur le seuil, entrer si l'acte de naissance a été trouvé, lire la lettre d'Émile à Marie, puis poser les registres sur la table, raconter une version apaisée, ou repartir sans le voir. Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987; elles se répondent sans nommer le père d'Émile.
+- Depuis la 2.10.0, après une première fin, une lampe brûle dans la maison de famille derrière la taverne. Le joueur peut lire la lettre de Marie à Émile sur le seuil, entrer si l'acte de naissance a été trouvé, lire la lettre d'Émile à Marie, puis poser les registres sur la table ou raconter une version apaisée. Sans l'acte, ou avant d'entrer, il peut repartir sans le voir. Les deux lettres sont datées du 3 mars 1963 et du 3 mars 1987; elles se répondent sans nommer le père d'Émile.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la
@@ -98,16 +98,16 @@ https://games.hylst.fr/ile-aux-secrets/.
   fr_FR-upmc-medium, MP3 128 kbit/s, loudness -16 LUFS), avec un bouton
   écouter/pause. Les quatre musiques d'épilogue accompagnent les fins et
   s'effacent en quittant l'écran.
-- Trente boucles d'ambiance MP3 locales : une par zone, un thème de titre,
+- Trente et une boucles d'ambiance MP3 locales : une par zone, un thème de titre,
   le thème du voyage pour l'introduction et la carte, une version climax du
   sommet, la cale de 1782, le carré du capitaine, la chambre des cartes, la
-  chapelle basse et quatre musiques de fin. Huit effets sonores, dont un son
-  d'indice distinct. Les quatre musiques de fin distinguent le trésor,
-  l'Explorateur accompli, le départ sans trésor et La Passeuse.
+  chapelle basse, la maison d'Émile et quatre musiques de fin. Dix effets
+  sonores, dont un son d'indice distinct. Les quatre musiques de fin distinguent
+  le trésor, l'Explorateur accompli, le départ sans trésor et La Passeuse.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
 - Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
-  (Hylst), assistance IA, graphismes générés par IA.
+  (Hylst), assistance IA, graphismes, voix et narration générés par IA.
 
 ## Fiabilité depuis la 2.8.1
 
@@ -153,7 +153,7 @@ médias de l'épave de 1782.
 - Un lieu déjà examiné est nommé dans le message de revisite, au lieu d'un
   « Vous avez déjà exploré cet endroit » générique.
 - 27 tests Playwright : les dix de la 2.8.1, dix contrôles d'interface et sept
-  contrôles de gameplay, dont les 25 scènes, les mauvaises séquences des deux
+  contrôles de gameplay, dont les 23 scènes, les mauvaises séquences des deux
   énigmes, la recherche du journal, une hypothèse conservée après rechargement,
   le mouvement réduit et le 320 px.
 - La 2.8.3 corrige deux noms accessibles : le texte narratif en cours d'écriture
@@ -210,6 +210,9 @@ la cuisine.
   135 tests Vitest et 38 E2E Playwright, dont cinq dédiés à la maison.
 - La 2.10.1 replace le défilement en haut à chaque changement de scène : la
   maison ne s'ouvre plus au milieu de son contenu en 320 px.
+- La 2.10.2 précise les crédits de l'écran titre et du menu pause : les voix
+  générées par IA y sont nommées avec les graphismes et la narration. Aucun
+  changement de gameplay, de média ni de sauvegarde.
 
 ## Suivi et enrichissement
 

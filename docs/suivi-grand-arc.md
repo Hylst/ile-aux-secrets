@@ -47,3 +47,4 @@ prévu.
 | 2026-12-08 | La maison d'Émile est un post-jeu en deux scènes | Le seuil est lisible sans acte ; la cuisine et Émile exigent l'acte de naissance |
 | 2026-12-08 | Les deux lettres partagent la date du 3 mars, à 24 ans d'écart | Les dates se répondent sans confirmer la présence, la mort ou le départ de Marie |
 | 2026-12-08 | Les trois issues écrivent « Ce que je choisis de raconter » | Le journal garde la décision sans toucher à l'historique des fins |
+| 2026-12-08 | Les crédits nomment les voix générées par IA | La fiche publique et la provenance les annoncent déjà ; la transparence doit être visible dans le jeu |

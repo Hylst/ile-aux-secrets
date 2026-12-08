@@ -1,7 +1,7 @@
 # Provenance audio
 
 Les musiques et effets de L'Île aux Secrets sont générés localement. Les
-vingt-huit boucles historiques et les dix effets viennent de
+vingt-huit boucles synthétiques et les dix effets viennent de
 `scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les trois
 boucles de l'épave de 1782 (`cale-1782.mp3`, `carre-capitaine.mp3` et
 `chambre-cartes.mp3`) viennent d'AudioGen, modèle Stable Audio 3 Small-SFX,

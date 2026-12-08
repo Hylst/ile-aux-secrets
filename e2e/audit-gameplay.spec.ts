@@ -30,7 +30,7 @@ function fullSave(currentZone: string) {
   })
 }
 
-test('les vingt-trois scenes se rendent sans erreur ni debordement', async ({ page }) => {
+test(`les ${gameMap.zones.length} scenes se rendent sans erreur ni debordement`, async ({ page }) => {
   const problems = collectProblems(page)
   await page.goto('./', { waitUntil: 'networkidle' })
 
