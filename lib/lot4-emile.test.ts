@@ -86,6 +86,26 @@ describe("lot 4, Émile et la maison", () => {
     expect(locked.notificationText).toContain("inaccessible")
   })
 
+  it("annonce la maison derrière la taverne avant la première fin", () => {
+    const village = zone("village")
+    expect(village.scene.detailText).toContain("maison")
+    const hook = village.scene.hotspots?.find((hotspot) => hotspot.id === "maison_famille")
+    expect(hook).toBeDefined()
+    expect(hook?.name).toContain("Maison")
+    const action = hook!.on_click!
+    const before = gameReducer(state({ currentZoneId: "village" }), {
+      type: "APPLY_HOTSPOT_ACTION",
+      payload: { hotspotId: hook!.id, action },
+    })
+    expect(before.flags).toContain("piste_maison_emile")
+    expect(before.journalEntries.some((entry) => entry.text.includes("maison de famille"))).toBe(true)
+
+    const route = choiceFrom("village", (choice) => choice.target === SEUIL)
+    expect(route.hideUntilAvailable).toBe(true)
+    expect(checkChoice(route, snapshot({ gameCompleted: false }), gameMap).allowed).toBe(false)
+    expect(checkChoice(route, snapshot({ gameCompleted: true }), gameMap).allowed).toBe(true)
+  })
+
   it("ne laisse entrer chez Émile qu'avec l'acte de naissance", () => {
     const door = choiceFrom(SEUIL, (choice) => choice.target === MAISON)
     expect(door.requires_flags).toContain("acte_naissance_emile")

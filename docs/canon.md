@@ -1,0 +1,196 @@
+# Canon de L'Île aux Secrets
+
+Version de référence : 2.10.3, 8 décembre 2026.
+
+Ce document fixe ce que le jeu tient pour établi, ce qu'il laisse ouvert et ce
+qu'aucune scène ne doit trancher. Il sert de juge pour les étapes suivantes du
+grand arc. Une scène qui contredit une ligne de ce fichier est corrigée ou
+justifiée dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
+
+## 1. Règles de vérité
+
+1. **Le doute reste moteur.** Aucun document ne nomme le père d'Émile. Aucun
+   document ne prouve la mort, le départ ou la présence actuelle de Marie.
+   Aucun document ne prouve que le gardien est Étienne.
+2. **Chaque preuve a une source.** Un document est daté, signé ou explicitement
+   incertain. Une ressemblance d'écriture reste une ressemblance.
+3. **Le surnaturel n'est jamais confirmé.** Les mécanismes de marée, le compas,
+   l'horloge, la lentille et la radio s'expliquent par la physique et par des
+   gestes humains. Les voix sont attribuées, jamais authentifiées.
+4. **Le trésor est une mémoire.** Les archives, les cartes et les registres ont
+   une valeur de transmission. L'or n'est pas le sujet.
+5. **Le joueur ne devient pas le centre du passé.** Son nom figure dans le
+   registre à l'encre fraîche, mais l'auteur de cette inscription n'est pas
+   identifié. Le jeu ne dit pas que le narrateur a toujours été attendu.
+
+## 2. Chronologie
+
+| Date | Événement | Ce qui est établi | Ce qui reste ouvert |
+| --- | --- | --- | --- |
+| 14 mars 1782 | Page de route du livre de bord | Un navire transportait des cartes, des registres et des noms; l'ordre était de ne pas porter l'île sur les cartes du roi | Le nom du navire et l'identité de la main qui a ajouté la note ne sont pas donnés |
+| 15 mars 1782 | Page de cargaison | Yves Le Goff est nommé premier veilleur des archives | Son lien de parenté avec les Moreau n'est pas établi |
+| Après 1782 | Note en marge | La formule « Ne faites confiance qu'au sang » vient d'une trahison et désigne la transmission | La main qui écrit la note n'est pas identifiée |
+| 1961 | Initiales sur l'arbre et médaillon | É.M. et M.L. sont associés; le médaillon porte « Pour Marie, avec tout mon amour. 1961. » | Le lien exact entre Étienne, Marie et ces initiales reste une hypothèse |
+| 3 mars 1962 | Naissance d'Émile | Émile est né de Marie Lefèvre; le père n'est pas inscrit | La paternité d'Étienne n'est ni confirmée ni infirmée |
+| 3 mars 1963 | Lettre de Marie à Émile | Marie confie une boîte de cartes à la maison et demande de l'ouvrir à vingt-cinq ans | Marie ne nomme pas le père et ne dit pas où elle se trouve |
+| 12 novembre 1986 | Disparition administrative | Le nom d'Étienne Moreau ne figure plus dans les registres du port | La destination, la date réelle et l'auteur de la radiation ne sont pas donnés |
+| 3 mars 1987 | Lettre d'Émile à Marie | Émile a attendu le jour de ses vingt-cinq ans et a trouvé la boîte de cartes | La lettre n'a jamais été envoyée; elle ne dit pas si Marie est venue |
+| Présent | Traversée du narrateur | Le narrateur hérite de la carte annotée et rejoint l'île | Le récit ne date pas précisément l'arrivée ni le retour |
+
+La première fin peut intervenir avant ou après la découverte de l'acte de
+naissance. La maison d'Émile n'ouvre sa cuisine qu'après une première fin et
+avec l'acte de naissance. Le seuil, lui, peut être lu avant la cuisine.
+
+## 3. Personnages
+
+### Le narrateur
+
+Petit-enfant d'Étienne Moreau, adulte, prénom choisi par le joueur. Sa motivation
+est la vérité, l'héritage ou l'aventure. Le jeu ne donne ni son âge ni son lieu
+de vie. Son nom apparaît dans le registre des veilleurs à l'encre fraîche, sans
+que l'auteur de l'ajout soit connu. Émile l'appelle par le prénom donné en
+arrivant; il affirme que Marie l'écrivait aussi, mais cette affirmation est une
+mémoire familiale, pas une preuve.
+
+### Étienne Moreau
+
+Explorateur, grand-père du narrateur. Il disparaît des registres du port le
+12 novembre 1986. Son journal, sa carte et ses annotations existent. Il peut
+être le gardien de la lagune, mais le jeu ne le prouve pas. Aucun texte ne doit
+le présenter comme mort, vivant ou père d'Émile de façon certaine.
+
+### Marie Lefèvre
+
+Mère d'Émile, née ou enregistrée sous le nom Lefèvre. Elle signe les lettres de
+1963 et la note de confession. Elle est liée à Étienne par le médaillon et les
+initiales de 1961. Elle a peut-être pris un autre nom; la note anonyme l'affirme
+sans preuve. Sa mort, son départ et sa présence actuelle restent ouverts. La
+silhouette de la lagune peut être elle, mais rien ne l'identifie.
+
+### Émile Lefèvre
+
+Né le 3 mars 1962, fils de Marie. Il vit dans la maison de famille derrière la
+taverne. Il parle de Marie avec prudence, refuse de nommer son père et ne
+confirme pas son lien exact avec le narrateur. Sa lettre de 1987 montre qu'il a
+attendu et cherché, sans obtenir de réponse.
+
+### Anselmo
+
+Vieil ermite de la clairière. Il a connu Étienne et se souvient de ses cartes.
+Son témoignage est partiel, parfois contredit par les traces matérielles, et ne
+donne ni date ni preuve de ce qu'Étienne est devenu.
+
+### Yves Le Goff
+
+Premier veilleur nommé en 1782. Il reçoit la garde des archives. Aucun document
+ne prouve qu'il est un ancêtre direct des Moreau; la note en marge parle d'une
+transmission, pas d'une lignée prouvée.
+
+### La silhouette et la voix du gardien
+
+La silhouette de la lagune peut être Marie; elle n'est jamais identifiée. La
+voix radio et l'inscription sous la porte noyée attribuent au gardien un refus
+et une présence; le timbre et le contenu évoquent Étienne, sans l'authentifier.
+
+## 4. Lieux
+
+### Route principale
+
+- **Plage** : arrivée, bouteille, épave extérieure.
+- **Intérieur de l'épave** : première page du livre de bord.
+- **Forêt** : arbre aux initiales, Anselmo.
+- **Clairière** : menhirs, puits, première preuve du pacte.
+- **Grotte** : fresque du trajet.
+- **Village** : taverne, traces de Marie, journal d'Étienne, maison de famille
+  fermée avant la première fin.
+- **Montagne du crâne** : passage, révélation, fins d'origine.
+
+### Lieux secondaires
+
+- **Phare des veilleurs** : lettre signée Marie.
+- **Les Ancres** : date de la disparition administrative.
+- **Observatoire** : carnet sous la coupole.
+- **Sanctuaire des marées** : confession de Marie, foulard.
+- **Cabane du cartographe** : cartes et piste des veilleurs.
+- **Lagune de l'Écho** : porte noyée, inscription du gardien.
+- **Jardin des lucioles** : traces de Marie.
+- **Station radio** : message du gardien.
+- **Crique des lanternes** : énigme des quatre lanternes, note anonyme.
+- **Archives maritimes** : registre des veilleurs, acte de naissance d'Émile.
+- **Observatoire de nuit** : constellation des veilleurs, carnet.
+- **Chapelle des Mémoires** : serment, cloche, choix de transmission.
+
+### Post-jeu de 1782
+
+- **Cale de 1782** : page de route, caisses de sel.
+- **Carré du capitaine** : page de cargaison, compas mural.
+- **Chambre des cartes** : note en marge, carte aux deux écritures.
+- **Chapelle basse** : horloge des marées, deux serments, salle basse de la
+  Passeuse.
+
+### Post-jeu de la maison
+
+- **Seuil de la maison** : enveloppe de 1963, fenêtre de cuisine.
+- **Cuisine d'Émile** : rencontre, lettre de 1987, boîte de cartes, trois
+  issues de transmission.
+
+## 5. Documents et preuves
+
+| Document | Source | Ce qu'il établit | Ce qu'il ne prouve pas |
+| --- | --- | --- | --- |
+| Message de la bouteille | Plage | Une note conseille la forêt et signe A | L'auteur et la date |
+| Initiales de l'arbre | Forêt | É.M. et M.L. sont associés en 1961 | Le lien exact entre les personnes |
+| Médaillon | Forêt | « Pour Marie, avec tout mon amour. 1961. » | Le père d'Émile, la signature |
+| Lettre du phare | Phare | Marie affirme qu'Étienne a choisi de rester | La date, le lieu, l'identité du gardien |
+| Confession de Marie | Sanctuaire | Marie et Étienne ont gardé une porte ensemble | La date, l'issue de leur choix |
+| Message radio | Station radio | Une voix demande de ne pas délivrer le gardien contre son gré | L'identité de la voix, l'année |
+| Inscription du gardien | Lagune | Le gardien n'est pas prisonnier, il dit non | L'identité du gardien |
+| Registre des veilleurs | Archives | Étienne, Marie et Anselmo y figurent; une annotation pose le choix public ou protégé | L'auteur de l'ajout au nom du narrateur |
+| Acte de naissance d'Émile | Archives | Émile est né le 3 mars 1962 de Marie Lefèvre | Le nom du père |
+| Lettre de Marie à Émile | Seuil | 3 mars 1963, boîte de cartes à ouvrir à 25 ans | Le père, la présence ou la mort de Marie |
+| Lettre d'Émile à Marie | Cuisine | 3 mars 1987, Émile a attendu et trouvé la boîte | Si Marie est venue, le père |
+| Rencontre avec Émile | Cuisine | Émile vit dans la maison et refuse de nommer son père | Son lien exact avec le narrateur |
+| Page de route de 1782 | Cale | L'île a été retirée des cartes par décision | Le nom du navire |
+| Page de cargaison de 1782 | Carré | Yves Le Goff est le premier veilleur | Sa parenté avec les Moreau |
+| Note en marge | Chambre des cartes | « Le sang » désigne la transmission | L'identité de la main qui écrit |
+| Horloge des marées | Chapelle basse | Le mécanisme reproduit une marée de 1782 | Une prédiction ou un pouvoir |
+| Deux serments | Chapelle basse | Protéger et transmettre ont coexisté | Lequel est le plus juste |
+| Révélation du sommet | Montagne | Le trésor est une salle d'archives | Le sort d'Étienne |
+
+## 6. Les quatre fins
+
+| Fin | Geste | Question à laquelle elle répond | Ce qu'elle ne tranche pas |
+| --- | --- | --- | --- |
+| Trésor découvert | Ouvrir le passage avec les preuves | Que garde l'île ? | La paternité, le sort d'Étienne |
+| Explorateur accompli | Réunir les preuves et écrire son propre témoignage | Que peut-on savoir de l'île ? | Le père d'Émile, l'identité du gardien |
+| Départ sans trésor | Choisir de ne pas franchir le passage | Que refuse-t-on de posséder ? | Ce que le passage contenait |
+| La Passeuse | Relier 1782, les serments et l'horloge | Que reste-t-il à transmettre ? | L'identité du gardien, la lignée prouvée |
+
+Les trois issues de la maison d'Émile ne remplacent aucune fin. Elles ajoutent
+une phrase à l'épilogue et une entrée « Ce que je choisis de raconter » dans le
+journal. Une cinquième fin ne sera décidée qu'à l'étape G, après le registre des
+absents et le procès des cartes, et seulement si elle apporte un geste distinct.
+
+## 7. Questions réservées aux étapes suivantes
+
+- Étape C : d'où viennent les trois fragments de cartes corrigées, et qui a
+  ajouté le passage vers la chapelle basse ?
+- Étape E : qui a signé la radiation de 1986, et que cachait le registre des
+  absents ?
+- Étape F : quelle maison des marées relie le compas, l'horloge et les cycles de
+  l'île ?
+- Étape G : que faut-il publier, protéger ou rendre aux familles ?
+- Étape H : comment faire converger les fragments, le registre et la maison sans
+  ajouter une scène qui ne répond à aucune question ?
+
+## 8. Règles de rédaction
+
+- Pas de tiret cadratin ni de demi-cadratin dans les textes du jeu et les
+  documents de plateforme.
+- Les dates sont écrites en clair, sans abréviation ambiguë.
+- Une hypothèse retenue n'est jamais présentée comme un fait.
+- Une voix attribuée porte la mention « identité non confirmée ».
+- Une nouvelle preuve contredit ou nuance une piste existante; elle ne tranche
+  pas la paternité d'Étienne.
+- Un lieu ajouté répond à une question du journal ou rend une contradiction
+  visible. Sinon, il est coupé.

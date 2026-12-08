@@ -71,6 +71,21 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
             stance: "soutient",
             note: "Le foulard attribué à Marie relie les deux noms par un objet, pas par un document d'état civil.",
           },
+          {
+            clueId: "lettre_marie_emile",
+            stance: "nuance",
+            note: "La lettre de 1963 est signée Marie et s'adresse à Émile; elle ne nomme aucun père, même quand elle parle de la famille.",
+          },
+          {
+            clueId: "lettre_emile_marie",
+            stance: "nuance",
+            note: "La lettre de 1987 répond à celle de 1963 sans nommer le père; elle montre qu'Émile a grandi avec la question ouverte.",
+          },
+          {
+            clueId: "emile_rencontre",
+            stance: "nuance",
+            note: "Émile refuse de nommer son père; son silence ne confirme ni ne contredit Étienne.",
+          },
         ],
       },
       {
@@ -99,6 +114,21 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
             clueId: "registre_veilleurs",
             stance: "nuance",
             note: "Le registre rassemble des générations de gardiens; il ne se lit pas comme un arbre généalogique.",
+          },
+          {
+            clueId: "lettre_marie_emile",
+            stance: "soutient",
+            note: "La lettre de 1963 ne nomme pas le père, même dans une lettre intime adressée à l'enfant.",
+          },
+          {
+            clueId: "lettre_emile_marie",
+            stance: "soutient",
+            note: "La lettre de 1987 ne nomme pas le père; Émile écrit à Marie sans obtenir la réponse.",
+          },
+          {
+            clueId: "emile_rencontre",
+            stance: "soutient",
+            note: "Émile dit qu'il ne peut pas donner un nom qu'il n'a pas; son refus confirme l'absence de réponse familiale.",
           },
         ],
       },
@@ -136,6 +166,21 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
             stance: "soutient",
             note: "L'acte porte le nom Lefèvre, différent du nom Moreau associé à Étienne; il documente un changement de nom au moins pour Émile.",
           },
+          {
+            clueId: "lettre_marie_emile",
+            stance: "nuance",
+            note: "La lettre signée Marie en 1963 montre que le nom était encore utilisé à cette date; elle ne dit rien des années suivantes.",
+          },
+          {
+            clueId: "lettre_emile_marie",
+            stance: "nuance",
+            note: "Émile écrit à Marie en 1987; il ne sait pas si elle a pris un autre nom.",
+          },
+          {
+            clueId: "emile_rencontre",
+            stance: "nuance",
+            note: "Émile parle de Marie sans indiquer qu'elle aurait changé de nom.",
+          },
         ],
       },
       {
@@ -164,6 +209,21 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
             clueId: "confession_marie",
             stance: "nuance",
             note: "La note signée Marie décrit un choix commun de protection; elle ne mentionne aucun autre nom.",
+          },
+          {
+            clueId: "lettre_marie_emile",
+            stance: "soutient",
+            note: "La signature Marie de 1963 est la seule trace signée de ce nom; elle ne prouve pas un changement ultérieur.",
+          },
+          {
+            clueId: "lettre_emile_marie",
+            stance: "soutient",
+            note: "La lettre de 1987 s'adresse à Marie sans confirmer qu'elle portait encore ce nom à la réception.",
+          },
+          {
+            clueId: "emile_rencontre",
+            stance: "soutient",
+            note: "Émile nomme Marie sans indiquer d'autre nom; son récit ne confirme pas la note anonyme.",
           },
         ],
       },
@@ -294,6 +354,71 @@ export const hypothesisQuestions: HypothesisQuestion[] = [
             clueId: "revelation_montagne",
             stance: "nuance",
             note: "La révélation du sommet fait du trésor une responsabilité; elle ne dit pas qui doit le lire.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "raconter_emile",
+    question: "Que faut-il raconter à Émile ?",
+    intro: "La cuisine ne demande pas un verdict. Les registres, les deux lettres et le refus d'Émile de nommer son père laissent deux gestes possibles, avec leurs coûts.",
+    options: [
+      {
+        id: "raconter_registres",
+        label: "Montrer les registres",
+        summary: "Transmettre les preuves, y compris les incertitudes et les pages manquantes.",
+        minimumClues: 2,
+        epilogue: "Vous avez choisi de montrer les registres à Émile : la transmission passe par les preuves, avec leurs incertitudes.",
+        evidence: [
+          {
+            clueId: "emile_rencontre",
+            stance: "soutient",
+            note: "Émile demande ce que vous ferez de ce que vous savez, sans exiger une version consolante.",
+          },
+          {
+            clueId: "registre_veilleurs",
+            stance: "soutient",
+            note: "Le registre rassemble les noms et les annotations; il se prête à une lecture partagée.",
+          },
+          {
+            clueId: "lettre_emile_marie",
+            stance: "nuance",
+            note: "La lettre de 1987 montre qu'Émile a déjà cherché une réponse dans les documents.",
+          },
+          {
+            clueId: "serment_chapelle",
+            stance: "nuance",
+            note: "Le serment rappelle qu'un secret partagé devient une responsabilité, pas une preuve.",
+          },
+        ],
+      },
+      {
+        id: "raconter_apaisee",
+        label: "Raconter une version apaisée",
+        summary: "Protéger Émile d'une version qui ne changerait rien aux faits, sans effacer les questions.",
+        minimumClues: 2,
+        epilogue: "Vous avez choisi une version apaisée pour Émile : la protection n'efface pas les faits, elle choisit ce qui peut être porté.",
+        evidence: [
+          {
+            clueId: "emile_rencontre",
+            stance: "soutient",
+            note: "Émile ne demande pas de verdict et laisse la question du père ouverte.",
+          },
+          {
+            clueId: "lettre_marie_emile",
+            stance: "soutient",
+            note: "La lettre de 1963 confie une boîte de cartes et une promesse, pas un dossier complet.",
+          },
+          {
+            clueId: "deux_serments",
+            stance: "nuance",
+            note: "Les deux serments montrent que protéger et transmettre ont coexisté sans se départager.",
+          },
+          {
+            clueId: "confession_marie",
+            stance: "nuance",
+            note: "La note signée Marie décrit un choix de protection partagé, avec son coût.",
           },
         ],
       },

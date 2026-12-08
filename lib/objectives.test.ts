@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { chapterObjectives } from "./game-data"
+import { postGameObjectives } from "./acts"
 import { isObjectiveSignalMet, type ObjectiveState } from "./objectives"
 
 function state(overrides: Partial<ObjectiveState> = {}): ObjectiveState {
@@ -9,6 +10,8 @@ function state(overrides: Partial<ObjectiveState> = {}): ObjectiveState {
     discoveredZones: [],
     inventory: [],
     gameCompleted: false,
+    completedEndingId: null,
+    endingHistory: [],
     ...overrides,
   }
 }
@@ -58,10 +61,55 @@ describe("objectifs de chapitre", () => {
     expect(done).toEqual([true, true, true])
   })
 
-  it("marque l'épilogue comme accompli dès qu'une fin est atteinte", () => {
+  it("distingue une partie terminée d'une fin réellement inscrite", () => {
     const objective = chapterObjectives.consequences
-    const done = objective.signals.map((signal) => isObjectiveSignalMet(signal, state({ gameCompleted: true })))
-    expect(done).toEqual([true, true, true])
+    expect(objective.signals).toEqual(["partie_terminee", "fin_inscrite"])
+
+    const onlyCompleted = objective.signals.map((signal) => isObjectiveSignalMet(signal, state({ gameCompleted: true })))
+    expect(onlyCompleted).toEqual([true, false])
+
+    const recorded = objective.signals.map((signal) => isObjectiveSignalMet(signal, state({
+      gameCompleted: true,
+      completedEndingId: "tresor_trouve",
+      endingHistory: ["tresor_trouve"],
+    })))
+    expect(recorded).toEqual([true, true])
+  })
+
+  it("reconnaît une fin par son identifiant dans l'historique", () => {
+    const recorded = state({
+      gameCompleted: true,
+      completedEndingId: "la_passeuse",
+      endingHistory: ["tresor_trouve", "la_passeuse"],
+    })
+    expect(isObjectiveSignalMet("tresor_trouve", recorded)).toBe(true)
+    expect(isObjectiveSignalMet("la_passeuse", recorded)).toBe(true)
+    expect(isObjectiveSignalMet("la_passeuse", state({ gameCompleted: true, endingHistory: ["tresor_trouve"] }))).toBe(false)
+  })
+
+  it("ne coche pas les objectifs post-jeu sur la seule première fin", () => {
+    const afterEnding = state({
+      gameCompleted: true,
+      completedEndingId: "tresor_trouve",
+      endingHistory: ["tresor_trouve"],
+    })
+    const house = postGameObjectives.find((objective) => objective.id === "maison_emile")!
+    expect(house.steps.length).toBe(house.signals.length)
+    expect(house.signals.map((signal) => isObjectiveSignalMet(signal, afterEnding))).toEqual([false, false, false])
+
+    const visited = state({
+      ...afterEnding,
+      discoveredZones: ["maison_emile_seuil"],
+      flags: ["lettre_marie_emile", "emile_rencontre"],
+    })
+    expect(house.signals.map((signal) => isObjectiveSignalMet(signal, visited))).toEqual([true, true, true])
+
+    const passeuse = postGameObjectives.find((objective) => objective.id === "passeuse")!
+    expect(isObjectiveSignalMet(passeuse.signals[0], afterEnding)).toBe(false)
+    expect(isObjectiveSignalMet(passeuse.signals[0], state({
+      ...afterEnding,
+      endingHistory: ["tresor_trouve", "la_passeuse"],
+    }))).toBe(true)
   })
 
   it("garde une étape non accomplie quand le signal manque", () => {

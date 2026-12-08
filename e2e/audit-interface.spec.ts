@@ -158,6 +158,21 @@ test.describe('audit interface, clavier et retours', () => {
     expectNoProblems(problems)
   })
 
+  test('les crédits nomment la direction humaine et les contenus générés par IA', async ({ page }) => {
+    const problems = collectProblems(page)
+    const credit = 'Graphismes, voix et narration générés par IA, orchestrés / guidés par Geoffroy alias Hylst.'
+    await seedSave(page, baseSave({ currentView: 'title' }))
+    await page.goto('./', { waitUntil: 'networkidle' })
+    await expect(page.getByText(credit, { exact: false })).toBeVisible()
+
+    await page.getByRole('button', { name: "Continuer l'aventure" }).click()
+    await page.waitForTimeout(700)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog', { name: 'Menu pause' })).toBeVisible()
+    await expect(page.getByText(credit, { exact: false })).toBeVisible()
+    expectNoProblems(problems)
+  })
+
   test('la cale de 1782 demande sa musique locale au navigateur', async ({ page }) => {
     const problems = collectProblems(page)
     const mp3Requests: string[] = []

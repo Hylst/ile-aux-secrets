@@ -19,8 +19,8 @@ import { gameReducer, initialState } from "./game-context"
 const knownClueIds = new Set(narrativeFlags.map((clue) => clue.id))
 
 describe("hypothèses d'enquête", () => {
-  it("propose quatre questions à deux lectures, avec des preuves éditoriales connues", () => {
-    expect(hypothesisQuestions).toHaveLength(4)
+  it("propose cinq questions à deux lectures, avec des preuves éditoriales connues", () => {
+    expect(hypothesisQuestions).toHaveLength(5)
     for (const question of hypothesisQuestions) {
       expect(question.options).toHaveLength(2)
       expect(question.intro.trim().length).toBeGreaterThan(20)
@@ -34,6 +34,20 @@ describe("hypothèses d'enquête", () => {
         }
       }
     }
+  })
+
+  it("relie les lettres de la maison aux questions de paternité et de transmission", () => {
+    const paternity = hypothesisQuestions.find((question) => question.id === "paternite_emile")!
+    const paternityClues = new Set(paternity.options.flatMap((option) => option.evidence.map((evidence) => evidence.clueId)))
+    expect([...paternityClues]).toEqual(expect.arrayContaining(["lettre_marie_emile", "lettre_emile_marie", "emile_rencontre"]))
+
+    const marie = hypothesisQuestions.find((question) => question.id === "autre_nom_marie")!
+    const marieClues = new Set(marie.options.flatMap((option) => option.evidence.map((evidence) => evidence.clueId)))
+    expect([...marieClues]).toEqual(expect.arrayContaining(["lettre_marie_emile", "lettre_emile_marie", "emile_rencontre"]))
+
+    const transmission = hypothesisQuestions.find((question) => question.id === "raconter_emile")!
+    expect(transmission.question).toContain("Émile")
+    expect(transmission.options.map((option) => option.id)).toEqual(["raconter_registres", "raconter_apaisee"])
   })
 
   it("refuse une hypothèse sans indice, avec moins de deux indices ou sans appui", () => {

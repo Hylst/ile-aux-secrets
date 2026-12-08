@@ -219,7 +219,7 @@ export function TitleScreen() {
             v{gameConfig.version}
           </p>
           <p className="max-w-xs text-[10px] leading-relaxed text-accent-foreground/40">
-            Un jeu de Geoffroy Streit (Hylst), avec l&apos;assistance IA. Graphismes, voix et narration générés par IA.
+            Un jeu de Geoffroy Streit (Hylst). Graphismes, voix et narration générés par IA, orchestrés / guidés par Geoffroy alias Hylst.
           </p>
         </div>
       </div>

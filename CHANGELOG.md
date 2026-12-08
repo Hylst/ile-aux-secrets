@@ -2,6 +2,25 @@
 
 Toutes les modifications notables du projet sont consignées ici.
 
+## [2.10.3] - 2026-12-08
+
+### Ajouté
+- `docs/canon.md` : chronologie 1782 à présent, personnages, lieux, documents, quatre fins et règles du doute.
+- `docs/matrice-contenus.md` : matrice des 35 indices, des 5 questions, des routes, des fins et des objectifs.
+- Cinquième question d'enquête, « Que faut-il raconter à Émile ? », avec deux lectures : montrer les registres ou raconter une version apaisée.
+- Objectifs post-jeu réels pour la maison d'Émile, les deux lettres, les trois issues et La Passeuse.
+- Hook de la maison derrière la taverne : une maison fermée, un prénom à demi effacé et une entrée de journal avant la première fin.
+- Le prénom du narrateur apparaît chez Émile, dans la première réponse d'Anselmo, dans le journal et dans l'épilogue.
+
+### Corrigé
+- `gameCompleted` ne coche plus tous les objectifs de conséquence. Une fin est reconnue par son identifiant dans `endingHistory`, pas par le seul fait d'avoir terminé.
+- Les trois indices de la maison entrent dans les hypothèses de paternité et d'autre nom.
+- Crédit exact sur l'écran titre, le menu pause et le README : « Graphismes, voix et narration générés par IA, orchestrés / guidés par Geoffroy alias Hylst. ».
+
+### Vérification
+- 146 tests Vitest, 40 E2E Playwright, typecheck, validation de contenu et build verts.
+- Aucun nouveau média, aucune migration de sauvegarde. Schéma 6.
+
 ## [2.10.2] - 2026-12-08
 
 ### Corrigé

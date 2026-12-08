@@ -1,5 +1,6 @@
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type ChapterId } from "./game-data"
-import { chapterIds } from "./acts"
+import { chapterIds, postGameObjectives } from "./acts"
+import { OBJECTIVE_SENTINEL_SIGNALS } from "./objectives"
 import { narrativeFlagIds, terminalNarrativeFlagIds } from "./flags"
 import { hypothesisQuestions } from "./hypotheses"
 import { getPuzzleIds, puzzleOutcomeFlags } from "./puzzles"
@@ -87,16 +88,21 @@ export function validateContentRegistry(): ContentValidationIssue[] {
   if (!chapterIds.every((id) => Object.hasOwn(chapterObjectives, id))) {
     issues.push({ path: "chapters", message: "Chapitre sans objectifs" })
   }
-  for (const [chapterId, objective] of Object.entries(chapterObjectives)) {
-    if (objective.steps.length !== objective.signals.length) {
-      issues.push({ path: `chapters.${chapterId}`, message: "Chaque étape doit avoir un signal de progression" })
-      continue
+  const sentinelSignals = new Set<string>(OBJECTIVE_SENTINEL_SIGNALS)
+  const validateObjectives = (path: string, objectives: Record<string, { steps: string[]; signals: string[] }>) => {
+    for (const [objectiveId, objective] of Object.entries(objectives)) {
+      if (objective.steps.length !== objective.signals.length) {
+        issues.push({ path: `${path}.${objectiveId}`, message: "Chaque étape doit avoir un signal de progression" })
+        continue
+      }
+      objective.signals.forEach((signal, index) => {
+        const known = sceneIds.has(signal) || flagIds.has(signal) || itemIds.has(signal) || endingIds.has(signal) || sentinelSignals.has(signal)
+        if (!known) issues.push({ path: `${path}.${objectiveId}.signals.${index}`, message: `Signal de progression introuvable : ${signal}` })
+      })
     }
-    objective.signals.forEach((signal, index) => {
-      const known = sceneIds.has(signal) || flagIds.has(signal) || itemIds.has(signal) || endingIds.has(signal)
-      if (!known) issues.push({ path: `chapters.${chapterId}.signals.${index}`, message: `Signal de progression introuvable : ${signal}` })
-    })
   }
+  validateObjectives("chapters", chapterObjectives)
+  validateObjectives("postGame", Object.fromEntries(postGameObjectives.map((objective) => [objective.id, objective])))
   if (!sceneIds.has(gameMap.initial_zone)) {
     issues.push({ path: "initial_zone", message: `Scène initiale introuvable : ${gameMap.initial_zone}` })
   }

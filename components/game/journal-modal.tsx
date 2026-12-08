@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react"
 import { useGame } from "@/lib/game-context"
 import { chapterObjectives, gameMap, journalCharacters, narrativeFlags, type NarrativeFlag } from "@/lib/game-data"
+import { postGameObjectives } from "@/lib/acts"
 import { isObjectiveSignalMet } from "@/lib/objectives"
 import { audioService } from "@/lib/audio-service"
 import { filterJournalClues, type ClueFilter } from "@/lib/journal-search"
@@ -170,9 +171,16 @@ export function JournalModal() {
               <path d="M4 20L12 12" />
               <path d="M20 4C20 4 18 10 14 14" />
             </svg>
-            <h2 id="journal-title" className="font-serif text-base font-semibold tracking-wide text-primary">
-              Journal de bord
-            </h2>
+            <div className="min-w-0">
+              <h2 id="journal-title" className="font-serif text-base font-semibold tracking-wide text-primary">
+                Journal de bord
+              </h2>
+              {state.playerName && (
+                <p className="mt-0.5 truncate text-[10px] tracking-widest text-primary/45 uppercase">
+                  Carnet de {state.playerName}
+                </p>
+              )}
+            </div>
           </div>
           <button
             onClick={handleClose}
@@ -510,6 +518,33 @@ export function JournalModal() {
                       : "Les deux énigmes de la Grotte et de la Crique ouvrent une issue réservée aux explorateurs accomplis."}
                   </p>
                 </div>
+
+                {state.gameCompleted && (
+                  <div className="mt-2 border-t border-primary/15 pt-4">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">Après la première traversée</p>
+                    <p className="mt-1 text-xs leading-relaxed text-accent-foreground/55">
+                      Ces pistes restent ouvertes après la fin. Elles ne changent pas votre historique de fins.
+                    </p>
+                    <div className="mt-3 flex flex-col gap-4">
+                      {postGameObjectives.map((objective) => {
+                        const done = objective.steps.map((_, index) => isObjectiveSignalMet(objective.signals[index], state))
+                        return (
+                          <div key={objective.id}>
+                            <h4 className="font-serif text-sm font-semibold text-primary">{objective.title}</h4>
+                            <ol className="mt-2 flex flex-col gap-2">
+                              {objective.steps.map((step, index) => (
+                                <li key={step} data-objective-done={done[index] ? "true" : "false"} className={`flex items-center gap-3 rounded-lg border p-2.5 ${done[index] ? "border-primary/25 bg-primary/10" : "border-primary/10 bg-primary/[0.03]"}`}>
+                                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${done[index] ? "bg-primary text-primary-foreground" : "border border-primary/25 text-primary/50"}`} aria-hidden="true">{done[index] ? "✓" : "·"}</span>
+                                  <span className={`text-xs ${done[index] ? "text-primary" : "text-accent-foreground/60"}`}>{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
               </section>
             )
           })()}

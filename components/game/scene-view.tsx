@@ -14,6 +14,7 @@ import { chapterObjectives, gameMap, type Hotspot, type HotspotAction, type Choi
 import { selectProgress } from "@/lib/game-state/selectors"
 import { checkChoice } from "@/lib/narrative-engine"
 import { selectSceneNarrativeText } from "@/lib/scene-copy"
+import { personalizeText } from "@/lib/personalization"
 import { getHotspotAnchor, getSceneAspectRatio, WIDE_SCENE_DESKTOP_ASPECT } from "@/lib/scene-geometry"
 import { TypewriterText } from "./typewriter-text"
 import { audioService } from "@/lib/audio-service"
@@ -159,11 +160,12 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
   const scene = zone.scene
   const sceneAspect = getSceneAspectRatio(scene.background)
   const sceneWidthCap = sceneAspect === 1 ? "calc(100svh - 13rem)" : undefined
-  const sceneNarrativeText = selectSceneNarrativeText(scene, {
+  const sceneNarrativeText = personalizeText(selectSceneNarrativeText(scene, {
     visitCount: state.visitCount[zone.id] ?? 0,
     flags: state.flags,
     inventory: state.inventory,
-  })
+  }), state.playerName)
+  const dialogText = state.dialogText ? personalizeText(state.dialogText, state.playerName) : null
 
   const chapterLabels = {
     arrivee: "Acte I · L'arrivée",
@@ -726,9 +728,9 @@ export function SceneView({ onOpenPause }: SceneViewProps) {
               <span className="text-primary/25 text-xs">✦</span>
             </div>
             <p id="scene-dialog-title" className="text-sm leading-relaxed text-accent-foreground/88">
-              {state.dialogText}
+              {dialogText}
             </p>
-            {state.dialogText.length > 260 && state.journalEntries.some((entry) => entry.text === state.dialogText) && (
+            {dialogText && dialogText.length > 260 && state.journalEntries.some((entry) => entry.text === state.dialogText) && (
               <p className="mt-3 text-[10px] uppercase tracking-widest text-primary/45">Détail long, à consulter dans le journal pour le retrouver</p>
             )}
             <button

@@ -401,7 +401,7 @@ const additionalFlagIds = [
   "serment_chapelle", "choix_protection", "choix_transmission", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
   "marques_jetee_lues", "acte_naissance_emile", "compas_marees_resolu", "horloge_marees_lue", "horloge_marees_reglee",
-  "emile_sans_voir", "emile_registres", "emile_version_apaisee",
+  "emile_sans_voir", "emile_registres", "emile_version_apaisee", "piste_maison_emile",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -414,7 +414,7 @@ export const terminalNarrativeFlagIds = [
   "veilleur_recent", "verite_complete", "choix_final_connu", "route_crane", "piste_chapelle", "constellation_veilleurs",
   "lettre_observatoire", "choix_protection", "choix_revelation", "appel_chapelle", "voix_marie",
   "anselmo_confronte", "anselmo_prudent", "confiance_ermite", "fausse_piste_grotte", "approche_montagne", "revelation_montagne", "secret_montagne",
-  "marques_jetee_lues", "acte_naissance_emile",
+  "marques_jetee_lues", "acte_naissance_emile", "piste_maison_emile",
   "lettre_marie_emile", "lettre_emile_marie", "emile_rencontre", "emile_sans_voir", "emile_registres", "emile_version_apaisee",
 ] as const
 

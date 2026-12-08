@@ -20,6 +20,7 @@ import type { NarrativeEvent } from "./game-types"
 import { GAME_ACTION_TYPES, NARRATIVE_EVENT_TYPES } from "./game-identifiers"
 import { assertStateInvariant, canEnterZone } from "./game-state/invariants"
 import { checkChoice, journalEntryForEvent } from "./narrative-engine"
+import { personalizeText } from "./personalization"
 import { narrativeFlagIds } from "./flags"
 import {
   canCommitHypothesis,
@@ -479,12 +480,14 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
     }
 
     case "SHOW_DIALOG": {
+      const playerName = state.playerName.trim()
+      const address = playerName ? `${playerName}, tu` : "Tu"
       const motivationLine = action.payload.includes("Ah, tu es donc venu")
         ? state.motivation === "heritage"
-          ? " Anselmo ajoute : « Tu ne cherches pas seulement la vérité, tu veux comprendre ce que ta famille t'a transmis. Alors demande-toi ce qui mérite de l'être à ton tour. »"
+          ? ` Anselmo ajoute : « ${address} ne cherches pas seulement la vérité, tu veux comprendre ce que ta famille t'a transmis. Alors demande-toi ce qui mérite de l'être à ton tour. »`
           : state.motivation === "aventure"
-            ? " Anselmo ajoute : « Tu as déjà le goût du large dans les yeux. Mais une carte ne raconte pas tout ce que les lieux portent. »"
-            : " Anselmo ajoute : « Si c'est la vérité que tu veux, prépare-toi à découvrir qu'elle a un prix. »"
+            ? ` Anselmo ajoute : « ${address} as déjà le goût du large dans les yeux. Mais une carte ne raconte pas tout ce que les lieux portent. »`
+            : ` Anselmo ajoute : « ${playerName ? `${playerName}, si` : "Si"} c'est la vérité que tu veux, prépare-toi à découvrir qu'elle a un prix. »`
         : ""
       const falseLeadLine = action.payload.includes("Personne n'ose suivre")
         ? state.flags.includes("anselmo_confronte")
@@ -646,8 +649,9 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         : state.choiceHistory.includes(choiceId)
           ? state.choiceHistory
           : [...state.choiceHistory, choiceId]
-      const journalEntries = choice.journalText && !state.journalEntries.some((entry) => entry.id === `choice_${choiceId}`)
-? [...state.journalEntries, { id: `choice_${choiceId}`, clueId: choice.clueId, text: choice.journalText, timestamp: now(), category: "evenement" as const, status: "revele" as const, source: "choix" }]
+      const choiceJournalText = choice.journalText ? personalizeText(choice.journalText, state.playerName) : undefined
+      const journalEntries = choiceJournalText && !state.journalEntries.some((entry) => entry.id === `choice_${choiceId}`)
+? [...state.journalEntries, { id: `choice_${choiceId}`, clueId: choice.clueId, text: choiceJournalText, timestamp: now(), category: "evenement" as const, status: "revele" as const, source: "choix" }]
       : state.journalEntries
       return {
         ...state,
@@ -688,8 +692,9 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
         ? [...state.cluesFound, clueId]
         : state.cluesFound
       const journalId = `hotspot_${hotspotId}_${hotspotAction.clueId ?? hotspotAction.type}`
-      const journalEntries = hotspotAction.journalText && !state.journalEntries.some((entry) => entry.id === journalId)
-? [...state.journalEntries, { id: journalId, clueId: hotspotAction.clueId, text: hotspotAction.journalText, timestamp: now(), category: hotspotAction.clueId ? "indice" as const : "evenement" as const, status: "revele" as const, source: hotspotAction.clueId ? "indice" : "interaction" }]
+      const hotspotJournalText = hotspotAction.journalText ? personalizeText(hotspotAction.journalText, state.playerName) : undefined
+      const journalEntries = hotspotJournalText && !state.journalEntries.some((entry) => entry.id === journalId)
+? [...state.journalEntries, { id: journalId, clueId: hotspotAction.clueId, text: hotspotJournalText, timestamp: now(), category: hotspotAction.clueId ? "indice" as const : "evenement" as const, status: "revele" as const, source: hotspotAction.clueId ? "indice" : "interaction" }]
       : state.journalEntries
       return {
         ...state,

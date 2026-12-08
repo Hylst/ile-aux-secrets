@@ -50,6 +50,7 @@ test('la maison d Émile garde les registres, les deux lettres et l historique d
   await expect(page.getByRole('heading', { name: "La Maison d'Émile" })).toBeVisible()
   await skipSceneText(page)
   await expect(page.getByText('Que faites-vous ?')).toBeVisible()
+  await expect(page.getByText('Il vous appelle « Test »', { exact: false }).first()).toBeVisible()
 
   await openHotspot(page, 'Émile à la table')
   await expect(page.getByText("Ce n'est pas à moi de te donner un nom", { exact: false }).first()).toBeVisible()
@@ -80,6 +81,11 @@ test('la maison d Émile garde les registres, les deux lettres et l historique d
   await page.keyboard.press('j')
   await page.getByRole('tab', { name: /Événements/ }).click()
   await expect(page.getByText('Ce que je choisis de raconter', { exact: false }).first()).toBeVisible()
+
+  await page.getByRole('tab', { name: /^Objectifs/ }).click()
+  await expect(page.getByText('Après la première traversée')).toBeVisible()
+  await expect(page.getByText('Retrouver le seuil').locator('xpath=ancestor::li')).toHaveAttribute('data-objective-done', 'true')
+  await expect(page.getByText('Poser les registres sur la table').locator('xpath=ancestor::li')).toHaveAttribute('data-objective-done', 'true')
   await page.getByRole('button', { name: 'Fermer le journal' }).click()
 
   await page.reload({ waitUntil: 'networkidle' })
@@ -142,7 +148,22 @@ test('sans acte de naissance, Émile ne se montre pas et le départ est consign�
   expectNoProblems(problems)
 })
 
-test('la maison reste hors de la carte avant la première fin', async ({ page }) => {
+test('les objectifs post-jeu restent à faire après la première fin', async ({ page }) => {
+  const problems = collectProblems(page)
+  await seedSave(page, completedTreasureSave())
+  await page.goto('./', { waitUntil: 'networkidle' })
+  await page.keyboard.press('j')
+  await page.getByRole('tab', { name: /^Objectifs/ }).click()
+
+  await expect(page.getByText('Après la première traversée')).toBeVisible()
+  await expect(page.getByText('La maison derrière la taverne')).toBeVisible()
+  await expect(page.getByText('Retrouver le seuil').locator('xpath=ancestor::li')).toHaveAttribute('data-objective-done', 'false')
+  await expect(page.getByText("Entrer dans la cuisine avec l'acte de naissance").locator('xpath=ancestor::li')).toHaveAttribute('data-objective-done', 'false')
+  await expect(page.getByText('La Passeuse').first()).toBeVisible()
+  expectNoProblems(problems)
+})
+
+test('la maison reste hors de la carte avant la première fin mais son seuil est annoncé', async ({ page }) => {
   const problems = collectProblems(page)
   await seedSave(page, freshSave())
   await page.goto('./', { waitUntil: 'networkidle' })
@@ -151,6 +172,18 @@ test('la maison reste hors de la carte avant la première fin', async ({ page })
   await expect(page.getByText('Que faites-vous ?')).toBeVisible()
   await skipSceneText(page)
   await expect(page.getByRole('button', { name: "Monter jusqu'à la maison d'Émile" })).toHaveCount(0)
+
+  await page.getByText("Prendre le temps d'observer").click()
+  await expect(page.getByText('Derrière la taverne, une maison basse', { exact: false })).toBeVisible()
+  await openHotspot(page, 'Maison derrière la taverne')
+  await expect(page.locator('#scene-dialog-title')).toContainText("La porte ne s'ouvre pas encore")
+  await closeDialog(page)
+
+  const save = await readSave(page)
+  expect(save.flags).toContain('piste_maison_emile')
+  expect(save.journalEntries).toEqual(expect.arrayContaining([
+    expect.objectContaining({ text: expect.stringContaining('maison de famille') }),
+  ]))
   expectNoProblems(problems)
 })
 

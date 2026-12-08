@@ -4,7 +4,7 @@ Document de programme, distinct du plan détaillé des lots 0 à 7. Il fixe la
 direction narrative et les paliers de contenu après la 2.8.2. Le suivi
 d'exécution vit dans [`suivi-grand-arc.md`](./suivi-grand-arc.md).
 
-Version de référence : 2.10.2, 8 décembre 2026.
+Version de référence : 2.10.3, 8 décembre 2026.
 
 ## 1. Point de départ
 
@@ -77,6 +77,27 @@ Contenu :
 Critère de sortie : les trois choix sont possibles, aucun ne bloque les fins,
 Émile n'apparaît pas sans l'acte de naissance, et le texte ne tranche pas la
 paternité.
+
+### Étape B2. Canon et crédits, version 2.10.3
+
+Consolidation avant l'étape C, sans nouvelle zone ni nouveau média.
+
+Contenu :
+
+- Bible du jeu et matrice des indices, des routes, des fins et des objectifs.
+- Objectifs post-jeu distincts de l'épilogue : la première fin ne coche plus la
+  maison, les lettres ni les issues.
+- Trois indices de la maison dans les hypothèses, avec une cinquième question
+  sur ce qu'il faut raconter à Émile.
+- Prénom du narrateur dans la maison, chez Anselmo, dans le journal et dans
+  l'épilogue.
+- Hook de la maison derrière la taverne avant la première fin.
+- Crédit exact « Graphismes, voix et narration générés par IA, orchestrés /
+  guidés par Geoffroy alias Hylst. ».
+
+Critère de sortie : aucun objectif post-jeu n'est coché par la seule fin, les
+trois indices de la maison sont reliés à au moins une hypothèse, et le crédit
+est identique dans le jeu, le README, la fiche et la capture.
 
 ### Étape C. Les cartes corrigées, version 2.11.0
 

@@ -2,7 +2,7 @@
 
 Document de travail et de suivi pour allonger l'histoire, densifier l'enquête et
 enrichir les médias sans perdre la voix du jeu. La version de référence est la
-2.10.2 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
+2.10.3 (8 décembre 2026). Le fichier fait foi pour l'ordre des lots, les
 dépendances et les critères d'acceptation. L'exécution réelle, vague par vague,
 est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 
@@ -25,7 +25,7 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.10.2
+## 2. État de référence 2.10.3
 
 | Élément | État |
 | --- | --- |
@@ -37,8 +37,8 @@ preuves.
 | Audio | 31 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
 | Images | 75 WebP, dont 21 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 135 tests Vitest, 38 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.10.2, déployée et vérifiée en 2748 (2.10.1 en 2744, 2.10.0 en 2742) |
+| Tests | 146 tests Vitest, 40 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.10.3, à déployer (2.10.2 en 2748, 2.10.1 en 2744, 2.10.0 en 2742) |
 
 ## 3. Principes éditoriaux
 

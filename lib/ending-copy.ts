@@ -26,6 +26,32 @@ interface EndingCopyState {
   motivation: string | null
   flags: string[]
   hypotheses?: HypothesisLinks
+  playerName?: string
+}
+
+function emileChoiceSentence(flags: string[]): string {
+  if (flags.includes("emile_registres")) {
+    return " Vous avez montré les registres à Émile : la transmission continue par les preuves et leurs incertitudes."
+  }
+  if (flags.includes("emile_version_apaisee")) {
+    return " Vous avez raconté à Émile une version apaisée : la protection n'efface pas les faits, elle choisit ce qui peut être porté."
+  }
+  if (flags.includes("emile_sans_voir")) {
+    return " Vous êtes reparti sans voir Émile : ce silence reste une décision, pas un oubli."
+  }
+  return ""
+}
+
+function playerNameSentence(state: EndingCopyState): string {
+  const name = state.playerName?.trim()
+  if (!name) return ""
+  if (state.flags.includes("emile_rencontre")) {
+    return ` Émile vous a appelé par votre prénom, ${name}.`
+  }
+  if (state.flags.includes("registre_veilleurs")) {
+    return ` Dans le registre, votre nom, ${name}, voisine avec ceux d'Étienne et de Marie.`
+  }
+  return ""
 }
 
 function transmissionSentence(flags: string[]): string {
@@ -65,6 +91,8 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
   const emileText = state.flags.includes("acte_naissance_emile")
     ? " La page d'état civil relie Émile à Marie; sans nommer le père, elle donne à votre histoire un contour plus précis."
     : ""
+  const emileChoiceText = emileChoiceSentence(state.flags)
+  const nameText = playerNameSentence(state)
   const hypothesisText = getHypothesisEpilogue(state.hypotheses)
 
   if (state.endingId === "la_passeuse") {
@@ -73,14 +101,15 @@ export function getPersonalizedEndingText(text: string, state: EndingCopyState) 
       : ""
     return `${text}
 
-Vous ne tranchez pas entre protéger et transmettre : vous choisissez ce qui peut être confié sans être possédé.${marginText}${emileText}${hypothesisText ? ` ${hypothesisText}` : ""}`
+Vous ne tranchez pas entre protéger et transmettre : vous choisissez ce qui peut être confié sans être possédé.${marginText}${emileText}${emileChoiceText}${nameText}${hypothesisText ? ` ${hypothesisText}` : ""}`
   }
   if (state.endingId === "depart_sans_tresor" && state.flags.includes("choix_compassion")) {
-    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${emileText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
+    return `${text}\n\nVous ne partez pas les mains vides : vous avez choisi de ne pas transformer le secret en trophée. Le médaillon reste auprès de la montagne, et cette décision vous accompagnera longtemps.${emileText}${emileChoiceText}${nameText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
   }
-  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}${emileText}${transmissionText}${hypothesisText ? ` ${hypothesisText}` : ""}`
+  if (state.endingId === "depart_sans_tresor" && secretText) return `${text}\n\n${secretText.trim()}${emileText}${emileChoiceText}${nameText}${transmissionText}${hypothesisText ? ` ${hypothesisText}` : ""}`
   if (state.endingId !== "tresor_trouve" && state.endingId !== "explorateur_complet") {
-    return hypothesisText ? `${text}\n\n${hypothesisText}` : text
+    const details = `${emileChoiceText}${nameText}${hypothesisText ? ` ${hypothesisText}` : ""}`.trim()
+    return details ? `${text}\n\n${details}` : text
   }
 
   const motivation = state.motivation ?? "aventure"
@@ -100,5 +129,5 @@ Vous ne tranchez pas entre protéger et transmettre : vous choisissez ce qui peu
     ? " La trace bleue de Marie vous rappelle que cette histoire appartient aussi au présent : ce que vous avez compris devra être transmis, pas seulement gardé."
     : ""
 
-  return `${text}\n\n${motivationText}${relationText}${marieText}${emileText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
+  return `${text}\n\n${motivationText}${relationText}${marieText}${emileText}${emileChoiceText}${nameText}${transmissionText}${secretText}${hypothesisText ? ` ${hypothesisText}` : ""}`
 }

@@ -231,7 +231,7 @@ export function PauseMenu({ open, onClose }: PauseMenuProps) {
             Écran titre
           </button>
           <p className="pt-1 text-center text-[10px] leading-relaxed text-primary/35">
-            Geoffroy Streit (Hylst) et assistance IA. Graphismes, voix et narration générés par IA.
+            Graphismes, voix et narration générés par IA, orchestrés / guidés par Geoffroy alias Hylst.
           </p>
         </div>
         </div>

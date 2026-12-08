@@ -330,7 +330,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.10.2",
+  version: "2.10.3",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -962,7 +962,7 @@ export const gameMap: GameMap = {
         background: "./assets/images/scenes/village_scene.webp",
         music: "ambiance_village",
         text: "L'enseigne de la taverne grince au-dessus de la place. La pluie a creusé la boue, où des empreintes traversent les feuilles; près d'un foyer, les cendres sont tassées en cercle.",
-        detailText: "Une marmite cabossée repose près du foyer, avec deux bols dépareillés sur une étagère. La porte de la taverne a été dégagée des ronces; ailleurs, les herbes montent jusqu'aux fenêtres. Ces traces montrent des gestes récents, sans révéler qui les a faits.",
+        detailText: "Une marmite cabossée repose près du foyer, avec deux bols dépareillés sur une étagère. La porte de la taverne a été dégagée des ronces; ailleurs, les herbes montent jusqu'aux fenêtres. Ces traces montrent des gestes récents, sans révéler qui les a faits. Derrière la taverne, une maison basse garde une fenêtre éteinte; sa boîte aux lettres porte un prénom à demi effacé.",
         revisitDescriptions: [
           { requires_flags: ["trace_marie"], text: "Le fil bleu et la photographie restent près des ronces; leurs annotations ne datent pas le passage et ne précisent pas le lien entre Marie et Émile." },
         ],
@@ -1010,6 +1010,21 @@ export const gameMap: GameMap = {
             on_repeat_click: {
               type: "dialog",
               text: "Le banc n'a pas bougé. La pluie a commencé à délaver la tache verte sous son pied.",
+            },
+          },
+          {
+            id: "maison_famille",
+            name: "Maison derrière la taverne",
+            coords: { x: 78, y: 62, width: 14, height: 14 },
+            on_click: {
+              type: "dialog",
+              text: "Derrière la taverne, une maison basse garde un toit de tuiles moussues et une fenêtre éteinte. La boîte aux lettres porte un prénom à demi effacé. La porte ne s'ouvre pas encore; la maison semble attendre la fin d'une première traversée.",
+              sets_flags: ["piste_maison_emile"],
+              journalText: "Une maison de famille se tient derrière la taverne. Elle reste fermée avant la première traversée; une lumière s'y allumera peut-être ensuite.",
+            },
+            on_repeat_click: {
+              type: "dialog",
+              text: "La maison est toujours là. Après une première traversée, une lampe s'allume parfois à la cuisine.",
             },
           },
         ],
@@ -2669,7 +2684,7 @@ export const gameMap: GameMap = {
       scene: {
         background: "./assets/images/scenes/maison_emile_scene.webp",
         music: "ambiance_maison",
-        text: "Émile ouvre sans attendre. Il a les cheveux gris et les mains d'un homme qui a beaucoup plié de papier. « Entre. La bouilloire est encore chaude. » Il ne vous donne aucun titre de famille; il dit votre prénom, celui que Marie écrivait.",
+        text: "Émile ouvre sans attendre. Il a les cheveux gris et les mains d'un homme qui a beaucoup plié de papier. « Entre. La bouilloire est encore chaude. » Il ne vous donne aucun titre de famille.{prenom_clause}",
         detailText: "La cuisine est petite et tenue. Un couteau, deux tasses dépareillées, une boîte de cartes contre le mur. Sur la table, une lettre est posée à plat, datée de 1987. Émile ne la range pas quand vous la regardez; il attend.",
         revisitDescriptions: [
           { requires_flags: ["emile_registres"], text: "Les registres restent ouverts entre vous. Émile relit un nom sans commenter, puis il dit: « Marie m'a appris à ne pas confondre un document avec une réponse. » Il ne nomme pas son père." },

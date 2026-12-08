@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.10.2. Le build statique est écrit dans `out/`
+Version du jeu : 2.10.3. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -106,8 +106,7 @@ https://games.hylst.fr/ile-aux-secrets/.
   le trésor, l'Explorateur accompli, le départ sans trésor et La Passeuse.
 - Aucune requête externe au runtime : images, audio et polices de secours
   restent locaux.
-- Crédits visibles sur l'écran titre et dans le menu pause : Geoffroy Streit
-  (Hylst), assistance IA, graphismes, voix et narration générés par IA.
+- Crédits visibles sur l'écran titre et dans le menu pause : Graphismes, voix et narration générés par IA, orchestrés / guidés par Geoffroy alias Hylst.
 
 ## Fiabilité depuis la 2.8.1
 
@@ -214,6 +213,18 @@ la cuisine.
   générées par IA y sont nommées avec les graphismes et la narration. Aucun
   changement de gameplay, de média ni de sauvegarde. Déploiement 2748, hash
   `8a95619834e31c49`.
+- La 2.10.3 consolide le canon et les crédits. Les objectifs post-jeu ne sont
+  plus cochés par la seule première fin; la maison d'Émile, les deux lettres et
+  les trois issues ont leurs propres objectifs. Les trois indices de la maison
+  entrent dans les hypothèses de paternité, d'autre nom et de transmission. Le
+  prénom choisi apparaît chez Émile, chez Anselmo, dans le journal et dans
+  l'épilogue. Le crédit exact est « Graphismes, voix et narration générés par
+  IA, orchestrés / guidés par Geoffroy alias Hylst. ». La maison derrière la
+  taverne est annoncée avant la première fin, sans être ouvrable.
+- La 2.10.3 documente la chronologie, les personnages, les lieux et les règles du
+  doute dans [`docs/canon.md`](./docs/canon.md), avec la matrice des indices,
+  des routes, des fins et des objectifs dans
+  [`docs/matrice-contenus.md`](./docs/matrice-contenus.md).
 
 ## Suivi et enrichissement
 
