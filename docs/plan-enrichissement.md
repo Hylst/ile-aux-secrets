@@ -9,7 +9,7 @@ est consignée dans [`suivi-enrichissement.md`](./suivi-enrichissement.md).
 ## 1. Objet
 
 Le jeu est aujourd'hui une aventure point-and-click complète en dix-huit
-marqueurs de carte et vingt-trois scènes, quatre actes et un épilogue, avec
+marqueurs de carte et vingt-cinq scènes, quatre actes et un épilogue, avec
 quatre fins, deux énigmes facultatives, un journal d'enquête et des médias
 locaux. Le prochain palier ne consiste pas à
 ajouter des zones pour la carte, mais à faire vivre plus longtemps les questions
