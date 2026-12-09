@@ -1,7 +1,7 @@
 # L'Île aux secrets
 
 Aventure point-and-click en dix-huit marqueurs de carte et trente-huit scènes,
-cinq chapitres et un épilogue. Une carte déchirée, un carnet, une île absente des
+quatre actes et un épilogue. Une carte déchirée, un carnet, une île absente des
 cartes : on explore, on collecte, on résout les énigmes du vieux pirate.
 
 ## Commandes
