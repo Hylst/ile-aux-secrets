@@ -320,14 +320,29 @@
       "alt": "items/medaillon"
     },
     {
+      "path": "items/page_derniere_maree.webp",
+      "role": "unclassified",
+      "alt": "items/page derniere maree"
+    },
+    {
       "path": "items/pelle.webp",
       "role": "unclassified",
       "alt": "items/pelle"
     },
     {
+      "path": "items/plume_laiton.webp",
+      "role": "unclassified",
+      "alt": "items/plume laiton"
+    },
+    {
       "path": "items/regle_cartographe.webp",
       "role": "unclassified",
       "alt": "items/regle cartographe"
+    },
+    {
+      "path": "items/sceau_veilleurs.webp",
+      "role": "unclassified",
+      "alt": "items/sceau veilleurs"
     },
     {
       "path": "map/carte_principale.webp",
@@ -433,6 +448,11 @@
         "#c2954e",
         "#4f6f74"
       ]
+    },
+    {
+      "path": "scenes/chapelle_finale_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/chapelle finale scene"
     },
     {
       "path": "scenes/chapelle_memoires_scene.webp",
@@ -565,9 +585,19 @@
       ]
     },
     {
+      "path": "scenes/plage_aube_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/plage aube scene"
+    },
+    {
       "path": "scenes/plage_scene.webp",
       "role": "unclassified",
       "alt": "scenes/plage scene"
+    },
+    {
+      "path": "scenes/quai_final_scene.webp",
+      "role": "unclassified",
+      "alt": "scenes/quai final scene"
     },
     {
       "path": "scenes/quai_lettres_scene.webp",

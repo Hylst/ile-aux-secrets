@@ -233,8 +233,7 @@ décisions de scénario consignées au journal et ne modifient aucune fin.
   transmission des cartes est un choix du joueur (publier, musée local,
   famille), consigné au journal sans modifier aucune fin.
 - Étape G, traitée en 2.15.0 : le procès des cartes distingue la propriété des originaux, l'accès aux copies et la publication. Les trois verdicts sont exclusifs mais aucun n'est présenté comme moralement supérieur. Le Dernier Veilleur ajoute une salle de lecture ouverte sans effacer les quatre fins existantes et sans établir la destination d'Étienne.
-- Étape H : comment faire converger les fragments, le registre, la maison et le
-  procès sans ajouter une scène qui ne répond à aucune question ?
+- Étape H, traitée en 2.16.0 : la dernière marée ne répond pas aux questions laissées ouvertes. Elle les met en page. La boîte de laiton, la plume et le sceau servent à écrire une page finale que le joueur peut garder sur l'île, emporter ou laisser au quai. Le choix final ne modifie aucune fin existante : il donne un geste de transmission à l'après-fin et une variante d'épilogue pour chacune des cinq fins. Le sort d'Étienne reste ouvert.
 
 ## 8. Règles de rédaction
 

@@ -15,10 +15,11 @@ import { filterJournalClues, type ClueFilter } from "@/lib/journal-search"
 import { getVisibleHypothesisQuestions, linkedClueIds } from "@/lib/hypotheses"
 import { findVoiceClip } from "@/lib/voice-catalog"
 import { HypothesisSection } from "./hypothesis-section"
+import { FinalPagePanel } from "./final-page"
 import { VoicePlayer } from "./voice-player"
 import Image from "next/image"
 
-type Tab = "lieux" | "objets" | "personnages" | "indices" | "voix" | "hypotheses" | "evenements" | "fins" | "objectifs"
+type Tab = "lieux" | "objets" | "personnages" | "indices" | "voix" | "hypotheses" | "evenements" | "fins" | "objectifs" | "finale"
 
 const TAB_ORDER: Tab[] = ["lieux", "objets", "personnages", "indices", "voix", "hypotheses", "evenements", "fins", "objectifs"]
 
@@ -95,6 +96,9 @@ export function JournalModal() {
 
   if (!state.showJournal) return null
 
+  // La page finale n'apparaît qu'une fois la dernière marée décidée.
+  const visibleTabs: Tab[] = state.flags.includes("derniere_maree_choisie") ? [...TAB_ORDER, "finale"] : TAB_ORDER
+
   const handleSelectClue = (clueId: string) => {
     audioService.playClick()
     setSelectedClueId(clueId)
@@ -102,16 +106,16 @@ export function JournalModal() {
   }
 
   const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, current: Tab) => {
-    const index = TAB_ORDER.indexOf(current)
+    const index = visibleTabs.indexOf(current)
     let nextIndex: number | null = null
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % TAB_ORDER.length
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + TAB_ORDER.length) % TAB_ORDER.length
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % visibleTabs.length
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + visibleTabs.length) % visibleTabs.length
     if (event.key === "Home") nextIndex = 0
-    if (event.key === "End") nextIndex = TAB_ORDER.length - 1
+    if (event.key === "End") nextIndex = visibleTabs.length - 1
     if (nextIndex === null) return
     event.preventDefault()
     audioService.playClick()
-    const nextTab = TAB_ORDER[nextIndex]
+    const nextTab = visibleTabs[nextIndex]
     setTab(nextTab)
     requestAnimationFrame(() => document.getElementById(`journal-tab-${nextTab}`)?.focus())
   }
@@ -196,7 +200,7 @@ export function JournalModal() {
 
         {/* Tabs */}
         <div className="flex shrink-0 flex-wrap gap-x-4 border-b border-primary/15 px-5" role="tablist" aria-label="Sections du journal">
-          {TAB_ORDER.map((t) => (
+          {visibleTabs.map((t) => (
             <button
               key={t}
               onClick={() => { audioService.playClick(); setTab(t) }}
@@ -228,7 +232,9 @@ export function JournalModal() {
                       ? `Événements (${eventEntries.length})`
                       : t === "fins"
                         ? `Fins (${endingEntries.length})`
-                        : "Objectifs"}
+                        : t === "objectifs"
+                          ? "Objectifs"
+                          : "Page finale"}
             </button>
           ))}
         </div>
@@ -549,6 +555,8 @@ export function JournalModal() {
               </section>
             )
           })()}
+
+          {tab === "finale" && <FinalPagePanel />}
         </div>
 
         {/* Footer stats */}

@@ -1,6 +1,6 @@
 # Matrice des contenus
 
-Version de référence : 2.15.0, 9 décembre 2026. Ce fichier relie chaque indice,
+Version de référence : 2.16.0, 9 décembre 2026. Ce fichier relie chaque indice,
 chaque hypothèse, chaque route et chaque fin. Il sert aux contrôles de contenu et
 aux étapes suivantes du grand arc.
 
@@ -197,6 +197,10 @@ identifiant dans `endingHistory`, pas par le seul drapeau `gameCompleted`.
   fiches et des drapeaux; `verdict_choisi` note la décision et les trois variantes
   `verdict_publie`, `verdict_protege`, `verdict_famille` la précisent. La cinquième
   fin s'ajoute à `endingHistory` sans en retirer aucune.
+- La 2.16.0 n'ajoute aucun champ obligatoire. `derniere_maree_choisie` note la
+  décision finale et `derniere_maree_rester`, `derniere_maree_partir` ou
+  `derniere_maree_revenir` en garde la variante. La page finale est calculée à la
+  lecture depuis l'état sauvegardé, jamais stockée à part.
 - `playerName` est lu par le récit, le journal, la maison et l'épilogue.
 - `endingHistory` porte les fins réellement atteintes.
 - `hypotheses` est nettoyé à la lecture : une hypothèse sans preuve connue est

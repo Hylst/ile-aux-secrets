@@ -8,7 +8,7 @@ Version de référence : 2.11.0, 8 décembre 2026.
 
 ## 1. Point de départ
 
-Le jeu tient aujourd'hui en 35 scènes, 18 marqueurs de carte, 10 objets,
+Le jeu tient aujourd'hui en 38 scènes, 18 marqueurs de carte, 13 objets,
 5 fins et environ 35 à 45 minutes pour un parcours complet. Les lots 3 à 7 du
 plan détaillé visent 70 à 90 minutes. Le grand arc ajoute une seconde ambition :
 faire de l'après-trouvaille une histoire jouable, sans remplacer les quatre fins
@@ -202,7 +202,7 @@ Critère de sortie : la cinquième fin est enregistrée dans l'historique sans
 effacer les quatre autres ; le texte ne désigne pas un camp unique comme
 moralement supérieur ; les deux énigmes ont une solution testée.
 
-### Étape H. La dernière marée, version 2.16.0
+### Étape H. La dernière marée, version 2.16.0 (fait)
 
 Conclusion du grand arc.
 
@@ -258,8 +258,8 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | G.1 | Archives publiques | 2.15.0 | Haute | fait | E.1 | Quatre scènes |
 | G.2 | Deux énigmes documentaires | 2.15.0 | Moyenne | fait | G.1 | Solutions testées |
 | G.3 | Cinquième fin | 2.15.0 | Haute | fait | G.2 | Historique 5/5 |
-| H.1 | Dernière marée | 2.16.0 | Haute | à faire | G.3 | Trois scènes |
-| H.2 | Variantes des cinq fins | 2.16.0 | Haute | à faire | H.1 | Cinq épilogues |
+| H.1 | Dernière marée | 2.16.0 | Haute | fait | G.3 | Trois scènes |
+| H.2 | Variantes des cinq fins | 2.16.0 | Haute | fait | H.1 | Cinq épilogues |
 | I.1 | Équilibrage et QA 3.0 | 3.0.0 | Haute | à faire | A à H | 30 scènes, 5 fins |
 | I.2 | Documentation et diffusion | 3.0.0 | Haute | à faire | I.1 | Tous les .md à jour |
 

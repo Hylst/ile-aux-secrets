@@ -74,6 +74,16 @@ export const postGameObjectives: PostGameObjective[] = [
     signals: ["archives_publiques", "conservatrice_rencontree", "verdict_choisi"],
   },
   {
+    id: "derniere_maree",
+    title: "La dernière marée",
+    steps: [
+      "Suivre la marée jusqu'à la chapelle",
+      "Prendre la plume et sceller la page",
+      "Décider ce que devient la page",
+    ],
+    signals: ["plage_aube", "sceau_veilleurs_pris", "derniere_maree_choisie"],
+  },
+  {
     id: "cartes_corrigees",
     title: "Les cartes corrigées",
     steps: [

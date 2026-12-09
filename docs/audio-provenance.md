@@ -2,21 +2,22 @@
 
 Les musiques et effets de L'Île aux Secrets sont générés localement. Les
 vingt-huit boucles synthétiques et les dix effets viennent de
-`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les six
+`scripts/generate-audio-assets.mjs`, avec `@breezystack/lamejs`. Les dix
 boucles AudioGen (`cale-1782.mp3`, `carre-capitaine.mp3`,
-`chambre-cartes.mp3`, `greffe.mp3`, `quai.mp3` et `maison-atelier.mp3`)
-viennent de Stable Audio 3 Small-SFX, avec des seeds documentés. Aucun échantillon, boucle ou
+`chambre-cartes.mp3`, `greffe.mp3`, `quai.mp3`, `maison-atelier.mp3`,
+`archives-publiques.mp3`, `audience.mp3`, `derniere-maree.mp3` et
+`quai-final.mp3`) viennent de Stable Audio 3, avec des seeds documentés. Aucun échantillon, boucle ou
 enregistrement tiers n'est utilisé.
 
-- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les six
+- Licence du code et des rendus : AGPL-3.0-or-later pour le projet ; les dix
   rendus Stable Audio 3 suivent la Stability AI Community License.
 - Commande de régénération des boucles synthétiques : `pnpm audio:generate`.
-  Les six boucles AudioGen ne sont pas reproduites par ce script.
+  Les dix boucles AudioGen ne sont pas reproduites par ce script.
 - Les fichiers synthétiques existants sont déterministes : les seeds et les
   textures produisent les mêmes octets tant que le renderer n'est pas modifié.
-- Les 36 boucles sont dans `public/audio/music/`, les 10 effets dans
+- Les 38 boucles sont dans `public/audio/music/`, les 10 effets dans
   `public/audio/sfx/`. Toutes sont encodées en MP3 22 050 Hz, stéréo,
-  64 kbit/s. Les six boucles AudioGen ont été normalisées entre -18 et
+  64 kbit/s. Les dix boucles AudioGen ont été normalisées entre -18 et
   -18,7 LUFS.
 
 ## Boucles d'ambiance
@@ -176,3 +177,17 @@ n'est demandée.
 | --- | --- | --- | ---: | ---: |
 | `archives-publiques.mp3` | Archives publiques et bureau de la conservatrice | papier, poussière, drone chaud, horloge lointaine, bourdonnement de laiton | 2151 | -18,3 LUFS |
 | `audience.mp3` | Salle d'audience et cour de la capitainerie | cordes basses tenues, pulsation de bois, vent du port par les hautes fenêtres | 2152 | -17,8 LUFS |
+
+## Boucles de la dernière marée 2.16.0
+
+Deux boucles ont été générées le 9 décembre 2026 avec Stable Audio 3 Medium,
+30 secondes, 8 steps, Q8_0, sur une RTX 5070 8 Go. Elles ont été normalisées à
+-18,2 LUFS, puis encodées en MP3 64 kbit/s, 22 050 Hz, stéréo. Les prompts et
+seeds sont dans `docs/audio-provenance/derniere-maree.wav.provenance.json` et
+`docs/audio-provenance/quai-final.wav.provenance.json`. Aucune parole ni voix
+n'est demandée.
+
+| Fichier | Zone | Prompt | Seed | Loudness |
+| --- | --- | --- | ---: | ---: |
+| `derniere-maree.mp3` | Plage au petit matin | musique ambiante calme à l'aube, vagues douces sur le sable, cordes basses chaudes, piano épars, 60 BPM | 2161 | -18,2 LUFS |
+| `quai-final.mp3` | Quai, dernière marée | musique d'adieu calme, marée contre la pierre, violoncelle bas, cloche lointaine, 54 BPM | 2162 | -18,2 LUFS |

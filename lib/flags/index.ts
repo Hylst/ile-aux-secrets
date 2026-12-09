@@ -617,6 +617,7 @@ const additionalFlagIds = [
   "transmission_musee", "transmission_famille",
   "conservatrice_rencontree", "enigme_dates_resolue", "enigme_cachets_resolue",
   "verdict_choisi", "verdict_publie", "verdict_protege", "verdict_famille",
+  "sceau_veilleurs_pris", "derniere_maree_choisie", "derniere_maree_rester", "derniere_maree_partir", "derniere_maree_revenir",
 ]
 
 /** Drapeaux qui enrichissent le journal ou l'historique sans ouvrir de branche ultérieure. */
@@ -639,6 +640,7 @@ export const terminalNarrativeFlagIds = [
   "cartes_preparees",
   "verdict_publie", "verdict_protege", "verdict_famille",
   "demande_musee_1986", "refus_famille_2004",
+  "derniere_maree_choisie", "derniere_maree_rester", "derniere_maree_partir", "derniere_maree_revenir",
 ] as const
 
 export const narrativeFlagIds = [...new Set([...narrativeFlags.map((flag) => flag.id), ...additionalFlagIds])]

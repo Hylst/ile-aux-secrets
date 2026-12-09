@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.16.0] - 2026-12-09
+
+### Ajouté
+- Trois scènes de conclusion après une première fin, accessibles depuis la plage : la plage au petit matin, la chapelle des Mémoires à sec et le quai de la dernière marée. Une ligne de pierres découvre une boîte de laiton qui contient une page vierge.
+- Trois objets qui composent la page finale : la page de la dernière marée, la plume de laiton et le sceau des veilleurs, chacun pris dans une scène différente.
+- Un dernier choix exclusif entre rester et tenir la veille, partir avec la page ou laisser la page au quai et revenir. Chaque geste est consigné au journal.
+- Une variante d'épilogue pour chacune des cinq fins, visible à l'écran de fin et sur la page finale.
+- Une page finale dans le journal, une fois la décision prise : parcours, fins découvertes, épilogue et questions ouvertes. Elle s'imprime ou s'exporte en texte local.
+- Objectif post-jeu « La dernière marée », trois illustrations de scène, trois icônes d'objet et deux boucles AudioGen (`derniere-maree.mp3`, `quai-final.mp3`).
+
+### Corrigé
+- Les choix qui partagent un identifiant (les trois verdicts du procès, les trois gestes finaux) appliquent désormais exactement celui qui a été cliqué, et non le premier de la liste.
+
+### Technique
+- 203 tests Vitest, 64 E2E Playwright, typecheck, validation de contenu et build verts.
+
 ## [2.15.0] - 2026-12-09
 
 ### Ajouté

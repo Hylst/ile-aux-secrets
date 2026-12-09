@@ -16,7 +16,8 @@ components/game/
   intro-screen.tsx            Profil et introduction
   inventory-bar.tsx           Inventaire et détails des objets
   hypothesis-section.tsx      Onglet Hypothèses, preuves reliées et verdicts prudents
-  journal-modal.tsx           Journal, recherche, filtres, portraits, illustrations, notes, événements et objectifs
+  journal-modal.tsx           Journal, recherche, filtres, portraits, illustrations, notes, événements, objectifs et page finale
+  final-page.tsx              Page finale imprimable et exportable en texte local
   lantern-sequence-puzzle.tsx Énigme des quatre lanternes de la Crique et bannière peinte
   pause-menu.tsx              Pause et réglages
   scene-view.tsx              Scène, revisites, dialogues en portail, progression et choix accessibles
@@ -37,6 +38,8 @@ lib/
   content-contracts.ts        Types/contrats éditoriaux
   content-registry.ts         Registre et validation du contenu
   ending-copy.ts              Badges, épilogues et justifications de fin testables
+  derniere-maree.ts           Décisions finales, drapeaux et variantes d'épilogue de la dernière marée
+  final-page.ts               Construction testable de la page finale du journal
   game-context.tsx            Provider, reducer et accès UI à l’état
   game-data.ts                Source de contenu canonique, profils et manifeste audio local
   game-identifiers.ts         Identifiants historiques et alias
@@ -58,6 +61,7 @@ lib/
   lot5-cartes.test.ts         Tests des cartes corrigées, des calques et de la route alternative
   lot6-absents.test.ts        Tests du registre des absents et des trois gestes de radiation
   lot7-maison-marees.test.ts  Tests de l’atelier, du jardin et des transmissions
+  lot9-derniere-maree.test.ts Tests des trois scènes finales, des épilogues et de la page finale
   preferences.test.ts         Tests du mode texte seul et de sa persistance
   save-slots.test.ts          Tests des deux emplacements, de la reprise et du secours isolé
   game-qa.test.ts             Tests des parcours et propriétés du jeu
@@ -67,6 +71,7 @@ e2e/
   clavier.spec.ts             Calques, carte et carnet sonore au clavier
   contraste.spec.ts           Audit axe-core des cartes, scènes, fiches et onglets
   save-slots.spec.ts          Deux emplacements, reprise et réinitialisation isolée
+  derniere-maree.spec.ts      Parcours final, gestes exclusifs et export de la page
 public/
   assets/images/              Illustrations WebP et manifeste local
   assets/images/characters/   Portraits carrés d’Étienne, Marie, Anselmo, Émile et Émile âgé

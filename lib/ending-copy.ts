@@ -4,6 +4,7 @@
 // =============================================
 
 import { getHypothesisEpilogue, type HypothesisLinks } from "./hypotheses"
+import { getDerniereMareeEpilogue } from "./derniere-maree"
 
 export const ENDING_BADGES: Record<string, { emoji: string; label: string; color: string }> = {
   explorateur_complet: { emoji: "★", label: "Explorateur Accompli", color: "text-primary" },
@@ -89,6 +90,12 @@ export function getEndingRationale(state: EndingCopyState) {
 }
 
 export function getPersonalizedEndingText(text: string, state: EndingCopyState) {
+  const base = buildPersonalizedEndingText(text, state)
+  const lastTide = getDerniereMareeEpilogue(state.endingId, state.flags)
+  return lastTide ? `${base}\n\n${lastTide}` : base
+}
+
+function buildPersonalizedEndingText(text: string, state: EndingCopyState) {
   const secretText = state.flags.includes("secret_montagne")
     ? " L'inscription sous la mousse vous revient : certains secrets se mesurent à ce que vous choisissez de ne pas prendre."
     : ""

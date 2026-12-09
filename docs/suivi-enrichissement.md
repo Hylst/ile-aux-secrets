@@ -29,13 +29,15 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.12.0 | Lots 6 et 7, confort et accessibilité | 2.12.0 | fait, production 2759 | 165 tests, 51 E2E, a11y 1,00, deux emplacements |
 | 2.13.0 | Le registre des absents | 2.13.0 | fait, production 2761 | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E |
 | 2.14.0 | La maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E |
-| 2.15.0 | Le procès des cartes | 2.15.0 | contenu et tests verts, déploiement en cours | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E |
+| 2.15.0 | Le procès des cartes | 2.15.0 | fait, production 2763 | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E |
+| 2.16.0 | La dernière marée | 2.16.0 | contenu et tests verts, déploiement en cours | 3 scènes, 3 objets, 3 gestes, 5 épilogues, page finale, 203 tests, 64 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |
 | 4 | Lot 4, Émile et le présent | 2.10.1 | fait, production 2744 | deux scènes, deux lettres, trois issues |
 | 5 | Lot 5, cartes corrigées | 2.11.0 | fait, production 2754 | dépend du lot 1 pour la route alternative |
 | 6 | Lots 6 et 7, confort, CI, Lighthouse et clôture | 2.12.0 | fait, production 2759 | dépend des vagues 1 à 5 |
+
 
 ## Vague 0 : fiabilisation
 
@@ -474,7 +476,7 @@ Statut : fait, production 2762 vérifiée.
 
 ## Vague 2.15.0 : le procès des cartes
 
-Statut : contenu et tests verts, déploiement en cours.
+Statut : fait, production 2763.
 
 ### Livré
 
@@ -503,3 +505,30 @@ Statut : contenu et tests verts, déploiement en cours.
 - Aucun appareil réel.
 - Les deux boucles n'ont pas été écoutées sur appareil réel.
 - Le sort d'Étienne et la paternité d'Émile ne sont pas tranchés.
+
+## Vague 2.16.0 : la dernière marée
+
+Statut : contenu et tests verts, déploiement en cours.
+
+### Livré
+
+- Trois scènes hors carte après une première fin : plage au petit matin,
+  chapelle des Mémoires à sec, quai de la dernière marée. Entrée depuis la plage.
+- Trois objets qui composent la page finale : page de la dernière marée, plume
+  de laiton, sceau des veilleurs.
+- Un dernier choix exclusif par identifiant partagé : rester et tenir la veille,
+  partir avec la page, laisser la page au quai et revenir.
+- Une variante d'épilogue pour chacune des cinq fins, à l'écran de fin et sur la
+  page finale du journal, imprimable ou exportable en texte local.
+- Objectif post-jeu « La dernière marée », trois illustrations de scène, trois
+  icônes d'objet et deux boucles AudioGen.
+
+### Preuves
+
+- 203 tests Vitest, 64 E2E Playwright, typecheck, validation de contenu et build.
+- Trois fonds Agnes Image 2.1 Flash convertis en WebP 86; Tesseract en français
+  ne relève aucun mot lisible sur les six images.
+- Boucles seeds 2161 et 2162, 30 secondes, -18,2 LUFS après normalisation.
+- Les cinq fins restent enregistrées; la page finale ne modifie aucune fin.
+- Correction : un choix partageant un identifiant applique l'objet cliqué, pas le
+  premier de la liste.

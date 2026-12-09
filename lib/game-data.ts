@@ -346,7 +346,7 @@ export function calculateChapter(state: {
 export const gameConfig: GameConfig = {
   game_title: "L'Île aux Secrets",
   subtitle: "La Carte du Vieux Pirate",
-  version: "2.15.0",
+  version: "2.16.0",
   default_volume: 0.7,
   initial_view: "intro",
   accroche: "Une carte héritée. Une date manquante. Une île absente des cartes officielles.",
@@ -415,6 +415,8 @@ export const gameMap: GameMap = {
     { id: "ambiance_atelier", url: "./audio/music/maison-atelier.mp3", loop: true, volume_modifier: 0.62, zone_id: "atelier_emile" },
     { id: "ambiance_archives_publiques", url: "./audio/music/archives-publiques.mp3", loop: true, volume_modifier: 0.6, zone_id: "archives_publiques" },
     { id: "ambiance_audience", url: "./audio/music/audience.mp3", loop: true, volume_modifier: 0.62, zone_id: "salle_audience" },
+    { id: "ambiance_derniere_maree", url: "./audio/music/derniere-maree.mp3", loop: true, volume_modifier: 0.62, zone_id: "plage_aube" },
+    { id: "ambiance_quai_final", url: "./audio/music/quai-final.mp3", loop: true, volume_modifier: 0.6, zone_id: "quai_derniere_maree" },
     { id: "theme_titre", url: "./audio/music/title-theme.mp3", loop: true, volume_modifier: 0.5 },
     { id: "onboarding-voyage", url: "./audio/music/onboarding-voyage.mp3", loop: true, volume_modifier: 0.5 },
     { id: "ambiance_epilogue_tresor", url: "./audio/music/epilogue-tresor.mp3", loop: true, volume_modifier: 0.55 },
@@ -555,6 +557,15 @@ export const gameMap: GameMap = {
             hideUntilAvailable: true,
             hint: "Cette cale ne s'ouvre qu'après une première fin.",
             journalText: "La marée basse a découvert une cale plus ancienne sous l'épave.",
+          },
+          {
+            text: "Suivre la dernière marée",
+            action: "goto_zone",
+            target: "plage_aube",
+            requires_completed_game: true,
+            hideUntilAvailable: true,
+            hint: "Cette route ne s'ouvre qu'après une première fin.",
+            journalText: "La marée s'est retirée plus loin que d'habitude, découvrant une ligne de pierres et une boîte de laiton.",
           },
           {
             text: "Consulter la carte de l'île",
@@ -3847,6 +3858,246 @@ export const gameMap: GameMap = {
         ],
       },
     },
+
+    // ------------------------------------------
+    // LA DERNIERE MAREE, LA PLAGE AU PETIT MATIN
+    // ------------------------------------------
+    {
+      id: "plage_aube",
+      name: "La Plage au petit matin",
+      description: "La marée basse découvre une ligne de pierres et une boîte de laiton",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La marée s'est retirée plus loin que d'habitude. Une ligne de pierres plates apparaît sous l'eau, et une boîte de laiton attend à sec sur le sable. La cloche de la chapelle a sonné une fois avant l'aube.",
+      hints: [
+        "La boîte de laiton est posée sur le sable humide.",
+        "La chapelle des Mémoires se rejoint avec la page en main.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/plage_aube_scene.webp",
+        music: "ambiance_derniere_maree",
+        text: "Le jour se lève sans vent. La mer est descendue au-delà de ses marques et découvre une ligne de pierres plates qui s'en va vers le large. Sur le sable humide, une boîte de laiton attend, nette, comme si on venait de la poser.",
+        detailText: "Les algues marquent l'ancienne hauteur de l'eau, plus haut que vos chevilles. Rien n'indique si la boîte vient de l'île ou du large. Au loin, la chapelle reste silencieuse depuis le coup de cloche.",
+        revisitDescriptions: [
+          { requires_items: ["page_derniere_maree"], text: "La boîte de laiton est vide. La page est avec vous, et la marée remonte déjà sur les pierres." },
+        ],
+        hotspots: [
+          {
+            id: "boite_laiton",
+            name: "La boîte de laiton",
+            coords: { x: 40, y: 55, width: 22, height: 18 },
+            on_click: {
+              type: "give_item",
+              item: "page_derniere_maree",
+              text: "La boîte contient une page de journal sans écriture, épaisse comme du parchemin, et un peu de sable sec au fond. Une ligne est imprimée en haut : « Ce que tu écriras ici ne restera pas sur l'île. »",
+              journalText: "La marée a laissé une boîte de laiton sur la plage. La page est vierge, avec une phrase qui promet qu'elle ne restera pas sur l'île.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Ouvrir la conclusion par un objet ordinaire et une marée exceptionnelle, sans annoncer de révélation.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "mystere",
+          tension: "calme",
+          objective: "Recueillir la page laissée par la marée",
+          revealLevel: "setup",
+          entryContext: "Après une première fin, la marée découvre un chemin de pierres devant la plage du naufrage.",
+          expectedEvolution: "Le joueur comprend que la page ne restera pas sur l'île et qu'elle doit être portée plus loin.",
+          exitHint: "Prenez la page dans la boîte, puis montez à la chapelle des Mémoires.",
+          character: "La marée, la chapelle",
+        },
+        choices: [
+          {
+            text: "Monter à la chapelle des Mémoires",
+            action: "goto_zone",
+            target: "chapelle_memoires_fin",
+            requires_item: "page_derniere_maree",
+            hint: "Prenez la page dans la boîte avant de monter.",
+          },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LA DERNIERE MAREE, LA CHAPELLE A SEC
+    // ------------------------------------------
+    {
+      id: "chapelle_memoires_fin",
+      name: "La Chapelle des Mémoires, à sec",
+      description: "La chapelle au matin, quand la marée laisse la pierre à découvert",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "La chapelle est à sec. Les bougies sont éteintes, sauf une, et une plume de laiton flotte sur l'eau noire sans couler. La cloche ne répond plus.",
+      hints: [
+        "La plume de laiton flotte sur l'eau immobile.",
+        "Le quai se rejoint avec la plume en main.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/chapelle_finale_scene.webp",
+        music: "ambiance_chapelle",
+        text: "La chapelle est à sec pour la première fois. Les coupelles des bougies portent des noms que l'eau a effacés à moitié. Au fond, la porte de pierre est ouverte sur un escalier noir. Sur l'eau immobile, une plume de laiton flotte sans couler.",
+        detailText: "Le sel dessine des lignes blanches sur les dalles. Les noms des bougies ne sont pas tous lisibles, et aucun ne porte le vôtre. L'escalier descend vers la chapelle basse, ou vers autre chose : rien ne le dit.",
+        revisitDescriptions: [
+          { requires_items: ["plume_laiton"], text: "La plume a quitté l'eau noire. Les bougies restent éteintes, et la cloche ne promet rien." },
+        ],
+        hotspots: [
+          {
+            id: "plume_laiton",
+            name: "La plume de laiton",
+            coords: { x: 16, y: 32, width: 18, height: 16 },
+            on_click: {
+              type: "give_item",
+              item: "plume_laiton",
+              text: "La plume est lourde et froide. Son extrémité garde une trace d'encre sèche, bleue, de la couleur du foulard de Marie. Le réservoir est encore ouvert.",
+              journalText: "Une plume de laiton flottait dans la chapelle à sec. Elle garde une encre bleue séchée, sans que rien ne prouve à qui elle appartenait.",
+            },
+          },
+          {
+            id: "cloche_muette",
+            name: "La cloche muette",
+            coords: { x: 64, y: 56, width: 22, height: 18 },
+            on_click: {
+              type: "dialog",
+              text: "Vous touchez la cloche. Elle ne sonne pas. Ce silence ne prouve pas qu'il n'y a personne : il laisse seulement la question entière.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Confronter le joueur au silence de la chapelle et lui donner l'outil d'écriture sans lui donner de réponse.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "repos",
+          tension: "moderee",
+          objective: "Trouver de quoi écrire la page",
+          revealLevel: "clue",
+          entryContext: "La page de la marée conduit à une chapelle laissée à sec, sa porte ouverte sur l'escalier bas.",
+          expectedEvolution: "Le joueur constate que la chapelle ne répond pas davantage qu'avant, mais qu'elle fournit la plume.",
+          exitHint: "Prenez la plume, puis descendez au quai.",
+          character: "Les veilleurs, Marie",
+        },
+        choices: [
+          {
+            text: "Descendre au quai",
+            action: "goto_zone",
+            target: "quai_derniere_maree",
+            requires_item: "plume_laiton",
+            hint: "Prenez la plume de laiton avant de descendre.",
+          },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
+
+    // ------------------------------------------
+    // LA DERNIERE MAREE, LE QUAI
+    // ------------------------------------------
+    {
+      id: "quai_derniere_maree",
+      name: "Le Quai, dernière marée",
+      description: "Le quai au petit matin, entre la page écrite et le départ",
+      coords: { x: 0, y: 0, width: 0, height: 0 },
+      unlocked: false,
+      visited: false,
+      journal_entry:
+        "Le quai est vide. Le bateau est amarré, et sur le banc un bloc de cire attend la page. La marée monte encore, sans bruit.",
+      hints: [
+        "Le sceau des veilleurs est posé sur le banc de pierre.",
+        "Les trois gestes finaux demandent la page scellée.",
+      ],
+      scene: {
+        background: "./assets/images/scenes/quai_final_scene.webp",
+        music: "ambiance_quai_final",
+        text: "Le quai est vide. Le bateau est amarré, personne ne charge. Sur le banc de pierre, un bloc de cire et une plaque de laiton attendent la page. L'eau monte le long des marches, lentement, comme si elle attendait aussi.",
+        detailText: "Les cordages sont neufs. Une lanterne éteinte est posée dans le bateau, avec un seau et une rame. Aucun nom n'est peint sur la coque. Vous ne savez pas si quelqu'un reviendra chercher le bateau, ni si la marée le fera avant.",
+        revisitDescriptions: [
+          { requires_flags: ["derniere_maree_rester"], text: "La page scellée reste sur le banc. Le bateau est toujours amarré, et la marée continue de monter sans décider à votre place." },
+          { requires_flags: ["derniere_maree_partir"], text: "Le banc est vide. La page est partie avec vous, et le bateau garde son seau, sa rame et sa lanterne éteinte." },
+          { requires_flags: ["derniere_maree_revenir"], text: "La page attend sur le banc, scellée, avec un coin glissé sous la plaque de laiton. Le bateau est encore là." },
+        ],
+        hotspots: [
+          {
+            id: "sceau_veilleurs",
+            name: "Le sceau des veilleurs",
+            coords: { x: 42, y: 52, width: 20, height: 16 },
+            on_click: {
+              type: "give_item",
+              item: "sceau_veilleurs",
+              sets_flags: ["sceau_veilleurs_pris"],
+              text: "La cire porte un motif simple : trois cercles reliés par une ligne. La plaque de laiton est plus vieille que le bloc. Vous ne savez pas si le motif vient de la famille ou du port.",
+              journalText: "Le sceau du quai reprend trois cercles reliés. Le motif ressemble à celui des veilleurs, sans que rien ne prouve qui l'a fait graver.",
+            },
+          },
+          {
+            id: "bateau_amarre",
+            name: "Le bateau amarré",
+            coords: { x: 62, y: 42, width: 24, height: 22 },
+            on_click: {
+              type: "dialog",
+              text: "Le bateau ne porte ni nom ni pavillon. Une rame, un seau, une lanterne éteinte. Il est prêt pour quelqu'un, sans dire pour qui.",
+            },
+          },
+        ],
+        metadata: {
+          schemaVersion: 2,
+          intention: "Proposer trois gestes de transmission également lisibles, sans hiérarchie morale.",
+          pointOfView: "deuxieme_personne",
+          tense: "present",
+          tone: "revelation",
+          tension: "climax",
+          objective: "Décider ce que devient la page scellée",
+          revealLevel: "climax",
+          entryContext: "La plume conduit au quai où le bateau attend et où la marée remonte.",
+          expectedEvolution: "Le joueur choisit entre garder la page sur l'île, l'emporter ou la laisser pour revenir; chaque geste est consigné.",
+          exitHint: "Scellez la page, puis choisissez un des trois gestes.",
+          character: "Le port, les veilleurs",
+        },
+        choices: [
+          {
+            // Les trois gestes partagent un identifiant : un seul peut être pris.
+            id: "derniere_maree",
+            text: "Rester et tenir la veille",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["sceau_veilleurs_pris"],
+            hint: "Scellez la page avant de décider.",
+            sets_flags: ["derniere_maree_choisie", "derniere_maree_rester"],
+            consequenceText: "Vous reposez la page sur le banc, scellée. Le quai reste tenu. La page finale vous attend dans le journal.",
+            journalText: "Ce que je choisis de raconter : je reste. La page scellée reste sur le banc, où quelqu'un pourra la lire.",
+          },
+          {
+            id: "derniere_maree",
+            text: "Partir avec la page",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["sceau_veilleurs_pris"],
+            hint: "Scellez la page avant de décider.",
+            sets_flags: ["derniere_maree_choisie", "derniere_maree_partir"],
+            consequenceText: "Vous emportez la page scellée. Le quai reste derrière vous. La page finale vous attend dans le journal.",
+            journalText: "Ce que je choisis de raconter : je pars avec la page. Je ne la garderai pas pour moi ; je la lirai à ceux qui voudront bien l'entendre.",
+          },
+          {
+            id: "derniere_maree",
+            text: "Laisser la page et revenir",
+            action: "goto_map",
+            once: true,
+            requires_flags: ["sceau_veilleurs_pris"],
+            hint: "Scellez la page avant de décider.",
+            sets_flags: ["derniere_maree_choisie", "derniere_maree_revenir"],
+            consequenceText: "Vous laissez la page au quai, scellée. Vous repartez en sachant ce que vous revenez chercher. La page finale vous attend dans le journal.",
+            journalText: "Ce que je choisis de raconter : je laisse la page au quai, à l'intention de celle ou celui qui viendra. Je repars, mais je sais ce que je reviens chercher.",
+          },
+          { text: "Revenir à la carte", action: "goto_map" },
+        ],
+      },
+    },
   ],
 
   // ------------------------------------------
@@ -3938,6 +4189,30 @@ export const gameMap: GameMap = {
       lore: "Les pages de 1782 décrivent une île absente des cartes et une cargaison de registres. Une note ajoutée plus tard, d'une autre main, explique la formule « Ne faites confiance qu'au sang » comme une règle de famille, pas comme une preuve de surnaturel. Une copie postérieure reprend la formule sans le nom du premier veilleur.",
       relatedClueIds: ["page_route_1782", "page_cargaison_1782", "page_marge_1782"],
       usable_in: ["chapelle_basse"],
+    },
+    {
+      id: "page_derniere_maree",
+      name: "Page de la dernière marée",
+      icon: "./assets/images/items/page_derniere_maree.webp",
+      description: "Une page de journal vierge, épaisse comme du parchemin, trouvée dans une boîte de laiton.",
+      lore: "Une phrase imprimée promet qu'elle ne restera pas sur l'île. Rien n'indique qui l'a déposée là, ni si la marée l'a apportée ou seulement découverte.",
+      usable_in: [],
+    },
+    {
+      id: "plume_laiton",
+      name: "Plume de laiton",
+      icon: "./assets/images/items/plume_laiton.webp",
+      description: "Une plume de laiton lourde, dont le réservoir garde une encre bleue séchée.",
+      lore: "L'encre a la couleur du foulard attribué à Marie. La plume flottait sans couler dans la chapelle à sec; personne n'a expliqué pourquoi.",
+      usable_in: [],
+    },
+    {
+      id: "sceau_veilleurs",
+      name: "Sceau des veilleurs",
+      icon: "./assets/images/items/sceau_veilleurs.webp",
+      description: "Un bloc de cire et une plaque de laiton gravée de trois cercles reliés.",
+      lore: "Le motif rappelle celui des veilleurs, sans que rien ne prouve qui l'a fait graver. Il sert à fermer la page, pas à certifier ce qu'elle dit.",
+      usable_in: [],
     },
   ],
 

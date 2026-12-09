@@ -629,7 +629,10 @@ export function gameReducer(state: GameState, action: GameAction, now: () => num
       if (!activeZone) return { ...state, notificationText: "Aucun choix narratif n'est disponible hors d'une scène." }
       let choice = requestedChoice
       if (activeZone) {
-        const authoredChoice = activeZone.scene.choices.find((candidate) => (candidate.id ?? candidate.text) === (requestedChoice.id ?? requestedChoice.text))
+        // Plusieurs choix peuvent partager un identifiant (verdicts, gestes finaux) :
+        // l'objet exact cliqué prime, sinon un choix forgé est résolu par identifiant.
+        const authoredChoice = activeZone.scene.choices.find((candidate) => candidate === requestedChoice)
+          ?? activeZone.scene.choices.find((candidate) => (candidate.id ?? candidate.text) === (requestedChoice.id ?? requestedChoice.text))
         if (!authoredChoice) return { ...state, notificationText: "Ce choix n'est pas disponible dans cette scène." }
         const check = checkChoice(authoredChoice, {
           inventory: state.inventory,

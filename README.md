@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.15.0. Le build statique est écrit dans `out/`
+Version du jeu : 2.16.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -59,6 +59,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.13.0, une porte du fond des archives mène au greffe maritime, à la salle des douanes, au quai des lettres et à la maison de la capitainerie. Huit indices documentaires éclairent la radiation d'Étienne en 1986 : Jeanne Vasseur l'a signée sur un ordre téléphonique, une note de service a préparé le retrait, une caisse de cartes a quitté l'île et un registre des absences prouve qu'une radiation pouvait être suivie d'un retour. Trois gestes finaux sont possibles : publier la radiation, la laisser aux archives ou la remettre à Émile. Aucune fin existante n'est modifiée et le sort d'Étienne reste ouvert.
 - Depuis la 2.14.0, l'atelier de cartographie et le jardin des marées prolongent la maison d'Émile. Le carnet de marées, la règle de laiton et les lettres du musée révèlent un travail précis qu'Émile n'a pas transmis. Trois gestes finaux sont possibles : publier les cartes, les confier au musée local ou les garder dans la famille. La règle devient le dixième objet de l'inventaire.
 - Depuis la 2.15.0, une convocation aux archives publiques ouvre le procès des cartes après la décision sur la radiation. Le carton B-14 se reconstitue par deux énigmes documentaires : l'ordre de trois dates et celui de trois cachets. Hélène Vautier défend la conservation sans devenir une ennemie, et la cour de la capitainerie propose trois verdicts exclusifs (publier, protéger, rendre à la famille) ou un quatrième geste, tenir la salle de lecture ouverte. Cette cinquième fin, « Le Dernier Veilleur », s'ajoute aux quatre autres sans les effacer.
+- Depuis la 2.16.0, après une première fin, une ligne de pierres découvre une boîte de laiton sur la plage. Trois scènes de conclusion (plage au petit matin, chapelle des Mémoires à sec, quai) mènent à un dernier choix : rester et tenir la veille, partir avec la page ou laisser la page au quai et revenir. Chaque décision reçoit une variante d'épilogue pour les cinq fins, et le journal ouvre une page finale imprimable et exportable en texte.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la

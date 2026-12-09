@@ -195,3 +195,19 @@ en français ne relève aucun mot lisible sur les trois images.
 | `scenes/salle_audience_scene.webp` | salle d'audience haute et nue, bancs, dossier ouvert, lumière du port | scènes `salle_audience` et fin `le_dernier_veilleur` |
 | `clues/inventaire_fonds.webp` | inventaire de cuir ouvert, cachet d'encre ancien, lampe de laiton | indice `inventaire_fonds_moreau` |
 | `clues/refus_2004.webp` | lettre administrative froissée, enveloppe ouverte, cachet illisible | indice `refus_famille_2004` |
+
+## Dernière marée 2.16.0
+
+Trois fonds de scène et trois icônes d'objet ont été générés le 9 décembre 2026
+avec Agnes Image 2.1 Flash, puis convertis en WebP qualité 86. Les fonds sont
+ramenés à 1024 x 576. Tesseract en français ne relève aucun mot lisible sur les
+six images.
+
+| Fichier | Sujet | Usage |
+| --- | --- | --- |
+| `scenes/plage_aube_scene.webp` | plage à marée basse à l'aube, ligne de pierres, boîte de laiton sur le sable humide | scène `plage_aube` |
+| `scenes/chapelle_finale_scene.webp` | chapelle à sec, bougies éteintes, plume de laiton sur l'eau noire, escalier sombre | scène `chapelle_memoires_fin` |
+| `scenes/quai_final_scene.webp` | quai de pierre à l'aube, bateau amarré, banc, cire et plaque de laiton | scène `quai_derniere_maree` |
+| `items/page_derniere_maree.webp` | page de parchemin vierge, sable sec | objet `page_derniere_maree` |
+| `items/plume_laiton.webp` | plume de laiton, encre bleue séchée | objet `plume_laiton` |
+| `items/sceau_veilleurs.webp` | cire sombre, sceau de laiton à trois cercles reliés | objet `sceau_veilleurs` |

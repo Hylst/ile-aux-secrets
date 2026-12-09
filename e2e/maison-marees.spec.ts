@@ -33,7 +33,7 @@ test.describe('la maison des marées', () => {
 
     await readHotspot(page, /Carnet de marées/)
     await readHotspot(page, /Règle de cartographe/)
-    await expect(page.getByRole('button', { name: /^Inventaire/ })).toContainText('9/10')
+    await expect(page.getByRole('button', { name: /^Inventaire/ })).toContainText('9/13')
     await readHotspot(page, /Lettre du musée/)
     await readHotspot(page, /Réponse d'Émile au musée/)
     await readHotspot(page, /Caisse de cartes préparée/)
