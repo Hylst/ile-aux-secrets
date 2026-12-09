@@ -1,7 +1,7 @@
 # L'Île aux secrets
 
-Aventure point-and-click en dix-huit marqueurs de carte et trente-cinq scènes,
-quatre actes et un épilogue. Une carte déchirée, un carnet, une île absente des
+Aventure point-and-click en dix-huit marqueurs de carte et trente-huit scènes,
+cinq chapitres et un épilogue. Une carte déchirée, un carnet, une île absente des
 cartes : on explore, on collecte, on résout les énigmes du vieux pirate.
 
 ## Commandes
@@ -15,7 +15,7 @@ pnpm test:e2e
 pnpm test:e2e:prod
 ```
 
-Version du jeu : 2.16.0. Le build statique est écrit dans `out/`
+Version du jeu : 3.0.0. Le build statique est écrit dans `out/`
 (`output: 'export'`, `basePath` `/ile-aux-secrets`). Il est servi sur
 https://games.hylst.fr/ile-aux-secrets/.
 
@@ -60,6 +60,7 @@ https://games.hylst.fr/ile-aux-secrets/.
 - Depuis la 2.14.0, l'atelier de cartographie et le jardin des marées prolongent la maison d'Émile. Le carnet de marées, la règle de laiton et les lettres du musée révèlent un travail précis qu'Émile n'a pas transmis. Trois gestes finaux sont possibles : publier les cartes, les confier au musée local ou les garder dans la famille. La règle devient le dixième objet de l'inventaire.
 - Depuis la 2.15.0, une convocation aux archives publiques ouvre le procès des cartes après la décision sur la radiation. Le carton B-14 se reconstitue par deux énigmes documentaires : l'ordre de trois dates et celui de trois cachets. Hélène Vautier défend la conservation sans devenir une ennemie, et la cour de la capitainerie propose trois verdicts exclusifs (publier, protéger, rendre à la famille) ou un quatrième geste, tenir la salle de lecture ouverte. Cette cinquième fin, « Le Dernier Veilleur », s'ajoute aux quatre autres sans les effacer.
 - Depuis la 2.16.0, après une première fin, une ligne de pierres découvre une boîte de laiton sur la plage. Trois scènes de conclusion (plage au petit matin, chapelle des Mémoires à sec, quai) mènent à un dernier choix : rester et tenir la veille, partir avec la page ou laisser la page au quai et revenir. Chaque décision reçoit une variante d'épilogue pour les cinq fins, et le journal ouvre une page finale imprimable et exportable en texte.
+- Depuis la 3.0.0, le sceau des veilleurs reste en main jusqu'au quai : les trois gestes finaux exigent l'objet, et non seulement le drapeau de cueillette. La clôture du grand arc porte le jeu à trente-huit scènes, cinq fins, cinquante-six indices et treize objets.
 - La Crique des Lanternes propose une énigme de quatre lanternes à allumer dans
   l'ordre des marées. Le puzzle n'apparaît qu'après l'examen des marques de la
   jetée, les boutons sont mélangés, la mauvaise séquence ne punit pas et la

@@ -25,21 +25,32 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | E. Registre des absents | 2.13.0 | fait, production 2761 | 4 scènes, 8 indices, 3 gestes, 175 tests, 55 E2E | aucun appareil réel |
 | F. Maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E | aucun appareil réel |
 | G. Procès des cartes | 2.15.0 | fait, production 2763 | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E | aucun appareil réel |
-| H. Dernière marée | 2.16.0 | fait, à déployer | 3 scènes, 3 objets, 3 gestes, 5 épilogues, page finale, 203 tests, 64 E2E | aucun appareil réel |
-| I. Version 3.0.0 | 3.0.0 | à faire | - | dépend de A à H |
+| H. Dernière marée | 2.16.0 | fait, production 2765 | 3 scènes, 3 objets, 3 gestes, 5 épilogues, page finale, 203 tests, 64 E2E | aucun appareil réel |
+| I. Version 3.0.0 | 3.0.0 | en cours de déploiement | 38 scènes, 5 fins, 56 indices, 13 objets, sceau exigé, 203 tests, 66 E2E | aucun appareil réel |
 
 ## Prochaine étape
 
-Étape I, la version 3.0.0 : équilibrage des indices, des objets et des fins,
-parcours complet de bout en bout, audit a11y, Lighthouse, tactile, OCR et
-sauvegardes, mise à jour de la fiche et décision sur le badge « En chantier ».
+La 3.0.0 ferme l'étape I et le grand arc. Le parcours complet couvre désormais
+les cinq fins en jeu, y compris « Trésor découvert » déclenché depuis la
+montagne. Le sceau des veilleurs devient une condition mécanique des trois
+gestes finaux : le choix verrouillé nomme l'objet manquant, puis s'ouvre une fois
+le sceau pris au quai. Les documents de jeu et de plateforme sont alignés sur les
+chiffres réels, et le badge « En chantier » est retiré du portail.
 
-La 2.16.0 ferme l'étape H. La plage au petit matin, la chapelle à sec et le quai
-ajoutent trois scènes hors carte, trois objets, un dernier choix exclusif et une
-page finale imprimable. Chacune des cinq fins reçoit une variante d'épilogue.
-203 tests Vitest, 64 E2E, schéma 6 inchangé.
+La suite relève de la maintenance : appareils réels, écoute humaine des boucles
+et des voix, resoumission du sitemap. Aucune nouvelle scène n'est prévue sans
+question nouvelle à laquelle répondre.
 
 ## Historique des étapes
+
+Étape I, 3.0.0 : l'audit a confirmé que les cinquante-six indices sont produits
+par le jeu et que le rapport de contenu reste sans avertissement de graphe. Deux
+écarts réels ont été corrigés : la fin « Trésor découvert » n'avait pas de
+parcours E2E déclenché en jeu, et le sceau des veilleurs n'était exigé par aucun
+choix. Le sceau devient une condition mécanique des trois gestes finaux, sans
+consommation d'objet ; la sauvegarde reste en schéma 6. Le portail retire le
+badge « En chantier ». 203 tests Vitest et 66 E2E, dont un parcours de chaque
+fin.
 
 Étape D, lot 6 : le confort et l'accessibilité. Les contrastes de la carte, de la
 scène et des états verrouillés, la navigation clavier complète et le mode texte
@@ -98,3 +109,6 @@ titre à 1,00 en accessibilité, bonnes pratiques et SEO, performance 0,97. Sch�
 | 2026-12-08 | Le calque de Marie ouvre la route alternative vers la chapelle basse, après une première fin | Le tracé d'origine et les corrections d'Étienne restent documentaires; la route de la chambre des cartes n'est pas remplacée |
 | 2026-12-08 | Le choix de la faille porte `hideUntilFlags` | Une route de post-jeu peut rester invisible tant que son fragment manque, sans changer la porte d'Émile |
 | 2026-12-08 | Les calques sont des tracés SVG | La carte reste nette en 320 px, sans nouveau poids d'image et sans recadrage |
+| 2026-12-09 | Le sceau des veilleurs est une condition mécanique des trois gestes finaux | L'indice de scène annonçait déjà « Scellez la page avant de décider » ; un objet donné mais jamais exigé restait un jeton mort |
+| 2026-12-09 | La fin « Trésor découvert » reçoit un parcours E2E en jeu | Les quatre autres fins en avaient un ; la fin de base ne peut plus casser sans test |
+| 2026-12-09 | Le badge « En chantier » est retiré à la 3.0.0 | Le grand arc est clos, les cinq fins et les énigmes sont couvertes par des tests |

@@ -1,6 +1,6 @@
 # Matrice des contenus
 
-Version de référence : 2.16.0, 9 décembre 2026. Ce fichier relie chaque indice,
+Version de référence : 3.0.0, 9 décembre 2026. Ce fichier relie chaque indice,
 chaque hypothèse, chaque route et chaque fin. Il sert aux contrôles de contenu et
 aux étapes suivantes du grand arc.
 
@@ -112,6 +112,8 @@ condition de fin.
 | Audience vers cour | Acte lu et cachets ordonnés | Trois verdicts, feuille blanche | Ne modifie pas les quatre fins d'origine |
 | Cour vers verdict | Acte et cachets | Copies publiées, protégées ou rendues | Ne change pas l'historique des fins |
 | Cour vers Dernier Veilleur | Deux énigmes, acte et conservatrice | Cinquième fin, salle de lecture ouverte | N'efface pas les quatre autres fins |
+| Plage vers dernière marée | Première fin | Boîte de laiton, page, plume, sceau | N'ajoute aucune sixième fin |
+| Quai vers geste final | Page, plume et sceau en main | Rester, partir ou revenir | Ne modifie pas l'historique des fins |
 
 Le seuil de la maison est annoncé avant la première fin par la maison fermée du
 village et par le détail de la scène. La route vers le seuil reste masquée tant
@@ -201,6 +203,11 @@ identifiant dans `endingHistory`, pas par le seul drapeau `gameCompleted`.
   décision finale et `derniere_maree_rester`, `derniere_maree_partir` ou
   `derniere_maree_revenir` en garde la variante. La page finale est calculée à la
   lecture depuis l'état sauvegardé, jamais stockée à part.
+- La 3.0.0 n'ajoute aucun champ obligatoire. Le sceau des veilleurs devient une
+  condition mécanique des trois gestes finaux, en plus de
+  `sceau_veilleurs_pris` : l'objet doit rester dans l'inventaire, il n'est pas
+  consommé. Aucune sauvegarde existante ne perd la possibilité de conclure,
+  puisque le drapeau et l'objet sont donnés ensemble par le même hotspot.
 - `playerName` est lu par le récit, le journal, la maison et l'épilogue.
 - `endingHistory` porte les fins réellement atteintes.
 - `hypotheses` est nettoyé à la lecture : une hypothèse sans preuve connue est

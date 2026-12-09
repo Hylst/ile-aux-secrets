@@ -25,7 +25,7 @@ qui connaît déjà la route principale doit trouver une raison de revenir : une
 piste oubliée, une voix, une contradiction, un lieu qui change selon ses
 preuves.
 
-## 2. État de référence 2.16.0
+## 2. État de référence 3.0.0
 
 | Élément | État |
 | --- | --- |
@@ -37,8 +37,8 @@ preuves.
 | Audio | 38 boucles, 10 effets, 6 narrations d'introduction, 3 voix |
 | Images | 95 WebP de jeu, dont 29 illustrations d'indice, 4 portraits de personnages, le portrait d'Émile âgé et la vignette d'onde |
 | Sauvegarde | Schéma 6, copie de secours, migrations 1 à 6 |
-| Tests | 203 tests Vitest, 64 E2E Playwright, garde-fous plateforme |
-| Production | Version 2.14.0 vérifiée en 2762, version 2.15.0 vérifiée en 2763, version 2.16.0 prête au déploiement |
+| Tests | 203 tests Vitest, 66 E2E Playwright, garde-fous plateforme |
+| Production | Version 2.14.0 vérifiée en 2762, version 2.15.0 vérifiée en 2763, version 2.16.0 vérifiée en 2765, version 3.0.0 prête au déploiement |
 
 ## 3. Principes éditoriaux
 

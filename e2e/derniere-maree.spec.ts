@@ -88,6 +88,7 @@ test.describe('la dernière marée', () => {
     await seedSave(page, finaleSave({
       currentZone: 'quai_derniere_maree',
       visitCount: { quai_derniere_maree: 1 },
+      inventory: [...baseSave().inventory as string[], 'sceau_veilleurs'],
       flags: ['sceau_veilleurs_pris', 'derniere_maree_choisie', 'derniere_maree_rester'],
       choiceHistory: ['derniere_maree'],
     }))
@@ -98,6 +99,25 @@ test.describe('la dernière marée', () => {
     for (const label of [/Rester et tenir la veille/, /Partir avec la page/, /Laisser la page et revenir/]) {
       await expect(page.getByRole('button', { name: label })).toHaveAttribute('aria-disabled', 'true')
     }
+    await expect(page.getByText('Cette option a déjà été choisie.').first()).toBeVisible()
+    expectNoProblems(problems)
+  })
+
+  test('exige le sceau en main pour les trois gestes finaux', async ({ page }) => {
+    const problems = collectProblems(page)
+    await seedSave(page, finaleSave({
+      currentZone: 'quai_derniere_maree',
+      visitCount: { quai_derniere_maree: 1 },
+      flags: ['sceau_veilleurs_pris'],
+    }))
+    await page.goto('./', { waitUntil: 'networkidle' })
+    await expect(page.getByText('Le Quai, dernière marée', { exact: true }).first()).toBeVisible()
+    await skipSceneText(page)
+
+    for (const label of [/Rester et tenir la veille/, /Partir avec la page/, /Laisser la page et revenir/]) {
+      await expect(page.getByRole('button', { name: label })).toHaveAttribute('aria-disabled', 'true')
+    }
+    await expect(page.getByText('Objet requis : Sceau des veilleurs').first()).toBeVisible()
     expectNoProblems(problems)
   })
 

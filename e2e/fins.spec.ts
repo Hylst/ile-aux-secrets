@@ -106,6 +106,23 @@ test("l'Explorateur accompli se declenche depuis la montagne", async ({ page }) 
   expectNoProblems(problems)
 })
 
+test("le tresor decouvert se declenche depuis la montagne sans les deux enigmes", async ({ page }) => {
+  const problems = collectProblems(page)
+  await seedSave(page, mountainSave())
+  await page.goto('./', { waitUntil: 'networkidle' })
+  await page.waitForTimeout(900)
+  await skipSceneText(page)
+  await page.locator('button[aria-label*="Entrée secrète"]').first().click()
+  await page.getByRole('button', { name: 'Confirmer' }).click()
+  await expect(page.getByRole('heading', { name: "Le Trésor de l'Île" })).toBeVisible({ timeout: 20_000 })
+  await finishEnding(page)
+  await expect(page.getByText('1/5 fins')).toBeVisible()
+  const save = await readSave(page)
+  expect(save.endingHistory).toEqual(['tresor_trouve'])
+  expect(save.completedEndingId).toBe('tresor_trouve')
+  expectNoProblems(problems)
+})
+
 test('le depart sans tresor se declenche depuis la montagne', async ({ page }) => {
   const problems = collectProblems(page)
   await seedSave(page, mountainSave())

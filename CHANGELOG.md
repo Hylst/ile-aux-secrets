@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.0.0] - 2026-12-09
+
+### Ajouté
+- Parcours E2E de la fin « Trésor découvert » déclenchée en jeu depuis la montagne, sans les deux énigmes facultatives.
+- Verrou E2E du sceau des veilleurs sur les trois gestes finaux.
+
+### Modifié
+- Le sceau des veilleurs devient une condition mécanique des trois gestes finaux, en plus du drapeau de cueillette. L'indice de scène annonçait déjà « Scellez la page avant de décider » ; le choix verrouillé nomme désormais l'objet manquant.
+- Version 3.0.0 : clôture du grand arc. Le jeu compte trente-huit scènes, cinq fins, cinquante-six indices, treize objets, quatre-vingt-quinze images WebP, trente-huit boucles audio et dix effets.
+- Le jeu quitte le badge « En chantier » du portail.
+
+### Vérification
+- 203 tests Vitest, 66 E2E Playwright, typecheck, validation de contenu et build verts.
+- Schéma 6 inchangé, aucune migration de partie nécessaire.
+
 ## [2.16.0] - 2026-12-09
 
 ### Ajouté

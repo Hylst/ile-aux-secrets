@@ -220,7 +220,7 @@ Contenu :
 Critère de sortie : 5 fins, 30 scènes, 13 objets, 89 images WebP, 38 boucles,
 110 à 130 minutes de parcours principal, 25 à 35 minutes de rejouabilité.
 
-### Étape I. Version 3.0.0
+### Étape I. Version 3.0.0 (fait)
 
 Intégration et clôture.
 
@@ -230,6 +230,12 @@ Intégration et clôture.
 - Mise à jour de la fiche, des captures, du sitemap et des documents de
   plateforme.
 - Rapport de version et décision sur le badge « En chantier ».
+
+Résultat : l'audit de contenu confirme 56 indices produits par le jeu et aucun
+avertissement de graphe. Le sceau des veilleurs devient une condition mécanique
+des trois gestes finaux, et la fin « Trésor découvert » reçoit son parcours E2E
+en jeu. Le badge « En chantier » est retiré. Les chiffres réels dépassent les
+cibles : 38 scènes, 95 WebP, 5 fins, 13 objets, 203 tests Vitest et 66 E2E.
 
 ## 5. Tableau de suivi du programme
 
@@ -260,8 +266,8 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | G.3 | Cinquième fin | 2.15.0 | Haute | fait | G.2 | Historique 5/5 |
 | H.1 | Dernière marée | 2.16.0 | Haute | fait | G.3 | Trois scènes |
 | H.2 | Variantes des cinq fins | 2.16.0 | Haute | fait | H.1 | Cinq épilogues |
-| I.1 | Équilibrage et QA 3.0 | 3.0.0 | Haute | à faire | A à H | 30 scènes, 5 fins |
-| I.2 | Documentation et diffusion | 3.0.0 | Haute | à faire | I.1 | Tous les .md à jour |
+| I.1 | Équilibrage et QA 3.0 | 3.0.0 | Haute | fait | A à H | 38 scènes, 5 fins |
+| I.2 | Documentation et diffusion | 3.0.0 | Haute | fait | I.1 | Tous les .md à jour |
 
 ## 6. Médias à produire
 

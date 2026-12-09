@@ -78,9 +78,11 @@ describe("la dernière marée, 2.16.0", () => {
     ]))
     for (const choice of gestures) {
       expect(choice.once).toBe(true)
+      expect(choice.requires_item).toBe("sceau_veilleurs")
       expect(checkChoice(choice, snapshot({ flags: [], choiceHistory: [] }), gameMap).allowed).toBe(false)
-      expect(checkChoice(choice, snapshot({ flags: ["sceau_veilleurs_pris"] }), gameMap).allowed).toBe(true)
-      expect(checkChoice(choice, snapshot({ flags: ["sceau_veilleurs_pris"], choiceHistory: ["derniere_maree"] }), gameMap).allowed).toBe(false)
+      expect(checkChoice(choice, snapshot({ flags: ["sceau_veilleurs_pris"], inventory: [] }), gameMap).allowed).toBe(false)
+      expect(checkChoice(choice, snapshot({ flags: ["sceau_veilleurs_pris"], inventory: ["sceau_veilleurs"] }), gameMap).allowed).toBe(true)
+      expect(checkChoice(choice, snapshot({ flags: ["sceau_veilleurs_pris"], inventory: ["sceau_veilleurs"], choiceHistory: ["derniere_maree"] }), gameMap).allowed).toBe(false)
     }
   })
 
@@ -98,6 +100,7 @@ describe("la dernière marée, 2.16.0", () => {
         gameCompleted: true,
         completedEndingId: "tresor_trouve",
         endingHistory: ["tresor_trouve"],
+        inventory: ["sceau_veilleurs"],
         flags: ["sceau_veilleurs_pris"],
       }), { type: "APPLY_CHOICE", payload: choice })
       expect(next.flags, flag).toEqual(expect.arrayContaining(["derniere_maree_choisie", flag]))
