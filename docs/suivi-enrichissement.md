@@ -31,7 +31,7 @@ l'exécution réelle, les preuves et les écarts, vague par vague.
 | 2.14.0 | La maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E |
 | 2.15.0 | Le procès des cartes | 2.15.0 | fait, production 2763 | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E |
 | 2.16.0 | La dernière marée | 2.16.0 | fait, production 2765 | 3 scènes, 3 objets, 3 gestes, 5 épilogues, page finale, 203 tests, 64 E2E |
-| 3.0.0 | Clôture du grand arc | 3.0.0 | en cours de déploiement | parcours des cinq fins, verrou du sceau, 203 tests, 66 E2E |
+| 3.0.0 | Clôture du grand arc | 3.0.0 | fait, production 2767 | parcours des cinq fins, verrou du sceau, 203 tests, 66 E2E |
 | 1 | Lot 2, hypothèses et recherche ; tâche 6.1 | 2.7.0 | fait, production 2701 | 101 tests, 5 viewports, E2E local et production |
 | 2 | Lot 1, acte V de la mémoire des veilleurs | 2.8.0 | fait, production 2713 | 110 tests, 5 viewports, E2E local et production |
 | 3 | Lot 3, voix et carnet sonore | 2.9.0 | fait, production 2738 | trois voix, deux effets, carnet sonore |

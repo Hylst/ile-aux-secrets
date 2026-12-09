@@ -26,7 +26,7 @@ réelle, les preuves et les écarts. Le suivi des lots 0 à 7 reste dans
 | F. Maison des marées | 2.14.0 | fait, production 2762 | 2 scènes, 4 indices, 3 transmissions, 184 tests, 58 E2E | aucun appareil réel |
 | G. Procès des cartes | 2.15.0 | fait, production 2763 | 4 scènes, 6 indices, 2 énigmes, 3 verdicts, 5e fin, 193 tests, 61 E2E | aucun appareil réel |
 | H. Dernière marée | 2.16.0 | fait, production 2765 | 3 scènes, 3 objets, 3 gestes, 5 épilogues, page finale, 203 tests, 64 E2E | aucun appareil réel |
-| I. Version 3.0.0 | 3.0.0 | en cours de déploiement | 38 scènes, 5 fins, 56 indices, 13 objets, sceau exigé, 203 tests, 66 E2E | aucun appareil réel |
+| I. Version 3.0.0 | 3.0.0 | fait, production 2767 | 38 scènes, 5 fins, 56 indices, 13 objets, sceau exigé, 203 tests, 66 E2E | aucun appareil réel |
 
 ## Prochaine étape
 
@@ -50,7 +50,7 @@ parcours E2E déclenché en jeu, et le sceau des veilleurs n'était exigé par a
 choix. Le sceau devient une condition mécanique des trois gestes finaux, sans
 consommation d'objet ; la sauvegarde reste en schéma 6. Le portail retire le
 badge « En chantier ». 203 tests Vitest et 66 E2E, dont un parcours de chaque
-fin.
+fin. Rapport détaillé : [`rapports/cloture-3.0.0.md`](./rapports/cloture-3.0.0.md).
 
 Étape D, lot 6 : le confort et l'accessibilité. Les contrastes de la carte, de la
 scène et des états verrouillés, la navigation clavier complète et le mode texte

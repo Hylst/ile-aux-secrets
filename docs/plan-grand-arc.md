@@ -266,7 +266,7 @@ Statuts : `fait`, `en cours`, `à faire`, `à décider`, `bloqué`.
 | G.3 | Cinquième fin | 2.15.0 | Haute | fait | G.2 | Historique 5/5 |
 | H.1 | Dernière marée | 2.16.0 | Haute | fait | G.3 | Trois scènes |
 | H.2 | Variantes des cinq fins | 2.16.0 | Haute | fait | H.1 | Cinq épilogues |
-| I.1 | Équilibrage et QA 3.0 | 3.0.0 | Haute | fait | A à H | 38 scènes, 5 fins |
+| I.1 | Équilibrage et QA 3.0 | 3.0.0 | Haute | fait | A à H | 30 scènes, 5 fins |
 | I.2 | Documentation et diffusion | 3.0.0 | Haute | fait | I.1 | Tous les .md à jour |
 
 ## 6. Médias à produire
